@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>La prise n’est pas gravée</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Morceau"></tok-entete>
+    <main style="--haut: 104px">
+      <div class="entete-ecran">
+        <h1 style="--taille: 120px">Presque.</h1>
+        <p>11 notes justes sur 15, il en faut 12. Ça coince mesure 6.</p>
+      </div>
+      <div class="carte partition">
+        <tok-partition notes="2 2 3 4 4 3 2 1 0 0 1 2 1:1.5 0:0.5 0:2" ratees="4 5 6 7" surligner="2"></tok-partition>
+      </div>
+      <p class="petit doux">Les notes rayées sont à revoir.</p>
+    </main>
+    <tok-piano pose="rate" style="--taille: 270px"></tok-piano>
+    <tok-etiquette touche="6" vers="04-le-livre">Au livre</tok-etiquette>
+    <tok-etiquette touche="12" vers="06-en-jeu">Tout reprendre</tok-etiquette>
+    <tok-etiquette touche="19" vers="06-en-jeu" principale>Travailler la mesure 6</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

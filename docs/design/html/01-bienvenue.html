@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bienvenue</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete sans-nav clavier="aucun"></tok-entete>
+    <main style="--haut: 132px">
+      <div class="entete-ecran">
+        <h1 style="--taille: 112px">Apprends un vrai morceau.</h1>
+        <p>Passage par passage, sur ton clavier. Moi, je marche au tempo.</p>
+      </div>
+    </main>
+    <tok-piano pose="marche" centre style="--taille: 500px"></tok-piano>
+    <tok-etiquette touche="27" vers="02-brancher-le-clavier" principale>Commencer</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

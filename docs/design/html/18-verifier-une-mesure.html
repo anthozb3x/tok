@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vérifier une mesure</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Répertoire"></tok-entete>
+    <main style="--haut: 92px">
+      <div class="entete-ecran" style="gap: 8px">
+        <p class="petit fort">Doute 1 sur 3</p>
+        <h1 style="--taille: 88px">Il manque un demi-temps.</h1>
+      </div>
+      <div class="rangee" style="align-items: stretch">
+        <div class="carte pile" style="width: 520px">
+          <h2>Ta photo</h2>
+          <div style="padding: 34px 24px; border-radius: 12px; background: var(--papier-sombre)">
+            <tok-partition mesures="1" largeur="420" notes="4 3 2 1" titre="Photo de la mesure 12" style="transform: rotate(-2.5deg)"></tok-partition>
+          </div>
+        </div>
+        <div class="carte pile" style="width: 520px">
+          <h2>Ce que j’ai lu</h2>
+          <tok-partition mesures="1" largeur="440" notes="4 3 2:0.5 1" ratees="2" titre="Mesure 12 telle que lue"></tok-partition>
+          <div class="rangee" style="gap: 10px">
+            <span style="width: 48px; height: 48px; border: 4px solid; border-radius: 14px; background: var(--encre)"></span
+            ><span style="width: 48px; height: 48px; border: 4px solid; border-radius: 14px; background: var(--encre)"></span
+            ><span style="width: 48px; height: 48px; border: 4px solid; border-radius: 14px; background: var(--encre)"></span
+            ><span
+              style="
+                width: 48px;
+                height: 48px;
+                border: 4px solid;
+                border-radius: 14px;
+                background: linear-gradient(90deg, var(--encre) 50%, transparent 50%);
+              "
+            ></span>
+            <p class="petit fort">3,5 temps sur 4</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 206px"></tok-piano>
+    <tok-etiquette touche="6" vers="18-verifier-une-mesure">Écouter la mesure</tok-etiquette>
+    <tok-etiquette touche="12" vers="20-morceau-pret">C’est bon comme ça</tok-etiquette>
+    <tok-etiquette touche="19" vers="19-corriger-une-mesure" principale>Corriger</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Réglages, à propos</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Réglages"></tok-entete>
+    <main class="reglages" style="--haut: 112px">
+      <nav class="menu-reglages" aria-label="Réglages">
+        <h1 style="--taille: 50px">Réglages</h1>
+        <a href="23-reglages-clavier.html">Clavier</a>
+        <a href="24-reglages-son.html">Son</a>
+        <a href="25-reglages-jeu.html">Jeu</a>
+        <a href="26-reglages-a-propos.html" aria-current="page">À propos</a>
+      </nav>
+      <div class="carte etroite">
+        <tok-reglage titre="Tok" aide="Version 0.1. Open source, sans compte et sans serveur"
+          ><a class="bouton plein" href="https://github.com/anthozb3x/tok">Voir le code</a></tok-reglage
+        >
+        <tok-reglage titre="Tes données" aide="Morceaux et prises restent dans un dossier sur ton PC"
+          ><a class="bouton" href="26-reglages-a-propos.html">Ouvrir le dossier</a></tok-reglage
+        >
+        <tok-reglage titre="Son du piano" aide="Salamander Grand Piano, par Alexander Holm, CC-BY 3.0"></tok-reglage>
+        <tok-reglage titre="Dessin des partitions" aide="Verovio, LGPLv3"></tok-reglage>
+        <tok-reglage titre="Lecture des photos" aide="homr, AGPL-3.0"></tok-reglage>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 206px"></tok-piano>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

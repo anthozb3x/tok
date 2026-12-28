@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tes progrès</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Progrès"></tok-entete>
+    <main style="--haut: 98px">
+      <div class="entete-ecran"><h1 style="--taille: 92px">5 passages gravés</h1></div>
+      <div class="rangee" style="align-items: stretch; gap: 20px">
+        <section class="carte" style="width: 600px">
+          <h2>Cette semaine</h2>
+          <p class="petit doux">2 h 10 au piano</p>
+          <div class="rangee" style="gap: 5px; margin-top: 16px">
+            <div class="entete-ecran" style="flex: 1; gap: 2px; text-align: center">
+              <span style="height: 178px; margin-bottom: 8px; border-radius: 0 0 12px 12px; background: var(--papier)"
+                ><span
+                  style="display: block; width: 58%; height: 78px; margin: 0 auto; border-radius: 0 0 999px 999px; background: var(--encre)"
+                ></span
+              ></span>
+              <p class="petit fort">lun.</p>
+              <p class="petit doux">20 min</p>
+            </div>
+            <div class="entete-ecran" style="flex: 1; gap: 2px; text-align: center">
+              <span style="height: 178px; margin-bottom: 8px; border-radius: 0 0 12px 12px; background: var(--papier)"
+                ><span
+                  style="display: block; width: 58%; height: 0px; margin: 0 auto; border-radius: 0 0 999px 999px; background: var(--encre)"
+                ></span
+              ></span>
+              <p class="petit fort">mar.</p>
+              <p class="petit doux">0 min</p>
+            </div>
+            <div class="entete-ecran" style="flex: 1; gap: 2px; text-align: center">
+              <span style="height: 178px; margin-bottom: 8px; border-radius: 0 0 12px 12px; background: var(--papier)"
+                ><span
+                  style="display: block; width: 58%; height: 123px; margin: 0 auto; border-radius: 0 0 999px 999px; background: var(--encre)"
+                ></span
+              ></span>
+              <p class="petit fort">mer.</p>
+              <p class="petit doux">35 min</p>
+            </div>
+            <div class="entete-ecran" style="flex: 1; gap: 2px; text-align: center">
+              <span style="height: 178px; margin-bottom: 8px; border-radius: 0 0 12px 12px; background: var(--papier)"
+                ><span
+                  style="display: block; width: 58%; height: 63px; margin: 0 auto; border-radius: 0 0 999px 999px; background: var(--encre)"
+                ></span
+              ></span>
+              <p class="petit fort">jeu.</p>
+              <p class="petit doux">15 min</p>
+            </div>
+            <div class="entete-ecran" style="flex: 1; gap: 2px; text-align: center">
+              <span style="height: 178px; margin-bottom: 8px; border-radius: 0 0 12px 12px; background: var(--papier)"
+                ><span
+                  style="display: block; width: 58%; height: 0px; margin: 0 auto; border-radius: 0 0 999px 999px; background: var(--encre)"
+                ></span
+              ></span>
+              <p class="petit fort">ven.</p>
+              <p class="petit doux">0 min</p>
+            </div>
+            <div class="entete-ecran" style="flex: 1; gap: 2px; text-align: center">
+              <span style="height: 178px; margin-bottom: 8px; border-radius: 0 0 12px 12px; background: var(--papier)"
+                ><span
+                  style="display: block; width: 58%; height: 168px; margin: 0 auto; border-radius: 0 0 999px 999px; background: var(--encre)"
+                ></span
+              ></span>
+              <p class="petit fort">sam.</p>
+              <p class="petit doux">50 min</p>
+            </div>
+            <div class="entete-ecran" style="flex: 1; gap: 2px; text-align: center">
+              <span style="height: 178px; margin-bottom: 8px; border-radius: 0 0 12px 12px; background: var(--papier)"
+                ><span
+                  style="display: block; width: 58%; height: 48px; margin: 0 auto; border-radius: 0 0 999px 999px; background: var(--encre)"
+                ></span
+              ></span>
+              <p class="petit fort">dim.</p>
+              <p class="petit doux">10 min</p>
+            </div>
+          </div>
+        </section>
+        <section class="carte" style="width: 470px">
+          <h2>Tes morceaux</h2>
+          <a class="rangee" href="04-le-livre.html" style="gap: 20px; padding: 10px 0; text-decoration: none"
+            ><tok-disque graves="4" style="--taille: 72px"></tok-disque
+            ><span
+              ><h2 style="--taille: 25px">Prélude en do majeur</h2>
+              <p class="petit doux">4 passages sur 4, en entier</p></span
+            ></a
+          >
+          <a class="rangee" href="04-le-livre.html" style="gap: 20px; padding: 10px 0; text-decoration: none"
+            ><tok-disque graves="1" style="--taille: 72px"></tok-disque
+            ><span
+              ><h2 style="--taille: 25px">Ode à la joie</h2>
+              <p class="petit doux">1 passage sur 4, meilleure prise 96 %</p></span
+            ></a
+          >
+          <a class="rangee" href="04-le-livre.html" style="gap: 20px; padding: 10px 0; text-decoration: none"
+            ><tok-disque graves="0" style="--taille: 72px"></tok-disque
+            ><span
+              ><h2 style="--taille: 25px">Clair de lune</h2>
+              <p class="petit doux">Pas commencé</p></span
+            ></a
+          >
+        </section>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 206px"></tok-piano>
+    <tok-etiquette touche="17" vers="04-le-livre" principale>Reprendre l’Ode à la joie</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

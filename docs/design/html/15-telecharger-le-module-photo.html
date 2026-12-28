@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Le module photo</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Répertoire"></tok-entete>
+    <main style="--haut: 96px">
+      <div class="rangee" aria-hidden="true" style="position: relative; gap: 70px">
+        <span style="position: absolute; inset: 78px 190px auto; height: 24px; background: var(--encre)"></span>
+        <tok-disque graves="1" style="--taille: 220px"></tok-disque><tok-disque graves="1" style="--taille: 220px"></tok-disque>
+      </div>
+      <div class="entete-ecran">
+        <h1>Il me faut des lunettes.</h1>
+        <p>Pour lire tes photos, je télécharge un module. Une seule fois.<br />Ensuite tout se passe sur ton PC, sans internet.</p>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 236px"></tok-piano>
+    <tok-etiquette touche="7" vers="14-ajouter-un-morceau">Plus tard</tok-etiquette>
+    <tok-etiquette touche="18" vers="16-ranger-les-pages" principale>Télécharger, [TAILLE] Mo</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

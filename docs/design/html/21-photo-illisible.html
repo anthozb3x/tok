@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>La photo est illisible</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Répertoire"></tok-entete>
+    <main style="--haut: 116px">
+      <div class="entete-ecran">
+        <h1>Là, je ne vois rien.</h1>
+        <p>La photo est trop floue. Pose la feuille à plat, sans ombre, et reprends-la.<br />Rien n’a été ajouté à ton répertoire.</p>
+      </div>
+      <svg
+        class="carte"
+        style="padding: 0"
+        width="400"
+        height="200"
+        viewBox="0 0 400 200"
+        fill="none"
+        stroke="var(--encre)"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M20 40q40-26 80 0t80 0t80 0t80 0" stroke-width="16" opacity="0.14" />
+        <path d="M28 62q40-26 80 0t80 0t80 0t80 0" stroke-width="15" opacity="0.21" />
+        <path d="M36 84q40-26 80 0t80 0t80 0t80 0" stroke-width="14" opacity="0.28" />
+        <path d="M44 106q40-26 80 0t80 0t80 0t80 0" stroke-width="13" opacity="0.35" />
+        <path d="M52 128q40-26 80 0t80 0t80 0t80 0" stroke-width="12" opacity="0.42" />
+        <path d="M60 150q40-26 80 0t80 0t80 0t80 0" stroke-width="11" opacity="0.49" />
+      </svg>
+    </main>
+    <tok-piano pose="rate" style="--taille: 270px"></tok-piano>
+    <tok-etiquette touche="6" vers="13-repertoire">Au répertoire</tok-etiquette>
+    <tok-etiquette touche="12" vers="14-ajouter-un-morceau">Choisir un fichier</tok-etiquette>
+    <tok-etiquette touche="19" vers="16-ranger-les-pages" principale>Reprendre la photo</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

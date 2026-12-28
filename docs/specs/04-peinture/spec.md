@@ -8,6 +8,8 @@ Afficher une vraie partition dans Flutter et colorer une note en direct. C'est l
 
 Écrans `04-le-livre`, `06-en-jeu`, `09-prise-ratee`.
 
+Chaque écran existe en code (`docs/design/html/`) et en image (`docs/design/ecrans/`).
+
 ## Exigences
 
 - **PEI-01** Un SVG de Verovio est converti en liste de dessin, une seule fois : chemins, transformations, traits et `id` de note.

@@ -8,6 +8,8 @@ Le premier lancement et les préférences.
 
 Écrans `01` à `03`, `23` à `26`.
 
+Chaque écran existe en code (`docs/design/html/`) et en image (`docs/design/ecrans/`).
+
 ## Exigences
 
 - **REG-01** Au premier lancement : bienvenue, brancher le clavier, régler le clavier, puis répertoire. Chaque étape peut être passée.

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Le répertoire</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Répertoire" tempo="70"></tok-entete>
+    <main style="--haut: 104px">
+      <div class="entete-ecran"><h1>Répertoire</h1></div>
+      <div class="rangee" style="gap: 22px; margin-top: 38px">
+        <div style="position: relative">
+          <tok-disque graves="1" style="--taille: 180px; position: absolute; left: 5px; top: -62px"></tok-disque
+          ><tok-pochette forme="soleil" style="--taille: 190px; position: relative"></tok-pochette>
+        </div>
+        <tok-pochette forme="rondes" style="--taille: 190px; z-index: 1"></tok-pochette>
+        <tok-pochette forme="lune" style="--taille: 190px; z-index: 1"></tok-pochette>
+        <tok-pochette forme="arpege" style="--taille: 190px; z-index: 1"></tok-pochette>
+        <tok-pochette forme="oeil" style="--taille: 190px; z-index: 1"></tok-pochette>
+      </div>
+      <div class="entete-ecran" style="gap: 8px">
+        <h2 style="--taille: 40px">Ode à la joie</h2>
+        <p class="petit">Beethoven. 1 passage sur 4</p>
+      </div>
+    </main>
+    <div class="coin"><a class="bouton plein" href="14-ajouter-un-morceau.html">Ajouter un morceau</a></div>
+    <tok-piano pose="attend"></tok-piano>
+    <tok-etiquette touche="6" vers="13-repertoire">Suivant</tok-etiquette>
+    <tok-etiquette touche="14" vers="04-le-livre" principale>Ouvrir</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

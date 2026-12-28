@@ -8,6 +8,8 @@ Choisir un morceau et ajouter les siens.
 
 Écrans `12` à `14`, `17`, `20`.
 
+Chaque écran existe en code (`docs/design/html/`) et en image (`docs/design/ecrans/`).
+
 ## Exigences
 
 - **REP-01** Le répertoire montre les morceaux en pochettes, avec leur titre, leur compositeur et leur progression. Le disque dépasse de la pochette choisie.

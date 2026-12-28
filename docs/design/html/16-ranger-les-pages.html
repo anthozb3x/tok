@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ranger les pages</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Répertoire"></tok-entete>
+    <main style="--haut: 100px">
+      <div class="entete-ecran">
+        <h1>Dans le bon ordre ?</h1>
+        <p>Glisse les pages pour les ranger. La 3 est à refaire, je n’en vois que la moitié.</p>
+      </div>
+      <div class="rangee" style="gap: 40px">
+        <div class="entete-ecran" style="gap: 12px">
+          <tok-feuille graine="1"></tok-feuille>
+          <p class="petit fort">Page 1</p>
+        </div>
+        <div class="entete-ecran" style="gap: 12px">
+          <tok-feuille graine="2"></tok-feuille>
+          <p class="petit fort">Page 2</p>
+        </div>
+        <div class="entete-ecran" style="gap: 12px">
+          <tok-feuille graine="3" sombre></tok-feuille>
+          <p class="petit fort">Page 3, trop sombre</p>
+        </div>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 236px"></tok-piano>
+    <tok-etiquette touche="5" vers="16-ranger-les-pages">Refaire la page 3</tok-etiquette>
+    <tok-etiquette touche="12" vers="16-ranger-les-pages">Ajouter une page</tok-etiquette>
+    <tok-etiquette touche="19" vers="17-lecture-en-cours" principale>Lire les pages</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Réglages, jeu</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Réglages"></tok-entete>
+    <main class="reglages" style="--haut: 112px">
+      <nav class="menu-reglages" aria-label="Réglages">
+        <h1 style="--taille: 50px">Réglages</h1>
+        <a href="23-reglages-clavier.html">Clavier</a>
+        <a href="24-reglages-son.html">Son</a>
+        <a href="25-reglages-jeu.html" aria-current="page">Jeu</a>
+        <a href="26-reglages-a-propos.html">À propos</a>
+      </nav>
+      <div class="carte etroite">
+        <tok-reglage titre="Nom des notes" aide="Écrit sur les touches et les notes"
+          ><tok-segment nom="Nom des notes" choix="do ré mi|C D E|Aucun" actif="0"></tok-segment
+        ></tok-reglage>
+        <tok-reglage titre="Tempo de départ" aide="Pour chaque nouveau passage"
+          ><tok-segment nom="Tempo de départ" choix="50 %|70 %|100 %" actif="1"></tok-segment
+        ></tok-reglage>
+        <tok-reglage titre="Décompte" aide="Une mesure avant de commencer"><tok-interrupteur nom="Décompte" actif></tok-interrupteur></tok-reglage>
+        <tok-reglage titre="M’attendre" aide="La partition s’arrête tant que la note n’est pas jouée"
+          ><tok-interrupteur nom="M’attendre" actif></tok-interrupteur
+        ></tok-reglage>
+        <tok-reglage titre="Moins d’animations" aide="Le piano reste assis, les notes ne glissent plus"
+          ><tok-interrupteur nom="Moins d’animations"></tok-interrupteur
+        ></tok-reglage>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 206px"></tok-piano>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

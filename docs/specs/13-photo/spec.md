@@ -8,6 +8,8 @@ Lire une partition papier. Le module est à part et se télécharge à la premi�
 
 Écrans `15` à `17`, `21`.
 
+Chaque écran existe en code (`docs/design/html/`) et en image (`docs/design/ecrans/`).
+
 ## Exigences
 
 - **PHO-01** Le module photo n'est pas dans l'installeur. L'app annonce sa vraie taille avant de le télécharger et demande l'accord.

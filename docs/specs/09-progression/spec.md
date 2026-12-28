@@ -8,6 +8,8 @@ Garder les prises et montrer ce qui avance.
 
 Écran `22-progres`.
 
+Chaque écran existe en code (`docs/design/html/`) et en image (`docs/design/ecrans/`).
+
 ## Exigences
 
 - **PRO-01** Une prise gravée est sauvegardée aussitôt : score, main, intensité des notes et date.

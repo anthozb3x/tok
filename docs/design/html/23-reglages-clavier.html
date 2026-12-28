@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Réglages, clavier</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Réglages"></tok-entete>
+    <main class="reglages" style="--haut: 112px">
+      <nav class="menu-reglages" aria-label="Réglages">
+        <h1 style="--taille: 50px">Réglages</h1>
+        <a href="23-reglages-clavier.html" aria-current="page">Clavier</a>
+        <a href="24-reglages-son.html">Son</a>
+        <a href="25-reglages-jeu.html">Jeu</a>
+        <a href="26-reglages-a-propos.html">À propos</a>
+      </nav>
+      <div class="carte etroite">
+        <tok-reglage titre="Clavier MIDI" aide="Branché en USB"><a class="bouton plein" href="02-brancher-le-clavier.html">Changer</a></tok-reglage>
+        <tok-reglage titre="Touches" aide="61, du do grave au do aigu"
+          ><a class="bouton plein" href="03-regler-le-clavier.html">Refaire le réglage</a></tok-reglage
+        >
+        <tok-reglage titre="Bluetooth" aide="Chercher les claviers sans fil"><tok-interrupteur nom="Bluetooth" actif></tok-interrupteur></tok-reglage>
+        <tok-reglage titre="Clavier du PC" aide="Jouer avec les touches Q à M quand rien n’est branché"
+          ><tok-interrupteur nom="Clavier du PC" actif></tok-interrupteur
+        ></tok-reglage>
+        <tok-reglage titre="Retard" aide="Joue une touche, je mesure le temps avant le son"
+          ><a class="bouton plein" href="23-reglages-clavier.html">Mesurer</a></tok-reglage
+        >
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 206px"></tok-piano>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

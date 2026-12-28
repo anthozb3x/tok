@@ -25,7 +25,7 @@ flowchart TD
 | Présentation | Vues et ViewModels | `app/lib/fonctions/*` | Application, domaine, design |
 | Composition | Relie les interfaces à leurs implémentations | `app/lib/composition/` | Tout |
 
-`outils/verifier.py` contrôle ces imports. Une violation fait échouer la vérification.
+`outils/verifier.py` contrôle ces imports et refuse le code en double. Une violation fait échouer la vérification.
 
 ## MVVM
 

@@ -13,6 +13,7 @@ Un dépôt qui se construit, se teste et se vérifie avec une seule commande, su
 - **SOC-05** Une CI GitHub Actions lance la vérification sur Linux et construit l'app sur `windows-latest`, à chaque push sur `construction` et `main`.
 - **SOC-06** L'app Windows construite par la CI est disponible en artefact.
 - **SOC-07** Les polices Bricolage Grotesque et Onest sont livrées dans l'app avec leur licence OFL. Rien n'est téléchargé au lancement.
+- **SOC-08** La vérification refuse un bloc de code copié d'un fichier à l'autre, un fichier de plus de 300 lignes et un style écrit à la main dans un écran.
 
 ## Indications
 
