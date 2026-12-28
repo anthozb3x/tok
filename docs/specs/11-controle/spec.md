@@ -8,6 +8,8 @@ Repérer les mesures douteuses et les corriger, sans jamais inventer.
 
 Écrans `18-verifier-une-mesure` et `19-corriger-une-mesure`.
 
+Chaque écran existe en code (`docs/design/html/`) et en image (`docs/design/ecrans/`).
+
 ## Exigences
 
 - **CTL-01** Une mesure dont la durée d'une voix ne correspond pas au chiffrage crée un doute « rythme », avec la durée trouvée et la durée attendue.

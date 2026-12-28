@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Corriger une mesure</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Répertoire"></tok-entete>
+    <main style="--haut: 92px">
+      <div class="entete-ecran" style="gap: 8px">
+        <p class="petit fort">Mesure 12, main droite</p>
+        <h1 style="--taille: 96px">Joue la bonne note.</h1>
+      </div>
+      <div class="carte rangee" style="gap: 44px; padding: 34px 40px">
+        <tok-partition
+          mesures="1"
+          largeur="440"
+          notes="4 3 2 1"
+          courante="2"
+          titre="Mesure 12 en cours de correction"
+          style="--taille: 440px"
+        ></tok-partition>
+        <div class="rangee" style="gap: 8px">
+          <button
+            class="bouton"
+            aria-pressed="false"
+            style="
+              display: grid;
+              place-items: center;
+              align-content: center;
+              gap: 6px;
+              width: 118px;
+              height: 118px;
+              border-radius: 22px;
+              background: var(--papier);
+            "
+          >
+            <svg width="48" height="56" viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <ellipse cx="22" cy="44" rx="10" ry="7" transform="rotate(-22 22 44)" /></svg
+            >Ronde
+          </button>
+          <button
+            class="bouton"
+            aria-pressed="false"
+            style="
+              display: grid;
+              place-items: center;
+              align-content: center;
+              gap: 6px;
+              width: 118px;
+              height: 118px;
+              border-radius: 22px;
+              background: var(--papier);
+            "
+          >
+            <svg width="48" height="56" viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <ellipse cx="22" cy="44" rx="10" ry="7" transform="rotate(-22 22 44)" />
+              <path d="M32 41V8" /></svg
+            >Blanche
+          </button>
+          <button
+            class="bouton plein"
+            aria-pressed="true"
+            style="display: grid; place-items: center; align-content: center; gap: 6px; width: 118px; height: 118px; border-radius: 22px"
+          >
+            <svg width="48" height="56" viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <ellipse cx="22" cy="44" rx="10" ry="7" transform="rotate(-22 22 44)" fill="currentColor" />
+              <path d="M32 41V8" /></svg
+            >Noire
+          </button>
+          <button
+            class="bouton"
+            aria-pressed="false"
+            style="
+              display: grid;
+              place-items: center;
+              align-content: center;
+              gap: 6px;
+              width: 118px;
+              height: 118px;
+              border-radius: 22px;
+              background: var(--papier);
+            "
+          >
+            <svg width="48" height="56" viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+              <ellipse cx="22" cy="44" rx="10" ry="7" transform="rotate(-22 22 44)" fill="currentColor" />
+              <path d="M32 41V8q2 10 9 14q4 6 0 13" /></svg
+            >Croche
+          </button>
+        </div>
+      </div>
+      <p class="petit">Appuie sur ton clavier pour changer la note, puis choisis sa durée.</p>
+    </main>
+    <tok-piano pose="attend" style="--taille: 236px"></tok-piano>
+    <tok-etiquette touche="6" vers="18-verifier-une-mesure">Annuler</tok-etiquette>
+    <tok-etiquette touche="11" vers="19-corriger-une-mesure">Mettre un silence</tok-etiquette>
+    <tok-etiquette touche="21" vers="18-verifier-une-mesure" principale>Valider la mesure</tok-etiquette>
+    <tok-clavier a-jouer="16" noms="14 15 16 17 18"></tok-clavier>
+  </body>
+</html>

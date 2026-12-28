@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Le morceau est fini</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body class="inverse">
+    <tok-sillons></tok-sillons>
+    <tok-entete onglet="Morceau"></tok-entete>
+    <main style="--haut: 108px">
+      <div class="rangee" style="gap: 64px">
+        <tok-disque graves="4" style="--taille: 400px; border-radius: 50%; box-shadow: 0 0 0 5px var(--papier)"></tok-disque>
+        <div class="pile" style="gap: 24px">
+          <h1 style="--taille: 124px">Tout est<br />gravé.</h1>
+          <p>Ode à la joie, en entier. Joue-la à quelqu’un.</p>
+          <div class="rangee" style="gap: 32px">
+            <div>
+              <p class="petit">Passage 1</p>
+              <p class="chiffre">96 %</p>
+            </div>
+            <div>
+              <p class="petit">Passage 2</p>
+              <p class="chiffre">94 %</p>
+            </div>
+            <div>
+              <p class="petit">Passage 3</p>
+              <p class="chiffre">91 %</p>
+            </div>
+            <div>
+              <p class="petit">Passage 4</p>
+              <p class="chiffre">97 %</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <tok-piano pose="saut" style="--taille: 230px"></tok-piano>
+    <tok-etiquette touche="9" vers="05-ecouter">Réécouter mes prises</tok-etiquette>
+    <tok-etiquette touche="18" vers="13-repertoire" principale>Choisir un autre morceau</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

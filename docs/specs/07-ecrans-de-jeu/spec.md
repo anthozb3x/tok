@@ -8,6 +8,8 @@ Le livre, l'écoute, le jeu, la pause, l'échec et la réussite, reliés au mote
 
 Écrans `04` à `11`.
 
+Chaque écran existe en code (`docs/design/html/`) et en image (`docs/design/ecrans/`).
+
 ## Exigences
 
 - **ECR-01** Le livre montre à gauche le passage, sa meilleure prise et le disque, à droite la partition du passage. On tourne les pages, avec une animation.
@@ -27,5 +29,6 @@ Le livre, l'écoute, le jeu, la pause, l'échec et la réussite, reliés au mote
 
 ## Indications
 
+- Écouter, apprendre et prise partagent la même vue de jeu : seul l'état change. Ne fais pas trois écrans.
 - Les étiquettes utilisent les touches 40, 47, 53, 60, 67 et 74 (numéros MIDI). Sur un clavier plus petit, prends les touches blanches disponibles.
 - L'animation des notes suit l'horloge, dans la Vue. Le ViewModel ne change que sur les événements du moteur.

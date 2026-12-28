@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lecture en cours</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Répertoire"></tok-entete>
+    <main style="--haut: 112px">
+      <div class="entete-ecran">
+        <h1 style="--taille: 120px">Je lis.</h1>
+        <p>Page 2 sur 3, mesure 17 sur 36. Tu peux aller boire un verre d’eau.</p>
+      </div>
+      <div style="position: relative; width: 1260px; margin-top: 150px">
+        <tok-piano pose="marche" style="--taille: 210px; --tempo: 90; left: 47%; bottom: 72%"></tok-piano>
+        <tok-partition
+          largeur="1260"
+          mesures="8"
+          lues="19"
+          titre="Partition en cours de lecture"
+          notes="2 4 3 1 2 4 3 1 2 4 3 1 2 4 3 1 2 4 3 1 2 4 3 1 2 4 3 1 2 4 3 1"
+        ></tok-partition>
+      </div>
+    </main>
+    <tok-etiquette touche="9" vers="14-ajouter-un-morceau">Annuler</tok-etiquette>
+    <tok-etiquette touche="18" vers="13-repertoire" principale>Continuer en fond</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Le clavier s’est débranché</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Morceau" clavier="aucun"></tok-entete>
+    <main style="--haut: 116px">
+      <div class="entete-ecran">
+        <h1>Ton clavier est parti.</h1>
+        <p>J’ai mis en pause, rien n’est perdu. Rebranche-le et on reprend mesure 6.</p>
+      </div>
+      <tok-prise debranche></tok-prise>
+    </main>
+    <tok-piano pose="dodo" style="--taille: 270px"></tok-piano>
+    <tok-etiquette touche="6" vers="04-le-livre">Au livre</tok-etiquette>
+    <tok-etiquette touche="18" vers="06-en-jeu" principale>Jouer avec le clavier du PC</tok-etiquette>
+    <tok-clavier eteint></tok-clavier>
+  </body>
+</html>

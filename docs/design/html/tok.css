@@ -1,0 +1,541 @@
+/* Tok : tons, typo et composants des maquettes. Une seule définition pour chaque chose. */
+:root {
+  --papier: #efebdd;
+  --encre: #111113;
+  --papier-clair: #fbf9f2;
+  --papier-sombre: #cfc9b7;
+  --lit-clavier: #b9b29e;
+  --texte-doux: #4a4842;
+  --deja-joue: #a8a290;
+  --portee: #8f8b7e;
+  --touche-eteinte: #ddd7c5;
+  --sillon: #3a3a3e;
+
+  --titre: 800 104px/0.95 "Bricolage Grotesque", sans-serif;
+  --texte: 500 20px/1.45 Onest, sans-serif;
+  --action: 600 16px/1.2 Onest, sans-serif;
+
+  --clavier: 196px;
+  --marge: 28px;
+  --ressort: cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  --fond: var(--papier);
+  --trait: var(--encre);
+}
+
+/* Écran */
+body {
+  position: relative;
+  box-sizing: border-box;
+  height: 100vh;
+  min-width: 1180px;
+  min-height: 900px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--fond);
+  color: var(--trait);
+  font: var(--texte);
+}
+body.inverse {
+  --fond: var(--encre);
+  --trait: var(--papier);
+}
+main {
+  position: absolute;
+  inset: var(--haut, 116px) 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+main.reglages {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 60px;
+  width: 1120px;
+  margin: 0 auto;
+  text-align: left;
+}
+.entete-ecran {
+  display: grid;
+  gap: 16px;
+}
+.rangee {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.pile {
+  display: grid;
+  gap: 14px;
+  text-align: left;
+}
+:any-link {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--trait);
+  outline-offset: 3px;
+}
+
+/* Texte */
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2,
+.chiffre {
+  font: var(--titre);
+  font-size: var(--taille, 104px);
+  letter-spacing: -0.035em;
+}
+h2 {
+  --taille: 30px;
+}
+.chiffre {
+  --taille: 44px;
+}
+.petit {
+  font-size: 16px;
+}
+.doux {
+  color: var(--texte-doux);
+}
+.fort {
+  font-weight: 600;
+}
+
+/* Carte */
+.carte {
+  box-sizing: border-box;
+  padding: 26px 30px;
+  border-radius: 22px;
+  background: var(--papier-clair);
+  color: var(--encre);
+  text-align: left;
+}
+.carte.etroite {
+  padding: 6px 32px;
+}
+.carte.partition {
+  width: 960px;
+  padding: 16px 34px 12px;
+}
+
+/* Bouton */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 23px;
+  background: transparent;
+  color: var(--trait);
+  font: var(--action);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s var(--ressort);
+}
+.bouton:hover {
+  transform: scale(1.04);
+}
+.bouton:active {
+  transform: scale(0.96);
+}
+.bouton.plein {
+  background: var(--trait);
+  color: var(--fond);
+}
+.bouton.clair {
+  background: var(--papier-clair);
+  color: var(--encre);
+}
+.bouton.rond {
+  justify-content: center;
+  width: 46px;
+  padding: 0;
+}
+.coin {
+  position: absolute;
+  z-index: 6;
+  top: 92px;
+  left: var(--marge);
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+/* Champ */
+.champ {
+  display: block;
+  color: var(--texte-doux);
+  font:
+    600 15px/1.4 Onest,
+    sans-serif;
+}
+.champ input {
+  display: block;
+  box-sizing: border-box;
+  width: 520px;
+  margin-top: 4px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--papier-clair);
+  color: var(--encre);
+  font: var(--titre);
+  font-size: var(--taille, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+/* <tok-entete> */
+tok-entete {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  box-sizing: border-box;
+  height: 84px;
+  padding: 0 var(--marge);
+}
+tok-entete nav,
+tok-entete .outils {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+tok-entete .outils {
+  justify-self: end;
+}
+tok-entete .voyant {
+  width: 11px;
+  height: 11px;
+  margin-right: 10px;
+  box-sizing: border-box;
+  border: 2px solid;
+  border-radius: 50%;
+}
+tok-entete .voyant.allume {
+  background: currentColor;
+}
+tok-entete .molette {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: rotate(-25deg);
+}
+tok-entete .molette::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 11px;
+  width: 4px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--fond);
+}
+
+/* <tok-clavier> et ce qui s'y pose */
+tok-clavier {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(var(--touches), minmax(0, 1fr));
+  height: var(--clavier);
+  background: var(--lit-clavier);
+}
+body.inverse tok-clavier {
+  background: var(--encre);
+}
+tok-clavier .blanche {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0 1.5px 8px;
+  padding-bottom: 16px;
+  border-radius: 0 0 12px 12px;
+  background: var(--papier-clair);
+  color: var(--encre);
+  font:
+    600 16px/1.2 Onest,
+    sans-serif;
+}
+tok-clavier[eteint] .blanche {
+  background: var(--touche-eteinte);
+}
+tok-clavier .noire {
+  position: absolute;
+  top: 0;
+  left: calc(var(--rang) * 100% / var(--touches));
+  width: calc(56% / var(--touches));
+  height: 122px;
+  border-radius: 0 0 999px 999px;
+  background: var(--encre);
+  box-shadow: 0 0 0 3px var(--lit-clavier);
+  transform: translateX(-50%);
+}
+body.inverse tok-clavier .noire {
+  box-shadow: 0 0 0 3px var(--papier-clair);
+}
+tok-clavier .a-jouer {
+  background: var(--encre);
+  color: var(--papier);
+}
+tok-clavier .fausse {
+  background: repeating-linear-gradient(45deg, var(--encre) 0 6px, var(--papier-clair) 6px 14px);
+}
+tok-etiquette {
+  position: absolute;
+  z-index: 6;
+  bottom: calc(var(--clavier) + 4px);
+  left: calc((var(--touche) + 0.5) * 100% / 36);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  transform: translateX(-50%);
+}
+tok-etiquette::after {
+  content: "";
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+  background: var(--trait);
+}
+tok-note {
+  position: absolute;
+  bottom: var(--bas);
+  left: calc((var(--touche) + 0.05) * 100% / var(--touches));
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: calc(90% / var(--touches));
+  height: 74px;
+  border: 4px solid var(--encre);
+  border-radius: 20px;
+  background: var(--papier-clair);
+  font:
+    800 25px/1 "Bricolage Grotesque",
+    sans-serif;
+}
+tok-note[a-jouer] {
+  background: var(--encre);
+  color: var(--papier);
+}
+.couloir {
+  position: absolute;
+  inset: 236px 0 calc(var(--clavier) + 78px);
+  overflow: hidden;
+}
+
+/* <tok-piano> */
+tok-piano {
+  position: absolute;
+  z-index: 5;
+  right: -14px;
+  bottom: calc(var(--clavier) + 1px);
+  width: var(--taille, 262px);
+}
+tok-piano[centre] {
+  right: 50%;
+  transform: translateX(50%);
+}
+tok-piano svg {
+  display: block;
+  overflow: visible;
+  fill: var(--trait);
+  fill-rule: evenodd;
+}
+tok-piano .pas-a,
+tok-piano .pas-b {
+  animation: pas calc(100s / var(--tempo, 70)) steps(1) infinite;
+}
+tok-piano .pas-b {
+  opacity: 0;
+  animation-delay: calc(-50s / var(--tempo, 70));
+}
+@keyframes pas {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* <tok-livre> */
+tok-livre {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 920px;
+  height: 340px;
+  border: 10px solid var(--encre);
+  border-radius: 26px;
+  background: var(--encre);
+  color: var(--encre);
+  text-align: left;
+}
+body.inverse tok-livre {
+  box-shadow: 0 0 0 3px var(--papier);
+}
+tok-livre .page {
+  position: relative;
+  box-sizing: border-box;
+  padding: 32px 36px;
+  border-radius: 17px 4px 4px 17px;
+  background: var(--papier-clair);
+}
+tok-livre .page + .page {
+  display: grid;
+  align-content: center;
+  gap: 24px;
+  border-radius: 4px 17px 17px 4px;
+}
+tok-livre h2 {
+  --taille: 50px;
+}
+tok-livre .resultat {
+  position: absolute;
+  bottom: 30px;
+}
+tok-livre tok-disque {
+  position: absolute;
+  right: 30px;
+  bottom: 26px;
+}
+
+/* <tok-disque>, <tok-pochette>, <tok-partition> */
+tok-disque,
+tok-pochette {
+  display: block;
+  flex: none;
+  width: var(--taille, 204px);
+}
+tok-pochette svg {
+  display: block;
+  border-radius: 8px;
+}
+tok-partition {
+  display: block;
+  width: var(--taille, 100%);
+}
+tok-partition svg {
+  display: block;
+  overflow: visible;
+}
+
+/* <tok-reglage>, <tok-segment>, <tok-interrupteur>, curseur */
+tok-reglage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 82px;
+}
+tok-reglage + tok-reglage {
+  border-top: 2px solid var(--papier);
+}
+tok-reglage .intitule {
+  font-size: 18px;
+}
+tok-segment {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 26px;
+  background: var(--papier);
+}
+tok-segment label {
+  position: relative;
+  padding: 0 20px;
+  border-radius: 22px;
+  font:
+    600 15px/44px Onest,
+    sans-serif;
+  cursor: pointer;
+}
+tok-segment input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+tok-segment label:has(:checked) {
+  background: var(--encre);
+  color: var(--papier);
+}
+tok-interrupteur input {
+  display: block;
+  width: 64px;
+  height: 36px;
+  margin: 0;
+  border: 3px solid var(--encre);
+  border-radius: 18px;
+  background: radial-gradient(circle at 15px 15px, var(--encre) 9px, transparent 9.5px);
+  appearance: none;
+  cursor: pointer;
+}
+tok-interrupteur input:checked {
+  background: radial-gradient(circle at 43px 15px, var(--papier-clair) 9px, transparent 9.5px) var(--encre);
+}
+.curseur {
+  width: 300px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--encre);
+  appearance: none;
+}
+.curseur::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  border: 5px solid var(--papier-clair);
+  border-radius: 50%;
+  background: var(--encre);
+  box-shadow: 0 0 0 3px var(--encre);
+  appearance: none;
+}
+.menu-reglages {
+  display: grid;
+  flex: none;
+  gap: 14px;
+  width: 230px;
+}
+.menu-reglages a {
+  font: var(--titre);
+  font-size: 40px;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+  opacity: 0.6;
+}
+.menu-reglages [aria-current] {
+  opacity: 1;
+  text-decoration: underline 6px;
+  text-underline-offset: 8px;
+}
+.menu-reglages + .carte {
+  flex: 1;
+}
+
+/* Fond de la prise gravée */
+tok-sillons {
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(circle at center, transparent 0 32px, var(--sillon) 32px 34px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

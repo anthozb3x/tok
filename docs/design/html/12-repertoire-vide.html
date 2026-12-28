@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Le répertoire est vide</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Répertoire"></tok-entete>
+    <main style="--haut: 116px">
+      <div class="entete-ecran">
+        <h1>Silence radio.</h1>
+        <p>Aucun morceau pour l’instant. Ajoute le tien, ou commence avec un classique.</p>
+      </div>
+      <div class="rangee">
+        <span style="width: 182px; height: 182px; border: 4px dashed var(--papier-sombre); border-radius: 8px"></span
+        ><span style="width: 182px; height: 182px; border: 4px dashed var(--papier-sombre); border-radius: 8px"></span>
+        <a
+          href="14-ajouter-un-morceau.html"
+          aria-label="Ajouter un morceau"
+          style="display: block; width: 190px; height: 190px; border-radius: 8px; background: var(--encre)"
+          ><svg viewBox="0 0 190 190" aria-hidden="true">
+            <path d="M95 58V132M58 95H132" stroke="var(--papier)" stroke-width="18" stroke-linecap="round" /></svg
+        ></a>
+        <span style="width: 182px; height: 182px; border: 4px dashed var(--papier-sombre); border-radius: 8px"></span
+        ><span style="width: 182px; height: 182px; border: 4px dashed var(--papier-sombre); border-radius: 8px"></span>
+      </div>
+    </main>
+    <tok-piano pose="dodo"></tok-piano>
+    <tok-etiquette touche="8" vers="04-le-livre">Essayer l’Ode à la joie</tok-etiquette>
+    <tok-etiquette touche="18" vers="14-ajouter-un-morceau" principale>Ajouter un morceau</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

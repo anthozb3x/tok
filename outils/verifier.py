@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Vérifie le projet : architecture, exigences, formatage, analyse et tests.
+"""Vérifie le projet : architecture, code en double, exigences, formatage, analyse et tests.
 
 python outils/verifier.py                 vérification générale (specs « fait » comprises)
 python outils/verifier.py --spec 06       la même chose, plus toutes les exigences de la spec 06
-python outils/verifier.py --rapide        architecture et exigences seulement
+python outils/verifier.py --rapide        sans formatage, analyse ni tests
 python outils/verifier.py --reste         affiche les specs à faire, code 0 s'il n'en reste aucune
 """
 import argparse
@@ -24,6 +24,10 @@ IGNORE_TEST = re.compile(r"\bskip\s*:\s*(?!false|null)|@Skip|pytest\.mark\.(?:sk
 COULEUR = re.compile(r"\bColors\.(?!transparent)\w+|\bColor\(0x")
 
 DART_PUR = {"dart:core", "dart:math", "dart:async", "dart:collection"}
+STYLE_ECRAN = re.compile(r"\b(TextStyle|BoxDecoration|BorderRadius|CustomPaint|CustomPainter|ElevatedButton|TextButton|"
+                         r"OutlinedButton|FilledButton|IconButton|Switch|Slider|Card|Scaffold|AppBar)\b\s*(?:\.\w+)?\(")
+GENERES = (".g.dart", ".freezed.dart", ".gr.dart")
+LIGNES_MAX, BLOC = 300, 10
 INTERNES = {"tok_domaine", "tok_application", "tok_infra", "tok_design"}
 
 
@@ -75,6 +79,41 @@ def architecture():
     for f in fichiers(RACINE / "app/lib", "*.dart"):
         if COULEUR.search(f.read_text(encoding="utf-8")):
             fautes.append(f"{f.relative_to(RACINE)} : couleur écrite en dur, utiliser les tons de tok_design")
+    return fautes
+
+
+def lignes_utiles(texte):
+    """Les lignes qui comptent, sans commentaires ni imports. Textes et nombres sont remplacés : une copie retouchée se voit."""
+    for n, ligne in enumerate(texte.splitlines(), 1):
+        l = re.sub(r"\s+", " ", ligne.strip())
+        if not re.search(r"\w", l) or l.startswith(("//", "#", "import ", "export ", "from ", "part ", "library ")):
+            continue
+        l = re.sub(r"'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"", "T", l)
+        yield n, re.sub(r"\b\d[\w.]*", "0", l)
+
+
+def proprete():
+    fautes, vus = [], {}
+    sources = [f for base in ("app/lib", "packages", "atelier") for m in ("*.dart", "*.py") for f in fichiers(RACINE / base, m)]
+    for f in sorted(set(sources)):
+        nom = f.relative_to(RACINE)
+        if nom.name.endswith(GENERES) or {"test", "tests"} & set(nom.parts):
+            continue
+        texte = f.read_text(encoding="utf-8")
+        total = len(texte.splitlines())
+        if total > LIGNES_MAX:
+            fautes.append(f"{nom} fait {total} lignes, au plus {LIGNES_MAX} : à découper")
+        if nom.parts[:3] == ("app", "lib", "fonctions"):
+            for motif in sorted({m[1] for m in STYLE_ECRAN.finditer(texte)}):
+                fautes.append(f"{nom} utilise {motif} : un écran assemble les widgets de tok_design")
+        lignes, fin = list(lignes_utiles(texte)), 0
+        for i in range(len(lignes) - BLOC + 1):
+            cle = tuple(l for _, l in lignes[i:i + BLOC])
+            ici = (nom, lignes[i][0])
+            ailleurs = vus.setdefault(cle, ici)
+            if ailleurs != ici and ici[1] > fin:
+                fin = lignes[i + BLOC - 1][0]
+                fautes.append(f"{nom}:{ici[1]} répète {ailleurs[0]}:{ailleurs[1]} : à mettre en commun")
     return fautes
 
 
@@ -164,8 +203,8 @@ def main():
         print("Reste :", ", ".join(ouvertes) or "rien")
         return 1 if ouvertes else 0
     cibles = sorted({n for n, s in e.items() if s == "fait"} | ({a.spec} if a.spec else set()))
-    print("== architecture et exigences")
-    fautes = architecture() + exigences(cibles)
+    print("== architecture, propreté et exigences")
+    fautes = architecture() + proprete() + exigences(cibles)
     if not a.rapide:
         fautes += code()
     print()

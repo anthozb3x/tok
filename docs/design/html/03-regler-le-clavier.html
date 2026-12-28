@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Régler le clavier</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete sans-nav clavier="trouve"></tok-entete>
+    <main style="--haut: 116px">
+      <div class="entete-ecran">
+        <h1>Et la plus aiguë ?</h1>
+        <p>La plus grave, c’est un do. Maintenant, joue la dernière touche à droite.<br />Comme ça, je sais combien de touches tu as.</p>
+      </div>
+    </main>
+    <tok-piano pose="attend" centre style="--taille: 250px"></tok-piano>
+    <tok-etiquette touche="27" vers="13-repertoire">Passer le réglage</tok-etiquette>
+    <tok-clavier a-jouer="0" fausses="35"></tok-clavier>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Écouter le passage</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Morceau" tempo="70"></tok-entete>
+    <main style="--haut: 92px">
+      <div class="carte partition"><tok-partition notes="2 2 3 4 4 3 2 1 0 0 1 2 1:1.5 0:0.5 0:2" jouees="5" courante="5"></tok-partition></div>
+      <div class="entete-ecran">
+        <h1>Écoute d’abord.</h1>
+        <p>Passage 2, main droite. Je joue, tu regardes les touches.</p>
+      </div>
+    </main>
+    <tok-piano pose="marche" style="--taille: 300px"></tok-piano>
+    <tok-etiquette touche="6" vers="04-le-livre">Au livre</tok-etiquette>
+    <tok-etiquette touche="12" vers="05-ecouter">Réécouter</tok-etiquette>
+    <tok-etiquette touche="20" vers="06-en-jeu" principale>À toi de jouer</tok-etiquette>
+    <tok-clavier a-jouer="17" noms="14 15 16 17 18"></tok-clavier>
+  </body>
+</html>

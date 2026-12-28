@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Réglages, son</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Réglages"></tok-entete>
+    <main class="reglages" style="--haut: 112px">
+      <nav class="menu-reglages" aria-label="Réglages">
+        <h1 style="--taille: 50px">Réglages</h1>
+        <a href="23-reglages-clavier.html">Clavier</a>
+        <a href="24-reglages-son.html" aria-current="page">Son</a>
+        <a href="25-reglages-jeu.html">Jeu</a>
+        <a href="26-reglages-a-propos.html">À propos</a>
+      </nav>
+      <div class="carte etroite">
+        <tok-reglage titre="Qui fait le son ?" aide="Choisis ton piano s’il a déjà un bon son"
+          ><tok-segment nom="Source du son" choix="Tok|Mon piano" actif="0"></tok-segment
+        ></tok-reglage>
+        <tok-reglage titre="Piano à queue" aide="Yamaha C5, version légère"
+          ><a class="bouton plein" href="24-reglages-son.html">Prendre la version complète</a></tok-reglage
+        >
+        <tok-reglage titre="Volume"><input class="curseur" type="range" aria-label="Volume" value="70" /></tok-reglage>
+        <tok-reglage titre="Métronome" aide="Un clic à chaque temps"><tok-interrupteur nom="Métronome"></tok-interrupteur></tok-reglage>
+        <tok-reglage titre="Sortie" aide="Casque ou haut-parleurs"><a class="bouton" href="24-reglages-son.html">Haut-parleurs</a></tok-reglage>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 206px"></tok-piano>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

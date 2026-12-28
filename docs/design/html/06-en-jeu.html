@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>En jeu</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Morceau" tempo="70"></tok-entete>
+    <main style="--haut: 92px">
+      <div class="carte partition"><tok-partition notes="2 2 3 4 4 3 2 1 0 0 1 2 1:1.5 0:0.5 0:2" jouees="5" courante="5"></tok-partition></div>
+    </main>
+    <div class="coin"><a class="bouton plein" href="04-le-livre.html">Au livre</a><a class="bouton clair" href="07-pause.html">Pause</a></div>
+    <div class="couloir">
+      <tok-note touche="7" bas="20" a-jouer>fa</tok-note>
+      <tok-note touche="6" bas="101">mi</tok-note>
+      <tok-note touche="5" bas="183">ré</tok-note>
+      <tok-note touche="4" bas="264">do</tok-note>
+      <tok-note touche="4" bas="345">do</tok-note>
+    </div>
+    <tok-piano pose="marche" style="--taille: 320px"></tok-piano>
+    <tok-clavier de="10" touches="15" a-jouer="17" noms="tous"></tok-clavier>
+  </body>
+</html>

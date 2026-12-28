@@ -34,9 +34,22 @@ Le détail est dans `docs/architecture.md`. L'essentiel :
 - Rien de ce qui se passe entre une touche et le son ou l'écran ne passe par Python.
 - Le code du domaine parle français, avec les mots du glossaire. Pas d'accents dans les identifiants.
 
+## Code propre : rien en double
+
+- **Cherche avant d'écrire.** Avant de créer un widget, une fonction ou une constante, cherche s'il existe déjà (`docs/design/README.md` pour les widgets, le glossaire pour le domaine). S'il est presque bon, ajoute-lui un paramètre.
+- **Une règle vit à un seul endroit.** Une règle de jeu est dans le domaine, un ton ou une mesure dans `tok_design`, un texte partagé dans un seul fichier.
+- **Un écran assemble, il ne dessine pas.** Dans `app/lib/fonctions`, pas de `TextStyle`, `BoxDecoration`, `CustomPaint`, bouton Material ou couleur : passe par `tok_design`.
+- **Tous les écrans passent par `EcranTok`**, qui pose l'entête, le clavier, le piano et les étiquettes.
+- **Compose, n'hérite pas.** Pas de classe de base fourre-tout, pas de fichier `utils` ou `helpers`.
+- **Fais simple.** Un widget ou une classe fait une seule chose. Un fichier reste sous 300 lignes. Pas d'abstraction pour un besoin qui n'existe pas encore.
+- **Supprime le code mort** au lieu de le commenter.
+- À la fin de chaque spec, relis le code ajouté et regroupe ce qui se ressemble avant de passer à « fait ».
+
+`outils/verifier.py` refuse les blocs copiés, même quand les textes et les nombres changent.
+
 ## Design
 
-- Référence : `docs/design/` (tons, formes, 26 écrans). Compare ton rendu à l'image de l'écran avant de dire qu'il est fini.
+- Référence : `docs/design/README.md`. Pars du HTML de l'écran, assemble les widgets de `tok_design`, puis compare ton rendu à son image dans `ecrans/` avant de dire qu'il est fini.
 - Papier et encre seulement. Aucune autre couleur, aucun dégradé, aucune ombre.
 - Les textes de l'app sont en français, tutoiement, phrases courtes. Reprends ceux des écrans.
 

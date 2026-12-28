@@ -1,6 +1,53 @@
 # Design
 
-Les images de `ecrans/` sont la référence, en 1440 x 900. `formes.json` contient les chemins du piano (7 poses), du mot et des pochettes.
+| Dossier | Contenu | Pour quoi |
+| --- | --- | --- |
+| `html/NN-nom.html` | Les 26 écrans, à ouvrir dans un navigateur | **À traduire en Flutter** : composition, textes, navigation |
+| `html/composants.js` | Les composants partagés par les écrans | À traduire une seule fois, dans `tok_design` |
+| `html/tok.css` | Les tons, la typo et les mesures | À traduire une seule fois, dans `tok_design` |
+| `ecrans/NN-nom.png` | Les mêmes écrans en image | Vérifier le résultat |
+| `formes.json` | Les chemins du piano (7 poses), du mot, des pochettes et de la clé | Dessiner sans rien redessiner à la main |
+
+`html/formes.js` est généré par `python outils/formes.py`.
+
+## Un composant, un widget
+
+Chaque composant des maquettes devient **un seul** widget public de `tok_design`. Un écran ne fait que les assembler.
+
+| Maquette | Widget | Paramètres |
+| --- | --- | --- |
+| `body`, `main` | `EcranTok` | entête, contenu, piano, étiquettes, clavier, inversé |
+| `tok-entete` | `EnteteTok` | onglet, état du clavier, tempo, navigation visible |
+| `tok-logo` | `LogoTok` | taille |
+| `tok-clavier` | `ClavierDessine` | première touche, nombre, états, noms, éteint |
+| `tok-etiquette` | `Etiquette` | touche, texte, principale, action |
+| `tok-note` | `NoteQuiDescend` | touche, position, à jouer |
+| `tok-piano` | `PianoQuiMarche` | pose, tempo, taille |
+| `tok-disque` | `DisqueDessine` | sillons, nombre d'emplacements |
+| `tok-livre` | `LivreOuvert` | page de gauche, page de droite |
+| `tok-partition` | `PartitionDessinee` | dessin de Verovio, états des notes (spec 04) |
+| `tok-pochette` | `Pochette` | forme |
+| `tok-feuille` | `PageDePhoto` | image, avertissement |
+| `tok-prise` | `PriseDessinee` | sens, débranchée |
+| `tok-sillons` | `FondDeSillons` | |
+| `tok-reglage` | `LigneDeReglage` | titre, aide, contrôle |
+| `tok-segment` | `ChoixSegmente` | choix, actif |
+| `tok-interrupteur` | `Interrupteur` | actif |
+| `.bouton` | `BoutonTok` | plein, clair, simple, rond |
+| `.carte` | `CarteTok` | contenu, marges |
+| `.champ` | `ChampTexte` | libellé, valeur |
+| `.curseur` | `CurseurTok` | valeur |
+| `.entete-ecran` | `TitreEcran` | titre, phrase, taille |
+
+## Traduire un écran
+
+1. Lis son HTML : il ne contient que la composition.
+2. Assemble les widgets du tableau. S'il en manque un, ajoute-le à `tok_design` et à ce tableau, puis utilise-le.
+3. Une valeur qui revient deux fois devient une constante des tons, des mesures ou de la typo.
+4. Adapte la disposition aux autres tailles de fenêtre (spec 14).
+5. Compare ton rendu à l'image.
+
+La partition des maquettes est un dessin simplifié : dans l'app, elle vient de Verovio. Les chiffres et les morceaux affichés sont des exemples. `[TAILLE]` est à remplacer par la vraie taille du module photo.
 
 ## Tons
 
@@ -46,3 +93,17 @@ La prise gravée inverse l'écran : fond encre, texte papier, sillons `#3A3A3E`.
 | `dodo` | Aucun clavier |
 
 Avec « Moins d'animations », ou si le système le demande, il reste sur `attend`.
+
+## Mouvements
+
+| Quoi | Durée | Courbe |
+| --- | --- | --- |
+| Tourner une page | 780 ms, rotation autour de la reliure | `ease-in-out` |
+| Zoom du clavier vers le passage | 900 ms | `cubic-bezier(0.7, 0, 0.2, 1)` |
+| Passage de l'écran en encre | 600 ms | `ease` |
+| Touche enfoncée | 120 ms, descend de 6 px | `cubic-bezier(0.3, 1.6, 0.5, 1)` |
+| Surbrillance de la partition | 300 ms | `cubic-bezier(0.3, 1.3, 0.6, 1)` |
+| Tracé d'un sillon | 1 800 ms, un tour de disque | linéaire |
+| Vague du clavier après une prise gravée | 1 200 ms, décalée de 34 ms par touche | `ease-in-out` |
+
+Avec « moins d'animations », chaque changement est immédiat.
