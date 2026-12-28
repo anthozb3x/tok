@@ -7,8 +7,8 @@ Prends la première spec `en cours`, sinon la première `à faire` dont les dép
 | --- | --- | --- | --- |
 | 00 | Socle | | fait |
 | 01 | Design | 00 | fait |
-| 02 | Partition | 00 | en cours |
-| 03 | Atelier | 00 | à faire |
+| 02 | Partition | 00 | fait |
+| 03 | Atelier | 00 | en cours |
 | 04 | Peinture de la partition | 01, 03 | à faire |
 | 05 | Matériel et son | 00 | à faire |
 | 06 | Moteur de jeu | 02 | à faire |
