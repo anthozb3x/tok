@@ -52,4 +52,8 @@ Merci de ne pas envoyer de partition protégée par le droit d'auteur : les exem
 
 ## Licence
 
-La licence n'est pas encore choisie. Elle sera ajoutée avant le premier code.
+- **Le code** : [AGPL-3.0](LICENSE). Tu peux l'utiliser, le modifier et le diffuser. Si tu diffuses une version modifiée, ou si tu la proposes en ligne, tu partages aussi son code.
+- **Le nom, le logo et le personnage** : ils ne sont pas couverts par cette licence. Voir [MARQUE.md](MARQUE.md).
+- **Le son de piano prévu** : Salamander Grand Piano, par Alexander Holm, CC-BY 3.0.
+
+Copyright © 2026 Anthony Béal
