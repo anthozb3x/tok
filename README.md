@@ -30,10 +30,14 @@ Ce sont des maquettes, pas encore l'app.
 
 ## Technique
 
-- **Flutter** pour l'app : écrans, MIDI, son, jeu
+- **Flutter** pour l'app, en MVVM et Domain-Driven Design
 - **Python** en local pour préparer les morceaux à l'import, avec [Verovio](https://www.verovio.org)
 
-Rien de ce qui se passe entre une touche et le son ne passe par Python. Le détail est dans [docs/architecture.md](docs/architecture.md).
+Le projet suit une méthode « la spec d'abord » : chaque fonction est décrite dans [docs/specs](docs/specs) avant d'être codée.
+
+- [L'architecture](docs/architecture.md)
+- [Le design](docs/design)
+- [L'avancement](docs/ETAT.md)
 
 ## Feuille de route
 
