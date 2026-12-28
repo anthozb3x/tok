@@ -1,0 +1,214 @@
+import 'package:flutter/widgets.dart';
+import 'package:tok_design/tok_design.dart';
+
+/// Un composant de la galerie, dans tous ses états.
+typedef Vitrine = ({Size taille, bool inverse, Widget enfant});
+
+Vitrine _vitrine(double l, double h, Widget enfant, {bool inverse = false}) =>
+    (taille: Size(l, h), inverse: inverse, enfant: enfant);
+
+void _rien() {}
+Sillon _sillon(int graine) => [for (var i = 0; i < 15; i++) ((i * 7 + graine * 5) % 10) / 10];
+Widget _rangee(List<Widget> enfants) =>
+    Row(mainAxisSize: MainAxisSize.min, spacing: 24, children: enfants);
+Widget _pile(List<Widget> enfants) =>
+    Column(mainAxisSize: MainAxisSize.min, spacing: 24, children: enfants);
+
+/// Toutes les vitrines. Absente de l'app : elle sert aux tests d'image.
+final galerie = <String, Vitrine>{
+  'logo_tok': _vitrine(420, 120, _rangee(const [LogoTok(), LogoTok(taille: 200)])),
+  'piano_qui_marche': _vitrine(
+    1500,
+    200,
+    _rangee([for (final p in Pose.values) PianoQuiMarche(pose: p, taille: 180)]),
+  ),
+  'entete_tok': _vitrine(
+    1440,
+    300,
+    _pile(const [
+      EnteteTok(onglet: Onglet.morceau, tempo: 70, etatClavier: EtatClavier.connecte),
+      EnteteTok(onglet: Onglet.reglages),
+      EnteteTok(navigation: false, etatClavier: EtatClavier.trouve),
+    ]),
+  ),
+  'clavier_dessine': _vitrine(
+    1440,
+    840,
+    _pile(const [
+      ClavierDessine(etats: {64: EtatTouche.aJouer, 66: EtatTouche.aJouer}, enfoncees: {48, 49}),
+      ClavierDessine(
+        plage: PlageDeTouches(53, 15),
+        etats: {65: EtatTouche.aJouer, 69: EtatTouche.fausse, 70: EtatTouche.fausse},
+        noms: {60: 'do', 62: 'ré', 65: 'fa', 68: 'la b'},
+      ),
+      ClavierDessine(eteint: true),
+    ]),
+  ),
+  'etiquette': _vitrine(
+    1440,
+    420,
+    const EcranTok(
+      titre: 'Étiquettes',
+      etiquettes: [
+        Etiquette(touche: 40, texte: 'Page d’avant', action: _rien),
+        Etiquette(touche: 47, texte: 'Page d’après', action: _rien),
+        Etiquette(touche: 60, texte: 'Apprendre', principale: true, action: _rien),
+      ],
+    ),
+  ),
+  'note_qui_descend': _vitrine(
+    800,
+    300,
+    const CouloirDeNotes(
+      plage: PlageDeTouches(60, 8),
+      notes: [
+        NoteQuiDescend(touche: 60, position: 20, nom: 'do', aJouer: true),
+        NoteQuiDescend(touche: 64, position: 100, nom: 'mi'),
+        NoteQuiDescend(touche: 66, position: 180, nom: 'fa#'),
+      ],
+    ),
+  ),
+  'disque_dessine': _vitrine(
+    1000,
+    240,
+    _rangee([
+      const DisqueDessine(sillons: [null, null, null, null]),
+      DisqueDessine(sillons: [_sillon(1), null, null, null]),
+      DisqueDessine(sillons: [for (var i = 0; i < 4; i++) _sillon(i)]),
+      DisqueDessine(sillons: [for (var i = 0; i < 12; i++) i < 9 ? _sillon(i) : null], taille: 100),
+    ]),
+  ),
+  'livre_ouvert': _vitrine(
+    1000,
+    420,
+    const LivreOuvert(gauche: TexteTok('Gauche'), droite: TexteTok('Droite')),
+  ),
+  'pochette': _vitrine(
+    1320,
+    230,
+    _rangee([for (final f in FormePochette.values) Pochette(forme: f)]),
+  ),
+  'page_de_photo': _vitrine(
+    520,
+    340,
+    _rangee(const [
+      PageDePhoto(titre: 'Page 1', image: AssetImage('absente')),
+      PageDePhoto(titre: 'Page 2', image: AssetImage('absente'), avertissement: 'trop sombre'),
+    ]),
+  ),
+  'prise_dessinee': _vitrine(
+    1000,
+    440,
+    _rangee(const [PriseDessinee(sens: Axis.vertical), PriseDessinee(debranchee: true)]),
+  ),
+  'fond_de_sillons': _vitrine(600, 400, const FondDeSillons()),
+  'ligne_de_reglage': _vitrine(
+    900,
+    260,
+    const CarteTok(
+      largeur: 820,
+      marges: CarteTok.etroites,
+      contenu: PileDeReglages(
+        lignes: [
+          LigneDeReglage(
+            titre: 'Métronome',
+            aide: 'Un clic à chaque temps',
+            controle: Interrupteur(nom: 'Métronome', actif: true),
+          ),
+          LigneDeReglage(
+            titre: 'Volume',
+            controle: CurseurTok(nom: 'Volume', valeur: 0.7),
+          ),
+        ],
+      ),
+    ),
+  ),
+  'choix_segmente': _vitrine(
+    600,
+    140,
+    const CarteTok(
+      contenu: ChoixSegmente(nom: 'Mains', choix: ['Droite', 'Gauche', 'Les deux'], actif: 1),
+    ),
+  ),
+  'interrupteur': _vitrine(
+    260,
+    120,
+    _rangee(const [Interrupteur(nom: 'Oui', actif: true), Interrupteur(nom: 'Non', actif: false)]),
+  ),
+  'bouton_tok': _vitrine(
+    700,
+    120,
+    _rangee(const [
+      BoutonTok('Plein', style: StyleBouton.plein, action: _rien),
+      BoutonTok('Clair', style: StyleBouton.clair, action: _rien),
+      BoutonTok('Simple', action: _rien),
+      BoutonTok.rond('Rond', icone: Text('+'), style: StyleBouton.plein, action: _rien),
+    ]),
+  ),
+  'bouton_tok_inverse': _vitrine(
+    400,
+    120,
+    _rangee(const [
+      BoutonTok('Plein', style: StyleBouton.plein, action: _rien),
+      BoutonTok('Simple', action: _rien),
+    ]),
+    inverse: true,
+  ),
+  'carte_tok': _vitrine(500, 200, const CarteTok(contenu: TexteTok('Une carte'))),
+  'champ_texte': _vitrine(
+    600,
+    240,
+    _pile(const [
+      ChampTexte(libelle: 'Titre', valeur: 'Valse du dimanche', taille: 38),
+      ChampTexte(libelle: 'Compositeur', valeur: 'À compléter'),
+    ]),
+  ),
+  'curseur_tok': _vitrine(
+    400,
+    200,
+    _pile(const [
+      CurseurTok(nom: 'Zéro', valeur: 0),
+      CurseurTok(nom: 'Volume', valeur: 0.7),
+      CurseurTok(nom: 'Plein', valeur: 1),
+    ]),
+  ),
+  'titre_ecran': _vitrine(
+    1100,
+    260,
+    const TitreEcran('Joue la bonne note.', dessus: 'Mesure 12', phrase: 'Appuie sur ton clavier.'),
+  ),
+  'ecran_tok': _vitrine(
+    1440,
+    900,
+    const EcranTok(
+      titre: 'Bienvenue',
+      entete: EnteteTok(navigation: false),
+      haut: 132,
+      contenu: TitreEcran(
+        'Apprends un vrai morceau.',
+        taille: 112,
+        phrase: 'Passage par passage, sur ton clavier. Moi, je marche au tempo.',
+      ),
+      piano: PianoQuiMarche(pose: Pose.marche, taille: 500),
+      pianoCentre: true,
+      etiquettes: [Etiquette(touche: 83, texte: 'Commencer', principale: true, action: _rien)],
+    ),
+  ),
+  'ecran_tok_inverse': _vitrine(
+    1440,
+    900,
+    EcranTok(
+      titre: 'Passage gravé',
+      inverse: true,
+      entete: const EnteteTok(onglet: Onglet.morceau, tempo: 70),
+      contenu: _pile(const [
+        TitreEcran('2 sur 4', taille: 92, note: 'passages gravés'),
+        LivreOuvert(gauche: TexteTok('Passage 2'), droite: TexteTok('Partition')),
+      ]),
+      piano: const PianoQuiMarche(pose: Pose.saut),
+      etiquettes: const [
+        Etiquette(touche: 60, texte: 'Passage suivant', principale: true, action: _rien),
+      ],
+    ),
+  ),
+};
