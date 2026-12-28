@@ -1,0 +1,12 @@
+name: tok_application
+description: Les cas d'usage de Tok.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+dependencies:
+  meta: ^1.17.0
+  tok_domaine: any
+dev_dependencies:
+  test: ^1.26.0
