@@ -1,74 +1,96 @@
 # Architecture
 
-Flutter gère tout ce qui se passe pendant que tu joues. Python prépare les morceaux, une seule fois, à l'import.
+Tok est une app Flutter, organisée en **MVVM** et en **Domain-Driven Design**, avec un outil Python local qui prépare les morceaux.
 
 **La règle** : rien de ce qui se passe entre une touche enfoncée et le son ou l'écran ne passe par Python.
 
+## Les couches
+
 ```mermaid
-flowchart LR
-  subgraph I["À l'import, une fois"]
-    P["Photo"] --> H["homr"]
-    H --> C["Contrôle des mesures"]
-    X["MusicXML ou MIDI"] --> C
-    C --> V["Verovio"]
-  end
-  V --> D["Dossier du morceau"]
-  D --> M
-  subgraph J["En direct, dans Flutter"]
-    K["Clavier MIDI"] --> S["Son"]
-    K --> M["Moteur de jeu"]
-    M --> E["Écran"]
-    M --> R["Prises et progression"]
-  end
+flowchart TD
+  V["Vue (widgets)"] --> VM["ViewModel"]
+  VM --> A["Cas d'usage"]
+  A --> D["Domaine"]
+  I["Infrastructure"] --> D
+  C["Composition (app)"] --> I
+  C --> VM
 ```
 
-## Le dépôt prévu
+| Couche | Rôle | Paquet | Peut importer |
+| --- | --- | --- | --- |
+| Domaine | Règles, entités, objets valeur, événements, interfaces des dépôts | `packages/tok_domaine` | Rien, sauf `dart:core`, `dart:math`, `dart:async`, `dart:collection`, `package:meta` |
+| Application | Cas d'usage, un par intention de l'utilisateur | `packages/tok_application` | Domaine |
+| Infrastructure | MIDI, son, fichiers, lancement de Python | `packages/tok_infra` | Domaine, paquets techniques |
+| Design | Tons, typo, composants, piano qui marche, peinture de la partition | `packages/tok_design` | Flutter. Ni domaine, ni infrastructure |
+| Présentation | Vues et ViewModels | `app/lib/fonctions/*` | Application, domaine, design |
+| Composition | Relie les interfaces à leurs implémentations | `app/lib/composition/` | Tout |
+
+`outils/verifier.py` contrôle ces imports. Une violation fait échouer la vérification.
+
+## MVVM
+
+- **Vue** : un widget sans logique. Elle affiche un état et transmet des intentions.
+- **ViewModel** : un `Notifier` Riverpod. Il expose un état immuable et des méthodes nommées par intention (`jouer()`, `tournerPage()`). Il ne contient aucune règle de jeu et n'importe pas `package:flutter`.
+- **État** : une classe immuable par écran. Les cas exclusifs sont une `sealed class`.
+
+```
+app/lib/fonctions/livre/
+├── livre_vue.dart
+├── livre_view_model.dart
+└── livre_etat.dart
+```
+
+Pour l'animation à chaque image (notes qui descendent), la Vue lit une horloge et des données immuables. L'état du ViewModel ne change que sur un événement : note juste, note fausse, passage fini.
+
+## DDD : les contextes
+
+| Contexte | Agrégat racine | Ce qu'il décide |
+| --- | --- | --- |
+| Partition | `Morceau` | Mesures, notes, découpage en passages |
+| Jeu | `Seance` | Note attendue, note juste ou fausse, score, gravure |
+| Progression | `Disque` | Prises gravées, meilleure prise, morceau fini |
+| Contrôle | `Relecture` | Doutes, corrections, validation |
+| Matériel | `ClavierBranche` | Étendue du clavier, branché ou non |
+| Réglages | `Reglages` | Préférences de l'utilisateur |
+
+Les contextes se parlent par **événements du domaine** (`PassageGrave`, `NoteRatee`, `ClavierDebranche`) ou par identifiants, jamais en modifiant l'agrégat d'un autre.
+
+- **Objets valeur** : `Hauteur`, `Beat`, `Tempo`, `Score`, `IdNote`, `Main`. Ils refusent une valeur invalide à la construction.
+- **Dépôts** (interfaces dans le domaine) : `DepotMorceaux`, `DepotProgression`, `DepotReglages`.
+- **Ports** (interfaces dans le domaine) : `SourceNotes`, `SortieSon`, `Atelier`, `Horloge`.
+- **Erreurs** : les échecs prévus sont des types (`EchecImport`), pas des exceptions qui remontent à l'écran.
+
+## Glossaire
+
+Ces mots sont ceux du code, des tests et de l'app.
+
+| Mot | Sens |
+| --- | --- |
+| Morceau | Une partition importée |
+| Passage | Quatre mesures, l'unité de travail |
+| Pas | Les notes à jouer en même temps |
+| Apprendre | Le morceau attend la bonne note |
+| Prise | Jouer le passage au tempo |
+| Graver | Réussir une prise, à 80 % ou plus |
+| Sillon | La trace d'un passage gravé sur le disque |
+| Disque | La progression d'un morceau |
+| Doute | Une mesure que l'import n'est pas sûr d'avoir bien lue |
+| Atelier | L'outil Python |
+
+## Le dépôt
 
 ```
 tok/
-├── app/                 Flutter : écrans, navigation, réglages
+├── app/                     Flutter : vues, ViewModels, composition
 ├── packages/
-│   ├── tok_core/        Dart pur : morceau, passages, jeux, score
-│   ├── tok_partition/   lit le dessin de Verovio et le peint
-│   ├── tok_marque/      tons, typo, boutons, piano qui marche
-│   └── tok_entrees/     clavier MIDI, son, clavier du PC
-├── atelier/             Python : import, contrôle, dessin
-└── morceaux/            exemples du domaine public
-```
-
-`tok_core` ne dépend ni de Flutter, ni du MIDI, ni de Python. On le teste en rejouant des parties enregistrées.
-
-## Les paquets
-
-| Besoin | Paquet | Où |
-| --- | --- | --- |
-| Clavier MIDI | `flutter_midi_command` | `tok_entrees` |
-| Son | `flutter_soloud` | `tok_entrees` |
-| État des écrans | `flutter_riverpod` | `app` |
-| Dessin de la partition | `verovio` (Python) | `atelier` |
-| Lecture de photo | `homr` (Python) | Module photo |
-| Partition sur tablette | `verovio_flutter` | Plus tard |
-
-## Les interfaces
-
-Les noms pourront bouger pendant l'essai.
-
-```dart
-// tok_core
-class Note { String id; int midi; Main main; int mesure; double debut, duree; }
-class NoteJouee { int midi; int force; Duration heure; bool enfoncee; }
-
-abstract class Moteur {
-  void jouer(NoteJouee note);
-  Stream<EtatJeu> get etats;
-}
-
-// tok_entrees
-abstract class SourceNotes { Stream<NoteJouee> get notes; }
-abstract class Piano { void enfoncer(int midi, int force); void relacher(int midi); }
-
-// app : le seul endroit qui lance Python
-abstract class Atelier { Stream<Avancement> importer(File source, Directory vers); }
+│   ├── tok_domaine/
+│   ├── tok_application/
+│   ├── tok_infra/
+│   └── tok_design/
+├── atelier/                 Python : import, contrôle, dessin
+├── morceaux/                exemples du domaine public
+├── outils/                  vérification
+└── docs/                    specs, état, journal, design
 ```
 
 ## Le dossier d'un morceau
@@ -77,11 +99,11 @@ C'est le contrat entre Python et Flutter. Une fois le dossier prêt, l'app n'a p
 
 ```
 mon-morceau/
-├── source.musicxml      la partition, avec un identifiant par note
-├── morceau.json         titre, tempo, mesures, liste des notes
-├── ruban.svg            tout le morceau sur une ligne, pour le jeu
-├── passages/01.svg …    les pages du livre
-└── controle.json        mesures douteuses et corrections
+├── source.musicxml      la partition, avec un id par note
+├── morceau.json         version, titre, tempo, mesures, notes
+├── ruban/01.svg …       chaque passage sur une ligne, pour le jeu
+├── passages/01.svg …    chaque passage en page, pour le livre
+└── controle.json        doutes et corrections
 ```
 
 ```json
@@ -89,37 +111,32 @@ mon-morceau/
 ```
 
 - Les temps sont en noires, pas en secondes.
-- Le même `id` se retrouve dans le dessin : c'est ce qui permet de colorer la bonne note.
+- Le même `id` est dans `source.musicxml`, dans `morceau.json` et dans les dessins.
 - Corriger une mesure ne change pas les `id` des autres notes.
-- La progression est rangée à part, dans `progression/`.
+- `version` permet de faire évoluer le format.
+
+La progression est à part, dans `progression/<morceau>.json`.
 
 ## L'atelier Python
 
-Ce n'est pas un serveur. Flutter lance une commande, suit son avancement, puis lit le dossier produit.
+Ce n'est pas un serveur. Flutter lance une commande, lit l'avancement ligne par ligne en JSON, puis lit le dossier produit.
 
 ```
-atelier importer partition.musicxml --vers morceaux/mon-morceau
-atelier lire-photo page1.jpg page2.jpg --vers morceaux/mon-morceau
-atelier redessiner morceaux/mon-morceau
+atelier importer partition.musicxml --vers <dossier>
+atelier lire-photo page1.jpg page2.jpg --vers <dossier>
+atelier redessiner <dossier>
 ```
 
-## Le contrôle des mesures
+## La partition à l'écran
 
-| Contrôle | Ce qui crée un doute |
-| --- | --- |
-| Rythme | La durée d'une main ne remplit pas la mesure |
-| Altérations | Une note isolée hors de la tonalité |
-| Zones cachées | Reflet, pli ou bord coupé sur la photo |
+Verovio produit du SVG. `tok_design` le convertit une fois en liste de dessin (chemins, transformations, `id` de la note), puis la peint avec un `CustomPainter`. Colorer une note, c'est changer l'encre des éléments qui portent son `id`. Aucun paquet SVG n'est nécessaire : Verovio 6.5 n'utilise que `g`, `path`, `use`, `polygon`, `ellipse`, `polyline`, `rect`, `text` et `tspan`.
 
-Un passage avec un doute reste jouable, mais ne peut pas être gravé. Une mauvaise note qui a la bonne durée et reste dans la tonalité n'est pas détectée : une relecture à l'écoute et un bouton « Cette note est fausse » servent de filets.
+## Le direct
 
-## Le son
+- Le son part dès que la touche est enfoncée, sans attendre le jugement.
+- L'horloge du son commande, l'écran suit.
+- Objectif : moins de 20 ms entre la touche et le son. À mesurer avec un vrai clavier.
 
-[Salamander Grand Piano](https://sfzinstruments.github.io/pianos/salamander) d'Alexander Holm, un Yamaha C5, licence CC-BY 3.0. Une version allégée sera livrée avec l'app, la version complète sera en option.
+## Plus tard : la tablette
 
-## Ce qui reste à prouver
-
-- [ ] Peindre la partition dans Flutter et colorer une note en direct
-- [ ] Moins de 20 ms entre la touche et le son, avec un vrai clavier
-- [ ] Livrer Python avec l'app sous Windows
-- [ ] Le poids du module photo
+Seule l'implémentation du port `Atelier` change : `verovio_flutter` remplace Python. Les photos restent sur le PC.
