@@ -1,0 +1,23 @@
+name: tok_design
+description: Les tons, la typo et les composants de Tok.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+dependencies:
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  fonts:
+    - family: Bricolage Grotesque
+      fonts:
+        - asset: fonts/BricolageGrotesque.ttf
+    - family: Onest
+      fonts:
+        - asset: fonts/Onest.ttf
+  assets:
+    - fonts/licences/

@@ -1,0 +1,14 @@
+name: tok_infra
+description: MIDI, son, fichiers et atelier.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+dependencies:
+  flutter:
+    sdk: flutter
+  tok_domaine: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
