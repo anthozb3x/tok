@@ -8,11 +8,11 @@ import '../welcome/welcome_view_model.dart';
 import '../keyboard/keyboard_view_model.dart';
 import '../language.dart';
 import '../navigation/navigation_view_model.dart';
-import '../services.dart';
 import '../texts.dart';
 import 'update_view_model.dart';
 import 'settings_view_model.dart';
 import 'latency_view_model.dart';
+import 'sound_view_model.dart';
 
 /// The settings: screens 23 to 26.
 class SettingsView extends ConsumerWidget {
@@ -117,8 +117,8 @@ List<Widget> _keyboard(WidgetRef ref) {
 List<Widget> _sound(WidgetRef ref) {
   final settings = ref.watch(settingsProvider);
   final vm = ref.read(settingsProvider.notifier);
-  final breakdown = ref.watch(soundPreparationProvider).value?.message ?? '';
-  final outputs = ref.read(soundOutputProvider).outputs;
+  final breakdown = ref.watch(soundProvider).message;
+  final sound = ref.read(soundProvider.notifier);
   return [
     SettingLine(
       title: tr('Who makes the sound?'),
@@ -153,7 +153,7 @@ List<Widget> _sound(WidgetRef ref) {
       hint: tr('Headphones or speakers'),
       control: TokButton(
         settings.output ?? tr('The system’s'),
-        action: outputs.isEmpty ? null : () => vm.change((r) => r.nextOutput(outputs)),
+        action: sound.hasOutputs ? sound.changeOutput : null,
       ),
     ),
   ];
@@ -251,22 +251,19 @@ SettingLine _language(WidgetRef ref) => SettingLine(
 );
 
 List<Widget> _about(WidgetRef ref) {
-  final opener = ref.read(openerProvider);
+  final vm = ref.read(settingsProvider.notifier);
   return [
     ..._update(ref),
     _language(ref),
     SettingLine(
       title: 'Tok',
       hint: tr('Version {0}. Open source, no account and no server', [tokVersion]),
-      control: _button(tr('See the code'), () => opener.address(sourceCodeUrl)),
+      control: _button(tr('See the code'), vm.seeCode),
     ),
     SettingLine(
       title: tr('Your data'),
       hint: tr('Pieces and takes stay in a folder on your PC'),
-      control: TokButton(
-        tr('Open the folder'),
-        action: () => opener.folder(ref.read(pieceRepositoryProvider).folder),
-      ),
+      control: TokButton(tr('Open the folder'), action: vm.openData),
     ),
     SettingLine(
       title: tr('Credits'),

@@ -81,6 +81,10 @@ void main() {
       "import 'package:flutter/widgets.dart';\n",
     );
     expect(output, contains('le domaine est en Dart pur'));
+    expect(
+      verifyWith('app/lib/features/x/x_view.dart', "import '../services.dart';\n"),
+      contains('une Vue passe par son ViewModel'),
+    );
   });
 
   test('SOC-05 the CI verifies on Linux and builds on Windows', () {

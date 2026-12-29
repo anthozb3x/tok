@@ -8,8 +8,8 @@ import '../simple_screen.dart';
 import '../import/import_view_model.dart';
 import '../piece/book_view.dart';
 import '../navigation/navigation_view_model.dart';
+import '../settings/sound_view_model.dart';
 import '../settings/update_view_model.dart';
-import '../services.dart';
 import '../texts.dart';
 import 'sleeves.dart';
 import 'repertoire_state.dart';
@@ -28,8 +28,7 @@ class RepertoireView extends ConsumerWidget {
     void add() => navigation.go(const ImportLocation());
     // What the user should know, and where to go to learn more.
     final news = ref.watch(importProvider.select((i) => i.news));
-    final noSound =
-        (ref.watch(soundPreparationProvider).value ?? SoundState.ready) != SoundState.ready;
+    final noSound = ref.watch(soundProvider) != SoundState.ready;
     final notices = {
       ?news: add,
       if (ref.watch(updateVmProvider.select((m) => m.newVersion != null)))
