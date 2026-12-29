@@ -156,13 +156,16 @@ FicheMorceau ficheDe(MorceauOuvert o) => FicheMorceau(
   mesures: o.morceau.mesures.length,
   passages: o.morceau.passages.length,
   mains: o.morceau.mains.length,
+  doutes: o.relecture.aVerifier.length,
+  surPapier: o.photos.isNotEmpty,
 );
 
 class TravailFaux implements Travail {
   final _avancement = StreamController<Avancement>.broadcast(sync: true);
   final _fin = Completer<EchecImport?>();
 
-  void avancer(int fait, int total) => _avancement.add((etape: 'dessin', fait: fait, total: total));
+  void avancer(int fait, int total, {String etape = 'dessin'}) =>
+      _avancement.add((etape: etape, fait: fait, total: total));
   void finir([RaisonEchec? raison]) => _fin.complete(raison == null ? null : EchecImport(raison));
 
   @override
@@ -171,6 +174,56 @@ class TravailFaux implements Travail {
   Future<EchecImport?> get fin => _fin.future;
   @override
   void annuler() => finir(RaisonEchec.annule);
+}
+
+class ModuleFaux implements ModulePhoto {
+  @override
+  bool installe = true;
+  @override
+  bool publie = true;
+  @override
+  int get taille => 355 * 1000 * 1000;
+  @override
+  List<String> get commande => const ['lecteur'];
+
+  final avancee = StreamController<double>.broadcast(sync: true);
+  Completer<EchecModule?> fin = Completer();
+  int demandes = 0;
+
+  @override
+  Telechargement telecharger() {
+    demandes++;
+    fin = Completer();
+    return _TelechargementFaux(this);
+  }
+
+  void finir([EchecModule? echec]) {
+    installe = echec == null;
+    fin.complete(echec);
+  }
+}
+
+class _TelechargementFaux implements Telechargement {
+  _TelechargementFaux(this._module);
+  final ModuleFaux _module;
+  @override
+  Stream<double> get avancee => _module.avancee.stream;
+  @override
+  Future<EchecModule?> get fin => _module.fin.future;
+  @override
+  void annuler() => _module.finir(EchecModule.annule);
+}
+
+/// Une photo est bonne, sauf si son nom dit le contraire.
+class ExaminateurFaux implements ExaminateurDePhotos {
+  @override
+  Future<ExamenDePhoto?> examiner(String chemin) async => chemin.contains('abimee')
+      ? null
+      : ExamenDePhoto(
+          petitCote: chemin.contains('petite') ? 300 : 2000,
+          clarte: chemin.contains('sombre') ? 0.2 : 0.9,
+          nettete: chemin.contains('floue') ? 0.05 : 0.8,
+        );
 }
 
 class SelecteurFaux implements SelecteurDeFichiers {
@@ -211,6 +264,31 @@ class MorceauxEnMemoire implements DepotMorceaux {
   /// L'import en cours : le test décide de son avancement et de sa fin.
   TravailFaux? travail;
   String? remplace;
+
+  List<String> photosLues = const [];
+  Relecture relectureDesPhotos = const Relecture();
+
+  @override
+  ImportEnCours ajouterPhotos(List<String> photos, {required List<String> lecteur}) {
+    photosLues = photos;
+    final t = travail = TravailFaux();
+    return ImportEnCours(
+      travail: t,
+      resultat: t.fin.then<ResultatAjout>((echec) {
+        if (echec != null) return AjoutEchoue(echec);
+        final ode = lireOde();
+        const id = IdMorceau('partition');
+        ouverts[id] = MorceauOuvert(
+          id: id,
+          morceau: ode.morceau,
+          dessins: ode.dessins,
+          relecture: relectureDesPhotos,
+          photos: photos,
+        );
+        return MorceauAjoute(fiches[id] = ficheDe(ouverts[id]!));
+      }),
+    );
+  }
 
   @override
   ImportEnCours ajouter(String fichier, {IdMorceau? remplace}) {

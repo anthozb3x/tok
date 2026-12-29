@@ -62,6 +62,16 @@ final class Verification extends EtatControle {
   );
 }
 
+/// Tok joue tout le morceau, et montre la photo de la page en cours.
+final class SuiviDeLaPhoto extends EtatControle {
+  const SuiviDeLaPhoto(this.ouvert, {required this.mesure, this.tok = const {}});
+  final MorceauOuvert ouvert;
+  final int mesure;
+  final Set<Hauteur> tok;
+
+  int get page => ouvert.relecture.pageDe(mesure);
+}
+
 /// Plus aucun doute à vérifier.
 final class ControleFini extends EtatControle {
   const ControleFini(this.ouvert, {this.message});

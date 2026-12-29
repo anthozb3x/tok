@@ -55,6 +55,15 @@ Future<List<Override>> composer({String? dossier}) async {
     reglagesDeDepartProvider.overrideWithValue(reglages),
     depotMorceauxProvider.overrideWithValue(morceaux),
     selecteurProvider.overrideWithValue(const SelecteurDuSysteme()),
+    examinateurProvider.overrideWithValue(const ExaminateurUi()),
+    modulePhotoProvider.overrideWithValue(
+      ModulePhotoTelecharge(
+        donnees,
+        await rootBundle.loadString('assets/module_photo.json'),
+        // Pour essayer un module avant de le publier.
+        adresse: Platform.environment['TOK_MODULE_PHOTO'],
+      ),
+    ),
     ouvreurProvider.overrideWithValue(const OuvreurDuSysteme()),
     depotProgressionProvider.overrideWithValue(DepotProgressionFichier(donnees)),
     sourisProvider.overrideWithValue((enfoncer: ecran.enfoncer, relacher: ecran.relacher)),

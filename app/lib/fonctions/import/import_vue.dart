@@ -1,6 +1,9 @@
+import 'dart:math';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_design/tok_design.dart';
+import 'package:tok_domaine/tok_domaine.dart' show RaisonEchec;
 
 import '../ecran_simple.dart';
 import '../repertoire/pochettes.dart';
@@ -48,6 +51,12 @@ EcranTok _depose(ImportViewModel vm) => ecranSimple(
             aide: 'Les notes sont bonnes, mais il n’y a pas de partition à afficher.\n.mid',
             action: () => vm.choisir(ImportViewModel.midi),
           ),
+          CarteDeFormat(
+            format: FormatDeFichier.photo,
+            titre: 'Photo',
+            aide: 'Je lis la feuille, puis tu vérifies avec moi.\n.jpg, .png\n',
+            action: vm.reprendreLaPhoto,
+          ),
         ],
       ),
     ),
@@ -83,6 +92,8 @@ EcranTok _jeLis(LectureEnCours e, ImportViewModel vm) => ecranSimple(
     'Je lis.',
     taille: 120,
     phrase: switch (e.avancement) {
+      (etape: 'photo', :final fait, :final total) =>
+        'Page ${min(fait + 1, total)} sur $total. Tu peux aller boire un verre d’eau.',
       (etape: 'dessin', :final fait, :final total) =>
         'Je dessine la partition, $fait sur $total. Tu peux aller boire un verre d’eau.',
       _ => 'Je cherche les notes.',
@@ -133,7 +144,21 @@ EcranTok _pret(MorceauPret e, ImportViewModel vm) => ecranSimple(
   ],
   etiquettes: [
     Etiquette(touche: 50, texte: 'Ranger au répertoire', action: vm.ranger),
-    Etiquette(touche: 67, texte: 'Jouer le passage 1', principale: true, action: vm.jouer),
+    // D'abord vérifier, ensuite jouer.
+    if (e.fiche.doutes > 0 || e.fiche.surPapier) ...[
+      Etiquette(touche: 60, texte: 'Jouer le passage 1', action: vm.jouer),
+      Etiquette(
+        touche: 71,
+        texte: switch (e.fiche.doutes) {
+          0 => 'Écouter en suivant la photo',
+          1 => 'Vérifier le doute',
+          final n => 'Vérifier les $n doutes',
+        },
+        principale: true,
+        action: vm.verifier,
+      ),
+    ] else
+      Etiquette(touche: 67, texte: 'Jouer le passage 1', principale: true, action: vm.jouer),
   ],
 );
 
@@ -147,7 +172,31 @@ Widget _compte(int nombre, String mot) => MergeSemantics(
   ),
 );
 
-EcranTok _rate(ImportRate e, ImportViewModel vm) => ecranSimple(
+EcranTok _rate(ImportRate e, ImportViewModel vm) =>
+    e.echec.raison == RaisonEchec.photoIllisible ? _photoIllisible(e, vm) : _fichierRate(e, vm);
+
+EcranTok _photoIllisible(ImportRate e, ImportViewModel vm) => ecranSimple(
+  nom: 'Photo illisible',
+  titre: TitreEcran(
+    'Là, je ne vois rien.',
+    phrase: '${e.echec.message}\nRien n’a été ajouté à ton répertoire.',
+  ),
+  details: const [PhotoFloue()],
+  piano: const PianoQuiMarche(pose: Pose.rate, taille: 270),
+  etiquettes: [
+    Etiquette(touche: 47, texte: 'Au répertoire', action: vm.auRepertoire),
+    Etiquette(touche: 57, texte: 'Choisir un fichier', action: vm.recommencer),
+    Etiquette(
+      touche: 69,
+      texte: 'Reprendre la photo',
+      principale: true,
+      action: vm.reprendreLaPhoto,
+    ),
+  ],
+  retour: vm.auRepertoire,
+);
+
+EcranTok _fichierRate(ImportRate e, ImportViewModel vm) => ecranSimple(
   nom: 'Import raté',
   titre: TitreEcran(
     'Ça ne passe pas.',

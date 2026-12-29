@@ -34,12 +34,18 @@ def principal(arguments=None):
     geste.add_argument("--gestes", type=json.loads, required=True, help="les corrections, en JSON")
     geste = gestes.add_parser("annuler", help="annule la dernière correction")
     geste.add_argument("dossier")
+    geste = gestes.add_parser("lire-photo", help="fait un dossier de morceau à partir de photos")
+    geste.add_argument("photos", nargs="+")
+    geste.add_argument("--vers", required=True)
+    geste.add_argument("--lecteur", type=json.loads, required=True, help="la commande du module photo, en JSON")
     a = analyseur.parse_args(arguments)
     try:
         if a.geste == "importer":
             morceaux.importer(a.fichier, a.vers, _dire, a.remplacer)
         elif a.geste == "redessiner":
             morceaux.redessiner(a.dossier, _dire)
+        elif a.geste == "lire-photo":
+            morceaux.lire_photo(a.photos, a.vers, a.lecteur, _dire)
         elif a.geste == "corriger":
             morceaux.corriger(a.dossier, a.mesure, a.gestes, _dire)
         else:

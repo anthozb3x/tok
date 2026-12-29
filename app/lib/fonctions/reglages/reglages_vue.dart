@@ -220,6 +220,10 @@ List<Widget> _aPropos(WidgetRef ref) {
       aide: 'Salamander Grand Piano, par Alexander Holm, CC-BY 3.0',
     ),
     const LigneDeReglage(titre: 'Dessin des partitions', aide: 'Verovio, LGPLv3'),
+    const LigneDeReglage(
+      titre: 'Lecture des photos',
+      aide: 'homr, AGPL-3.0, dans un module à part',
+    ),
     LigneDeReglage(
       titre: 'Licences',
       aide: 'Tout ce qui est livré avec Tok, et à qui on le doit',

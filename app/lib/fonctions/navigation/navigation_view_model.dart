@@ -20,6 +20,11 @@ final class LieuImport extends Lieu {
   const LieuImport();
 }
 
+/// Préparer des photos avant de les lire.
+final class LieuPhoto extends Lieu {
+  const LieuPhoto();
+}
+
 /// Vérifier et corriger les mesures douteuses du morceau ouvert.
 final class LieuControle extends Lieu {
   const LieuControle();

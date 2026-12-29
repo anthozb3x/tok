@@ -44,6 +44,9 @@ final compterLeJeuProvider = Provider(
 final selecteurProvider = Provider<SelecteurDeFichiers>(_aFournir);
 final ouvreurProvider = Provider<Ouvreur>(_aFournir);
 
+final modulePhotoProvider = Provider<ModulePhoto>(_aFournir);
+final examinateurProvider = Provider<ExaminateurDePhotos>(_aFournir);
+
 final ajouterMorceauProvider = Provider(
   (ref) => AjouterMorceau(ref.watch(depotMorceauxProvider), ref.watch(depotProgressionProvider)),
 );

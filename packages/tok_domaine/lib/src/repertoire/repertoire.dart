@@ -18,6 +18,8 @@ class FicheMorceau {
     required this.mesures,
     required this.passages,
     required this.mains,
+    this.doutes = 0,
+    this.surPapier = false,
   });
 
   final IdMorceau id;
@@ -26,6 +28,12 @@ class FicheMorceau {
   final int mesures;
   final int passages;
   final int mains;
+
+  /// Les mesures à vérifier.
+  final int doutes;
+
+  /// Il a été lu sur des photos.
+  final bool surPapier;
 }
 
 /// Les dessins de Verovio, un par passage. Vides pour un fichier MIDI.
@@ -61,6 +69,9 @@ class MorceauOuvert {
 
   /// Un fichier MIDI n'a pas de partition à corriger.
   bool get corrigible => !dessins.absents;
+
+  /// La photo où se trouve une mesure, ou `null`.
+  String? photoDe(int mesure) => photos.elementAtOrNull(relecture.pageDe(mesure));
 
   MorceauOuvert avecRelecture(Relecture relecture) => MorceauOuvert(
     id: id,
@@ -104,6 +115,9 @@ abstract interface class DepotMorceaux {
   /// Le morceau déjà fait à partir de ce fichier, s'il existe.
   Future<FicheMorceau?> dejaLa(String fichier);
   ImportEnCours ajouter(String fichier, {IdMorceau? remplace});
+
+  /// Lit des photos, dans l'ordre des pages. [lecteur] lance le module photo.
+  ImportEnCours ajouterPhotos(List<String> photos, {required List<String> lecteur});
   Future<void> renommer(IdMorceau id, {required String titre, required String compositeur});
   Future<void> supprimer(IdMorceau id);
 
