@@ -1,0 +1,21 @@
+import 'import.dart';
+
+/// Où en est l'atelier : `dessin`, 3 sur 8.
+typedef Avancement = ({String etape, int fait, int total});
+
+/// Un travail de l'atelier en cours.
+abstract interface class Travail {
+  Stream<Avancement> get avancement;
+
+  /// `null` quand tout s'est bien passé. Ne lève jamais d'exception.
+  Future<EchecImport?> get fin;
+
+  /// [fin] donne alors [RaisonEchec.annule], sans rien laisser derrière.
+  void annuler();
+}
+
+/// L'outil qui prépare les morceaux, hors de l'app.
+abstract interface class Atelier {
+  Travail importer(String fichier, {required String vers, bool remplacer = false});
+  Travail redessiner(String dossier);
+}

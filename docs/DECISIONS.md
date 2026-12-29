@@ -8,3 +8,4 @@ Un choix pris sans pouvoir demander. Format : date, choix, raison, comment reven
 - **2026-12-28, tons du disque.** Les maquettes utilisent deux gris hors palette pour les sillons. L'app prend `portee` et `sillon`, qui sont dans la palette.
 - **2026-12-28, reprises.** Un morceau se joue comme il est écrit, une seule fois : les barres de reprise ne sont pas dépliées. Sinon un même passage aurait deux places. À revoir avec des utilisateurs.
 - **2026-12-28, petites notes.** Elles durent un huitième de noire et se placent juste avant leur note, même si elles tombent dans la mesure d'avant.
+- **2026-12-29, page du livre.** `pageWidth` vaut 900 au lieu des 1050 conseillés, et le nom « Piano » n'est pas dessiné : les quatre mesures font alors deux lignes de deux, comme la maquette. Retour en arrière : `atelier/dessins.py`.

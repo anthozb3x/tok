@@ -7,3 +7,4 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **00 Socle, fait.** Espace de travail, polices, CI, vérificateur testé avec des fautes glissées dans une copie. L'ouverture de la fenêtre sous Windows est prouvée par la CI, pas ici.
 - **01 Design, fait.** Tous les widgets du tableau, comparés à l'œil aux maquettes 01, 04, 06 et 10, puis figés en images. Surprise : sans `Navigator`, rien n'a le focus au départ, donc `EcranTok` ouvre son `FocusScope`.
 - **02 Partition, fait.** MusicXML, MXL et MIDI donnent un `Morceau`. Le lecteur MIDI est maison.
+- **03 Atelier, fait.** Import de l’Ode en 0,2 s, dessins identiques d’une fois à l’autre grâce à `xmlIdSeed`.
