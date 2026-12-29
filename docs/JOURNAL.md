@@ -57,4 +57,5 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **Prochaine action** : le propriétaire relit la spec, surtout le nom et la prise qui grave chaque passage en passant (TRA-08), puis dit si elle passe avant les specs 17 à 20.
 - **21 D'une traite, lot 1 fait.** L'écoute va du passage ouvert à la fin du morceau, depuis le livre ou « C'est prêt. ». Une seule séance : une note tenue ne se coupe plus entre deux passages, y compris dans « Réécouter mes prises ».
 - **22 Guide-moi, spec écrite.** Main droite, main gauche, puis les deux, passage après passage, sans cliquer. Aucun code.
-- **Prochaine action** : le propriétaire choisit le seuil de la spec 22 (80 ou 100 %) et l'ordre entre la 22 et le lot 2 de la 21.
+- **22 Guide-moi, codé** avec un seuil à 80 %. Le disque garde une prise par main, et les fichiers de progression passent en version 3 : une version plus ancienne de Tok ne les relira pas.
+- **Prochaine action** : lot 2 de la spec 21, Apprendre et Prise d'une traite. Il permet aussi de finir la 22 (GUI-12).
