@@ -13,7 +13,7 @@ void main() {
     Vitesse vitesse = Vitesse.depart,
     int? mesure,
     bool decompte = true,
-    bool attendre = true,
+    bool? attendre,
     Morceau? morceau,
   }) {
     final m = morceau ?? ode;
@@ -26,7 +26,8 @@ void main() {
         vitesse: vitesse,
         mesure: mesure,
         decompte: decompte,
-        attendre: attendre,
+        // Sauf demande contraire, les prises de ces tests sont au tempo.
+        attendre: attendre ?? mode != Mode.prise,
       ),
     );
   }
@@ -373,6 +374,36 @@ void main() {
       expect(rejouer(partie), rejouer(partie));
     }
     expect(int.parse(rejouer(tropTard).last.split(' ').first), lessThan(80));
+  });
+
+  test('JEU-20 une prise attend la bonne note et grave à 12 notes trouvées sur 15', () {
+    for (final (fautes, grave) in [(3, true), (4, false)]) {
+      final p = partie(Mode.prise, passage: 2, attendre: true);
+      expect(p.dits<Battement>(), isEmpty);
+      final notes = ode.notesDe(ode.passages[1]).where((n) => n.main == Main.droite).toList();
+      for (final (i, n) in notes.indexed) {
+        // On prend tout son temps, et on se trompe deux fois de suite sur certaines notes.
+        p.attendre(4000);
+        if (i >= 4 && i < 4 + fautes) [90, 91].forEach(p.jouer);
+        p.jouer(n.hauteur.midi);
+      }
+      p.attendre(6000);
+      expect(p.dits<NoteRatee>(), isEmpty);
+      expect((p.resultat!.justes, p.resultat!.justesPourGraver), (15 - fautes, 12));
+      expect(p.resultat!.mesureQuiCoince, 6);
+      final graves = p.dits<PassageGrave>();
+      expect(graves, hasLength(grave ? 1 : 0));
+      if (grave) expect(graves.single.prise.intensites.where((f) => f.valeur == 0), hasLength(3));
+    }
+  });
+
+  test('JEU-20 une prise qui attend reprend où elle en était', () {
+    final p = partie(Mode.prise, attendre: true);
+    [64, 64].forEach(p.jouer);
+    p.seance.pause();
+    p.attendre(5000);
+    p.seance.reprendre();
+    expect(p.seance.attendu!.notes.single.id.valeur, 'n3');
   });
 
   test('JEU-16 sans attendre, apprendre avance au tempo mais ne grave rien', () {

@@ -159,7 +159,6 @@ class _EcranTokState extends State<EcranTok> {
                     FittedBox(fit: BoxFit.scaleDown, child: _contenu()),
                     const SizedBox(height: 4),
                     Expanded(child: widget.couloir!),
-                    const SizedBox(height: Mesures.etiquettes),
                   ],
                 ),
         ),

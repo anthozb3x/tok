@@ -105,6 +105,33 @@ void main() {
     expect(partition(tester).etats, {'n1': EtatNote.jouee});
   });
 
+  testWidgets('ECR-15 une note touche le clavier pile quand il faut la jouer', (tester) async {
+    final banc = Banc(tester);
+    await banc.ouvrirOde();
+    await banc.etiquette('Prise');
+    double bas() => tester.getBottomLeft(find.byType(NoteQuiDescend).first).dy;
+    // Le décompte dure quatre temps : 3 428 ms à 70 %.
+    await banc.attendre(const Duration(milliseconds: 2571));
+    final clavier = tester.getTopLeft(find.byType(ClavierDessine)).dy;
+    expect(clavier - bas(), closeTo(81, 2));
+    await banc.attendre(const Duration(milliseconds: 857));
+    expect(clavier - bas(), closeTo(0, 2));
+    await banc.jouer(64);
+    expect((banc.pose.phase as EnJeu).jouees, hasLength(1));
+  });
+
+  testWidgets('JEU-20 par défaut, une prise attend et se grave en prenant son temps', (
+    tester,
+  ) async {
+    final banc = Banc(tester, reglages: const Reglages(accueilVu: true));
+    await banc.ouvrirOde();
+    await banc.etiquette('Prise');
+    expect((banc.pose.phase as EnJeu).decompte, isNull);
+    await banc.jouerEnPrenantSonTemps(fautes: {2, 5});
+    expect(find.text('87 %'), findsOneWidget);
+    expect(banc.progression.disques[idOde]!.graves, 1);
+  });
+
   testWidgets('ECR-05 le clavier zoome sur le passage et nomme les touches', (tester) async {
     final banc = Banc(tester);
     await banc.ouvrirOde();
