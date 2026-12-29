@@ -133,6 +133,26 @@ class Piece {
       if (passage.contains(n)) n,
   ];
 
+  /// The numbers of the passages whose notes are not the same in [other]. Where a passage starts
+  /// does not matter: changing one measure shifts all that follow.
+  Set<int> passagesUnlike(Piece other) => {
+    for (final (rank, passage) in passages.indexed)
+      if (!_alike(passage, other, other.passages.elementAtOrNull(rank))) passage.number,
+  };
+
+  bool _alike(Passage mine, Piece other, Passage? theirs) {
+    if (theirs == null) return false;
+    final (notes, others) = (notesOf(mine), other.notesOf(theirs));
+    if (notes.length != others.length) return false;
+    for (final (rank, a) in notes.indexed) {
+      final b = others[rank];
+      if (a.id != b.id || a.pitch != b.pitch || a.hand != b.hand) return false;
+      if (!(a.start - mine.start).equal(b.start - theirs.start)) return false;
+      if (!a.duration.equal(b.duration)) return false;
+    }
+    return true;
+  }
+
   static List<Passage> _split(List<Measure> measures) => List.unmodifiable([
     for (var i = 0; i < measures.length; i += Passage.length)
       Passage(
