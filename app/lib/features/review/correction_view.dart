@@ -26,10 +26,7 @@ TokScreen correction(
     top: 92,
     title: ScreenTitle(
       note?.pitch == null ? tr('Play a note.') : tr('Play the right note.'),
-      above: tr('Measure {0}, {1}', [
-        b.measure,
-        b.hand == Hand.right ? tr('right hand') : tr('left hand'),
-      ]),
+      above: tr('Measure {0}, {1}', [b.measure, handName(b.hand)]),
       size: 96,
     ),
     details: [

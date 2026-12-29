@@ -79,14 +79,7 @@ class RepertoireViewModel extends Notifier<RepertoireState> {
   Future<void> keepName() async {
     final card = state.current?.card;
     if (card == null) return;
-    final title = state.title.trim();
-    await ref
-        .read(pieceRepositoryProvider)
-        .rename(
-          card.id,
-          title: title.isEmpty ? card.title : title,
-          composer: state.composer.trim(),
-        );
+    await ref.read(renamePieceProvider)(card, title: state.title, composer: state.composer);
     await refresh();
   }
 

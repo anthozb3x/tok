@@ -14,6 +14,8 @@ String enumerate(Iterable<String> words) {
   return tr('{0} and {1}', [list.take(list.length - 1).join(', '), list.last]);
 }
 
+String handName(Hand hand) => hand == Hand.right ? tr('right hand') : tr('left hand');
+
 /// A started minute counts: playing thirty seconds is not "0 min".
 int minutes(Duration duration) => (duration.inSeconds / 60).ceil();
 

@@ -154,13 +154,7 @@ class ImportViewModel extends Notifier<ImportState> {
   Future<void> _keepNames() async {
     if (state case PieceReady(:final card, :final title, :final composer)) {
       if (title == card.title && composer == card.composer) return;
-      await ref
-          .read(pieceRepositoryProvider)
-          .rename(
-            card.id,
-            title: title.trim().isEmpty ? card.title : title.trim(),
-            composer: composer.trim(),
-          );
+      await ref.read(renamePieceProvider)(card, title: title, composer: composer);
       await _repertoire.refresh(choose: card.id);
     }
   }

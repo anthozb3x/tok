@@ -214,9 +214,7 @@ class PieceViewModel extends Notifier<PieceState> {
     _storeTime();
     final loaded = _loaded!;
     final complete = loaded.desk.disc.complete;
-    // The screen does not wait for the disk: the computation is immediate, the write follows.
-    final engraving = loaded.desk.disc.engrave(take, ref.read(calendarProvider).today);
-    unawaited(ref.read(engraveTakeProvider)(loaded.desk, take));
+    final engraving = ref.read(engraveTakeProvider)(loaded.desk, take);
     state = loaded.copy(
       desk: loaded.desk.withDisc(engraving.disc),
       phase: engraving.disc.complete && !complete

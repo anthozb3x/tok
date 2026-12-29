@@ -60,6 +60,7 @@ final listRepertoireProvider = Provider(
   (ref) =>
       ListRepertoire(ref.watch(pieceRepositoryProvider), ref.watch(progressRepositoryProvider)),
 );
+final renamePieceProvider = Provider((ref) => RenamePiece(ref.watch(pieceRepositoryProvider)));
 final deletePieceProvider = Provider(
   (ref) => DeletePiece(ref.watch(pieceRepositoryProvider), ref.watch(progressRepositoryProvider)),
 );

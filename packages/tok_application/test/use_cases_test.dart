@@ -52,6 +52,10 @@ class FakePieces implements PieceRepository {
   @override
   Future<OpenedPiece?> open(PieceId id) async => id == piece.id ? piece : null;
   @override
+  Future<void> rename(PieceId id, {required String title, required String composer}) async =>
+      names = (title, composer);
+  (String, String)? names;
+  @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
 
@@ -101,7 +105,7 @@ void main() {
     expect(await open(const PieceId('absent')), isNull);
     for (final (score, kept, best) in [(90, 1, null), (90, 2, null), (85, 2, 90)]) {
       final desk = (await open(ode.id))!;
-      final engraving = await engrave(desk, take(score));
+      final engraving = engrave(desk, take(score));
       expect(repository.kept, hasLength(kept));
       expect(engraving.best?.score.value, best);
     }
@@ -159,6 +163,22 @@ void main() {
     final untouched = FakeProgress()..kept.add(disc);
     expect(await CorrectMeasure(FakePieces(corrected), untouched).cancel(corrected), isNotNull);
     expect(untouched.kept, [disc]);
+  });
+
+  test('REP-09 a new name is tidied, and an empty title keeps the former one', () async {
+    const card = PieceCard(
+      id: PieceId('valse'),
+      title: 'Valse',
+      composer: '',
+      measures: 1,
+      passages: 1,
+      hands: 1,
+    );
+    final pieces = FakePieces(ode);
+    await RenamePiece(pieces)(card, title: ' Grande valse ', composer: ' Chopin ');
+    expect(pieces.names, ('Grande valse', 'Chopin'));
+    await RenamePiece(pieces)(card, title: '  ', composer: '');
+    expect(pieces.names, ('Valse', ''));
   });
 
   test('PRO-06 a zero time is not written', () async {

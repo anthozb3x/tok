@@ -68,7 +68,7 @@ class _ReviewViewState extends ConsumerState<ReviewView> with SingleTickerProvid
         v.rank,
         v.total,
         v.doubt.measure,
-        _hand(v.doubt),
+        handName(v.doubt.hand),
       ]),
       size: 88,
       phrase: v.message,
@@ -97,8 +97,6 @@ class _ReviewViewState extends ConsumerState<ReviewView> with SingleTickerProvid
     back: _vm.quit,
   );
 }
-
-String _hand(Doubt d) => d.hand == Hand.right ? tr('right hand') : tr('left hand');
 
 /// The reason for the doubt, in one sentence.
 String _question(Verification v) {
