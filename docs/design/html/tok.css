@@ -435,6 +435,32 @@ tok-partition svg {
   overflow: visible;
 }
 
+/* <tok-semaine> */
+tok-semaine {
+  display: flex;
+  gap: 5px;
+  margin-top: 16px;
+}
+tok-semaine > div {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  text-align: center;
+}
+tok-semaine .fond {
+  height: 178px;
+  margin-bottom: 8px;
+  border-radius: 0 0 12px 12px;
+  background: var(--papier);
+}
+tok-semaine .touche {
+  display: block;
+  width: 58%;
+  margin: 0 auto;
+  border-radius: 0 0 999px 999px;
+  background: var(--encre);
+}
+
 /* <tok-reglage>, <tok-segment>, <tok-interrupteur>, curseur */
 tok-reglage {
   display: flex;

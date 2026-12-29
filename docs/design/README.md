@@ -2,7 +2,7 @@
 
 | Dossier | Contenu | Pour quoi |
 | --- | --- | --- |
-| `html/NN-nom.html` | Les 26 écrans, à ouvrir dans un navigateur | **À traduire en Flutter** : composition, textes, navigation |
+| `html/NN-nom.html` | Les 34 écrans, à ouvrir dans un navigateur | **À traduire en Flutter** : composition, textes, navigation |
 | `html/composants.js` | Les composants partagés par les écrans | À traduire une seule fois, dans `tok_design` |
 | `html/tok.css` | Les tons, la typo et les mesures | À traduire une seule fois, dans `tok_design` |
 | `ecrans/NN-nom.png` | Les mêmes écrans en image | Vérifier le résultat |
@@ -45,7 +45,7 @@ Chaque composant des maquettes devient **un seul** widget public de `tok_design`
 | écran 18, les quatre carrés | `BeatBoxes` | trouvés, attendus |
 | écran 19, la portée | `EditableMeasure` | notes, choisie, temps, grave |
 | écran 19, les durées | `FigureButton` | durée, nom, choisie |
-| écran 22, « Cette semaine » | `PianoWeek` | jours |
+| `tok-semaine` | `PianoWeek` | jours |
 | écran 22, « Tes morceaux » | `PieceLine` | titre, détail, sillons, action |
 | `.menu-reglages` | `SettingsMenu` | titre, pages, ouverte |
 | aucun, les licences | `TextList` | textes, hauteur |
@@ -53,6 +53,23 @@ Chaque composant des maquettes devient **un seul** widget public de `tok_design`
 | écran 16, la rangée | `PageRow` | pages, déplacer, retirer |
 | écran 21, les vagues | `BlurryPhoto` | |
 | écran 17, partition et piano | `SheetBeingRead` | avancée |
+
+## Les écrans des jeux
+
+Les écrans 27 à 34 sont ceux de la spec 17, pas encore codée. Les maquettes ajoutent ces paramètres aux widgets existants :
+
+| Maquette | Paramètre | Sens |
+| --- | --- | --- |
+| `tok-partition` | `cachees` | Les notes à trouver de mémoire : leur place reste vide |
+| `tok-disque`, `tok-livre` | `palis` | Les sillons à raviver, en pointillé |
+| `tok-livre` | `mention` | « Par cœur » ou « Joué il y a 9 jours », sous la main |
+
+Ce qui n'a pas d'image reprend une forme qui existe déjà :
+
+- Manche ratée : l'écran 09, avec « Refaire la manche 2 » en action principale et « Réécouter » à côté.
+- Jeu impossible (écran 27) : la ligne en gras de sa carte dit pourquoi, par exemple « Grave d'abord ce passage ». Son étiquette n'est plus pleine.
+- Deuxième erreur sur une note cachée (écran 28) : la note apparaît sur la portée et sur sa touche, et la phrase la nomme.
+- Couper l'usure : une ligne de plus dans l'écran 25.
 
 ## Traduire un écran
 

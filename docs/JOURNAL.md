@@ -42,4 +42,5 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 ## Des jeux
 
 - **17 Jeux, spec écrite.** Trou de mémoire, L'échauffement et L'usure, après une comparaison avec d'autres apps de piano. Aucun code.
-- **Prochaine action** : le propriétaire relit la spec. Ensuite, les maquettes `27` à `33`, puis `plan.md`.
+- **Maquettes 27 à 34.** Un écran de plus que prévu : l'usure se voit dans le livre et dans Progrès. Les 26 anciennes sont identiques au pixel près.
+- **Prochaine action** : le propriétaire relit la spec et les maquettes. Ensuite, `plan.md`, en commençant par Trou de mémoire.

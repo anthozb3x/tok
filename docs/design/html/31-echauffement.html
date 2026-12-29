@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>L’échauffement</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Morceau"></tok-entete>
+    <main style="--haut: 92px; gap: 12px">
+      <div class="carte partition rangee" style="gap: 44px; white-space: nowrap">
+        <tok-partition mesures="1" largeur="440" notes="4 3 2 1" jouees="1" courante="1" titre="Mesure 6" style="--taille: 440px"></tok-partition>
+        <div>
+          <p class="petit doux">Tempo visé</p>
+          <p class="chiffre">60 %</p>
+        </div>
+        <div>
+          <p class="petit doux">Ton tempo</p>
+          <p class="chiffre">64 %</p>
+        </div>
+        <div>
+          <p class="petit doux">Réussies</p>
+          <p class="chiffre">1 sur 3</p>
+        </div>
+      </div>
+      <p class="fort">Mesure 6, main droite. Encore deux mesures après.</p>
+    </main>
+    <div class="coin"><a class="bouton plein" href="32-echauffement-fini.html">Arrêter</a><a class="bouton clair" href="07-pause.html">Pause</a></div>
+    <div class="couloir" style="top: 284px">
+      <tok-note touche="7" bas="20" a-jouer>fa</tok-note>
+      <tok-note touche="6" bas="101">mi</tok-note>
+      <tok-note touche="5" bas="183">ré</tok-note>
+      <tok-note touche="8" bas="264">sol</tok-note>
+    </div>
+    <tok-piano pose="marche" style="--taille: 320px; --tempo: 64"></tok-piano>
+    <tok-clavier de="10" touches="15" a-jouer="17" noms="tous"></tok-clavier>
+  </body>
+</html>

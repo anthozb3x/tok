@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Par cœur</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body class="inverse">
+    <tok-sillons></tok-sillons>
+    <tok-entete onglet="Morceau"></tok-entete>
+    <main style="--haut: 92px">
+      <div class="entete-ecran" style="gap: 2px">
+        <h1 style="--taille: 92px">Par cœur.</h1>
+        <p class="petit fort">14 notes sur 15, sans rien sous les yeux. Ton sillon est ravivé.</p>
+      </div>
+      <tok-livre passage="1" notes="2 2 3 4 4 3 2 1|0 0 1 2 2:1.5 1:0.5 1:2" mesures="1 à 4" mention="Par cœur" resultat="96 %" detail="de notes justes" graves="1"></tok-livre>
+    </main>
+    <tok-piano pose="saut"></tok-piano>
+    <tok-etiquette touche="14" vers="04-le-livre" principale>Passage suivant</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

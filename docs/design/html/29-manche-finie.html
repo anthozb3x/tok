@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>La manche est réussie</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Morceau"></tok-entete>
+    <main style="--haut: 104px">
+      <div class="entete-ecran">
+        <h1 style="--taille: 120px">Bien retenu.</h1>
+        <p>7 notes retrouvées sur 8. On en cache encore ?</p>
+      </div>
+      <div class="carte partition"><tok-partition notes="2 2 3 4 4 3 2 1 0 0 1 2 2:1.5 1:0.5 1:2" ratees="10" surligner="3"></tok-partition></div>
+      <p class="petit doux">La note rayée t’a échappé.</p>
+    </main>
+    <tok-piano pose="attend" style="--taille: 270px"></tok-piano>
+    <tok-etiquette touche="6" vers="33-a-raviver">Au livre</tok-etiquette>
+    <tok-etiquette touche="12" vers="28-trou-de-memoire">Refaire la manche 2</tok-etiquette>
+    <tok-etiquette touche="19" vers="30-par-coeur" principale>Manche 3</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

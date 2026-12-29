@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Un sillon à raviver</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Morceau" tempo="70"></tok-entete>
+    <main style="--haut: 92px">
+      <div class="entete-ecran" style="gap: 2px">
+        <h1 style="--taille: 92px">1 sur 4</h1>
+        <p class="petit fort">Ce sillon pâlit. Une prise le ravive.</p>
+      </div>
+      <tok-livre passage="1" notes="2 2 3 4 4 3 2 1|0 0 1 2 2:1.5 1:0.5 1:2" mesures="1 à 4" mention="Joué il y a 9 jours" resultat="96 %" detail="de notes justes" graves="1" palis="0"></tok-livre>
+    </main>
+    <tok-piano pose="attend"></tok-piano>
+    <tok-etiquette touche="2" vers="04-le-livre">Page d’avant</tok-etiquette>
+    <tok-etiquette touche="6" vers="04-le-livre">Page d’après</tok-etiquette>
+    <tok-etiquette touche="10" vers="05-ecouter">Écouter</tok-etiquette>
+    <tok-etiquette touche="14" vers="06-en-jeu" principale>Apprendre</tok-etiquette>
+    <tok-etiquette touche="18" vers="06-en-jeu" principale>Prise</tok-etiquette>
+    <tok-etiquette touche="23" vers="33-a-raviver">Main droite</tok-etiquette>
+    <tok-etiquette touche="27" vers="27-jeux">Jeux</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>
