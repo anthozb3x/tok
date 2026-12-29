@@ -45,7 +45,7 @@ void main() {
     expect(() => Pitch(128), throwsRangeError);
     expect(() => Tempo(0), throwsArgumentError);
     expect(() => NoteId(''), throwsArgumentError);
-    expect(Pitch(61).name(), 'do♯');
+    expect(Pitch(61).name(NoteNames.french), 'do♯');
     expect(Pitch(67).name(NoteNames.english), 'G');
     expect(Tempo(120).duration(Beat(1)), const Duration(milliseconds: 500));
     expect(Tempo(120).beats(const Duration(seconds: 1)).value, 2);

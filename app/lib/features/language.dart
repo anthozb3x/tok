@@ -21,3 +21,7 @@ Language spokenLanguage(Settings settings) =>
     (WidgetsBinding.instance.platformDispatcher.locale.languageCode == 'fr'
         ? Language.french
         : Language.english);
+
+/// The note names to tell the user, even if they chose not to write any on the keys.
+NoteNames spokenNames(Settings settings) =>
+    settings.names == NoteNames.none ? spokenLanguage(settings).noteNames : settings.names;

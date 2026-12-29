@@ -5,6 +5,7 @@ import 'package:tok_design/tok_design.dart';
 import 'package:tok_domain/tok_domain.dart' hide Groove;
 
 import '../simple_screen.dart';
+import '../language.dart';
 import '../settings/settings_view_model.dart';
 import '../texts.dart';
 import 'review_view_model.dart';
@@ -50,6 +51,7 @@ class _ReviewViewState extends ConsumerState<ReviewView> with SingleTickerProvid
       v,
       _vm,
       names: ref.watch(settingsProvider.select((r) => r.names)),
+      spoken: ref.watch(settingsProvider.select(spokenNames)),
     ),
     final Verification v => _verification(v),
     final PhotoTracking s => tracking(s, _vm),

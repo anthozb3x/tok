@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tok_app/features/navigation/navigation_view_model.dart';
 import 'package:tok_app/features/settings/settings_view_model.dart';
+import 'package:tok_app/features/welcome/welcome_view_model.dart';
 import 'package:tok_design/tok_design.dart';
 import 'package:tok_domain/tok_domain.dart';
 
@@ -125,6 +126,27 @@ void main() {
     await tester.tap(find.text('Français'));
     await bench.settle();
     expect(bench.container.read(settingsProvider).names, NoteNames.french);
+  });
+
+  testWidgets('LAN-05 notes are told in the language, even when none are written', (tester) async {
+    final bench = Bench(
+      tester,
+      settings: const Settings(
+        welcomeSeen: true,
+        language: Language.english,
+        names: NoteNames.none,
+      ),
+    );
+    await bench.openOde(passage: 1);
+    await bench.label('Learn');
+    await bench.play(90);
+    expect(find.text('Look for E.'), findsOneWidget);
+    await bench.go(const SettingsLocation());
+    expect(find.text('61, from low C to high C'), findsOneWidget);
+    bench.container.read(welcomeProvider.notifier).redo(Stage.low);
+    await bench.settle();
+    await bench.play(38);
+    expect(find.textContaining('The lowest one is D.'), findsOneWidget);
   });
 
   test('LAN-05 whoever chose not to write the note names keeps that choice', () {

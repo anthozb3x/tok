@@ -9,7 +9,12 @@ import 'review_view_model.dart';
 List<String> get _names => [tr('Whole'), tr('Half'), tr('Quarter'), tr('Eighth')];
 
 /// Screen 19: choose a note, play the right one, choose its duration.
-TokScreen correction(Verification v, ReviewViewModel vm, {required NoteNames names}) {
+TokScreen correction(
+  Verification v,
+  ReviewViewModel vm, {
+  required NoteNames names,
+  required NoteNames spoken,
+}) {
   final b = v.draft!;
   final note = b.note;
   final duration = note?.duration.value ?? 1;
@@ -40,7 +45,7 @@ TokScreen correction(Verification v, ReviewViewModel vm, {required NoteNames nam
                     midi: n.pitch?.midi,
                     start: n.start.value,
                     duration: n.duration.value,
-                    name: n.pitch == null ? tr('rest') : spokenName(n.pitch!, names),
+                    name: n.pitch == null ? tr('rest') : n.pitch!.name(spoken),
                   ),
               ],
               chosen: b.chosen,

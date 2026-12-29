@@ -4,6 +4,8 @@ import 'package:tok_design/tok_design.dart';
 import 'package:tok_domain/tok_domain.dart' hide Groove;
 
 import '../keyboard/keyboard_view_model.dart';
+import '../language.dart';
+import '../settings/settings_view_model.dart';
 import '../simple_screen.dart';
 import 'welcome_view_model.dart';
 
@@ -23,7 +25,13 @@ class WelcomeView extends ConsumerWidget {
     return switch (state.stage) {
       Stage.welcome => _welcome(header, vm),
       Stage.plugIn => _plugIn(header, vm, active),
-      Stage.low || Stage.high => _adjust(header, vm, state, Ambience.of(context).span),
+      Stage.low || Stage.high => _adjust(
+        header,
+        vm,
+        state,
+        Ambience.of(context).span,
+        ref.watch(settingsProvider.select(spokenNames)),
+      ),
     };
   }
 }
@@ -70,7 +78,13 @@ TokScreen _plugIn(TokHeader header, WelcomeViewModel vm, MidiKeyboard? active) =
   ],
 );
 
-TokScreen _adjust(TokHeader header, WelcomeViewModel vm, WelcomeState state, KeySpan span) {
+TokScreen _adjust(
+  TokHeader header,
+  WelcomeViewModel vm,
+  WelcomeState state,
+  KeySpan span,
+  NoteNames names,
+) {
   final low = state.low;
   return simpleScreen(
     name: tr('Set up the keyboard'),
@@ -90,7 +104,7 @@ TokScreen _adjust(TokHeader header, WelcomeViewModel vm, WelcomeState state, Key
                   )
                 : tr(
                     'The lowest one is {0}. Now, play the last key on the right.\nThat way, I know how many keys you have.',
-                    [low.name()],
+                    [low.name(names)],
                   ),
           ),
     piano: const WalkingPiano(),

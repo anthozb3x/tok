@@ -103,8 +103,8 @@ void main() {
     p.wait(1000);
     p.play(70);
     final fake = p.told<NoteWrong>().single;
-    expect(fake.pitch.name(), 'la♯');
-    expect(fake.expected.map((h) => h.name()), ['mi']);
+    expect(fake.pitch.name(NoteNames.french), 'la♯');
+    expect(fake.expected.map((h) => h.name(NoteNames.french)), ['mi']);
     p.play(64);
     expect(p.told<StepDone>(), hasLength(2));
   });

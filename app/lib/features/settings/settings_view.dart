@@ -74,6 +74,7 @@ List<Widget> _keyboard(WidgetRef ref) {
   final vm = ref.read(settingsProvider.notifier);
   final keyboards = ref.watch(keyboardsProvider);
   final welcome = ref.read(welcomeProvider.notifier);
+  final names = spokenNames(settings);
   final KeyboardRange(:low, :high, :keys) = settings.range;
   return [
     SettingLine(
@@ -90,7 +91,7 @@ List<Widget> _keyboard(WidgetRef ref) {
     ),
     SettingLine(
       title: tr('Keys'),
-      hint: tr('{0}, from low {1} to high {2}', [keys, low.name(), high.name()]),
+      hint: tr('{0}, from low {1} to high {2}', [keys, low.name(names), high.name(names)]),
       control: _button(tr('Set it up again'), () => welcome.redo(Stage.low)),
     ),
     _toggle(
