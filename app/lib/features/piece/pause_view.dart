@@ -43,7 +43,7 @@ TokScreen _haltScreen({
   ),
   piano: piano,
   labels: [
-    KeyLabel(pianoKey: 47, text: 'Au livre', action: vm.atBook),
+    KeyLabel(pianoKey: 47, text: tr('To the book'), action: vm.atBook),
     KeyLabel(pianoKey: 57, text: other.$1, action: other.$2),
     KeyLabel(pianoKey: 69, text: main.$1, main: true, action: main.$2),
   ],
@@ -54,9 +54,12 @@ TokScreen pause(LoadedPiece loaded, Paused phase, PieceViewModel vm) =>
     phase.unplugged ? _unplugged(phase, vm) : _pause(loaded, phase, vm);
 
 TokScreen _pause(LoadedPiece loaded, Paused phase, PieceViewModel vm) => _haltScreen(
-  title: 'Pause',
-  word: 'Pause.',
-  phrase: 'Passage ${loaded.number}, mesure ${phase.measure}. Tu reprends où tu veux.',
+  title: tr('Pause'),
+  word: tr('Paused.'),
+  phrase: tr('Passage {0}, measure {1}. Pick up wherever you like.', [
+    loaded.number,
+    phase.measure,
+  ]),
   details: [
     TokCard(
       width: 860,
@@ -64,20 +67,20 @@ TokScreen _pause(LoadedPiece loaded, Paused phase, PieceViewModel vm) => _haltSc
       content: SettingsList(
         lines: [
           SettingLine(
-            title: 'Tempo',
-            hint: 'Va lentement, c’est comme ça que ça rentre.',
-            review: SegmentedChoice(
-              name: 'Tempo',
+            title: tr('Tempo'),
+            hint: tr('Go slowly, that’s how it sinks in.'),
+            control: SegmentedChoice(
+              name: tr('Tempo'),
               choice: [for (final t in _tempos) percent(t)],
               active: _tempos.indexOf(loaded.speed.percent),
               onChoice: (i) => vm.changeSpeed(Speed(_tempos[i])),
             ),
           ),
           SettingLine(
-            title: 'Mains',
-            review: SegmentedChoice(
-              name: 'Mains',
-              choice: const ['Droite', 'Gauche', 'Les deux'],
+            title: tr('Hands'),
+            control: SegmentedChoice(
+              name: tr('Hands'),
+              choice: [tr('Right'), tr('Left'), tr('Both')],
               active: loaded.hands.index,
               onChoice: (i) => vm.changeHands(PlayedHands.values[i]),
             ),
@@ -88,13 +91,13 @@ TokScreen _pause(LoadedPiece loaded, Paused phase, PieceViewModel vm) => _haltSc
   ],
   piano: const WalkingPiano(size: 240),
   vm: vm,
-  other: ('Recommencer', vm.restart),
-  main: ('Reprendre', vm.resume),
+  other: (tr('Start over'), vm.restart),
+  main: (tr('Resume'), vm.resume),
   shortcuts: {const SingleActivator(LogicalKeyboardKey.escape): vm.resume},
 );
 
 TokScreen _unplugged(Paused phase, PieceViewModel vm) => TokScreen(
-  title: 'Clavier débranché',
+  title: tr('Keyboard unplugged'),
   header: const TokHeader(tab: Tab.piece, keyboardStatus: KeyboardStatus.none),
   top: 116,
   content: Column(
@@ -102,10 +105,10 @@ TokScreen _unplugged(Paused phase, PieceViewModel vm) => TokScreen(
     spacing: 28,
     children: [
       ScreenTitle(
-        'Ton clavier est parti.',
-        phrase:
-            'J’ai mis en pause, rien n’est perdu. '
-            'Rebranche-le et on reprend mesure ${phase.measure}.',
+        tr('Your keyboard is gone.'),
+        phrase: tr('I’ve paused, nothing is lost. Plug it back in and we pick up at measure {0}.', [
+          phase.measure,
+        ]),
       ),
       const DrawnTake(unplugged: true),
     ],
@@ -113,8 +116,8 @@ TokScreen _unplugged(Paused phase, PieceViewModel vm) => TokScreen(
   piano: const WalkingPiano(pose: PianoPose.asleep, size: 270),
   keyboard: const PlayerKeyboard(off: true),
   labels: [
-    KeyLabel(pianoKey: 47, text: 'Au livre', action: vm.atBook),
-    KeyLabel(pianoKey: 67, text: 'Jouer avec le clavier du PC', main: true, action: vm.resume),
+    KeyLabel(pianoKey: 47, text: tr('To the book'), action: vm.atBook),
+    KeyLabel(pianoKey: 67, text: tr('Play with the PC keyboard'), main: true, action: vm.resume),
   ],
 );
 
@@ -139,31 +142,37 @@ TokScreen _held(
   Doubt doubt,
   VoidCallback verify,
 ) => _haltScreen(
-  title: 'Prise réussie, à vérifier',
-  word: 'Bien joué.',
-  phrase:
-      '${percent(phase.result.score.value)}, mais je ne la grave pas : '
-      'je ne suis pas sûr d’avoir bien lu la mesure ${doubt.measure}.',
+  title: tr('Take passed, to check'),
+  word: tr('Well played.'),
+  phrase: tr('{0}, but I’m not engraving it: I’m not sure I read measure {1} correctly.', [
+    percent(phase.result.score.value),
+    doubt.measure,
+  ]),
   details: [RibbonCard(loaded: loaded, highlightedMeasure: doubt.measure)],
   piano: const WalkingPiano(size: 270),
   vm: vm,
-  other: ('Recommencer', vm.restart),
-  main: ('Vérifier la mesure ${doubt.measure}', verify),
+  other: (tr('Start over'), vm.restart),
+  main: (tr('Check measure {0}', [doubt.measure]), verify),
 );
 
 TokScreen _almost(LoadedPiece loaded, AtSummary phase, PieceViewModel vm) {
   final r = phase.result;
   final measure = r.stuckMeasure;
-  final mistakes = r.mistakes == 0 ? '' : ' et ${plural(r.mistakes, 'fausse note')}';
-  final stuck = measure == null ? '' : ' Ça coince mesure $measure.';
+  final correct = trn(r.correct, '{0} correct note of {1}', '{0} correct notes of {1}', [
+    r.notes.length,
+  ]);
+  final mistakes = r.mistakes == 0
+      ? ''
+      : trn(r.mistakes, ' and {0} wrong note', ' and {0} wrong notes');
+  final stuck = measure == null ? '' : tr(' You get stuck at measure {0}.', [measure]);
   // With too many wrong notes, even playing everything is not enough.
-  final need = r.correctToEngrave > r.correct ? 'il en faut ${r.correctToEngrave}' : 'c’est trop';
+  final need = r.correctToEngrave > r.correct
+      ? tr('you need {0}', [r.correctToEngrave])
+      : tr('that’s too many');
   return _haltScreen(
-    title: 'Prise ratée',
-    word: 'Presque.',
-    phrase:
-        '${plural(r.correct, 'note')} ${r.correct > 1 ? 'justes' : 'juste'} '
-        'sur ${r.notes.length}$mistakes, $need.$stuck',
+    title: tr('Take failed'),
+    word: tr('Almost.'),
+    phrase: '$correct$mistakes, $need.$stuck',
     details: [
       RibbonCard(
         loaded: loaded,
@@ -171,13 +180,13 @@ TokScreen _almost(LoadedPiece loaded, AtSummary phase, PieceViewModel vm) {
         highlightedMeasure: measure,
       ),
       if (r.missed.isNotEmpty)
-        const TokText('Les notes rayées sont à revoir.', role: TextRole.note),
+        TokText(tr('The striped notes need more work.'), role: TextRole.note),
     ],
     piano: const WalkingPiano(pose: PianoPose.failed, size: 270),
     vm: vm,
-    other: ('Tout reprendre', vm.restart),
+    other: (tr('Start all over'), vm.restart),
     main: (
-      measure == null ? 'Travailler le passage' : 'Travailler la mesure $measure',
+      measure == null ? tr('Work on the passage') : tr('Work on measure {0}', [measure]),
       () => vm.learn(measure: measure),
     ),
   );
@@ -186,25 +195,25 @@ TokScreen _almost(LoadedPiece loaded, AtSummary phase, PieceViewModel vm) {
 TokScreen _learned(LoadedPiece loaded, AtSummary phase, PieceViewModel vm) {
   final r = phase.result;
   final mistakes = r.mistakes == 0
-      ? 'Aucune fausse note.'
-      : '${plural(r.mistakes, 'fausse note')}.';
+      ? tr('No wrong notes.')
+      : trn(r.mistakes, '{0} wrong note.', '{0} wrong notes.');
   return _haltScreen(
-    title: 'Passage appris',
+    title: tr('Passage learned'),
     header: pieceHeader(loaded, vm),
-    word: 'Ça rentre.',
-    phrase: '${percent(r.score.value)}. $mistakes Maintenant, fais une prise.',
+    word: tr('It’s sinking in.'),
+    phrase: tr('{0}. {1} Now, try a take.', [percent(r.score.value), mistakes]),
     details: [RibbonCard(loaded: loaded)],
     piano: const WalkingPiano(size: 270),
     vm: vm,
-    other: ('Recommencer', vm.restart),
-    main: ('Faire une prise', vm.take),
+    other: (tr('Start over'), vm.restart),
+    main: (tr('Try a take'), vm.take),
   );
 }
 
 TokScreen allEngraved(LoadedPiece loaded, PieceViewModel vm, {required VoidCallback otherPiece}) {
   final disc = loaded.desk.disc;
   return TokScreen(
-    title: 'Tout est gravé',
+    title: tr('All engraved'),
     header: _header,
     top: 108,
     inverse: true,
@@ -225,10 +234,10 @@ TokScreen allEngraved(LoadedPiece loaded, PieceViewModel vm, {required VoidCallb
           spacing: 24,
           children: [
             ScreenTitle(
-              'Tout est\ngravé.',
+              tr('All\nengraved.'),
               size: 124,
               alignment: TextAlign.start,
-              phrase: '${loaded.piece.title}, en entier. Joue ce morceau à quelqu’un.',
+              phrase: tr('{0}, the whole piece. Play it for someone.', [loaded.piece.title]),
             ),
             SizedBox(
               width: 620,
@@ -240,7 +249,7 @@ TokScreen allEngraved(LoadedPiece loaded, PieceViewModel vm, {required VoidCallb
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        TokText('Passage $p', role: TextRole.note),
+                        TokText(tr('Passage {0}', [p]), role: TextRole.note),
                         TokText(percent(groove.take.score.value), role: TextRole.figure),
                       ],
                     ),
@@ -254,8 +263,8 @@ TokScreen allEngraved(LoadedPiece loaded, PieceViewModel vm, {required VoidCallb
     piano: const WalkingPiano(pose: PianoPose.jump, size: 230),
     keyboard: const PlayerKeyboard(wave: true),
     labels: [
-      KeyLabel(pianoKey: 52, text: 'Réécouter mes prises', action: vm.replayTakes),
-      KeyLabel(pianoKey: 67, text: 'Choisir un autre morceau', main: true, action: otherPiece),
+      KeyLabel(pianoKey: 52, text: tr('Replay my takes'), action: vm.replayTakes),
+      KeyLabel(pianoKey: 67, text: tr('Choose another piece'), main: true, action: otherPiece),
     ],
   );
 }

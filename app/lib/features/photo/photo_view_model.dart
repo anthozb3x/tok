@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart';
+import 'package:tok_design/translation.dart';
 import 'package:tok_domain/tok_domain.dart';
 
 import '../import/import_view_model.dart';
@@ -85,7 +86,8 @@ class PhotoViewModel extends Notifier<PhotoState> {
     if (photo != null) await add([photo]);
   }
 
-  Future<String?> _ask() => ref.read(pickerProvider).choose(what: 'Photos', extensions: extensions);
+  Future<String?> _ask() =>
+      ref.read(pickerProvider).choose(what: tr('Photos'), extensions: extensions);
 
   Future<void> add(List<String> photos) async {
     for (final photo in photos) {

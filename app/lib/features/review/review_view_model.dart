@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tok_design/translation.dart';
 import 'package:tok_domain/tok_domain.dart';
 
 import '../piece/piece_view_model.dart';
@@ -228,7 +229,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
     if (failure != null) {
       state = v.copy(
         busy: false,
-        message: 'Je n’ai pas pu écrire la correction. ${failure.message}',
+        message: tr('I couldn’t write the correction. {0}', [tr(failure.message)]),
       );
       return;
     }
@@ -243,7 +244,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
     _show(
       open,
       measure: measure,
-      message: still ? 'C’est écrit, mais la mesure ne tombe toujours pas juste.' : null,
+      message: still ? tr('It’s written, but the measure still doesn’t add up.') : null,
     );
   }
 
@@ -252,7 +253,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
     if (state case FinishedReview(:final open)) {
       final failure = await ref.read(correctMeasureProvider).cancel(open);
       if (failure != null) {
-        state = FinishedReview(open, message: 'Je n’ai pas pu annuler. ${failure.message}');
+        state = FinishedReview(open, message: tr('I couldn’t undo it. {0}', [tr(failure.message)]));
         return;
       }
       _rank = _total;

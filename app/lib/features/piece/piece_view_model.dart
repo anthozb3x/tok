@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_application/tok_application.dart';
+import 'package:tok_design/translation.dart';
 import 'package:tok_domain/tok_domain.dart';
 
 import '../navigation/navigation_view_model.dart';
@@ -142,7 +143,7 @@ class PieceViewModel extends Notifier<PieceState> {
         engravable: loaded.doubt == null,
       );
     } on SessionImpossible catch (e) {
-      state = loaded.copy(phase: const AtBook(), message: e.message);
+      state = loaded.copy(phase: const AtBook(), message: tr(e.message));
       return;
     }
     final tracking = _tracking = PlayTracking(loaded.piece, _session!.request);
@@ -234,7 +235,7 @@ class PieceViewModel extends Notifier<PieceState> {
     unawaited(ref.read(pieceRepositoryProvider).keepCheckup(open.id, checkup));
     state = loaded.copy(
       desk: Desk(open.withCheckup(checkup), loaded.desk.disc),
-      message: 'C’est noté, mesure $measure. On la vérifiera ensemble.',
+      message: tr('Noted, measure {0}. We’ll check it together.', [measure]),
     );
   }
 

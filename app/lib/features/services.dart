@@ -4,7 +4,7 @@ import 'package:tok_domain/tok_domain.dart';
 
 /// What the ViewModels need. `composition/` gives the real implementations, tests give fake
 /// ones.
-Never _mustProvide(Ref _) => throw UnimplementedError('service non fourni');
+Never _mustProvide(Ref _) => throw UnimplementedError('service not provided');
 
 final clockProvider = Provider<Clock>(_mustProvide);
 final calendarProvider = Provider<Calendar>(_mustProvide);

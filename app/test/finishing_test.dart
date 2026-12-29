@@ -167,6 +167,18 @@ void main() {
     }
   });
 
+  group('LAN-02 FIN-04 in English, in the smallest window and at 130%:', () {
+    for (final screen in allScreens.keys) {
+      testWidgets(screen, (tester) async {
+        const window = Size(1180, 720);
+        await openScreen(tester, screen, window: window, text: 1.3, language: 'en');
+        verifyTexts(tester, screen, window);
+        verifyZones(tester, screen);
+        verifyDrawings(tester, screen);
+      });
+    }
+  });
+
   group('FIN-02 with the keyboard alone, and a title for screen readers:', () {
     for (final screen in allScreens.keys) {
       testWidgets(screen, (tester) async {

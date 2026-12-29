@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tok_design/translation.dart';
 import 'package:tok_domain/tok_domain.dart';
 
 import '../review/review_view_model.dart';
@@ -29,7 +30,7 @@ class ImportViewModel extends Notifier<ImportState> {
   Future<void> choose([List<String> extensions = const [...sheets, ...midi]]) async {
     final file = await ref
         .read(pickerProvider)
-        .choose(what: 'Partitions et MIDI', extensions: extensions);
+        .choose(what: tr('Sheet music and MIDI'), extensions: extensions);
     if (file != null) await propose(file);
   }
 

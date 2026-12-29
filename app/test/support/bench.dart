@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +9,7 @@ import 'package:tok_app/app_tok.dart';
 import 'package:tok_app/shell/player_ambience.dart';
 import 'package:tok_app/features/piece/piece_state.dart';
 import 'package:tok_app/features/piece/piece_view_model.dart';
+import 'package:tok_app/features/language.dart';
 import 'package:tok_app/features/navigation/navigation_view_model.dart';
 import 'package:tok_app/features/settings/settings_view_model.dart';
 import 'package:tok_app/features/services.dart';
@@ -16,6 +18,9 @@ import 'package:tok_domain/tok_domain.dart' hide Groove;
 
 import 'fake_services.dart';
 
+/// The French the app ships.
+Catalog readFrenchTexts() => readFrench(File('assets/translations/fr.json').readAsStringSync());
+
 /// The whole app, with a fake keyboard, a fake sound and a clock moved by hand.
 class Bench {
   Bench(
@@ -23,6 +28,9 @@ class Bench {
     List<OpenedPiece>? pieces,
     this.settings = const Settings(welcomeSeen: true, takeAtTempo: true),
   }) : pieces = InMemoryPieces(pieces ?? [readOde()]);
+
+  /// The language of the system.
+  String language = 'fr';
 
   final WidgetTester tester;
   final Settings settings;
@@ -56,6 +64,7 @@ class Bench {
     midiInputProvider.overrideWithValue(take),
     soundOutputProvider.overrideWithValue(sound),
     ...repositories,
+    frenchProvider.overrideWithValue(readFrenchTexts()),
     pickerProvider.overrideWithValue(picker),
     pcKeyboardProvider.overrideWithValue(pcKeyboard),
     updaterProvider.overrideWithValue(updater),
@@ -71,6 +80,8 @@ class Bench {
       ..physicalSize = window
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    tester.platformDispatcher.localeTestValue = Locale(language);
+    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
     container = ProviderContainer(overrides: services);
     addTearDown(container.dispose);
     await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const AppTok()));

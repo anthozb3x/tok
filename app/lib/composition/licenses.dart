@@ -3,13 +3,12 @@ import 'package:flutter/services.dart';
 
 /// What Tok ships that Flutter does not know about: sounds, fonts, Verovio.
 const _books = {
-  'Tok, sons du piano (Salamander Grand Piano)': 'assets/sons/CREDITS.md',
-  'Tok, police Bricolage Grotesque':
-      'packages/tok_design/fonts/licences/OFL-BricolageGrotesque.txt',
-  'Tok, police Onest': 'packages/tok_design/fonts/licences/OFL-Onest.txt',
-  'Tok, police Leipzig': 'packages/tok_design/fonts/licences/OFL-Leipzig.txt',
-  'Tok, dessin des partitions (Verovio)': 'assets/licences/verovio.txt',
-  'Tok, atelier (Python et PyInstaller)': 'assets/licences/python.txt',
+  'Tok, piano sounds (Salamander Grand Piano)': 'assets/sons/CREDITS.md',
+  'Tok, Bricolage Grotesque font': 'packages/tok_design/fonts/licences/OFL-BricolageGrotesque.txt',
+  'Tok, Onest font': 'packages/tok_design/fonts/licences/OFL-Onest.txt',
+  'Tok, Leipzig font': 'packages/tok_design/fonts/licences/OFL-Leipzig.txt',
+  'Tok, sheet music drawing (Verovio)': 'assets/licences/verovio.txt',
+  'Tok, atelier (Python and PyInstaller)': 'assets/licences/python.txt',
 };
 
 void registerLicenses() => LicenseRegistry.addLicense(() async* {

@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../../translation.dart';
 import '../drawings/photo_page.dart';
 import 'actionable.dart';
 import 'tok_button.dart';
@@ -37,7 +38,7 @@ class PageRow extends StatelessWidget {
                 feedback: Opacity(opacity: 0.85, child: pages[rank]),
                 childWhenDragging: Opacity(opacity: 0.3, child: pages[rank]),
                 child: ButtonSurface(
-                  name: '${pages[rank].title}. Les flèches la déplacent.',
+                  name: tr('{0}. The arrows move it.', [pages[rank].title]),
                   radius: 12,
                   action: () {},
                   keys: {
@@ -47,7 +48,7 @@ class PageRow extends StatelessWidget {
                   child: pages[rank],
                 ),
               ),
-              TokButton('Retirer', action: () => onRemove(rank)),
+              TokButton(tr('Remove'), action: () => onRemove(rank)),
             ],
           ),
         ),

@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 
+import '../../../translation.dart';
 import '../base/inking.dart';
 import '../base/dimensions.dart';
 import '../base/tones.dart';
@@ -38,8 +39,12 @@ class DrawnDisc extends StatelessWidget {
     final engraved = grooves.nonNulls.length;
     return Semantics(
       image: true,
-      label:
-          'Disque, $engraved ${engraved > 1 ? 'passages gravés' : 'passage gravé'} sur ${grooves.length}',
+      label: trn(
+        engraved,
+        'Disc, {0} passage engraved of {1}',
+        'Disc, {0} passages engraved of {1}',
+        [grooves.length],
+      ),
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: trace ? 0 : 1, end: 1),
         duration: durationIn(context, trace ? Motions.groove : Duration.zero),

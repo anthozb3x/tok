@@ -342,7 +342,7 @@ void main() {
       expect(
         () => run(mode, piece: m, hands: PlayedHands.left),
         throwsA(
-          isA<SessionImpossible>().having((e) => e.message, 'message', contains('main gauche')),
+          isA<SessionImpossible>().having((e) => e.message, 'message', contains('left hand')),
         ),
       );
     }

@@ -71,7 +71,7 @@ class _PieceViewState extends ConsumerState<PieceView> with SingleTickerProvider
       game,
       _vm,
       names: ref.watch(settingsProvider.select((r) => r.names)),
-      span: Ambience.de(context).span,
+      span: Ambience.of(context).span,
     );
     final still = MediaQuery.disableAnimationsOf(context);
     final position = _vm.position;
@@ -84,16 +84,16 @@ class _PieceViewState extends ConsumerState<PieceView> with SingleTickerProvider
   void _atRepertoire() => ref.read(navigationProvider.notifier).go(const RepertoireLocation());
 
   TokScreen _empty({required bool notFound}) => TokScreen(
-    title: 'Aucun morceau ouvert',
+    title: tr('No piece open'),
     header: const TokHeader(tab: Tab.piece),
     top: 116,
     content: ScreenTitle(
-      notFound ? 'Il n’est plus là.' : 'Rien sur le pupitre.',
+      notFound ? tr('It’s no longer there.') : tr('Nothing on the stand.'),
       phrase: notFound
-          ? 'Je n’arrive pas à ouvrir ce morceau. Choisis-en un autre.'
-          : 'Choisis un morceau dans ton répertoire.',
+          ? tr('I can’t open this piece. Choose another one.')
+          : tr('Choose a piece in your repertoire.'),
     ),
     piano: const WalkingPiano(pose: PianoPose.asleep),
-    labels: [KeyLabel(pianoKey: 67, text: 'Choisir un morceau', main: true, action: _atRepertoire)],
+    labels: [KeyLabel(pianoKey: 67, text: tr('Choose a piece'), main: true, action: _atRepertoire)],
   );
 }

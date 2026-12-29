@@ -12,6 +12,8 @@ class SettingsViewModel extends Notifier<Settings> {
   @override
   Settings build() => ref.watch(startSettingsProvider);
 
+  void speak(Language language) => change((s) => s.speaking(language));
+
   void change(Settings Function(Settings) edit) {
     final before = state;
     state = edit(before);

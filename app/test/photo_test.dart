@@ -40,7 +40,7 @@ void main() {
     expect(find.textContaining('40 % de 355 Mo'), findsOneWidget);
     bench.module.finish(DownloadFailure.network);
     await bench.settle();
-    expect(find.text(DownloadFailure.network.message), findsOneWidget);
+    expect(find.text(tr(DownloadFailure.network.message)), findsOneWidget);
     await bench.label('Télécharger, 355 Mo');
     await bench.label('Annuler');
     await bench.settle();

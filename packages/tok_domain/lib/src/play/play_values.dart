@@ -12,9 +12,9 @@ enum Mode { listen, learn, take }
 
 /// The hands the user works on. Tok plays the other.
 enum PlayedHands {
-  right('Main droite'),
-  left('Main gauche'),
-  both('Les deux mains');
+  right('Right hand'),
+  left('Left hand'),
+  both('Both hands');
 
   const PlayedHands(this.text);
   final String text;
@@ -31,7 +31,7 @@ enum PlayedHands {
 extension type const Speed._(int percent) {
   factory Speed(int percent) {
     if (percent < min || percent > max || percent % steps != 0) {
-      throw ArgumentError.value(percent, 'vitesse');
+      throw ArgumentError.value(percent, 'speed');
     }
     return Speed._(percent);
   }

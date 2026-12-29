@@ -131,7 +131,7 @@ void main() {
         ..path()
         ..circle(),
     );
-    expect(find.bySemanticsLabel('Disque, 1 passage gravé sur 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('Disc, 1 passage engraved of 3'), findsOneWidget);
   });
 
   testWidgets('DES-09 the controls work with the keyboard and show the focus', (tester) async {

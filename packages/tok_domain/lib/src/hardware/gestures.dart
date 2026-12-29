@@ -83,7 +83,7 @@ abstract interface class MidiInput implements NoteSource {
 @immutable
 class KeyboardRange {
   KeyboardRange(this.low, this.high) {
-    if (high.midi - low.midi < minimum) throw ArgumentError('clavier trop petit');
+    if (high.midi - low.midi < minimum) throw ArgumentError('keyboard too small');
   }
 
   const KeyboardRange._(this.low, this.high);

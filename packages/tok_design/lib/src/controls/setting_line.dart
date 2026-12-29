@@ -5,11 +5,11 @@ import '../base/typo.dart';
 
 /// A setting: its title, a hint and the control on the right.
 class SettingLine extends StatelessWidget {
-  const SettingLine({super.key, required this.title, this.hint, this.review});
+  const SettingLine({super.key, required this.title, this.hint, this.control});
 
   final String title;
   final String? hint;
-  final Widget? review;
+  final Widget? control;
 
   @override
   Widget build(BuildContext context) => ConstrainedBox(
@@ -27,7 +27,7 @@ class SettingLine extends StatelessWidget {
             ],
           ),
         ),
-        ?review,
+        ?control,
       ],
     ),
   );

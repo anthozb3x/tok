@@ -14,13 +14,13 @@ Path readSvgPath(String d, {PathFillType filling = PathFillType.nonZero}) {
     if (_arguments.containsKey(tokens[i].toUpperCase())) {
       command = tokens[i++];
     } else if (command.isEmpty || command.toUpperCase() == 'Z') {
-      throw FormatException('Chemin SVG illisible', d, i);
+      throw FormatException('Unreadable SVG path', d, i);
     }
     final number = _arguments[command.toUpperCase()]!;
-    if (i + number > tokens.length) throw FormatException('Chemin SVG incomplet', d, i);
+    if (i + number > tokens.length) throw FormatException('Incomplete SVG path', d, i);
     final values = [
       for (final j in tokens.sublist(i, i + number))
-        double.tryParse(j) ?? (throw FormatException('Nombre attendu', d, i)),
+        double.tryParse(j) ?? (throw FormatException('Number expected', d, i)),
     ];
     i += number;
     reader.execute(command, values);

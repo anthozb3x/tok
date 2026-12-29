@@ -40,10 +40,10 @@ final class WelcomeLocation extends Location {
 }
 
 enum SettingsPage {
-  keyboard('Clavier'),
-  sound('Son'),
-  game('Jeu'),
-  about('À propos');
+  keyboard('Keyboard'),
+  sound('Sound'),
+  game('Playing'),
+  about('About');
 
   const SettingsPage(this.title);
   final String title;

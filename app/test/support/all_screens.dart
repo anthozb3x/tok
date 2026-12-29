@@ -6,6 +6,7 @@ import 'package:tok_app/features/navigation/navigation_view_model.dart';
 import 'package:tok_app/features/photo/photo_view_model.dart';
 import 'package:tok_app/features/settings/update_view_model.dart';
 import 'package:tok_app/features/repertoire/repertoire_view_model.dart';
+import 'package:tok_design/translation.dart';
 import 'package:tok_domain/tok_domain.dart';
 
 import '../screens_test.dart' show disc;
@@ -34,8 +35,13 @@ OpenedPiece loadedPiece() {
   );
 }
 
-Bench loadedBench(WidgetTester tester) {
-  final bench = Bench(tester, pieces: [readOde(), loadedPiece()]);
+Bench loadedBench(WidgetTester tester, [String language = 'fr']) {
+  final settings = const Settings(welcomeSeen: true, takeAtTempo: true);
+  final bench = Bench(
+    tester,
+    settings: language == 'fr' ? settings : settings.speaking(Language.english),
+    pieces: [readOde(), loadedPiece()],
+  );
   bench.progress
     ..discs[odeId] = disc({1: 96, 2: 94, 3: 91})
     ..last = const PieceId('charge')
@@ -164,22 +170,22 @@ final Map<String, Future<void> Function(Bench)> allScreens = {
     await b.openWithoutRewind();
     await b.vm.open(const PieceId('charge'), passage: 2);
     await b.settle();
-    await b.button('Vérifier la mesure 6');
+    await b.button(tr('Check measure {0}', [6]));
   },
   '18 tout est vérifié': (b) async {
     await allScreens['18 vérifier']!(b);
     await b.settle();
-    await b.label('C’est bon comme ça');
+    await b.label(tr('It’s fine as it is'));
   },
   '18 suivre la photo': (b) async {
     await allScreens['18 tout est vérifié']!(b);
     await b.settle();
-    await b.label('Écouter en suivant la photo');
+    await b.label(tr('Listen along with the photo'));
   },
   '19 corriger': (b) async {
     await allScreens['18 vérifier']!(b);
     await b.settle();
-    await b.label('Corriger');
+    await b.label(tr('Correct it'));
   },
   '20 prêt': (b) async {
     _import(b);
@@ -210,7 +216,7 @@ final Map<String, Future<void> Function(Bench)> allScreens = {
     b.container.invalidate(updateVmProvider);
     await b.go(const SettingsLocation(SettingsPage.about));
     await b.settle();
-    await b.button('Mettre à jour');
+    await b.button(tr('Update'));
     b.updater.finish(DownloadFailure.disc);
   },
   '26 licences': (b) => b.go(const LicensesLocation()),
@@ -225,10 +231,11 @@ Future<Bench> openScreen(
   String name, {
   Size window = const Size(1440, 900),
   double text = 1,
+  String language = 'fr',
 }) async {
   tester.platformDispatcher.textScaleFactorTestValue = text;
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  final bench = loadedBench(tester);
+  final bench = loadedBench(tester, language);
   await bench.mount(window: window);
   await bench.settle();
   await allScreens[name]!(bench);

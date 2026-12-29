@@ -33,15 +33,14 @@ class RepertoireView extends ConsumerWidget {
     final notices = {
       ?news: add,
       if (ref.watch(updateVmProvider.select((m) => m.newVersion != null)))
-        'Une nouvelle version est là': () =>
+        tr('A new version is here'): () =>
             navigation.go(const SettingsLocation(SettingsPage.about)),
-      if (state.damaged)
-        'Un fichier était illisible': () => navigation.go(const ProgressLocation()),
+      if (state.damaged) tr('A file was unreadable'): () => navigation.go(const ProgressLocation()),
       if (noSound)
-        'Pas de son. Pourquoi ?': () => navigation.go(const SettingsLocation(SettingsPage.sound)),
+        tr('No sound. Why?'): () => navigation.go(const SettingsLocation(SettingsPage.sound)),
     };
     final pieces = state.pieces;
-    if (pieces == null) return const TokScreen(title: 'Répertoire', header: _header);
+    if (pieces == null) return TokScreen(title: tr('Repertoire'), header: _header);
     final current = state.current;
     if (current == null) return _rest(vm, add);
     return switch (state.gesture) {
@@ -60,18 +59,18 @@ TokScreen _crate(
   VoidCallback add,
   Map<String, VoidCallback> notices,
 ) => TokScreen(
-  title: 'Répertoire',
+  title: tr('Repertoire'),
   header: _header,
   top: 104,
   corner: [
-    TokButton('Ajouter un morceau', style: TokButtonStyle.full, action: add),
+    TokButton(tr('Add a piece'), style: TokButtonStyle.full, action: add),
     for (final MapEntry(key: text, value: action) in notices.entries)
       TokButton(text, style: TokButtonStyle.light, action: action),
   ],
   content: Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const ScreenTitle('Répertoire'),
+      ScreenTitle(tr('Repertoire')),
       const SizedBox(height: 4),
       DiscCrate(
         number: pieces.length,
@@ -89,16 +88,16 @@ TokScreen _crate(
       Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          TokButton('Renommer', action: vm.rename),
-          TokButton('Supprimer', action: vm.askToDelete),
+          TokButton(tr('Rename'), action: vm.rename),
+          TokButton(tr('Delete'), action: vm.askToDelete),
         ],
       ),
     ],
   ),
   piano: const WalkingPiano(),
   labels: [
-    KeyLabel(pianoKey: 47, text: 'Suivant', action: vm.next),
-    KeyLabel(pianoKey: 60, text: 'Ouvrir', main: true, action: vm.open),
+    KeyLabel(pianoKey: 47, text: tr('Next'), action: vm.next),
+    KeyLabel(pianoKey: 60, text: tr('Open'), main: true, action: vm.open),
   ],
   shortcuts: {
     const SingleActivator(LogicalKeyboardKey.arrowRight): vm.next,
@@ -108,15 +107,15 @@ TokScreen _crate(
 
 String _resume(Shelving m) {
   final composer = m.card.composer.isEmpty ? '' : '${m.card.composer}. ';
-  final passages = '${plural(m.disc.engraved, 'passage')} sur ${m.card.passages}';
-  return '$composer${m.disc.engraved == 0 ? 'Pas commencé' : passages}';
+  final passages = passagesEngraved(m.disc.engraved, m.card.passages);
+  return '$composer${m.disc.engraved == 0 ? tr('Not started') : passages}';
 }
 
 TokScreen _rest(RepertoireViewModel vm, VoidCallback add) => simpleScreen(
-  name: 'Répertoire vide',
-  title: const ScreenTitle(
-    'Silence radio.',
-    phrase: 'Aucun morceau pour l’instant. Ajoute le tien, ou commence avec un classique.',
+  name: tr('Empty repertoire'),
+  title: ScreenTitle(
+    tr('Radio silence.'),
+    phrase: tr('No pieces yet. Add your own, or start with a classic.'),
   ),
   details: [
     Row(
@@ -133,15 +132,15 @@ TokScreen _rest(RepertoireViewModel vm, VoidCallback add) => simpleScreen(
   ],
   piano: const WalkingPiano(pose: PianoPose.asleep),
   labels: [
-    KeyLabel(pianoKey: 50, text: 'Essayer l’Ode à la joie', action: vm.tryOde),
-    KeyLabel(pianoKey: 67, text: 'Ajouter un morceau', main: true, action: add),
+    KeyLabel(pianoKey: 50, text: tr('Try the Ode to Joy'), action: vm.tryOde),
+    KeyLabel(pianoKey: 67, text: tr('Add a piece'), main: true, action: add),
   ],
 );
 
 TokScreen _rename(RepertoireState state, RepertoireViewModel vm) => simpleScreen(
-  name: 'Renommer un morceau',
+  name: tr('Rename a piece'),
   top: 104,
-  title: const ScreenTitle('Un autre nom ?'),
+  title: ScreenTitle(tr('Another name?')),
   details: [
     PieceFields(
       title: state.title,
@@ -151,23 +150,24 @@ TokScreen _rename(RepertoireState state, RepertoireViewModel vm) => simpleScreen
     ),
   ],
   labels: [
-    KeyLabel(pianoKey: 50, text: 'Annuler', action: vm.cancel),
-    KeyLabel(pianoKey: 67, text: 'Garder ce nom', main: true, action: vm.keepName),
+    KeyLabel(pianoKey: 50, text: tr('Cancel'), action: vm.cancel),
+    KeyLabel(pianoKey: 67, text: tr('Keep this name'), main: true, action: vm.keepName),
   ],
   back: vm.cancel,
 );
 
 TokScreen _delete(Shelving m, RepertoireViewModel vm) => simpleScreen(
-  name: 'Supprimer un morceau',
+  name: tr('Delete a piece'),
   title: ScreenTitle(
-    'On l’enlève ?',
-    phrase:
-        '« ${m.card.title} » et ce que tu as gravé dessus disparaîtront de Tok.\n'
-        'Le fichier que tu avais ajouté ne bouge pas.',
+    tr('Take it away?'),
+    phrase: tr(
+      '“{0}” and what you engraved on it will leave Tok.\nThe file you added stays where it is.',
+      [m.card.title],
+    ),
   ),
   labels: [
-    KeyLabel(pianoKey: 50, text: 'Le garder', main: true, action: vm.cancel),
-    KeyLabel(pianoKey: 67, text: 'Le supprimer', action: vm.delete),
+    KeyLabel(pianoKey: 50, text: tr('Keep it'), main: true, action: vm.cancel),
+    KeyLabel(pianoKey: 67, text: tr('Delete it'), action: vm.delete),
   ],
   back: vm.cancel,
 );
@@ -192,8 +192,8 @@ class PieceFields extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     spacing: 14,
     children: [
-      TokTextField(caption: 'Titre', value: title, size: 38, onChange: onTitle),
-      TokTextField(caption: 'Compositeur', value: composer, onChange: onComposer),
+      TokTextField(caption: tr('Title'), value: title, size: 38, onChange: onTitle),
+      TokTextField(caption: tr('Composer'), value: composer, onChange: onComposer),
     ],
   );
 }

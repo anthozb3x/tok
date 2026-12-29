@@ -13,18 +13,18 @@ final class ImportSucceeded extends ImportResult {
 }
 
 enum FailureReason {
-  unreadable('Je n’arrive pas à lire ce fichier. Il est peut-être abîmé.'),
-  empty('Ce fichier est vide.'),
-  noNote('Je n’ai trouvé aucune note dans ce fichier.'),
-  unknownFormat('Je ne connais pas ce format. Essaie un .musicxml, un .mxl ou un .mid.'),
-  alreadyExists('Ce morceau est déjà dans ton répertoire.'),
-  cancelled('L’import est annulé.'),
-  atelierMissing('L’atelier de Tok ne démarre pas. Réinstalle l’app.'),
-  unreadablePhoto('La photo est trop floue. Pose la feuille à plat, sans ombre, et reprends-la.'),
-  photoModuleMissing(
-    'Le module photo ne démarre pas. Il faut peut-être le télécharger de nouveau.',
+  unreadable('I can’t read this file. It may be damaged.'),
+  empty('This file is empty.'),
+  noNote('I found no notes in this file.'),
+  unknownFormat('I don’t know this format. Try a .musicxml, a .mxl or a .mid.'),
+  alreadyExists('This piece is already in your repertoire.'),
+  cancelled('The import was cancelled.'),
+  atelierMissing('Tok’s atelier does not start. Reinstall the app.'),
+  unreadablePhoto(
+    'The photo is too blurry. Lay the sheet flat, without shadows, and take it again.',
   ),
-  drawing('Je n’ai pas réussi à dessiner cette partition.');
+  photoModuleMissing('The photo module does not start. You may need to download it again.'),
+  drawing('I couldn’t draw this sheet music.');
 
   const FailureReason(this.message);
 
@@ -44,7 +44,7 @@ final class ImportFailure extends ImportResult {
   String get message => reason.message;
 
   @override
-  String toString() => 'EchecImport(${reason.name}, $detail)';
+  String toString() => 'ImportFailure(${reason.name}, $detail)';
 }
 
 /// Reads a score file. Never throws.

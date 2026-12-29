@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart';
+import 'package:tok_design/translation.dart';
 import 'package:tok_domain/tok_domain.dart';
 
 import '../services.dart';
@@ -64,14 +65,14 @@ class UpdateViewModel extends Notifier<UpdateState> {
     if (failure != null) {
       state = UpdateState(
         newVersion: newVersion,
-        message: failure == DownloadFailure.cancelled ? null : failure.message,
+        message: failure == DownloadFailure.cancelled ? null : tr(failure.message),
       );
       return;
     }
     if (await service.install(newVersion) || !ref.mounted) return;
     state = UpdateState(
       newVersion: newVersion,
-      message: 'Windows a bloqué l’installation. Recommence, ou passe par la page du projet.',
+      message: tr('Windows blocked the installation. Try again, or go through the project page.'),
     );
   }
 

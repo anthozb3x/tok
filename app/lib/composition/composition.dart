@@ -10,6 +10,7 @@ import 'package:tok_domain/tok_domain.dart';
 import 'package:tok_infra/tok_infra.dart';
 
 import '../shell/player_ambience.dart';
+import '../features/language.dart';
 import '../features/services.dart';
 import '../version.dart';
 
@@ -19,7 +20,9 @@ Future<List<Override>> compose({String? folder}) async {
   final clock = SystemClock();
 
   final settingsRepository = FileSettingsRepository(p.join(data, 'reglages.json'));
-  final settings = await settingsRepository.read();
+  final kept = await settingsRepository.read();
+  // On the first launch, note names are those of the system's language.
+  final settings = kept.welcomeSeen ? kept : kept.speaking(spokenLanguage(kept));
 
   final midi = UsbMidiInput(clock);
   final pc = PcKeyboard(clock)..active = settings.pcKeyboard;
@@ -67,6 +70,9 @@ Future<List<Override>> compose({String? folder}) async {
     ),
     updaterProvider.overrideWithValue(
       Platform.isWindows ? GithubUpdater(data, Version.read(tokVersion)!) : null,
+    ),
+    frenchProvider.overrideWithValue(
+      readFrench(await rootBundle.loadString('assets/translations/fr.json')),
     ),
     openerProvider.overrideWithValue(const SystemOpener()),
     progressRepositoryProvider.overrideWithValue(FileProgressRepository(data)),

@@ -77,7 +77,7 @@ class _TokScreenState extends State<TokScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final ambience = Ambience.de(context);
+    final ambience = Ambience.of(context);
     if (ambience.presses != _ambience?.presses) {
       _presses?.cancel();
       _presses = ambience.presses.listen(_play);
@@ -183,7 +183,7 @@ class _TokScreenState extends State<TokScreen> {
           right: 0,
           bottom: Dimensions.keyboard,
           height: Dimensions.labels,
-          child: LabelRow(labels: widget.labels, span: Ambience.de(context).span),
+          child: LabelRow(labels: widget.labels, span: Ambience.of(context).span),
         ),
         Positioned(left: 0, right: 0, bottom: 0, child: widget.keyboard ?? const PlayerKeyboard()),
         if (piano != null)
@@ -235,7 +235,7 @@ class PlayerKeyboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ambience = Ambience.de(context);
+    final ambience = Ambience.of(context);
     return ValueListenableBuilder(
       valueListenable: ambience.pressed,
       builder: (_, player, _) => DrawnKeyboard(
