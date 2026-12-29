@@ -5,6 +5,15 @@ $ErrorActionPreference = "Stop"
 $app = "$env:LOCALAPPDATA\Programs\Tok"
 $donnees = "$env:APPDATA\fr.tok\Tok"
 
+Add-Type @"
+using System;
+using System.Runtime.InteropServices;
+public static class Clavier {
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr fenetre);
+  [DllImport("user32.dll")] public static extern void keybd_event(byte touche, byte code, uint geste, UIntPtr plus);
+}
+"@
+
 function Verifier($vrai, $quoi) {
   if (-not $vrai) { throw "ÉCHEC : $quoi" }
   Write-Host "ok   $quoi"
@@ -29,10 +38,12 @@ function Ouvrir([switch] $AvecLOde) {
   Verifier ($p.MainWindowTitle -eq "Tok") "la fenêtre s'appelle Tok"
   if ($AvecLOde) {
     # Au répertoire, la touche « a » du clavier du PC joue le do 60 : l'étiquette « Ouvrir ».
-    $shell = New-Object -ComObject WScript.Shell
-    [void] $shell.AppActivate($p.Id)
+    # Tok lit la place physique de la touche : la frappe doit porter son code (0x1E).
+    [void] [Clavier]::SetForegroundWindow($p.MainWindowHandle)
     Start-Sleep 1
-    $shell.SendKeys("a")
+    [Clavier]::keybd_event(0x41, 0x1E, 0, [UIntPtr]::Zero)
+    Start-Sleep -Milliseconds 100
+    [Clavier]::keybd_event(0x41, 0x1E, 2, [UIntPtr]::Zero)
     Start-Sleep 5
     $p.Refresh()
     $script:memoire = $p.WorkingSet64 / 1MB
@@ -59,6 +70,7 @@ Set-Content "$donnees\reglages.json" '{"version": 1, "volume": 0.42, "accueilVu"
 Installer
 Ouvrir -AvecLOde
 "Démarrage : {0:N1} s, mémoire : {1:N0} Mo" -f $demarrage, $memoire | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
+Verifier (Test-Path "$donnees\temps.json") "la frappe est arrivée"
 Verifier ((Get-Content "$donnees\temps.json" -Raw) -match "ode-a-la-joie") "l'Ode à la joie est ouverte"
 Verifier ($demarrage -lt 3) "l'app démarre en moins de 3 secondes"
 Verifier ($memoire -lt 400) "l'app prend moins de 400 Mo"
