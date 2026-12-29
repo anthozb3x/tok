@@ -13,8 +13,8 @@ class ZoneDeDepot extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => DropTarget(
     onDragDone: (depot) {
-      final premier = depot.files.firstOrNull;
-      if (premier != null) ref.read(importProvider.notifier).proposer(premier.path);
+      final fichiers = [for (final f in depot.files) f.path];
+      if (fichiers.isNotEmpty) ref.read(importProvider.notifier).deposer(fichiers);
     },
     child: enfant,
   );

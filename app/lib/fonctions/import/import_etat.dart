@@ -25,8 +25,9 @@ final class LectureEnCours extends EtatImport {
   const LectureEnCours({this.avancement});
   final Avancement? avancement;
 
-  /// La lecture est presque instantanée : le dessin fait l'essentiel du travail.
+  /// Lire un fichier est presque instantané, reconnaître des photos est long.
   double get avancee => switch (avancement) {
+    (etape: 'photo', :final fait, :final total) when total > 0 => 0.9 * fait / total,
     (etape: 'dessin', :final fait, :final total) when total > 0 => 0.1 + 0.9 * fait / total,
     null => 0,
     _ => 0.1,

@@ -9,7 +9,13 @@ const _statuts = {
 /// Lit `controle.json`. Lève une [FormatException] s'il est abîmé.
 Relecture lireControleJson(Object? contenu) => switch (contenu) {
   null => const Relecture(),
-  {'doutes': final List<dynamic> doutes} => Relecture([for (final d in doutes) _lire(d)]),
+  {'doutes': final List<dynamic> doutes} => Relecture(
+    [for (final d in doutes) _lire(d)],
+    [
+      for (final p in contenu['pages'] as List<dynamic>? ?? const [])
+        if (p is int) p,
+    ],
+  ),
   _ => throw const FormatException('controle.json abîmé'),
 };
 
@@ -39,6 +45,7 @@ Beat? _beat(Object? v) => v is num && v >= 0 ? Beat(v) : null;
 
 Map<String, Object> ecrireControleJson(Relecture relecture) => {
   'version': 1,
+  if (relecture.pages.isNotEmpty) 'pages': relecture.pages,
   'doutes': [
     for (final d in relecture.doutes)
       {

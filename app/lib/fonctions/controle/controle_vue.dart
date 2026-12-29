@@ -9,6 +9,7 @@ import '../reglages/reglages_view_model.dart';
 import '../textes.dart';
 import 'controle_view_model.dart';
 import 'correction_vue.dart';
+import 'suivi_vue.dart';
 
 /// Vérifier et corriger : écrans 18 et 19.
 class ControleVue extends ConsumerStatefulWidget {
@@ -32,8 +33,10 @@ class _ControleVueState extends ConsumerState<ControleVue> with SingleTickerProv
     super.dispose();
   }
 
-  void _ecouter() {
-    _vm.ecouter();
+  void _ecouter() => _lancer(_vm.ecouter);
+
+  void _lancer(VoidCallback ecoute) {
+    ecoute();
     if (!_images.isActive) _images.start();
   }
 
@@ -49,7 +52,8 @@ class _ControleVueState extends ConsumerState<ControleVue> with SingleTickerProv
       noms: ref.watch(reglagesProvider.select((r) => r.noms)),
     ),
     final Verification v => _verification(v),
-    final ControleFini f => _fini(f, _vm),
+    final SuiviDeLaPhoto s => suivi(s, _vm),
+    final ControleFini f => _fini(f, _vm, suivre: () => _lancer(_vm.suivreLaPhoto)),
   };
 
   EcranTok _verification(Verification v) => ecranSimple(
@@ -68,7 +72,10 @@ class _ControleVueState extends ConsumerState<ControleVue> with SingleTickerProv
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 24,
-          children: [if (v.ouvert.photos.isNotEmpty) _photo(v), _lecture(v)],
+          children: [
+            if (v.ouvert.photoDe(v.doute.mesure) case final photo?) _photo(photo),
+            _lecture(v),
+          ],
         ),
       ),
     ],
@@ -109,7 +116,7 @@ String _temps(double temps) => switch (temps) {
   _ => '${decimal(temps)} temps',
 };
 
-Widget _photo(Verification v) => CarteTok(
+Widget _photo(String photo) => CarteTok(
   largeur: 520,
   contenu: Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,10 +126,7 @@ Widget _photo(Verification v) => CarteTok(
       SizedBox(
         height: 240,
         width: 460,
-        child: ImageDeFichier(
-          v.ouvert.photos.first,
-          description: 'La page que tu as prise en photo',
-        ),
+        child: ImageDeFichier(photo, description: 'La page que tu as prise en photo'),
       ),
     ],
   ),
@@ -175,7 +179,7 @@ Widget _lecture(Verification v) {
   );
 }
 
-EcranTok _fini(ControleFini f, ControleViewModel vm) => ecranSimple(
+EcranTok _fini(ControleFini f, ControleViewModel vm, {required VoidCallback suivre}) => ecranSimple(
   nom: 'Tout est vérifié',
   titre: TitreEcran(
     'Tout est vérifié.',
@@ -188,7 +192,12 @@ EcranTok _fini(ControleFini f, ControleViewModel vm) => ecranSimple(
         texte: 'Annuler la dernière correction',
         action: vm.annulerLaCorrection,
       ),
-    Etiquette(touche: 69, texte: 'Au livre', principale: true, action: vm.quitter),
+    if (f.ouvert.photos.isEmpty)
+      Etiquette(touche: 69, texte: 'Au livre', principale: true, action: vm.quitter)
+    else ...[
+      Etiquette(touche: 62, texte: 'Au livre', action: vm.quitter),
+      Etiquette(touche: 74, texte: 'Écouter en suivant la photo', principale: true, action: suivre),
+    ],
   ],
   retour: vm.quitter,
 );

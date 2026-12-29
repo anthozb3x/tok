@@ -68,6 +68,8 @@ class DepotMorceauxDossier implements DepotMorceaux {
       mesures: morceau.mesures.length,
       passages: morceau.passages.length,
       mains: morceau.mains.length,
+      doutes: (await _relecture(id)).aVerifier.length,
+      surPapier: _fichiers(id, 'photos').isNotEmpty,
     );
   }
 
@@ -183,6 +185,14 @@ class DepotMorceauxDossier implements DepotMorceaux {
     Directory(_racine).createSync(recursive: true);
     final travail = _atelier.importer(fichier, vers: _chemin(id), remplacer: remplace != null);
     return ImportEnCours(travail: travail, resultat: _conclure(id, fichier, travail));
+  }
+
+  @override
+  ImportEnCours ajouterPhotos(List<String> photos, {required List<String> lecteur}) {
+    final id = _libre('partition');
+    Directory(_racine).createSync(recursive: true);
+    final travail = _atelier.lirePhotos(photos, vers: _chemin(id), lecteur: lecteur);
+    return ImportEnCours(travail: travail, resultat: _conclure(id, photos.first, travail));
   }
 
   Future<ResultatAjout> _conclure(IdMorceau id, String fichier, Travail travail) async {

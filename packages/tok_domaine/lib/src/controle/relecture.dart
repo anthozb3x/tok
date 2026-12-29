@@ -48,7 +48,16 @@ class Doute {
 /// Les doutes d'un morceau. Un passage qui en contient un à vérifier se joue, mais ne se grave pas.
 @immutable
 class Relecture {
-  const Relecture([this.doutes = const []]);
+  const Relecture([this.doutes = const [], this.pages = const []]);
+
+  /// La première mesure de chaque photo, pour un morceau lu sur papier.
+  final List<int> pages;
+
+  /// Le rang de la photo où se trouve [mesure].
+  int pageDe(int mesure) {
+    final rang = pages.lastIndexWhere((debut) => debut <= mesure);
+    return rang < 0 ? 0 : rang;
+  }
 
   final List<Doute> doutes;
 
@@ -63,8 +72,9 @@ class Relecture {
       .firstOrNull;
 
   /// « C'est bon comme ça. »
-  Relecture valider(Doute doute) =>
-      Relecture([for (final d in doutes) identical(d, doute) ? d.avec(StatutDeDoute.validee) : d]);
+  Relecture valider(Doute doute) => Relecture([
+    for (final d in doutes) identical(d, doute) ? d.avec(StatutDeDoute.validee) : d,
+  ], pages);
 
   /// « Cette note est fausse. » Signaler deux fois la même mesure ne fait qu'un doute.
   Relecture signaler(int mesure, Main main) =>
@@ -76,6 +86,7 @@ class Relecture {
       : Relecture(
           [...doutes, Doute(genre: GenreDeDoute.signale, mesure: mesure, main: main)]
             ..sort((a, b) => a.mesure - b.mesure),
+          pages,
         );
 }
 

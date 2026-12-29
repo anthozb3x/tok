@@ -70,7 +70,9 @@ class ControleViewModel extends Notifier<EtatControle> {
   Future<void> quitter() async {
     _taire();
     final ouvert = switch (state) {
-      Verification(:final ouvert) || ControleFini(:final ouvert) => ouvert,
+      Verification(:final ouvert) ||
+      SuiviDeLaPhoto(:final ouvert) ||
+      ControleFini(:final ouvert) => ouvert,
       ControleFerme() => null,
     };
     state = const ControleFerme();
@@ -86,16 +88,46 @@ class ControleViewModel extends Notifier<EtatControle> {
     final v = _verification;
     if (v == null) return;
     _taire();
-    final seance = _ecoute = ref.read(preparerSeanceProvider)(
-      v.ouvert.morceau,
-      passage: v.passage,
+    _jouer(v.ouvert.morceau, v.passage, mesure: v.doute.mesure);
+  }
+
+  /// Tout le morceau, en suivant la photo.
+  void suivreLaPhoto() {
+    if (state case ControleFini(:final ouvert)) {
+      state = SuiviDeLaPhoto(ouvert, mesure: 1);
+      _jouer(ouvert.morceau, ouvert.morceau.passages.first);
+    }
+  }
+
+  /// « Cette note est fausse », en suivant la photo : la mesure devient un doute.
+  Future<void> signaler() async {
+    if (state case SuiviDeLaPhoto(:final ouvert, :final mesure)) {
+      _taire();
+      final relecture = ouvert.relecture.signaler(mesure, Main.droite);
+      await _depot.garderRelecture(ouvert.id, relecture);
+      _rang = _total = 1;
+      _montrer(ouvert.avecRelecture(relecture), mesure: mesure);
+    }
+  }
+
+  void arreter() {
+    if (state case SuiviDeLaPhoto(:final ouvert)) {
+      _taire();
+      state = ControleFini(ouvert);
+    }
+  }
+
+  void _jouer(Morceau morceau, Passage passage, {int? mesure}) {
+    _ecoute = ref.read(preparerSeanceProvider)(
+      morceau,
+      passage: passage,
       mode: Mode.ecouter,
       mains: MainsJouees.lesDeux,
       vitesse: Vitesse.depart,
       reglages: ref.read(reglagesProvider),
-      mesure: v.doute.mesure,
+      mesure: mesure,
     );
-    _entendre(seance.demarrer());
+    _entendre(_ecoute!.demarrer());
   }
 
   bool get ecoute => _ecoute != null;
@@ -104,22 +136,47 @@ class ControleViewModel extends Notifier<EtatControle> {
   void avancer() => _entendre(_ecoute?.avancer() ?? const []);
 
   void _entendre(List<EvenementJeu> evenements) {
-    final v = _verification;
-    if (evenements.isEmpty || v == null) return;
+    if (evenements.isEmpty) return;
     ref.read(faireSonnerProvider)(evenements, metronome: false);
-    final tok = {...v.tok};
+    final position = _ecoute?.position ?? 0;
+    final passage = _ecoute?.demande.passage;
+    if (evenements.any((e) => e is SeanceFinie)) _ecoute = null;
+    switch (state) {
+      case final Verification v:
+        state = v.copie(tok: _touches(v.tok, evenements), message: v.message);
+      case SuiviDeLaPhoto(:final ouvert, :final tok) when passage != null:
+        state = SuiviDeLaPhoto(
+          ouvert,
+          mesure: passage.mesureA(position).numero,
+          tok: _touches(tok, evenements),
+        );
+        if (_ecoute == null) _enchainer(ouvert, passage);
+      case _:
+    }
+  }
+
+  void _enchainer(MorceauOuvert ouvert, Passage fini) {
+    final suivant = ouvert.morceau.passages.elementAtOrNull(fini.numero);
+    if (suivant == null) {
+      state = ControleFini(ouvert);
+    } else {
+      _jouer(ouvert.morceau, suivant);
+    }
+  }
+
+  static Set<Hauteur> _touches(Set<Hauteur> avant, List<EvenementJeu> evenements) {
+    final tok = {...avant};
     for (final e in evenements) {
       if (e is TokJoue) tok.add(e.note.hauteur);
       if (e is TokRelache) tok.remove(e.note.hauteur);
-      if (e is SeanceFinie) _ecoute = null;
     }
-    state = v.copie(tok: tok, message: v.message);
+    return tok;
   }
 
   void _taire() {
-    final fin = _ecoute?.pause() ?? const [];
-    _entendre(fin);
+    final ecoute = _ecoute;
     _ecoute = null;
+    _entendre(ecoute?.pause() ?? const []);
   }
 
   // La correction.

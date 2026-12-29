@@ -49,6 +49,9 @@ Chaque composant des maquettes devient **un seul** widget public de `tok_design`
 | écran 22, « Tes morceaux » | `LigneDeMorceau` | titre, détail, sillons, action |
 | `.menu-reglages` | `MenuDeReglages` | titre, pages, ouverte |
 | aucun, les licences | `ListeDeTextes` | textes, hauteur |
+| écran 15, les deux disques | `Lunettes` | avancée |
+| écran 16, la rangée | `RangeeDePages` | pages, déplacer, retirer |
+| écran 21, les vagues | `PhotoFloue` | |
 | écran 17, partition et piano | `PartitionQuiSeLit` | avancée |
 
 ## Traduire un écran

@@ -188,6 +188,21 @@ final galerie = <String, Vitrine>{
       ]),
     ),
   ),
+  'lunettes': _vitrine(1040, 260, _rangee(const [Lunettes(), Lunettes(avancee: 0.6)])),
+  'photo_floue': _vitrine(460, 260, const PhotoFloue()),
+  'rangee_de_pages': _vitrine(
+    760,
+    400,
+    RangeeDePages(
+      pages: const [
+        PageDePhoto(titre: 'Page 1', image: '/absente'),
+        PageDePhoto(titre: 'Page 2', image: '/absente'),
+        PageDePhoto(titre: 'Page 3', image: '/absente', avertissement: 'trop sombre'),
+      ],
+      onDeplacer: (_, _) {},
+      onRetirer: (_) {},
+    ),
+  ),
   'semaine_au_piano': _vitrine(
     620,
     320,

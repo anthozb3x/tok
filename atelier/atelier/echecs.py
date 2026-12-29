@@ -6,6 +6,8 @@ MESSAGES = {
     "sansNote": "Je n’ai trouvé aucune note dans ce fichier.",
     "formatInconnu": "Je ne connais pas ce format.",
     "existeDeja": "Ce dossier existe déjà.",
+    "photoIllisible": "Je ne vois pas de partition sur cette photo.",
+    "modulePhotoAbsent": "Le module photo ne démarre pas.",
     "dessin": "Je n’ai pas réussi à dessiner cette partition.",
 }
 

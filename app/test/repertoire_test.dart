@@ -81,7 +81,7 @@ void main() {
     await banc.monter();
     await banc.aller(const LieuImport());
     await banc.comparer('14-ajouter-un-morceau');
-    await tester.tap(find.byType(CarteDeFormat).last);
+    await tester.tap(find.byType(CarteDeFormat).at(1));
     await banc.souffler();
     // L'utilisateur a changé d'avis : rien ne bouge.
     expect(find.text('Dépose ton morceau.'), findsOneWidget);

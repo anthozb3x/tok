@@ -29,3 +29,6 @@ String duree(Duration duree) {
 /// « 3,5 », « 4 », « 0,33 ».
 String decimal(double nombre) =>
     nombre.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '').replaceFirst('.', ',');
+
+/// Une phrase reprise au milieu d'une autre.
+String minuscule(String phrase) => phrase[0].toLowerCase() + phrase.substring(1);

@@ -1,0 +1,29 @@
+# Construit le module photo pour Windows. Il est lourd : seulement quand il change.
+name: module photo
+on:
+  push:
+    branches: [construction, main, "claude/**"]
+    paths: [atelier/photo/**, outils/module_photo.py, .github/workflows/module-photo.yml]
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire les versions
+        shell: bash
+        run: cat versions.env >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON }}
+      - run: pip install -r atelier/requirements-dev.txt
+      - run: python outils/module_photo.py construire module
+      - run: Get-Content module/module_photo.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: module-photo-windows
+          path: module
+          retention-days: 14
+          compression-level: 0

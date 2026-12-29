@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_domaine/tok_domaine.dart';
 
+import '../controle/controle_view_model.dart';
 import '../navigation/navigation_view_model.dart';
+import '../photo/photo_view_model.dart';
 import '../repertoire/repertoire_view_model.dart';
 import '../services.dart';
 import 'import_etat.dart';
@@ -31,12 +33,31 @@ class ImportViewModel extends Notifier<EtatImport> {
     if (fichier != null) await proposer(fichier);
   }
 
+  /// Ce qu'on a déposé dans la fenêtre : un morceau, ou les photos de ses pages.
+  Future<void> deposer(List<String> fichiers) async {
+    final photos = [
+      for (final f in fichiers)
+        if (PhotoViewModel.extensions.contains(_extension(f))) f,
+    ];
+    if (photos.isEmpty) return proposer(fichiers.first);
+    final photo = ref.read(photoProvider.notifier)..ouvrir();
+    await photo.ajouter(photos);
+  }
+
+  Future<void> lirePhotos(List<String> photos) async {
+    if (_travail != null) return;
+    _navigation.aller(const LieuImport());
+    final lecteur = ref.read(modulePhotoProvider).commande;
+    await _suivre(ref.read(depotMorceauxProvider).ajouterPhotos(photos, lecteur: lecteur));
+  }
+
+  static String _extension(String fichier) => fichier.split('.').last.toLowerCase();
+
   /// Un fichier choisi ou déposé dans la fenêtre. Un import à la fois.
   Future<void> proposer(String fichier) async {
     if (_travail != null) return;
     _navigation.aller(const LieuImport());
-    final extension = fichier.split('.').last.toLowerCase();
-    if (![...partitions, ...midi].contains(extension)) {
+    if (![...partitions, ...midi].contains(_extension(fichier))) {
       state = const ImportRate(EchecImport(RaisonEchec.formatInconnu));
       return;
     }
@@ -108,6 +129,21 @@ class ImportViewModel extends Notifier<EtatImport> {
       recommencer();
       await _repertoire.ouvrirCelui(fiche.id, passage: 1);
     }
+  }
+
+  /// Un morceau douteux se vérifie avant de se jouer. Lu sur papier, il s'écoute ensuite en
+  /// suivant la photo.
+  Future<void> verifier() async {
+    if (state case MorceauPret(:final fiche)) {
+      await _garderLesNoms();
+      recommencer();
+      await ref.read(controleProvider.notifier).ouvrir(fiche.id);
+    }
+  }
+
+  void reprendreLaPhoto() {
+    recommencer();
+    ref.read(photoProvider.notifier).ouvrir();
   }
 
   Future<void> _garderLesNoms() async {

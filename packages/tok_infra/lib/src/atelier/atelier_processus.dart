@@ -21,6 +21,10 @@ class AtelierProcessus implements Atelier {
   Travail redessiner(String dossier) => _lancer(['redessiner', dossier], dossier);
 
   @override
+  Travail lirePhotos(List<String> photos, {required String vers, required List<String> lecteur}) =>
+      _lancer(['lire-photo', ...photos, '--vers', vers, '--lecteur', jsonEncode(lecteur)], vers);
+
+  @override
   Travail corriger(String dossier, {required int mesure, required List<Correction> gestes}) =>
       _lancer([
         'corriger',

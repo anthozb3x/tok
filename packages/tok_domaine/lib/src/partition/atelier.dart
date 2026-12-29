@@ -19,6 +19,9 @@ abstract interface class Travail {
 abstract interface class Atelier {
   Travail importer(String fichier, {required String vers, bool remplacer = false});
   Travail redessiner(String dossier);
+
+  /// Lit des photos avec le module photo, lancé par [lecteur].
+  Travail lirePhotos(List<String> photos, {required String vers, required List<String> lecteur});
   Travail corriger(String dossier, {required int mesure, required List<Correction> gestes});
 
   /// Annule la dernière correction.

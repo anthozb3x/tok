@@ -10,6 +10,7 @@ from atelier.dessins import dessiner
 from atelier.dossier import chantier, ecrire, en_json
 from atelier.echecs import Echec
 from atelier.partition import decrire
+from atelier.photo import lire_pages
 
 PARTITIONS = {".musicxml", ".xml", ".mxl"}
 MIDI = {".mid", ".midi"}
@@ -40,6 +41,20 @@ def importer(fichier, dossier, dire, remplacer=False):
         doutes = controler(racine)
         fichiers = _preparer(racine, fichier.stem, dire)
     fichiers["controle.json"] = en_json({"version": VERSION, "doutes": doutes})
+    with chantier(dossier) as provisoire:
+        ecrire(provisoire, fichiers)
+
+
+def lire_photo(photos, dossier, lecteur, dire):
+    photos, dossier = [Path(p) for p in photos], Path(dossier)
+    if dossier.exists():
+        raise Echec("existeDeja", str(dossier))
+    racine, debuts = lire_pages(photos, lecteur, dire)
+    musicxml.identifier(racine)
+    fichiers = _preparer(racine, "Sans titre", dire)
+    fichiers["controle.json"] = en_json({"version": VERSION, "pages": debuts, "doutes": controler(racine, photo=True)})
+    for rang, photo in enumerate(photos, 1):
+        fichiers[f"photos/{rang:02}{photo.suffix.lower()}"] = photo.read_bytes()
     with chantier(dossier) as provisoire:
         ecrire(provisoire, fichiers)
 

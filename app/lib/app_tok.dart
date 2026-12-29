@@ -9,6 +9,7 @@ import 'fonctions/controle/controle_vue.dart';
 import 'fonctions/import/import_vue.dart';
 import 'fonctions/morceau/morceau_vue.dart';
 import 'fonctions/navigation/navigation_view_model.dart';
+import 'fonctions/photo/photo_vue.dart';
 import 'fonctions/progres/progres_vue.dart';
 import 'fonctions/reglages/licences_vue.dart';
 import 'fonctions/reglages/reglages_view_model.dart';
@@ -50,6 +51,7 @@ class _LieuActuel extends ConsumerWidget {
     LieuMorceau() => const MorceauVue(),
     LieuRepertoire() => const RepertoireVue(),
     LieuImport() => const ImportVue(),
+    LieuPhoto() => const PhotoVue(),
     LieuControle() => const ControleVue(),
     LieuProgres() => const ProgresVue(),
     LieuAccueil() => const AccueilVue(),

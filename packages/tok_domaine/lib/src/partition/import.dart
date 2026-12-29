@@ -21,6 +21,7 @@ enum RaisonEchec {
   annule('L’import est annulé.'),
   atelierAbsent('L’atelier de Tok ne démarre pas. Réinstalle l’app.'),
   photoIllisible('La photo est trop floue. Pose la feuille à plat, sans ombre, et reprends-la.'),
+  modulePhotoAbsent('Le module photo ne démarre pas. Il faut peut-être le télécharger de nouveau.'),
   dessin('Je n’ai pas réussi à dessiner cette partition.');
 
   const RaisonEchec(this.message);

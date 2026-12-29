@@ -24,3 +24,5 @@ Un choix pris sans pouvoir demander. Format : date, choix, raison, comment reven
 - **2026-12-29, voix en plus.** Une deuxième voix qui s'arrête avant la fin de la mesure ne crée pas de doute : beaucoup de logiciels n'écrivent pas les silences. Elle en crée un si elle déborde.
 - **2026-12-29, dessin de l'éditeur.** La mesure qu'on corrige est un dessin simplifié, qui réagit tout de suite. Verovio redessine quand on valide.
 - **2026-12-29, éditeur.** Trois boutons de plus que la maquette : pointer, ajouter et supprimer une note, demandés par CTL-07.
+- **2026-12-29, photo.** Le titre deviné par `homr` est ignoré : sur l'Ode, il lisait le tempo. Le morceau s'appelle « Sans titre » et « C'est prêt. » laisse l'écrire.
+- **2026-12-29, module photo.** La fiche du module est livrée avec l'app, pour annoncer sa taille sans appel réseau.

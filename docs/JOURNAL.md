@@ -17,3 +17,5 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **09 Progression et 10 Réglages, faits.** Premier lancement, réglages, progrès et licences.
 - **11 Contrôle et correction, fait.** Les doutes et les corrections passent par l’atelier. Le brouillon de l’app et le résultat de l’atelier sont comparés dans un test.
   Surprise : `.gitignore` cachait tout dossier `progression/`, donc aussi celui du domaine. Les tests passaient ici et la CI échouait depuis la 07. Toujours regarder la CI après un push.
+- **12 Installation Windows, fait.** La CI construit un installeur de **34 Mo** (83 Mo une fois installé), l’installe, ouvre l’app, importe l’Ode sans Python, met à jour et désinstalle. Tout a réussi le 29 décembre 2026.
+- **13 Lecture de photo, fait** côté code. Le vrai module relit deux pages propres de l’Ode avec au moins 95 % des hauteurs. Reste une décision humaine : où l’héberger.

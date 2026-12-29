@@ -35,6 +35,7 @@ class Banc {
   final depotReglages = ReglagesEnMemoire();
   final selecteur = SelecteurFaux();
   final clavierDuPc = ClavierDuPcFaux();
+  final module = ModuleFaux();
   final ouvreur = OuvreurFaux();
   late final source = SourceFausse(horloge);
   late ProviderContainer conteneur;
@@ -51,6 +52,8 @@ class Banc {
     depotProgressionProvider.overrideWithValue(progression),
     selecteurProvider.overrideWithValue(selecteur),
     clavierDuPcProvider.overrideWithValue(clavierDuPc),
+    modulePhotoProvider.overrideWithValue(module),
+    examinateurProvider.overrideWithValue(ExaminateurFaux()),
     preparationDuSonProvider.overrideWith((_) => son.preparer()),
     ouvreurProvider.overrideWithValue(ouvreur),
     sourisProvider.overrideWithValue((enfoncer: source.enfoncer, relacher: source.relacher)),
