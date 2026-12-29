@@ -180,7 +180,7 @@ List<Widget> _jeu(WidgetRef ref, {required bool immobile}) {
     ),
     _bascule(
       'Décompte',
-      'Une mesure avant de commencer',
+      'Une mesure pour rien, quand la musique n’attend pas',
       actif: reglages.decompte,
       onChange: (v) => vm.changer((r) => r.copie(decompte: v)),
     ),
@@ -189,6 +189,12 @@ List<Widget> _jeu(WidgetRef ref, {required bool immobile}) {
       'Pour apprendre, la partition s’arrête tant que la note n’est pas jouée',
       actif: reglages.attendre,
       onChange: (v) => vm.changer((r) => r.copie(attendre: v)),
+    ),
+    _bascule(
+      'Prise au tempo',
+      'La musique n’attend plus : chaque note se joue à son heure',
+      actif: reglages.priseAuTempo,
+      onChange: (v) => vm.changer((r) => r.copie(priseAuTempo: v)),
     ),
     _bascule(
       'Moins d’animations',

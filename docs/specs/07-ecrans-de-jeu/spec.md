@@ -26,6 +26,7 @@ Chaque écran existe en code (`docs/design/html/`) et en image (`docs/design/ecr
 - **ECR-12** Échap met en pause, les flèches tournent les pages. Tout est faisable à la souris, au clavier du PC et au clavier MIDI.
 - **ECR-13** Chaque écran correspond à son image de référence : mêmes textes, même disposition, mêmes tons.
 - **ECR-14** Un test complet joue l'Ode à la joie, passage par passage, avec une partie enregistrée, jusqu'à « Tout est gravé ».
+- **ECR-15** Une note qui descend touche le clavier exactement quand il faut la jouer.
 
 ## Indications
 

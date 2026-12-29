@@ -190,7 +190,7 @@ EcranTok _appris(MorceauPose pose, AuBilan phase, MorceauViewModel vm) {
     titre: 'Passage appris',
     entete: enteteDuMorceau(pose, vm),
     mot: 'Ça rentre.',
-    phrase: '${pourcent(r.score.valeur)}. $fautes Maintenant, essaie au tempo.',
+    phrase: '${pourcent(r.score.valeur)}. $fautes Maintenant, fais une prise.',
     details: [CarteDuRuban(pose: pose)],
     piano: const PianoQuiMarche(taille: 270),
     vm: vm,

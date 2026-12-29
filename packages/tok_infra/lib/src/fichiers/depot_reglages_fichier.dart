@@ -36,6 +36,7 @@ class DepotReglagesFichier implements DepotReglages {
       tempoDeDepart: _vitesse(valeur('tempoDeDepart')),
       decompte: valeur('decompte') ?? defaut.decompte,
       attendre: valeur('attendre') ?? defaut.attendre,
+      priseAuTempo: valeur('priseAuTempo') ?? defaut.priseAuTempo,
       moinsDAnimations: valeur('moinsDAnimations'),
       accueilVu: valeur('accueilVu') ?? defaut.accueilVu,
     );
@@ -75,6 +76,7 @@ class DepotReglagesFichier implements DepotReglages {
     'tempoDeDepart': r.tempoDeDepart.pourcent,
     'decompte': r.decompte,
     'attendre': r.attendre,
+    'priseAuTempo': r.priseAuTempo,
     'moinsDAnimations': r.moinsDAnimations,
     'accueilVu': r.accueilVu,
   });

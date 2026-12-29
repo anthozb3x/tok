@@ -88,7 +88,7 @@ void main() {
 
     // Le jouer et le graver.
     await banc.etiquette('Prise');
-    await banc.jouerUnePrise(garder: (rang) => rang != 4);
+    await banc.jouerEnPrenantSonTemps(fautes: {4});
     expect(banc.pose.phase, isA<PriseGravee>());
     expect(find.text('93 %'), findsOneWidget);
     await banc.fermer();

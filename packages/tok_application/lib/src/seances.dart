@@ -24,7 +24,7 @@ class PreparerSeance {
       vitesse: vitesse,
       mesure: mesure,
       decompte: reglages.decompte,
-      attendre: reglages.attendre,
+      attendre: mode == Mode.prise ? !reglages.priseAuTempo : reglages.attendre,
       gravable: gravable,
     ),
     _horloge,

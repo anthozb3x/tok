@@ -17,7 +17,7 @@ abstract interface class Juge {
 
 /// Apprendre : le morceau attend la bonne note.
 class JugeApprendre implements Juge {
-  JugeApprendre(List<Note> notes)
+  JugeApprendre(List<Note> notes, {this.enPrise = false})
     : pas = Pas.grouper(notes),
       _petites = [
         for (final n in notes)
@@ -27,9 +27,13 @@ class JugeApprendre implements Juge {
   /// Rejouer le pas d'avant juste après l'avoir réussi n'est pas une erreur.
   static const tolerance = Duration(milliseconds: 120);
 
+  /// Une prise qui attend : une note n'est juste que si on la trouve sans se tromper.
+  final bool enPrise;
+
   final List<Pas> pas;
   final List<Note> _petites;
   final _jouees = <IdNote, Force>{};
+  final _cherchees = <IdNote>{};
   int _rang = 0;
   int _erreurs = 0;
   Duration? _dernierPas;
@@ -60,11 +64,13 @@ class JugeApprendre implements Juge {
   List<EvenementJeu> _horsDuPas(Hauteur hauteur, Pas attendu, Duration maintenant) {
     if (_rejoue(hauteur, maintenant) || _petiteNote(hauteur)) return const [];
     _erreurs++;
+    final reste = [
+      for (final n in attendu.notes)
+        if (!_jouees.containsKey(n.id)) n,
+    ];
+    _cherchees.addAll(reste.map((n) => n.id));
     return [
-      NoteFausse(hauteur, [
-        for (final n in attendu.notes)
-          if (!_jouees.containsKey(n.id)) n.hauteur,
-      ]),
+      NoteFausse(hauteur, [for (final n in reste) n.hauteur]),
     ];
   }
 
@@ -89,6 +95,15 @@ class JugeApprendre implements Juge {
   @override
   Resultat get resultat {
     final notes = _notes;
+    if (enPrise) {
+      final ratees = notes.where((n) => _cherchees.contains(n.id)).toList();
+      return Resultat(
+        score: Score.prise(justes: notes.length - ratees.length, erreurs: 0, notes: notes.length),
+        notes: notes,
+        ratees: ratees,
+        erreurs: 0,
+      );
+    }
     return Resultat(
       score: Score.apprendre(notes: notes.length, erreurs: _erreurs),
       notes: notes,
@@ -98,10 +113,13 @@ class JugeApprendre implements Juge {
   }
 
   @override
-  List<Force> get intensites => [for (final n in _notes) _jouees[n.id] ?? Force(0)];
+  List<Force> get intensites => [
+    for (final n in _notes)
+      enPrise && _cherchees.contains(n.id) ? Force(0) : _jouees[n.id] ?? Force(0),
+  ];
 }
 
-/// Prise : chaque note se joue à son heure.
+/// Prise au tempo : chaque note se joue à son heure.
 class JugePrise implements Juge {
   JugePrise(List<Note> notes, this._temps)
     : _notes = [

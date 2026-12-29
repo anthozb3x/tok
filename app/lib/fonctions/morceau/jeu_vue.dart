@@ -140,9 +140,6 @@ class VueDuJeu {
     };
   }
 
-  /// La distance entre le bas du couloir et une note à jouer maintenant.
-  static const _sol = 20.0;
-
   /// Pour chaque note, le temps avant que sa touche resserve.
   late final _ecarts = () {
     final ecarts = <IdNote, double>{};
@@ -166,7 +163,8 @@ class VueDuJeu {
   Iterable<NoteQuiDescend> _couloir(double position) sync* {
     for (final n in _notes) {
       if (jeu.jouees.contains(n.id) || jeu.ratees.contains(n.id)) continue;
-      final bas = _sol + (n.debut.valeur - position) * _pixelsParNoire;
+      // Une note touche le clavier pile quand il faut la jouer.
+      final bas = (n.debut.valeur - position) * _pixelsParNoire;
       if (bas > 900 || bas < -NoteQuiDescend.hauteurMax) continue;
       yield NoteQuiDescend(
         touche: n.hauteur.midi,

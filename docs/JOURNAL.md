@@ -22,3 +22,8 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **14 Finitions.** 40 écrans et états ouverts à trois tailles et avec un texte à 130 %. Les premiers contrôles passaient tous : les regarder à l'œil a montré un texte sous le disque, un bouton sur la partition et un mot coupé en deux. Les contrôles les voient maintenant. Sous Linux, l'app de release s'ouvre en 0,2 s et prend 361 Mo avec l'Ode ouverte.
 - **14 Finitions, fait.** Sous Windows, l'app installée démarre en 0,7 s et prend 159 Mo avec l'Ode ouverte. Le module photo y pèse 286 Mo. Demande de fusion ouverte, non fusionnée : https://github.com/anthozb3x/tok/pull/1
 - **Prochaine action : humaine.** Faire le parcours de quinze minutes de `docs/A_TESTER.md` avec un vrai clavier, et choisir où héberger le module photo.
+
+## Premier essai avec un vrai clavier
+
+- Le clavier marche. Retour : la prise doit attendre, et un décalage. Cause trouvée : une note était à jouer 98 px au-dessus des touches, environ une seconde avant de les atteindre à 70 %. Elle touche maintenant le clavier à son heure, et un test le mesure.
+- **Prochaine action** : réessayer. S'il reste un décalage, essayer « Mesurer » dans les réglages du clavier.

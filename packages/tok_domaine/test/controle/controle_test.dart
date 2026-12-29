@@ -19,7 +19,10 @@ void main() {
   test('CTL-05 un doute à vérifier retient son passage, et lui seul', () {
     final relecture = Relecture([doute(6)]);
     expect([for (final p in ode.passages) relecture.retient(p)?.mesure], [null, 6, null, null]);
-    final p = Partie(ode, Demande(passage: ode.passages[1], mode: Mode.prise, gravable: false));
+    final p = Partie(
+      ode,
+      Demande(passage: ode.passages[1], mode: Mode.prise, attendre: false, gravable: false),
+    );
     p.rejouer(p.partieParfaite());
     expect(p.resultat!.score.valeur, 100);
     expect(p.dits<PassageGrave>(), isEmpty);
