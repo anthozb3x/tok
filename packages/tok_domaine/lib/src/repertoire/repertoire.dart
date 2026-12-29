@@ -1,0 +1,88 @@
+import 'package:meta/meta.dart';
+
+import '../partition/atelier.dart';
+import '../partition/import.dart';
+import '../partition/morceau.dart';
+
+/// Le nom du dossier d'un morceau : il ne change jamais.
+extension type const IdMorceau(String valeur) {}
+
+/// Ce que le répertoire montre d'un morceau, sans ouvrir sa partition.
+@immutable
+class FicheMorceau {
+  const FicheMorceau({
+    required this.id,
+    required this.titre,
+    required this.compositeur,
+    required this.mesures,
+    required this.passages,
+    required this.mains,
+  });
+
+  final IdMorceau id;
+  final String titre;
+  final String compositeur;
+  final int mesures;
+  final int passages;
+  final int mains;
+}
+
+/// Les dessins de Verovio, un par passage. Vides pour un fichier MIDI.
+@immutable
+class DessinsDuMorceau {
+  const DessinsDuMorceau({this.rubans = const [], this.pages = const []});
+  final List<String> rubans;
+  final List<String> pages;
+
+  bool get absents => rubans.isEmpty;
+}
+
+@immutable
+class MorceauOuvert {
+  const MorceauOuvert({required this.id, required this.morceau, required this.dessins});
+  final IdMorceau id;
+  final Morceau morceau;
+  final DessinsDuMorceau dessins;
+}
+
+/// Un import en cours. À la fin, [resultat] dit quel morceau a été ajouté.
+class ImportEnCours {
+  const ImportEnCours({required this.travail, required this.resultat});
+  final Travail travail;
+  final Future<ResultatAjout> resultat;
+}
+
+sealed class ResultatAjout {
+  const ResultatAjout();
+}
+
+final class MorceauAjoute extends ResultatAjout {
+  const MorceauAjoute(this.fiche);
+  final FicheMorceau fiche;
+}
+
+final class AjoutEchoue extends ResultatAjout {
+  const AjoutEchoue(this.echec);
+  final EchecImport echec;
+}
+
+/// Les morceaux de l'utilisateur.
+abstract interface class DepotMorceaux {
+  /// Par ordre alphabétique. Un dossier abîmé est ignoré.
+  Future<List<FicheMorceau>> lister();
+
+  /// `null` si le morceau n'est plus là ou ne se lit pas.
+  Future<MorceauOuvert?> ouvrir(IdMorceau id);
+
+  /// Le morceau déjà fait à partir de ce fichier, s'il existe.
+  Future<FicheMorceau?> dejaLa(String fichier);
+  ImportEnCours ajouter(String fichier, {IdMorceau? remplace});
+  Future<void> renommer(IdMorceau id, {required String titre, required String compositeur});
+  Future<void> supprimer(IdMorceau id);
+
+  /// Pose les morceaux livrés avec l'app, la première fois seulement.
+  Future<void> installerExemples();
+
+  /// Le dossier des données, à montrer à l'utilisateur.
+  String get dossier;
+}

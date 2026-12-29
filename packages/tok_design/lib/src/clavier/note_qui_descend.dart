@@ -12,10 +12,10 @@ class NoteQuiDescend extends StatelessWidget {
     required this.position,
     this.nom = '',
     this.aJouer = false,
-    this.hauteur = hauteurMin,
+    this.hauteur = hauteurMax,
   });
 
-  static const hauteurMin = 74.0;
+  static const hauteurMax = 74.0;
 
   final int touche;
 

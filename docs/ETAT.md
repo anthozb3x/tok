@@ -12,8 +12,8 @@ Prends la première spec `en cours`, sinon la première `à faire` dont les dép
 | 04 | Peinture de la partition | 01, 03 | fait |
 | 05 | Matériel et son | 00 | fait |
 | 06 | Moteur de jeu | 02 | fait |
-| 07 | Écrans de jeu | 04, 05, 06 | en cours |
-| 08 | Répertoire et import | 03, 07 | à faire |
+| 07 | Écrans de jeu | 04, 05, 06 | fait |
+| 08 | Répertoire et import | 03, 07 | en cours |
 | 09 | Progression | 06, 07 | à faire |
 | 10 | Démarrage et réglages | 05, 07 | à faire |
 | 11 | Contrôle et correction | 08 | à faire |

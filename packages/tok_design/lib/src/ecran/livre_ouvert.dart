@@ -103,7 +103,9 @@ class _Page extends StatelessWidget {
     return Container(
       width: LivreOuvert.page.width,
       height: LivreOuvert.page.height,
-      padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 32),
+      padding: gauche
+          ? const EdgeInsets.symmetric(horizontal: 36, vertical: 32)
+          : const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
         color: Tons.papierClair,
         borderRadius: BorderRadius.horizontal(

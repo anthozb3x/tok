@@ -1,14 +1,43 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_design/tok_design.dart';
 
-class AppTok extends StatelessWidget {
+import 'cadre/ambiance_du_joueur.dart';
+import 'fonctions/morceau/morceau_vue.dart';
+import 'fonctions/navigation/navigation_view_model.dart';
+import 'fonctions/reglages/reglages_view_model.dart';
+
+/// L'app : un seul écran à la fois, choisi par la navigation.
+class AppTok extends ConsumerWidget {
   const AppTok({super.key});
 
   @override
-  Widget build(BuildContext context) => WidgetsApp(
-    title: 'Tok',
-    color: Tons.papier,
-    debugShowCheckedModeBanner: false,
-    builder: (_, _) => const ColoredBox(color: Tons.papier),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final immobile = ref.watch(reglagesProvider.select((r) => r.moinsDAnimations));
+    return WidgetsApp(
+      title: 'Tok',
+      color: Tons.papier,
+      debugShowCheckedModeBanner: false,
+      locale: const Locale('fr'),
+      supportedLocales: const [Locale('fr')],
+      builder: (context, _) {
+        final media = MediaQuery.of(context);
+        return MediaQuery(
+          // Sans choix de l'utilisateur, on suit le système.
+          data: media.copyWith(disableAnimations: immobile ?? media.disableAnimations),
+          child: Overlay.wrap(child: const AmbianceDuJoueur(enfant: _LieuActuel())),
+        );
+      },
+    );
+  }
+}
+
+class _LieuActuel extends ConsumerWidget {
+  const _LieuActuel();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => switch (ref.watch(navigationProvider)) {
+    LieuMorceau() => const MorceauVue(),
+    LieuRepertoire() => const MorceauVue(),
+  };
 }
