@@ -46,3 +46,7 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **Prochaine action** : le propriétaire relit la spec et les maquettes. Ensuite, `plan.md`, en commençant par Trou de mémoire.
 - **18 Éclats et pluie, 19 Chemin, 20 Missions et flamme : specs et maquettes 35 à 45.** Aucun code. Le programme du chemin a vingt niveaux et demande la relecture d'un professeur de piano.
 - **Prochaine action** : le propriétaire relit les quatre specs et choisit par laquelle commencer.
+
+## Essai de la version 1.0.0
+
+- Le propriétaire a essayé la 1.0.0 avec son vrai clavier : elle fonctionne bien. Le détail, point par point, de `docs/A_TESTER.md` n’a pas été relevé.
