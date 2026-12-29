@@ -178,12 +178,19 @@ class Seance {
     }
   }
 
-  /// À la même heure, on relâche avant de rejouer.
-  void _ranger() => _agenda.sort((a, b) {
-    final temps = a.$1.compareTo(b.$1);
-    int rang(EvenementJeu e) => e is TokRelache ? 0 : 1;
-    return temps != 0 ? temps : rang(a.$2) - rang(b.$2);
-  });
+  /// À la même heure, on relâche avant de rejouer, et le grave passe devant.
+  void _ranger() {
+    int rang(EvenementJeu e) => switch (e) {
+      TokRelache(:final note) => note.hauteur.midi,
+      Battement() => 200,
+      TokJoue(:final note) => 300 + note.hauteur.midi,
+      _ => 500,
+    };
+    _agenda.sort((a, b) {
+      final temps = a.$1.compareTo(b.$1);
+      return temps != 0 ? temps : rang(a.$2) - rang(b.$2);
+    });
+  }
 
   /// À appeler souvent : rend tout ce qui est arrivé depuis la dernière fois.
   List<EvenementJeu> avancer() {
