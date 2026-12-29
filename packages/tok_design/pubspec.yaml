@@ -8,6 +8,7 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
+  xml: ^7.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -19,5 +20,8 @@ flutter:
     - family: Onest
       fonts:
         - asset: fonts/Onest.ttf
+    - family: Leipzig
+      fonts:
+        - asset: fonts/Leipzig.ttf
   assets:
     - fonts/licences/

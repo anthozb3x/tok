@@ -1,5 +1,9 @@
 library;
 
+export 'src/jeu/evenements.dart';
+export 'src/jeu/juges.dart' show JugeApprendre, JugePrise;
+export 'src/jeu/seance.dart';
+export 'src/jeu/valeurs_jeu.dart';
 export 'src/partition/assemblage.dart';
 export 'src/partition/atelier.dart';
 export 'src/partition/import.dart';

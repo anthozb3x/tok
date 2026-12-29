@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:tok_design/tok_design.dart';
 
@@ -82,6 +84,24 @@ final galerie = <String, Vitrine>{
     1000,
     420,
     const LivreOuvert(gauche: TexteTok('Gauche'), droite: TexteTok('Droite')),
+  ),
+  'partition_dessinee': _vitrine(
+    1000,
+    500,
+    PartitionDessinee(
+      dessin: lireDessinVerovio(
+        File('../../app/assets/morceaux/ode-a-la-joie/ruban/02.svg').readAsStringSync(),
+      ),
+      description: 'Passage 2',
+      ruban: true,
+      etats: {
+        for (var i = 20; i < 25; i++) 'n$i': EtatNote.jouee,
+        'n26': EtatNote.aJouer,
+        'n27': EtatNote.ratee,
+        'n28': EtatNote.douteuse,
+      },
+      pas: const ['n26'],
+    ),
   ),
   'pochette': _vitrine(
     1320,

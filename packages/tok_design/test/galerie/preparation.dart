@@ -8,7 +8,11 @@ import 'package:tok_design/tok_design.dart';
 /// Les tests n'affichent que des carrés tant que les vraies polices ne sont pas chargées.
 Future<void> chargerPolices() async {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const polices = {'Bricolage Grotesque': 'BricolageGrotesque', 'Onest': 'Onest'};
+  const polices = {
+    'Bricolage Grotesque': 'BricolageGrotesque',
+    'Onest': 'Onest',
+    'Leipzig': 'Leipzig',
+  };
   for (final MapEntry(key: famille, value: fichier) in polices.entries) {
     final octets = rootBundle.load('packages/tok_design/fonts/$fichier.ttf');
     await (FontLoader('packages/tok_design/$famille')..addFont(octets)).load();
