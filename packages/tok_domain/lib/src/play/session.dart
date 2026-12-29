@@ -7,7 +7,7 @@ import 'play_values.dart';
 
 enum SessionState { ready, running, paused, finished }
 
-/// Ce qu'on demande à une séance.
+/// What is asked of a session.
 class SessionRequest {
   const SessionRequest({
     required this.passage,
@@ -25,22 +25,23 @@ class SessionRequest {
   final PlayedHands hands;
   final Speed speed;
 
-  /// Pour ne travailler qu'une mesure du passage.
+  /// To work on a single measure of the passage.
   final int? measure;
 
-  /// Une mesure pour rien avant de partir.
+  /// An empty measure before starting.
   final bool countIn;
 
-  /// Le morceau attend la bonne note. Sinon, il avance au tempo.
+  /// The piece waits for the right note. Otherwise, it moves at tempo.
   final bool wait;
 
-  /// Faux si une mesure du passage est à vérifier : la prise se joue, mais ne se grave pas.
+  /// False if a measure of the passage needs checking: the take can be played, but not
+  /// engraved.
   final bool engravable;
 
   bool get atTempo => mode != Mode.listen && !wait;
 }
 
-/// Pourquoi une séance ne peut pas démarrer.
+/// Why a session cannot start.
 class SessionImpossible implements Exception {
   const SessionImpossible(this.hands);
   final PlayedHands hands;
@@ -52,10 +53,10 @@ class SessionImpossible implements Exception {
   };
 }
 
-/// Une partie jouée sur un passage. Elle reçoit l'heure et les notes, et répond par des
-/// événements : la même partie donne toujours le même résultat.
+/// A run played on a passage. It receives the time and the notes, and answers with events: the
+/// same run always gives the same result.
 class Session {
-  /// Lève [SeanceImpossible] si la main choisie n'a rien à jouer.
+  /// Throws [SessionImpossible] if the chosen hand has nothing to play.
   Session(Piece piece, this.request, this._clock)
     : _pieceTempo = piece.tempo,
       _speed = request.speed,
@@ -83,7 +84,7 @@ class Session {
   late Timeline _timeline;
   Judge? _judge;
 
-  /// Ce que Tok fera, dans l'ordre du temps.
+  /// What Tok will do, in time order.
   final _agenda = <(double, GameEvent)>[];
   final _sounding = <Note>{};
   double _limit = double.infinity;
@@ -99,8 +100,8 @@ class Session {
       if (request.hands.includes(n.hand)) n,
   ];
 
-  /// Où on en est, en noires. Négatif pendant un décompte en tête de morceau.
-  /// En mode apprendre, elle s'arrête au pas attendu.
+  /// Where we are, in quarter notes. Negative during a count-in at the head of a piece. In
+  /// learning mode, it stops at the expected step.
   double get position {
     if (_state == SessionState.ready) return _start;
     if (_state != SessionState.running) return _haltScreen;
@@ -108,7 +109,7 @@ class Session {
     return p > _limit ? _limit : p;
   }
 
-  /// Le pas à jouer, en mode apprendre.
+  /// The step to play, in learning mode.
   NoteStep? get expected => switch (_judge) {
     final LearnJudge j => j.expected,
     _ => null,
@@ -143,7 +144,7 @@ class Session {
 
   Iterable<Note> get _otherHand => _notes.where((n) => !request.hands.includes(n.hand));
 
-  /// Tok joue l'autre main de [depuis] jusqu'au pas suivant, puis attend.
+  /// Tok plays the other hand from [since] to the next step, then waits.
   void _wait(LearnJudge judge, double since) {
     _timeline = Timeline(initial: since, time: _clock.now, tempo: _speed.de(_pieceTempo));
     _limit = judge.expected?.start.value ?? _end;
@@ -178,7 +179,7 @@ class Session {
     }
   }
 
-  /// À la même heure, on relâche avant de rejouer, et le grave passe devant.
+  /// At the same time, release comes before replay, and low notes first.
   void _tidy() {
     int rank(GameEvent e) => switch (e) {
       TokReleased(:final note) => note.pitch.midi,
@@ -192,11 +193,11 @@ class Session {
     });
   }
 
-  /// À appeler souvent : rend tout ce qui est arrivé depuis la dernière fois.
+  /// Call often: returns everything that happened since the last time.
   List<GameEvent> advance() {
     if (_state != SessionState.running) return const [];
     final now = _clock.now;
-    // Les fins de note dépassent la limite : elles suivent l'heure, pas l'attente.
+    // Note ends go past the limit: they follow the time, not the waiting.
     final here = _timeline.position(now) + 1e-6;
     final events = <GameEvent>[];
     while (_agenda.isNotEmpty && _agenda.first.$1 <= here) {
@@ -265,10 +266,10 @@ class Session {
     return _silence();
   }
 
-  /// Une prise repart du début, après un décompte. Le reste continue où il en était.
+  /// A take starts over, after a count-in. The rest carries on where it was.
   List<GameEvent> resume() => _state == SessionState.paused ? _leave(_haltScreen) : const [];
 
-  /// Refusé pendant une prise au tempo : elle se joue d'une traite.
+  /// Refused during a take at tempo: it is played in one go.
   bool changeSpeed(Speed speed) {
     if (request.atTempo && _state == SessionState.running) return false;
     _speed = speed;

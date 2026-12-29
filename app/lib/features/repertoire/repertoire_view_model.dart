@@ -17,7 +17,7 @@ class RepertoireViewModel extends Notifier<RepertoireState> {
     return const RepertoireState();
   }
 
-  /// Relit le dossier. Le morceau choisi le reste, ou [choisir] le devient.
+  /// Reads the folder again. The chosen piece stays chosen, or [choose] becomes it.
   Future<void> refresh({PieceId? choose}) async {
     final wanted = choose ?? state.current?.card.id;
     final pieces = await ref.read(listRepertoireProvider)();
@@ -38,7 +38,7 @@ class RepertoireViewModel extends Notifier<RepertoireState> {
     if (number > 0) state = state.copy(chosen: (state.chosen + steps) % number);
   }
 
-  /// Toucher une pochette la choisit. La toucher encore l'ouvre.
+  /// Touching a sleeve chooses it. Touching it again opens it.
   void touch(int rank) {
     if (rank == state.chosen) {
       open();
@@ -63,7 +63,7 @@ class RepertoireViewModel extends Notifier<RepertoireState> {
     await open();
   }
 
-  // Renommer et supprimer.
+  // Rename and delete.
 
   void rename() {
     final card = state.current?.card;

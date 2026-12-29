@@ -11,8 +11,8 @@ import 'actionable.dart';
 
 typedef ShelvedSleeve = ({String title, SleeveShape shape, List<Groove?> grooves});
 
-/// Les pochettes côte à côte. Le disque de celle qui est choisie dépasse.
-/// Seules celles qu'on voit existent : le bac peut en contenir des centaines.
+/// The sleeves side by side. The disc of the chosen one sticks out. Only the visible ones
+/// exist: the crate may hold hundreds.
 class DiscCrate extends StatefulWidget {
   const DiscCrate({
     super.key,
@@ -26,7 +26,7 @@ class DiscCrate extends StatefulWidget {
   final ShelvedSleeve Function(int rank) sleeve;
   final int chosen;
 
-  /// Appelé avec le rang touché, même s'il est déjà choisi.
+  /// Called with the touched rank, even if it is already chosen.
   final ValueChanged<int> onChoice;
 
   static const visible = 5;
@@ -42,7 +42,7 @@ class _DiscCrateState extends State<DiscCrate> {
 
   late final _scroll = ScrollController(initialScrollOffset: _target);
 
-  /// La pochette choisie au milieu, sauf aux deux bouts.
+  /// The chosen sleeve in the middle, except at both ends.
   double get _target =>
       (widget.chosen - DiscCrate.visible ~/ 2).clamp(0, max(0, widget.number - DiscCrate.visible)) *
       _step;

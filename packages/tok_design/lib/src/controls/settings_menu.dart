@@ -7,7 +7,7 @@ import '../base/typo.dart';
 import '../screen/screen_title.dart';
 import 'actionable.dart';
 
-/// Les pages des réglages, l'une sous l'autre. Celle qui est ouverte est soulignée.
+/// The settings pages, one under the other. The open one is underlined.
 class SettingsMenu extends StatelessWidget {
   const SettingsMenu({
     super.key,

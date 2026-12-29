@@ -4,8 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:tok_domain/tok_domain.dart';
 
-/// Les touches de l'ordinateur, à leur place physique : Q à M sur un clavier français
-/// donnent les blanches à partir du do, la rangée au-dessus donne les noires.
+/// The computer's keys, by physical place: A to ; on a US keyboard give the white keys from C,
+/// the row above gives the black ones.
 class PcKeyboard implements MutableSource {
   PcKeyboard(this._clock);
 
@@ -51,7 +51,7 @@ class PcKeyboard implements MutableSource {
       return false;
     }
     if (e is! KeyDownEvent || !active || _writing || _shortcut) return false;
-    // Les deux premières touches du bas changent d'octave.
+    // The first two keys of the bottom row change octave.
     if (pianoKey == PhysicalKeyboardKey.keyZ && _octave > 2) _octave--;
     if (pianoKey == PhysicalKeyboardKey.keyX && _octave < 8) _octave++;
     final rank = _keys[pianoKey];
@@ -73,7 +73,7 @@ class PcKeyboard implements MutableSource {
   }
 }
 
-/// La souris sur le clavier dessiné.
+/// The mouse on the drawn keyboard.
 class ScreenKeyboard implements NoteSource {
   ScreenKeyboard(this._clock);
 

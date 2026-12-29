@@ -2,7 +2,7 @@ import 'package:test/test.dart';
 import 'package:tok_domain/tok_domain.dart';
 
 void main() {
-  test('MAJ-02 les versions se comparent nombre par nombre', () {
+  test('MAJ-02 versions compare number by number', () {
     final rows = ['0.1.0', 'v0.2.0', '0.2.1', '0.10.0', '1.0.0'].map((t) => Version.read(t)!);
     expect(
       [...rows]

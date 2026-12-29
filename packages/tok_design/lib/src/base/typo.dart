@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'tones.dart';
 
-/// Les styles de texte de la marque.
+/// The text styles of the brand.
 abstract final class Typo {
   static const _titles = 'packages/tok_design/Bricolage Grotesque';
   static const _interface = 'packages/tok_design/Onest';

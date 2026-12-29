@@ -11,7 +11,7 @@ const root = '../..';
 final python = Platform.isWindows ? 'python' : 'python3';
 final atelier = AtelierProcess([python, '-m', 'atelier'], workingFolder: '$root/atelier');
 
-/// Un faux atelier, pour provoquer chaque panne.
+/// A fake atelier, to cause every breakdown.
 AtelierProcess fake(String program) => AtelierProcess([python, '-c', program]);
 
 void main() {
@@ -21,7 +21,7 @@ void main() {
   setUp(() => tmp = Directory.systemTemp.createTempSync('tok'));
   tearDown(() => tmp.deleteSync(recursive: true));
 
-  test('ATE-05 morceau.json respecte le schéma de l’atelier, côté Dart aussi', () {
+  test('ATE-05 morceau.json follows the atelier’s schema, on the Dart side too', () {
     final schema = jsonDecode(
       File('$root/atelier/atelier/morceau.schema.json').readAsStringSync(),
     ) as Map<String, dynamic>;
@@ -30,7 +30,7 @@ void main() {
     expect(mistakes(schema, {...piece, 'version': 2, 'x': 1}), hasLength(2));
   });
 
-  test('ATE-05 l’atelier et la lecture Dart disent la même chose', () {
+  test('ATE-05 the atelier and the Dart reader say the same thing', () {
     final fromAtelier = readPieceJson(book).piece;
     final fromDart =
         (const FileReader().read(File(ode).readAsBytesSync(), ode) as ImportSucceeded).piece;
@@ -47,19 +47,19 @@ void main() {
     );
   });
 
-  test('ATE-05 un morceau.json abîmé est refusé', () {
+  test('ATE-05 a damaged morceau.json is refused', () {
     for (final text in ['{}', '[]', 'x', book.replaceFirst('"version": 1', '"version": 9')]) {
       expect(() => readPieceJson(text), throwsFormatException);
     }
   });
 
-  test('ATE-09 un morceau sans dessin se lit', () {
+  test('ATE-09 a piece without drawings can be read', () {
     final read = readPieceJson(book.replaceFirst('"dessins": true', '"dessins": false'));
     expect(read.drawings, isFalse);
     expect(read.piece.passages, hasLength(4));
   });
 
-  test('ATE-11 un import transmet l’avancement et finit sans échec', () async {
+  test('ATE-11 an import passes on its progress and ends without failure', () async {
     final job = atelier.import(ode, to: '${tmp.path}/ode');
     final stages = job.stageProgress.toList();
     expect(await job.end, isNull);
@@ -68,7 +68,7 @@ void main() {
     expect(await atelier.redraw('${tmp.path}/ode').end, isNull);
   });
 
-  test('ATE-11 chaque erreur devient un EchecImport', () async {
+  test('ATE-11 every error becomes an ImportFailure', () async {
     final empty = File('${tmp.path}/vide.musicxml')..createSync();
     final to = '${tmp.path}/x';
     Future<FailureReason?> reason(Atelier a) async =>
@@ -83,7 +83,7 @@ void main() {
     );
   });
 
-  test('ATE-11 annuler arrête l’atelier et ne laisse rien', () async {
+  test('ATE-11 cancelling stops the atelier and leaves nothing', () async {
     final slow = fake(
       'import os,sys,time; '
       'os.makedirs(os.path.join(os.path.dirname(sys.argv[4]), ".x.chantier")); '

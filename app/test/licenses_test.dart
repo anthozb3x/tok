@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tok_app/composition/licenses.dart';
 
 void main() {
-  test('REG-07 tout ce qui est livré a sa licence', () async {
+  test('REG-07 everything shipped has its license', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerLicenses();
     final packages = <String>{};

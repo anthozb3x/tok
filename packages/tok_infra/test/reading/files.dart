@@ -1,4 +1,4 @@
-/// De petits fichiers écrits à la main, un cas à la fois. Deux divisions par noire.
+/// Small files written by hand, one case at a time. Two divisions per quarter note.
 const attributes =
     '<attributes><divisions>2</divisions><time><beats>4</beats><beat-type>4</beat-type></time></attributes>';
 const rest4 = '<note><rest/><duration>4</duration></note>';
@@ -9,7 +9,7 @@ String sheet(String measures, {String header = ''}) =>
 
 String measure(String body) => '<measure>$body</measure>';
 
-/// [hauteur] comme « C4 » ou « F#4 ».
+/// [pitch] like "C4" or "F#4".
 String note(String pitch, int duration, [String tag = '', int? staff]) {
   final sharp = pitch.contains('#');
   return '<note>${tag.isEmpty ? '' : '<$tag/>'}<pitch><step>${pitch[0]}</step>'
@@ -20,7 +20,7 @@ String note(String pitch, int duration, [String tag = '', int? staff]) {
 String pedal(String type) =>
     '<direction><direction-type><pedal type="$type"/></direction-type></direction>';
 
-/// 96 ticks par noire.
+/// 96 ticks per quarter note.
 List<int> midi(List<List<int>> tracks) => [
   ...'MThd'.codeUnits,
   ...[0, 0, 0, 6, 0, 1, 0, tracks.length, 0, 96],

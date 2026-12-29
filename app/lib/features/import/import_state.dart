@@ -1,12 +1,12 @@
 import 'package:meta/meta.dart';
 import 'package:tok_domain/tok_domain.dart';
 
-/// Où en est l'ajout d'un morceau.
+/// Where adding a piece stands.
 @immutable
 sealed class ImportState {
   const ImportState();
 
-  /// Un mot pour le répertoire quand l'import vit sa vie en fond.
+  /// A word for the repertoire while the import lives in the background.
   String? get news => null;
 }
 
@@ -14,7 +14,7 @@ final class FileChoice extends ImportState {
   const FileChoice();
 }
 
-/// Ce fichier est déjà dans le répertoire.
+/// This file is already in the repertoire.
 final class AlreadyThere extends ImportState {
   const AlreadyThere(this.file, this.card);
   final String file;
@@ -25,7 +25,7 @@ final class ReadingInProgress extends ImportState {
   const ReadingInProgress({this.stageProgress});
   final StageProgress? stageProgress;
 
-  /// Lire un fichier est presque instantané, reconnaître des photos est long.
+  /// Reading a file is almost instant, recognizing photos takes long.
   double get progress => switch (stageProgress) {
     (stage: 'photo', :final done, :final total) when total > 0 => 0.9 * done / total,
     (stage: 'dessin', :final done, :final total) when total > 0 => 0.1 + 0.9 * done / total,

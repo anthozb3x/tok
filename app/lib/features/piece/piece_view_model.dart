@@ -12,14 +12,14 @@ import 'play_tracking.dart';
 
 final pieceProvider = NotifierProvider<PieceViewModel, PieceState>(PieceViewModel.new);
 
-/// Le morceau ouvert : le livre, le jeu, la pause et le bilan.
+/// The open piece: the book, the game, the pause and the summary.
 class PieceViewModel extends Notifier<PieceState> {
   Session? _session;
   PlayTracking? _tracking;
   int? _measure;
   Duration _initial = Duration.zero;
 
-  /// Rejouer toutes les prises, l'une après l'autre.
+  /// Replay every take, one after the other.
   bool _chain = false;
   late final _counter = PlayCounter(ref.read(clockProvider));
 
@@ -29,7 +29,7 @@ class PieceViewModel extends Notifier<PieceState> {
     final hardware = ref.read(midiInputProvider).events.listen(_plugIn);
     ref.onDispose(gestures.cancel);
     ref.onDispose(hardware.cancel);
-    // Changer d'onglet en plein jeu met en pause.
+    // Changing tabs while playing pauses.
     ref.listen(navigationProvider, (_, location) {
       if (location is! PieceLocation) pause();
     });
@@ -56,14 +56,14 @@ class PieceViewModel extends Notifier<PieceState> {
     );
   }
 
-  /// Le morceau est supprimé : s'il était ouvert, on le range.
+  /// The piece is deleted: if it was open, put it away.
   void forget(PieceId id) {
     if (_loaded?.desk.open.id != id) return;
     _leavePlay();
     state = const NoPiece();
   }
 
-  // Le livre.
+  // The book.
 
   void nextPage() => _turn(1);
   void previousPage() => _turn(-1);
@@ -79,7 +79,7 @@ class PieceViewModel extends Notifier<PieceState> {
   void changeHands([PlayedHands? hands]) {
     final loaded = _loaded;
     if (loaded == null || loaded.phase is Playing) return;
-    // Une autre main, c'est une autre partie : la séance en pause est perdue.
+    // Another hand is another game: the paused session is lost.
     _session = null;
     state = loaded.copy(hands: hands ?? loaded.hands.next);
   }
@@ -99,7 +99,7 @@ class PieceViewModel extends Notifier<PieceState> {
     if (loaded != null) state = loaded.copy(phase: const AtBook());
   }
 
-  /// Après une prise gravée, le prochain passage à travailler.
+  /// After an engraved take, the next passage to work on.
   void nextPassage() {
     final loaded = _loaded;
     if (loaded == null) return;
@@ -110,13 +110,13 @@ class PieceViewModel extends Notifier<PieceState> {
     );
   }
 
-  // Le jeu.
+  // The game.
 
   void listen() => _launch(Mode.listen);
   void learn({int? measure}) => _launch(Mode.learn, measure: measure);
   void take() => _launch(Mode.take);
 
-  /// Fait entendre tout le morceau, avec la force des prises gravées.
+  /// Plays the whole piece, with the force of the engraved takes.
   void replayTakes() {
     final loaded = _loaded;
     if (loaded == null) return;
@@ -151,10 +151,10 @@ class PieceViewModel extends Notifier<PieceState> {
     _handle(_session!.start());
   }
 
-  /// Où en est la musique, en noires. Lue par la Vue à chaque image.
+  /// Where the music is, in quarter notes. Read by the view on every frame.
   double get position => _session?.position ?? 0;
 
-  /// Appelé par la Vue à chaque image.
+  /// Called by the view on every frame.
   void advance() {
     final session = _session;
     final tracking = _tracking;
@@ -167,7 +167,7 @@ class PieceViewModel extends Notifier<PieceState> {
   }
 
   void _receive(Gesture gesture) {
-    // La touche qui a lancé la séance n'en fait pas partie.
+    // The key that started the session is not part of it.
     if (gesture is! NotePlayed || !gesture.pressed || gesture.time <= _initial) return;
     if (_loaded?.phase is Playing) _handle(_session!.play(gesture.pitch, gesture.force));
   }
@@ -212,7 +212,7 @@ class PieceViewModel extends Notifier<PieceState> {
     _storeTime();
     final loaded = _loaded!;
     final complete = loaded.desk.disc.complete;
-    // L'écran n'attend pas le disque dur : le calcul est immédiat, l'écriture suit.
+    // The screen does not wait for the disk: the computation is immediate, the write follows.
     final engraving = loaded.desk.disc.engrave(take, ref.read(calendarProvider).today);
     unawaited(ref.read(engraveTakeProvider)(loaded.desk, take));
     state = loaded.copy(
@@ -223,7 +223,7 @@ class PieceViewModel extends Notifier<PieceState> {
     );
   }
 
-  /// « Cette note est fausse. » La mesure en cours est à vérifier.
+  /// "This note is wrong." The current measure needs checking.
   void report() {
     final loaded = _loaded;
     if (loaded?.phase is! Playing) return;
@@ -238,7 +238,7 @@ class PieceViewModel extends Notifier<PieceState> {
     );
   }
 
-  // La pause.
+  // The pause.
 
   void pause({bool unplugged = false}) {
     final loaded = _loaded;
@@ -256,7 +256,7 @@ class PieceViewModel extends Notifier<PieceState> {
     final loaded = _loaded;
     if (loaded?.phase case final Paused pause) {
       final session = _session;
-      // Une main ou un mode changé pendant la pause : on repart du début.
+      // A hand or mode changed while paused: start over from the beginning.
       if (session == null) return _launch(pause.game.mode, measure: _measure);
       final tracking = _tracking!;
       _initial = ref.read(clockProvider).now;

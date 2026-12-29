@@ -6,7 +6,7 @@ import 'package:xml/xml.dart';
 const _semitones = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11};
 const _inBeats = {'whole': 4.0, 'half': 2.0, 'quarter': 1.0, 'eighth': 0.5, '16th': 0.25};
 
-/// Lit un MusicXML par parties (`score-partwise`).
+/// Reads a MusicXML by parts (`score-partwise`).
 ParsedSheet readMusicXml(String text, String defaultTitle) {
   final root = XmlDocument.parse(text).rootElement;
   if (root.localName != 'score-partwise') throw FormatException('racine ${root.localName}');
@@ -50,13 +50,13 @@ Tempo? _tempo(XmlElement root) {
   return null;
 }
 
-/// Toutes les parties partagent les mêmes mesures.
+/// Every part shares the same measures.
 List<Measure> _measures(List<_Run> runs) => runs.isEmpty
     ? const []
     : runs.reduce((a, b) => a.measures.length >= b.measures.length ? a : b).measures;
 
-/// Donne un `id` aux notes qui n'en ont pas, ou qui ont celui d'une autre.
-/// La règle est la même dans l'atelier : `atelier/identifiants.py`.
+/// Gives an `id` to notes that have none, or that have another's. The rule is the same in the
+/// atelier: `atelier/musicxml.py`.
 class _Ids {
   _Ids(XmlElement root)
     : _reserves = {for (final n in root.findAllElements('note')) ?n.getAttribute('id')};
@@ -139,7 +139,7 @@ class _Run {
     if (divisions != null && divisions > 0) _divisions = divisions;
     final timeSignature = e.getElement('time');
     if (timeSignature == null) return;
-    // Un chiffrage composé s'écrit « 3+2 ».
+    // A compound time signature is written "3+2".
     final beats = timeSignature._text('beats')?.split('+').map(int.tryParse).nonNulls ?? const [];
     final unit = int.tryParse(timeSignature._text('beat-type') ?? '');
     if (beats.isEmpty || unit == null || unit <= 0) return;

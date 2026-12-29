@@ -13,16 +13,16 @@ class WelcomeState {
   const WelcomeState(this.stage, {this.low, this.tooShort = false});
   final Stage stage;
 
-  /// La touche la plus grave, une fois jouée.
+  /// The lowest key, once played.
   final Pitch? low;
 
-  /// La dernière touche jouée ne peut pas être la plus aiguë.
+  /// The last key played cannot be the highest one.
   final bool tooShort;
 }
 
 final welcomeProvider = NotifierProvider<WelcomeViewModel, WelcomeState>(WelcomeViewModel.new);
 
-/// Bienvenue, brancher le clavier, le régler. Chaque étape peut être passée.
+/// Welcome, plug in the keyboard, set it up. Every stage can be skipped.
 class WelcomeViewModel extends Notifier<WelcomeState> {
   Duration _since = Duration.zero;
 
@@ -38,7 +38,7 @@ class WelcomeViewModel extends Notifier<WelcomeState> {
   void begin() => _moveTo(Stage.plugIn);
   void adjust() => _moveTo(Stage.low);
 
-  /// Revenir à une étape depuis les réglages ou l'entête.
+  /// Go back to a stage from the settings or the header.
   void redo(Stage stage) {
     _moveTo(stage);
     _navigation.go(const WelcomeLocation());
@@ -50,7 +50,7 @@ class WelcomeViewModel extends Notifier<WelcomeState> {
   }
 
   void _receive(Gesture gesture) {
-    // La touche qui a ouvert cette étape n'y répond pas.
+    // The key that opened this stage does not answer it.
     if (gesture is! NotePlayed || !gesture.pressed || gesture.time <= _since) return;
     switch (state) {
       case WelcomeState(stage: Stage.low):
@@ -66,7 +66,7 @@ class WelcomeViewModel extends Notifier<WelcomeState> {
     }
   }
 
-  /// Garde l'étendue si elle est connue, et retourne d'où l'on vient.
+  /// Keeps the range if it is known, and goes back where we came from.
   void complete({KeyboardRange? range}) {
     final firstTime = !ref.read(settingsProvider).welcomeSeen;
     ref.read(settingsProvider.notifier).change((r) => r.copy(range: range, welcomeSeen: true));

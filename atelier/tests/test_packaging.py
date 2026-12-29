@@ -1,4 +1,4 @@
-"""L'atelier livré avec l'app. L'installeur, lui, est essayé pour de vrai par la CI Windows."""
+"""The atelier shipped with the app. The installer itself is really tried by the Windows CI."""
 import json
 import subprocess
 import sys
@@ -43,14 +43,14 @@ def test_ins_03_installing_needs_no_administrator():
 def test_ins_04_ins_05_data_live_outside_the_app_folder():
     composition = (ROOT / "app/lib/composition/composition.dart").read_text(encoding="utf-8")
     assert "getApplicationSupportDirectory()" in composition
-    # Le nom du dossier vient de Runner.rc : le changer ferait perdre leurs données aux utilisateurs.
+    # The folder name comes from Runner.rc: changing it would lose the users' data.
     resources = (ROOT / "app/windows/runner/Runner.rc").read_text(encoding="utf-8", errors="replace")
     assert 'VALUE "CompanyName", "fr.tok"' in resources and 'VALUE "ProductName", "Tok"' in resources
     assert "[UninstallDelete]" not in INSTALLER
     for message in ("ConfirmUninstall", "UninstalledAll"):
         line = next(l for l in INSTALLER.splitlines() if l.startswith(f"fr.{message}="))
         assert "Tes morceaux, tes prises et tes réglages" in line
-    assert "une mise à jour garde les réglages" in TRIAL and "les données restent" in TRIAL
+    assert "an update keeps the settings" in TRIAL and "the data stay" in TRIAL
 
 
 def test_ins_06_licenses_and_credits_are_bundled(app):
@@ -61,4 +61,4 @@ def test_ins_06_licenses_and_credits_are_bundled(app):
 
 
 def test_ins_07_the_ci_shows_the_installer_size():
-    assert "Taille de l'installeur" in CI
+    assert "Installer size" in CI

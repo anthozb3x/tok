@@ -2,7 +2,7 @@ import 'package:meta/meta.dart';
 
 import 'piece.dart';
 
-/// Ce que donne la lecture d'un fichier : un morceau, ou une raison claire.
+/// What reading a file gives: a piece, or a clear reason.
 sealed class ImportResult {
   const ImportResult();
 }
@@ -28,7 +28,7 @@ enum FailureReason {
 
   const FailureReason(this.message);
 
-  /// Une phrase, pour l'utilisateur.
+  /// A sentence, for the user.
   final String message;
 }
 
@@ -38,7 +38,7 @@ final class ImportFailure extends ImportResult {
 
   final FailureReason reason;
 
-  /// Pour comprendre la panne, jamais montré.
+  /// To understand the breakdown, never shown.
   final String detail;
 
   String get message => reason.message;
@@ -47,7 +47,7 @@ final class ImportFailure extends ImportResult {
   String toString() => 'EchecImport(${reason.name}, $detail)';
 }
 
-/// Lit un fichier de partition. Ne lève jamais d'exception.
+/// Reads a score file. Never throws.
 abstract interface class SheetReader {
   ImportResult read(List<int> octets, String fileName);
 }

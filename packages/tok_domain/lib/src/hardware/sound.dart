@@ -1,7 +1,7 @@
 import '../play/play_values.dart';
 import '../sheet/values.dart';
 
-/// Une note qui sonne.
+/// A sounding note.
 extension type const Voice(int id) {}
 
 enum SoundState {
@@ -11,26 +11,26 @@ enum SoundState {
 
   const SoundState(this.message);
 
-  /// Une phrase pour l'utilisateur, vide si tout va bien.
+  /// A sentence for the user, empty if all is well.
   final String message;
 }
 
-/// La carte son. Sans elle, l'app marche en silence : aucune méthode ne lève d'exception.
+/// The sound card. Without it, the app works silently: no method throws.
 abstract interface class SoundOutput {
-  /// Charge tout en mémoire : plus rien n'est lu sur le disque ensuite.
+  /// Loads everything in memory: nothing is read from the disk afterwards.
   Future<SoundState> prepare();
 
-  /// `null` si aucun son n'est possible.
+  /// `null` if no sound is possible.
   Voice? play(Pitch pitch, Force force);
   void release(Voice voice);
 
-  /// Un clic de métronome.
+  /// A metronome click.
   void beat({required bool first});
 
-  /// De 0 à 1.
+  /// From 0 to 1.
   void adjust(double volume);
 
-  /// Le temps que la carte son garde en réserve avant de jouer.
+  /// The time the sound card keeps in store before playing.
   Duration get buffer;
 
   List<String> get outputs;
@@ -38,13 +38,13 @@ abstract interface class SoundOutput {
   Future<void> close();
 }
 
-/// Fait sonner ce que jouent l'utilisateur et Tok, avec la pédale.
+/// Sounds what the user and Tok play, with the pedal.
 class Instrument {
   Instrument(this._sound);
 
   final SoundOutput _sound;
 
-  /// Faux avec « Mon piano » : le clavier de l'utilisateur a déjà son propre son.
+  /// False with "Mon piano": the user's keyboard already has its own sound.
   bool playerSound = true;
 
   final _player = <Pitch, Voice>{};
@@ -59,7 +59,7 @@ class Instrument {
     if (voice != null) _player[pitch] = voice;
   }
 
-  /// Avec la pédale, la note continue de sonner.
+  /// With the pedal, the note keeps sounding.
   void release(Pitch pitch) {
     final voice = _player.remove(pitch);
     if (voice != null && _pedal) {

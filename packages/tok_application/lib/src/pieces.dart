@@ -1,7 +1,7 @@
 import 'package:meta/meta.dart';
 import 'package:tok_domain/tok_domain.dart';
 
-/// Un morceau posé sur le pupitre, avec sa progression.
+/// A piece set on the desk, with its progress.
 @immutable
 class Desk {
   const Desk(this.open, this.disc);
@@ -17,7 +17,7 @@ class OpenPiece {
   final PieceRepository _pieces;
   final ProgressRepository _progress;
 
-  /// `null` si le morceau ne se lit plus.
+  /// `null` if the piece can no longer be read.
   Future<Desk?> call(PieceId id) async {
     final open = await _pieces.open(id);
     if (open == null) return null;
@@ -49,7 +49,7 @@ class CountPlayTime {
   }
 }
 
-/// Ajoute un fichier au répertoire, ou remplace un morceau par une nouvelle version.
+/// Adds a file to the repertoire, or replaces a piece with a new version.
 class AddPiece {
   const AddPiece(this._pieces, this._progress);
   final PieceRepository _pieces;
@@ -59,7 +59,7 @@ class AddPiece {
 
   ImportRunning call(String file) => _pieces.add(file);
 
-  /// La progression reste si les notes ont gardé leurs `id`, et repart de zéro sinon.
+  /// The progress stays if the notes kept their ids, and starts from zero otherwise.
   Future<ImportRunning> replace(String file, PieceId id) async {
     final before = await _idsOf(id);
     final running = _pieces.add(file, replaced: id);
@@ -91,7 +91,7 @@ class ListRepertoire {
   ]);
 }
 
-/// Enlève un morceau et tout ce qui a été gravé dessus.
+/// Removes a piece and everything engraved on it.
 class DeletePiece {
   const DeletePiece(this._pieces, this._progress);
   final PieceRepository _pieces;

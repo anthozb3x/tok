@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tok_domain/tok_domain.dart';
 import 'package:tok_infra/tok_infra.dart';
 
-/// Un petit serveur sur cette machine. Les tests Flutter coupent le réseau, sauf si on le rend.
+/// A small server on this machine. Flutter tests cut the network, unless we give it back.
 Future<T> withNetwork<T>(Future<T> Function() test) =>
     HttpOverrides.runWithHttpOverrides(test, _Network());
 
@@ -38,7 +38,7 @@ void main() {
     'sha256': checksum ?? '${sha256.convert(archive)}',
   });
 
-  test('PHO-01 PHO-02 le module se télécharge une fois, puis reste sans connexion', () async {
+  test('PHO-01 PHO-02 the module downloads once, then stays offline', () async {
     await withNetwork(() async {
       var requests = 0;
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
@@ -49,7 +49,7 @@ void main() {
       });
       final address = 'http://localhost:${server.port}/module.zip';
       final module = DownloadedPhotoModule(tmp.path, card(address));
-      // Rien ne part tant qu'on n'a pas dit oui.
+      // Nothing leaves until we say yes.
       expect((module.installed, module.published, module.size), (false, true, archive.length));
       expect(requests, 0);
       final download = module.download();
@@ -59,7 +59,7 @@ void main() {
       expect(requests, 1);
       await server.close(force: true);
 
-      // L'app redémarre sans réseau : le module est là.
+      // The app restarts without a network: the module is there.
       final after = DownloadedPhotoModule(tmp.path, card(address));
       expect(after.installed, isTrue);
       expect(File(after.command.single).readAsStringSync(), 'programme');
@@ -69,7 +69,7 @@ void main() {
     });
   });
 
-  test('PHO-01 un téléchargement abîmé, annulé ou refusé ne laisse rien', () async {
+  test('PHO-01 a damaged, cancelled or refused download leaves nothing', () async {
     await withNetwork(() async {
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       server.listen((r) async {
@@ -97,14 +97,14 @@ void main() {
     });
   });
 
-  test('PHO-01 la vraie fiche se lit, et sa taille est celle d’une vraie archive', () {
+  test('PHO-01 the real card reads, and its size is a real archive’s', () {
     final real = File('../../app/assets/module_photo.json').readAsStringSync();
     final module = DownloadedPhotoModule(tmp.path, real);
     expect(module.size, greaterThan(100 * 1000 * 1000));
     expect((jsonDecode(real) as Map)['sha256'], hasLength(64));
   });
 
-  test('PHO-04 une photo nette passe ; petite, sombre ou floue, non', () async {
+  test('PHO-04 a sharp photo passes; small, dark or blurry, no', () async {
     const examiner = UiExaminer();
     Future<PhotoFlaw?> flaw(String name) async =>
         (await examiner.examine('$trialImages/$name'))?.flaw;

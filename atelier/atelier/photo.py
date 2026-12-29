@@ -1,4 +1,4 @@
-"""Lit des photos : le module photo reconnaît chaque page, l'atelier les met bout à bout."""
+"""Reads photos: the photo module recognizes each page, the atelier joins them."""
 import json
 import subprocess
 import tempfile
@@ -10,7 +10,7 @@ from atelier.failures import Failure
 
 
 def read_pages(images, reader, report):
-    """Rend la partition entière et la première mesure de chaque page."""
+    """Returns the whole score and the first measure of each page."""
     with tempfile.TemporaryDirectory() as tmp:
         _recognize(images, reader, tmp, report)
         pages = [Path(tmp) / f"{rank}.musicxml" for rank in range(1, len(images) + 1)]
@@ -31,7 +31,7 @@ def _recognize(images, reader, target, report):
                                      stderr=subprocess.PIPE, encoding="utf-8", errors="replace")
     except OSError as e:
         raise Failure("modulePhotoAbsent", str(e)) from e
-    # homr remplit vite son canal d'erreurs : il faut le vider pendant qu'il travaille.
+    # homr quickly fills its error channel: it must be drained while it works.
     chatter = []
     with process:
         thread = Thread(target=lambda: chatter.extend(process.stderr), daemon=True)
@@ -49,7 +49,7 @@ def _recognize(images, reader, target, report):
 
 
 def assemble(roots):
-    """Les mesures de toutes les pages dans une seule partition, numérotées à la suite."""
+    """The measures of every page in a single score, numbered in a row."""
     first, *events = roots
     parts = first.findall("part")
     for root in events:
@@ -58,7 +58,7 @@ def assemble(roots):
     for part in parts:
         for number, measure in enumerate(part.findall("measure"), 1):
             measure.set("number", str(number))
-    # Le module devine parfois un titre dans les annotations : l'utilisateur écrira le sien.
+    # The module sometimes guesses a title from annotations: the user will write their own.
     for name in ("work", "movement-title"):
         for e in first.findall(name):
             first.remove(e)
@@ -66,7 +66,7 @@ def assemble(roots):
 
 
 def _extend(part, events):
-    """Une page commence par rappeler clés, armure et chiffrage : on ne garde que ce qui change."""
+    """A page starts by repeating clefs, key and time: only what changes is kept."""
     earned = {}
     for a in (a for m in part.findall("measure") for a in m.findall("attributes")):
         earned |= {_key(e): _text(e) for e in a}

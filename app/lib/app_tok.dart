@@ -16,7 +16,7 @@ import 'features/settings/settings_view_model.dart';
 import 'features/settings/settings_view.dart';
 import 'features/repertoire/repertoire_view.dart';
 
-/// L'app : un seul écran à la fois, choisi par la navigation.
+/// The app: one screen at a time, chosen by the navigation.
 class AppTok extends ConsumerWidget {
   const AppTok({super.key});
 
@@ -32,7 +32,7 @@ class AppTok extends ConsumerWidget {
       builder: (context, _) {
         final media = MediaQuery.of(context);
         return MediaQuery(
-          // Sans choix de l'utilisateur, on suit le système.
+          // Until the user chooses, we follow the system.
           data: media.copyWith(disableAnimations: still ?? media.disableAnimations),
           child: Overlay.wrap(
             child: const DropZone(child: PlayerAmbience(child: _CurrentLocation())),

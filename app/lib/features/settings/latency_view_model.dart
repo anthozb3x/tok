@@ -24,8 +24,8 @@ final latencyProvider = NotifierProvider.autoDispose<LatencyViewModel, LatencySt
   LatencyViewModel.new,
 );
 
-/// Mesure le temps entre une touche et son départ vers la carte son.
-/// Le son part avant que ce ViewModel reçoive la note : l'écart mesuré le comprend.
+/// Measures the time between a key and its departure for the sound card. The sound leaves
+/// before this ViewModel receives the note: the measured gap includes it.
 class LatencyViewModel extends Notifier<LatencyState> {
   @override
   LatencyState build() {

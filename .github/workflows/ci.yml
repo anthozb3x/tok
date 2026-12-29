@@ -3,17 +3,17 @@ on:
   push:
     branches: [construction, main, "claude/**"]
   pull_request:
-  # Actions, « ci », « Run workflow » sur main : publie la version de app/pubspec.yaml.
+  # Actions, "ci", "Run workflow" on main: publishes the version of app/pubspec.yaml.
   workflow_dispatch:
 permissions:
   contents: read
 
 jobs:
-  verifier:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Lire les versions
+      - name: Read the versions
         run: cat versions.env >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
@@ -21,7 +21,7 @@ jobs:
           cache: pip
           cache-dependency-path: atelier/requirements*.txt
       - run: pip install -r atelier/requirements-dev.txt
-      - name: Garder l'environnement du module photo d'une fois à l'autre
+      - name: Keep the environment of the photo module
         uses: actions/cache@v4
         with:
           path: atelier/photo/.venv
@@ -39,7 +39,7 @@ jobs:
         shell: pwsh
     steps:
       - uses: actions/checkout@v4
-      - name: Lire les versions
+      - name: Read the versions
         shell: bash
         run: |
           cat versions.env >> "$GITHUB_ENV"
@@ -56,22 +56,22 @@ jobs:
           cache: true
       - run: flutter build windows --release
         working-directory: app
-      - name: Ajouter les bibliothèques de Visual C++
+      - name: Add the Visual C++ libraries
         run: |
           foreach ($dll in "msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll") {
             Copy-Item "$env:SystemRoot\System32\$dll" app/build/windows/x64/runner/Release
           }
-      - name: Livrer l'atelier et l'essayer sur l'Ode à la joie
+      - name: Package the atelier and try it on the Ode to Joy
         run: python tools/package_app.py app/build/windows/x64/runner/Release
-      - name: Construire l'installeur
+      - name: Build the installer
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
           & $iscc /Qp "/DVersion=$env:VERSION" installation/tok.iss
-          if ($LASTEXITCODE) { throw "Inno Setup a échoué" }
-          $taille = (Get-Item "installation/sortie/Tok-$env:VERSION.exe").Length / 1MB
-          "Taille de l'installeur : {0:N0} Mo" -f $taille | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
-      - name: Installer, ouvrir, mettre à jour et désinstaller
+          if ($LASTEXITCODE) { throw "Inno Setup failed" }
+          $size = (Get-Item "installation/sortie/Tok-$env:VERSION.exe").Length / 1MB
+          "Installer size: {0:N0} MB" -f $size | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
+      - name: Install, open, update and uninstall
         run: ./installation/try.ps1 "installation/sortie/Tok-$env:VERSION.exe"
       - uses: actions/upload-artifact@v4
         with:
@@ -82,9 +82,9 @@ jobs:
           name: tok-installeur
           path: installation/sortie/*.exe
 
-  publier:
+  publish:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    needs: [verifier, windows]
+    needs: [verify, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -94,7 +94,7 @@ jobs:
         with:
           name: tok-installeur
           path: installeur
-      - name: Publier la version
+      - name: Publish the version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

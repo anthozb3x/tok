@@ -115,7 +115,7 @@ def test_ate_07_a_failure_leaves_and_touches_nothing(ode, tmp_path, capsys, monk
     code, lines = launch(capsys, "importer", ODE, "--vers", ode)
     assert (code, lines[-1]["erreur"]) == (1, "existeDeja")
 
-    # Une panne au milieu de l'écriture, pendant un remplacement.
+    # A breakdown in the middle of writing, during a replacement.
     def breakdown(folder, files):
         (folder / "morceau.json").write_text("{")
         raise OSError("disque plein")

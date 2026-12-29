@@ -7,7 +7,7 @@ import '../controls/tok_button.dart';
 import '../drawings/tok_logo.dart';
 import 'ambience.dart';
 
-/// Le haut de l'écran : logo, navigation, tempo et état du clavier.
+/// The top of the screen: logo, navigation, tempo and keyboard status.
 class TokHeader extends StatelessWidget {
   const TokHeader({
     super.key,
@@ -20,10 +20,10 @@ class TokHeader extends StatelessWidget {
 
   final Tab? tab;
 
-  /// Par défaut, celui de l'[Ambiance].
+  /// By default, the one of the [Ambience].
   final KeyboardStatus? keyboardStatus;
 
-  /// En pour cent du tempo du morceau.
+  /// As a percentage of the piece's tempo.
   final int? tempo;
   final VoidCallback? onTempo;
   final bool navigation;

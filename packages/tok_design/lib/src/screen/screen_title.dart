@@ -4,7 +4,7 @@ import '../base/inking.dart';
 import '../base/typo.dart';
 import '../base/tones.dart';
 
-/// Le grand titre d'un écran, avec une phrase dessous et parfois une note dessus.
+/// The big title of a screen, with a sentence below and sometimes a note above.
 class ScreenTitle extends StatelessWidget {
   const ScreenTitle(
     this.title, {
@@ -18,10 +18,10 @@ class ScreenTitle extends StatelessWidget {
 
   final String title;
 
-  /// Une phrase de texte courant.
+  /// A sentence of body text.
   final String? phrase;
 
-  /// Une légende courte et grasse, collée au titre.
+  /// A short bold caption, close to the title.
   final String? note;
   final String? above;
   final double size;
@@ -53,7 +53,7 @@ class ScreenTitle extends StatelessWidget {
 
 enum TextRole { title, figure, body, note, loud }
 
-/// Un texte courant, dans l'un des styles de la marque.
+/// Body text, in one of the styles of the brand.
 class TokText extends StatelessWidget {
   const TokText(
     this.text, {
@@ -67,7 +67,7 @@ class TokText extends StatelessWidget {
   final String text;
   final TextRole role;
 
-  /// Seulement pour un titre.
+  /// Only for a title.
   final double? size;
   final TextAlign alignment;
   final int? lines;

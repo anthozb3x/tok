@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../base/tones.dart';
 
-/// Le câble et la prise du clavier. [debranchee] ajoute des éclats.
+/// The cable and plug of the keyboard. [unplugged] adds bursts.
 class DrawnTake extends StatelessWidget {
   const DrawnTake({super.key, this.direction = Axis.horizontal, this.unplugged = false});
 

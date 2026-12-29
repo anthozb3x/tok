@@ -5,10 +5,10 @@ import '../sheet/atelier.dart';
 import '../sheet/import.dart';
 import '../sheet/piece.dart';
 
-/// Le nom du dossier d'un morceau : il ne change jamais.
+/// The name of a piece's folder: it never changes.
 extension type const PieceId(String value) {}
 
-/// Ce que le répertoire montre d'un morceau, sans ouvrir sa partition.
+/// What the repertoire shows of a piece, without opening its sheet.
 @immutable
 class PieceCard {
   const PieceCard({
@@ -29,14 +29,14 @@ class PieceCard {
   final int passages;
   final int hands;
 
-  /// Les mesures à vérifier.
+  /// The measures to check.
   final int doubts;
 
-  /// Il a été lu sur des photos.
+  /// It was read from photos.
   final bool onPaper;
 }
 
-/// Les dessins de Verovio, un par passage. Vides pour un fichier MIDI.
+/// Verovio's drawings, one per passage. Empty for a MIDI file.
 @immutable
 class PieceDrawings {
   const PieceDrawings({this.ribbons = const [], this.pages = const []});
@@ -61,16 +61,16 @@ class OpenedPiece {
   final PieceDrawings drawings;
   final Checkup checkup;
 
-  /// Les chemins des photos d'origine, dans l'ordre des pages.
+  /// The paths of the original photos, in page order.
   final List<String> photos;
 
-  /// Il y a une correction à annuler.
+  /// There is a correction to undo.
   final bool corrected;
 
-  /// Un fichier MIDI n'a pas de partition à corriger.
+  /// A MIDI file has no sheet to correct.
   bool get correctable => !drawings.absent;
 
-  /// La photo où se trouve une mesure, ou `null`.
+  /// The photo a measure is on, or `null`.
   String? photoOf(int measure) => photos.elementAtOrNull(checkup.pageOf(measure));
 
   OpenedPiece withCheckup(Checkup checkup) => OpenedPiece(
@@ -83,7 +83,7 @@ class OpenedPiece {
   );
 }
 
-/// Un import en cours. À la fin, [resultat] dit quel morceau a été ajouté.
+/// An import in progress. At the end, [result] tells which piece was added.
 class ImportRunning {
   const ImportRunning({required this.job, required this.result});
   final Job job;
@@ -104,26 +104,26 @@ final class AdditionFailed extends AdditionResult {
   final ImportFailure failure;
 }
 
-/// Les morceaux de l'utilisateur.
+/// The user's pieces.
 abstract interface class PieceRepository {
-  /// Par ordre alphabétique. Un dossier abîmé est ignoré.
+  /// In alphabetical order. A damaged folder is ignored.
   Future<List<PieceCard>> list();
 
-  /// `null` si le morceau n'est plus là ou ne se lit pas.
+  /// `null` if the piece is gone or cannot be read.
   Future<OpenedPiece?> open(PieceId id);
 
-  /// Le morceau déjà fait à partir de ce fichier, s'il existe.
+  /// The piece already made from this file, if any.
   Future<PieceCard?> alreadyThere(String file);
   ImportRunning add(String file, {PieceId? replaced});
 
-  /// Lit des photos, dans l'ordre des pages. [lecteur] lance le module photo.
+  /// Reads photos, in page order. [reader] launches the photo module.
   ImportRunning addPhotos(List<String> photos, {required List<String> reader});
   Future<void> rename(PieceId id, {required String title, required String composer});
   Future<void> delete(PieceId id);
 
   Future<void> keepCheckup(PieceId id, Checkup checkup);
 
-  /// `null` si la correction est faite. Sinon, rien n'a changé.
+  /// `null` if the correction is done. Otherwise, nothing changed.
   Future<ImportFailure?> correct(
     PieceId id, {
     required int measure,
@@ -131,20 +131,20 @@ abstract interface class PieceRepository {
   });
   Future<ImportFailure?> undoCorrection(PieceId id);
 
-  /// Pose les morceaux livrés avec l'app : la première fois, ou [encore] si on le demande.
+  /// Installs the pieces shipped with the app: the first time, or [still] if asked again.
   Future<void> installExamples({bool still = false});
 
-  /// Le dossier des données, à montrer à l'utilisateur.
+  /// The data folder, to show the user.
   String get folder;
 }
 
-/// Demande un fichier à l'utilisateur.
+/// Asks the user for a file.
 abstract interface class FilesPicker {
-  /// `null` s'il change d'avis. [extensions] sans le point.
+  /// `null` if they change their mind. [extensions] without the dot.
   Future<String?> choose({required String what, required List<String> extensions});
 }
 
-/// Ouvre un dossier ou une adresse dans une autre app.
+/// Opens a folder or an address in another app.
 abstract interface class Opener {
   Future<void> folder(String path);
   Future<void> address(String url);

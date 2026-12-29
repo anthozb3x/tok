@@ -25,9 +25,7 @@ List<String> pages(WidgetTester tester) => [
 ];
 
 void main() {
-  testWidgets('PHO-01 le module annonce sa taille et demande avant de se télécharger', (
-    tester,
-  ) async {
+  testWidgets('PHO-01 the module tells its size and asks before downloading', (tester) async {
     final bench = Bench(tester)..module.installed = false;
     await bench.mount();
     await bench.go(const ImportLocation());
@@ -55,7 +53,7 @@ void main() {
     expect(find.text('Montre-moi ta feuille.'), findsOneWidget);
   });
 
-  testWidgets('PHO-01 un module pas encore publié se dit, sans bouton', (tester) async {
+  testWidgets('PHO-01 a module not published yet says so, without a button', (tester) async {
     final bench = Bench(tester)
       ..module.installed = false
       ..module.published = false;
@@ -65,19 +63,19 @@ void main() {
     expect(find.textContaining('Télécharger'), findsNothing);
   });
 
-  testWidgets('PHO-03 on ajoute, on range et on remplace des pages', (tester) async {
+  testWidgets('PHO-03 pages are added, sorted and replaced', (tester) async {
     final bench = Bench(tester);
     await bench.mount();
     await drop(bench, ['/p1.jpg', '/notes.txt', '/p2.PNG', '/p3-sombre.jpeg']);
     expect(pages(tester), ['/p1.jpg', '/p2.PNG', '/p3-sombre.jpeg']);
     await bench.compare('16-ranger-les-pages');
 
-    // À la souris : la page 1 glisse sur la page 2.
+    // With the mouse: page 1 slides onto page 2.
     final de = tester.getCenter(find.text('Page 1'));
     await tester.dragFrom(de, tester.getCenter(find.text('Page 2')) - de);
     await tester.pumpAndSettle();
     expect(pages(tester).take(2), ['/p2.PNG', '/p1.jpg']);
-    // Au clavier : les flèches déplacent la page qui a le focus.
+    // With the keyboard: the arrows move the focused page.
     Focus.of(tester.element(find.text('Page 1'))).requestFocus();
     await tester.pump();
     await bench.pianoKey(LogicalKeyboardKey.arrowRight);
@@ -102,7 +100,7 @@ void main() {
     await bench.settle();
   });
 
-  testWidgets('PHO-04 une mauvaise photo est signalée avant la lecture', (tester) async {
+  testWidgets('PHO-04 a bad photo is reported before reading', (tester) async {
     final bench = Bench(tester);
     await bench.mount();
     for (final (photo, flaw) in [
@@ -119,7 +117,7 @@ void main() {
     expect(find.text('Montre-moi ta feuille.'), findsOneWidget);
   });
 
-  testWidgets('PHO-07 après la lecture : les doutes d’abord, puis l’écoute avec la photo', (
+  testWidgets('PHO-07 after reading: doubts first, then listening along with the photo', (
     tester,
   ) async {
     final bench = Bench(tester)
@@ -143,7 +141,7 @@ void main() {
     await bench.settle();
     await bench.label('Vérifier le doute');
     await bench.settle();
-    // La mesure 12 est sur la deuxième page.
+    // Measure 12 is on the second page.
     String photo() => tester.widget<PickedImage>(find.byType(PickedImage)).path;
     expect(photo(), '/p2.jpg');
     await bench.label('C’est bon comme ça');
@@ -152,7 +150,7 @@ void main() {
     await bench.label('Écouter en suivant la photo');
     expect(photo(), '/p1.jpg');
     expect(find.text('Page 1, mesure 1 sur 16'), findsOneWidget);
-    // À 70 %, une mesure dure 3,43 secondes.
+    // At 70%, a measure lasts 3.43 seconds.
     await bench.wait(const Duration(seconds: 30), image: 100);
     expect(find.text('Page 2, mesure 9 sur 16'), findsOneWidget);
     expect(photo(), '/p2.jpg');
@@ -169,7 +167,9 @@ void main() {
     expect(find.text('Tout est vérifié.'), findsOneWidget);
   });
 
-  testWidgets('PHO-08 une photo illisible explique quoi changer et n’ajoute rien', (tester) async {
+  testWidgets('PHO-08 an unreadable photo explains what to change and adds nothing', (
+    tester,
+  ) async {
     final bench = Bench(tester);
     await bench.mount();
     await drop(bench, ['/p1.jpg']);
@@ -181,7 +181,7 @@ void main() {
     expect(find.textContaining('Pose la feuille à plat'), findsOneWidget);
     expect(bench.pieces.cards, hasLength(1));
     await bench.compare('21-photo-illisible');
-    // La page est toujours là, prête à être remplacée.
+    // The page is still there, ready to be replaced.
     await bench.label('Reprendre la photo');
     await bench.settle();
     expect(pages(tester), ['/p1.jpg']);

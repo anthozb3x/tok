@@ -2,7 +2,7 @@ import '../download/download.dart';
 
 import 'package:meta/meta.dart';
 
-/// Ce qui ne va pas sur une photo, vu avant de la lire.
+/// What is wrong with a photo, seen before reading it.
 enum PhotoFlaw {
   damaged('illisible', 'Le fichier est abîmé'),
   tooSmall('trop petite', 'L’image est trop petite'),
@@ -11,12 +11,12 @@ enum PhotoFlaw {
 
   const PhotoFlaw(this.short, this.reason);
 
-  /// Après « Page 3, ».
+  /// After "Page 3, ".
   final String short;
   final String reason;
 }
 
-/// Les mesures d'une photo.
+/// The measurements of a photo.
 @immutable
 class PhotoExamination {
   const PhotoExamination({
@@ -25,13 +25,13 @@ class PhotoExamination {
     required this.sharpness,
   });
 
-  /// En pixels.
+  /// In pixels.
   final int shortSide;
 
-  /// La lumière du papier, de 0 à 1 : la partie la plus claire de l'image compte, pas l'encre.
+  /// The light of the paper, from 0 to 1: the lightest part of the image counts, not the ink.
   final double brightness;
 
-  /// La force des bords, de 0 à 1. Une image floue n'a que des dégradés.
+  /// The strength of the edges, from 0 to 1. A blurry image only has gradients.
   final double sharpness;
 
   static const minShortSide = 700;
@@ -47,24 +47,24 @@ class PhotoExamination {
       : null;
 }
 
-/// Regarde une image sans la lire.
+/// Looks at an image without reading it.
 abstract interface class PhotoExaminer {
-  /// `null` si le fichier n'est pas une image.
+  /// `null` if the file is not an image.
   Future<PhotoExamination?> examine(String path);
 }
 
-/// Le module qui lit les photos. Il est lourd : on le télécharge à la première photo,
-/// après avoir demandé. Ensuite, il marche sans connexion.
+/// The module that reads photos. It is heavy: it is downloaded for the first photo, after
+/// asking. Then it works offline.
 abstract interface class PhotoModule {
   bool get installed;
 
-  /// Faux tant que personne n'a publié le module.
+  /// False as long as nobody has published the module.
   bool get published;
 
-  /// En octets.
+  /// In bytes.
   int get size;
   Download download();
 
-  /// Ce que l'atelier doit lancer.
+  /// What the atelier must launch.
   List<String> get command;
 }

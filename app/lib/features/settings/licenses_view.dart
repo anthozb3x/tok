@@ -6,7 +6,7 @@ import 'package:tok_design/tok_design.dart';
 import '../simple_screen.dart';
 import '../navigation/navigation_view_model.dart';
 
-/// Les licences que Flutter rassemble, et celles que Tok ajoute au lancement.
+/// The licenses Flutter gathers, and the ones Tok adds at launch.
 final licensesProvider = FutureProvider.autoDispose<List<LongText>>((ref) async {
   final byPackage = <String, List<String>>{};
   await for (final license in LicenseRegistry.licenses) {
@@ -15,7 +15,7 @@ final licensesProvider = FutureProvider.autoDispose<List<LongText>>((ref) async 
       byPackage.putIfAbsent(package, () => []).add(text);
     }
   }
-  // Ce que Tok livre lui-même passe devant les bibliothèques.
+  // What Tok ships itself comes before the libraries.
   int rank(String name) => name.startsWith('Tok, ') ? 0 : 1;
   final names = byPackage.keys.toList()
     ..sort((a, b) => rank(a) != rank(b) ? rank(a) - rank(b) : a.compareTo(b));

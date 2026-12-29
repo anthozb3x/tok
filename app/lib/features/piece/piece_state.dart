@@ -11,7 +11,7 @@ final class NoPiece extends PieceState {
   final bool notFound;
 }
 
-/// Un morceau est ouvert : [phase] dit ce qu'on y fait.
+/// A piece is open: [phase] says what we are doing with it.
 @immutable
 final class LoadedPiece extends PieceState {
   const LoadedPiece({
@@ -25,19 +25,19 @@ final class LoadedPiece extends PieceState {
 
   final Desk desk;
 
-  /// Le numéro du passage ouvert.
+  /// The number of the open passage.
   final int number;
   final PlayedHands hands;
   final Speed speed;
   final Phase phase;
 
-  /// Pourquoi la dernière demande n'a pas marché.
+  /// Why the last request did not work.
   final String? message;
 
   Piece get piece => desk.piece;
   Passage get passage => piece.passages[number - 1];
 
-  /// La mesure à vérifier avant de pouvoir graver ce passage.
+  /// The measure to check before this passage can be engraved.
   Doubt? get doubt => desk.open.checkup.holds(passage);
 
   LoadedPiece copy({
@@ -60,7 +60,7 @@ final class LoadedPiece extends PieceState {
 sealed class Phase {
   const Phase();
 
-  /// Ce qu'on joue, ou qu'on vient de jouer.
+  /// What is being played, or has just been played.
   Mode? get mode => null;
 }
 
@@ -68,7 +68,7 @@ final class AtBook extends Phase {
   const AtBook();
 }
 
-/// Écouter, apprendre et prise : seul le mode change.
+/// Listening, learning and taking: only the mode changes.
 @immutable
 final class Playing extends Phase {
   const Playing({
@@ -88,20 +88,20 @@ final class Playing extends Phase {
   final Set<NoteId> played;
   final Set<NoteId> missed;
 
-  /// Les notes à jouer maintenant, ou celles qu'on entend en écoute.
+  /// The notes to play now, or the ones heard while listening.
   final List<Note> current;
 
-  /// Les touches rayées : l'utilisateur vient de se tromper.
+  /// The striped keys: the user has just made a mistake.
   final Set<Pitch> wrong;
 
-  /// Les touches que Tok enfonce.
+  /// The keys Tok presses.
   final Set<Pitch> tok;
 
-  /// Les notes à chercher après une erreur.
+  /// The notes to look for after a mistake.
   final List<Pitch>? index;
   final int? countIn;
 
-  /// Une écoute terminée reste à l'écran.
+  /// A finished listening stays on screen.
   final bool finished;
 
   Playing copy({
@@ -129,11 +129,11 @@ final class Playing extends Phase {
 final class Paused extends Phase {
   const Paused({required this.game, required this.measure, this.unplugged = false});
 
-  /// Ce qu'on retrouvera en reprenant.
+  /// What we will find again when resuming.
   final Playing game;
   final int measure;
 
-  /// Le clavier est parti pendant le jeu.
+  /// The keyboard left while playing.
   final bool unplugged;
 
   @override
@@ -142,7 +142,7 @@ final class Paused extends Phase {
   Paused get pluggedBack => Paused(game: game, measure: measure);
 }
 
-/// La fin d'un « apprendre », ou d'une prise qui n'a pas suffi.
+/// The end of a "learn", or of a take that was not enough.
 final class AtSummary extends Phase {
   const AtSummary({required this.mode, required this.result});
   @override
@@ -154,7 +154,7 @@ final class EngravedTake extends Phase {
   const EngravedTake({required this.take, this.best});
   final Take take;
 
-  /// L'ancienne prise, gardée parce qu'elle était meilleure.
+  /// The former take, kept because it was better.
   final Take? best;
 }
 

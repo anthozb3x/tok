@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tok_domain/tok_domain.dart';
 import 'package:tok_infra/tok_infra.dart';
 
-/// Un ordinateur où l'on branche des claviers à la main.
+/// A computer where keyboards are plugged in by hand.
 class FakeSystem extends MidiCommandPlatform {
   final plugged = <MidiDevice>[];
   final packages = StreamController<MidiPacket>.broadcast(sync: true);
@@ -74,7 +74,7 @@ void main() {
   });
   tearDown(() => take.close());
 
-  test('MAT-01 les claviers sont listés, un seul est écouté, le préféré d’abord', () async {
+  test('MAT-01 keyboards are listed, only one is listened to, the preferred one first', () async {
     await system.plugIn('w', 'Microsoft GS Wavetable Synth');
     await system.plugIn('a');
     await system.plugIn('b');
@@ -87,7 +87,7 @@ void main() {
     expect(gestures, isEmpty);
   });
 
-  test('MAT-01 le clavier choisi est mémorisé', () async {
+  test('MAT-01 the chosen keyboard is remembered', () async {
     final tmp = Directory.systemTemp.createTempSync('tok');
     addTearDown(() => tmp.deleteSync(recursive: true));
     final path = '${tmp.path}/reglages.json';
@@ -95,7 +95,7 @@ void main() {
     expect((await FileSettingsRepository(path).read()).keyboard, 'b');
   });
 
-  test('MAT-02 brancher et débrancher se voient sans relancer', () async {
+  test('MAT-02 plugging and unplugging show without relaunching', () async {
     await take.open();
     expect(take.active, isNull);
     await system.plugIn('a');
@@ -105,13 +105,13 @@ void main() {
     expect(events.last.keyboard.id, 'a');
     await system.plugIn('a');
     expect(events, hasLength(3));
-    // Un autre clavier qui part ne change rien.
+    // Another keyboard leaving changes nothing.
     await system.plugIn('b');
     await system.unplug('b');
     expect(events, hasLength(3));
   });
 
-  test('MAT-03 une touche devient une note avec hauteur, force et heure', () async {
+  test('MAT-03 a key becomes a note with pitch, force and time', () async {
     await system.plugIn('a');
     await take.open();
     system
@@ -126,7 +126,7 @@ void main() {
     expect(notes.first.time, const Duration(seconds: 7));
   });
 
-  test('MAT-04 le contrôleur 64 est la pédale', () async {
+  test('MAT-04 controller 64 is the pedal', () async {
     await system.plugIn('a');
     await take.open();
     for (final value in [127, 64, 63, 0]) {
@@ -136,7 +136,7 @@ void main() {
     expect(gestures.map((g) => (g as PedalPlayed).pressed), [true, true, false, false]);
   });
 
-  test('MAT-13 sans système MIDI, l’app reste debout', () async {
+  test('MAT-13 without a MIDI system, the app stands', () async {
     MidiCommand.resetForTest();
     TestWidgetsFlutterBinding.ensureInitialized();
     final mute = UsbMidiInput(FixedClock());
@@ -145,7 +145,7 @@ void main() {
     expect(mute.active, isNull);
   });
 
-  testWidgets('MAT-05 le clavier du PC et la souris sont des sources de notes', (tester) async {
+  testWidgets('MAT-05 the PC keyboard and the mouse are note sources', (tester) async {
     final pc = PcKeyboard(FixedClock())..open();
     addTearDown(pc.close);
     final screen = ScreenKeyboard(FixedClock());
@@ -158,7 +158,7 @@ void main() {
     await tester.sendKeyRepeatEvent(LogicalKeyboardKey.keyA, physicalKey: PhysicalKeyboardKey.keyA);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.keyA, physicalKey: PhysicalKeyboardKey.keyA);
     await tester.sendKeyEvent(LogicalKeyboardKey.keyW, physicalKey: PhysicalKeyboardKey.keyW);
-    // Une octave plus bas.
+    // One octave lower.
     await tester.sendKeyEvent(LogicalKeyboardKey.keyZ, physicalKey: PhysicalKeyboardKey.keyZ);
     await tester.sendKeyEvent(LogicalKeyboardKey.keyA, physicalKey: PhysicalKeyboardKey.keyA);
     screen
@@ -180,7 +180,7 @@ void main() {
     expect(notes, isEmpty);
   });
 
-  testWidgets('MAT-05 écrire un titre ne joue pas de notes', (tester) async {
+  testWidgets('MAT-05 typing a title plays no notes', (tester) async {
     final pc = PcKeyboard(FixedClock())..open();
     addTearDown(pc.close);
     var notes = 0;

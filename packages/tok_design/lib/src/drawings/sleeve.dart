@@ -35,7 +35,7 @@ class Sleeve extends StatelessWidget {
   }
 }
 
-/// La place noire avec un « + », pour ajouter un morceau.
+/// The black place with a "+", to add a piece.
 class AddSleeve extends StatelessWidget {
   const AddSleeve({super.key, required this.action});
 

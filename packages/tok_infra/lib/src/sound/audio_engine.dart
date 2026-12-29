@@ -2,9 +2,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_soloud/flutter_soloud.dart';
 
-/// Ce que Tok demande à une bibliothèque audio.
+/// What Tok asks of an audio library.
 abstract interface class AudioEngine {
-  /// Lève une [Exception] s'il n'y a pas de sortie audio.
+  /// Throws an [Exception] if there is no audio output.
   Future<void> open({required int voice});
   Future<void> load(String name, Uint8List octets);
   int play(String name, {double volume = 1, double speed = 1});
@@ -31,7 +31,7 @@ class SoloudEngine implements AudioEngine {
 
   @override
   Future<void> load(String name, Uint8List octets) async {
-    // « disk » garde ici les octets compressés en mémoire : le disque n'est jamais lu.
+    // "disk" here keeps the compressed bytes in memory: the disk is never read.
     _sounds[name] = await _soloud.loadMem('$name.ogg', octets, mode: LoadMode.disk);
   }
 
@@ -50,7 +50,7 @@ class SoloudEngine implements AudioEngine {
   @override
   void adjust(double volume) => _soloud.setGlobalVolume(volume);
 
-  /// Un petit tampon : 256 échantillons font 6 ms.
+  /// A small buffer: 256 samples make 6 ms.
   @override
   Duration get buffer => const Duration(microseconds: _buffer * 1000000 ~/ _frequency);
 

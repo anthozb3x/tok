@@ -6,7 +6,7 @@ import '../base/tones.dart';
 import '../base/typo.dart';
 import 'actionable.dart';
 
-/// Un choix parmi quelques mots. Les flèches passent de l'un à l'autre.
+/// A choice between a few words. The arrows go from one to the next.
 class SegmentedChoice extends StatelessWidget {
   const SegmentedChoice({
     super.key,
@@ -19,7 +19,7 @@ class SegmentedChoice extends StatelessWidget {
   final String name;
   final List<String> choice;
 
-  /// Le rang choisi, ou -1 si aucun ne l'est.
+  /// The chosen rank, or -1 if none is.
   final int active;
   final ValueChanged<int>? onChoice;
 

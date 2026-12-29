@@ -1,4 +1,4 @@
-"""Écrit un dossier de morceau d'un seul coup : tout ou rien."""
+"""Writes a piece folder in one go: all or nothing."""
 import json
 import shutil
 from contextlib import contextmanager
@@ -10,7 +10,7 @@ def to_json(content):
 
 
 def write(folder, files):
-    """`fichiers` : `{"chemin/relatif": texte ou octets}`."""
+    """`files`: `{"relative/path": text or bytes}`."""
     for path, content in files.items():
         target = folder / path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -22,9 +22,9 @@ def write(folder, files):
 
 @contextmanager
 def staging(folder):
-    """Un dossier provisoire à côté de `dossier`, qui le remplace si tout s'est bien passé.
+    """A temporary folder next to `folder`, which replaces it if all went well.
 
-    L'app l'efface elle-même si elle arrête l'atelier de force : son nom est fixe.
+    The app deletes it itself if it kills the atelier: its name is fixed.
     """
     folder = Path(folder)
     temporary = folder.with_name(f".{folder.name}.chantier")

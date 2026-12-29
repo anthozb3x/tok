@@ -12,7 +12,7 @@ import 'gallery/preparation.dart';
 const ode = '../../app/assets/morceaux/ode-a-la-joie';
 Drawing read(String path) => readVerovioDrawing(File('$ode/$path').readAsStringSync());
 
-/// Deux rondes liées, dans la forme de Verovio.
+/// Two tied whole notes, in Verovio's form.
 const tied = '''
 <svg width="200px" height="50px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
   <defs><path id="T" transform="scale(1,-1)" d="M0 0H10V10H0Z"/></defs>
@@ -37,10 +37,10 @@ bool alreadyPlayedOnly(Symbol gesture, List<dynamic> arguments) =>
     (arguments[1] as Paint).color.toARGB32() == Tones.alreadyPlayed.toARGB32();
 
 void main() {
-  test('PEI-01 le SVG devient des tracés placés, avec l’id de leur note', () {
+  test('PEI-01 the SVG becomes placed traces, with the id of their note', () {
     final drawing = readVerovioDrawing(tied);
     expect(drawing.size, const Size(200, 50));
-    // 100 + 200 unités, à l'échelle 1/10, et un symbole retourné vers le haut.
+    // 100 + 200 units, at scale 1/10, and a symbol flipped upwards.
     expect(drawing.notes['a'], const Rect.fromLTRB(30, 19, 31, 20));
     expect(drawing.traces.where((t) => t.role == Role.staff).map((t) => t.thickness), [1, 1]);
     expect(drawing.measures.single, const Rect.fromLTRB(10, 10, 190, 30));
@@ -52,7 +52,7 @@ void main() {
     expect(passage.traces.any((t) => t.note == 'n20' && t.role == Role.head), isTrue);
   });
 
-  test('PEI-02 tous les éléments des exemples sont connus', () {
+  test('PEI-02 every element of the examples is known', () {
     for (final kind in ['ruban', 'passages']) {
       for (var i = 1; i <= 4; i++) {
         expect(read('$kind/0$i.svg').unknown, isEmpty);
@@ -60,7 +60,7 @@ void main() {
     }
   });
 
-  test('PEI-02 un élément inconnu est signalé et le reste est dessiné', () {
+  test('PEI-02 an unknown element is reported and the rest is drawn', () {
     final reported = <FlutterErrorDetails>[];
     final before = FlutterError.onError;
     FlutterError.onError = reported.add;
@@ -74,9 +74,7 @@ void main() {
     expect('${reported.single.exception}', contains('image'));
   });
 
-  testWidgets('PEI-03 le ruban et la page de l’Ode à la joie correspondent à l’image', (
-    tester,
-  ) async {
+  testWidgets('PEI-03 the ribbon and the page of the Ode to Joy match the picture', (tester) async {
     adjust(tester, const Size(1000, 1240));
     await tester.pumpWidget(
       frame(
@@ -123,7 +121,9 @@ void main() {
     await compare('partition_ode');
   });
 
-  testWidgets('PEI-04 changer l’état d’une note repeint sans relire le dessin', (tester) async {
+  testWidgets('PEI-04 changing the state of a note repaints without reading the drawing again', (
+    tester,
+  ) async {
     adjust(tester, const Size(900, 300));
     final drawing = readVerovioDrawing(tied);
     Widget sheet(Map<String, NoteState> states) =>
@@ -144,7 +144,7 @@ void main() {
     expect(zone, paints..rrect(style: PaintingStyle.stroke));
   });
 
-  testWidgets('PEI-05 la surbrillance glisse d’un pas à l’autre', (tester) async {
+  testWidgets('PEI-05 the highlight slides from one step to the next', (tester) async {
     adjust(tester, const Size(900, 300));
     final drawing = read('ruban/02.svg');
     Widget sheet(String id) => frame(DrawnSheet(drawing: drawing, description: '', steps: [id]));
@@ -159,7 +159,7 @@ void main() {
     expect(painter(tester).strip, arrival);
   });
 
-  testWidgets('PEI-05 un long ruban suit le pas en cours', (tester) async {
+  testWidgets('PEI-05 a long ribbon follows the current step', (tester) async {
     adjust(tester, const Size(300, 300));
     final drawing = read('ruban/02.svg');
     final pair = <double>[];
@@ -177,7 +177,7 @@ void main() {
     expect(pair.last - pair.first, greaterThan(300));
   });
 
-  testWidgets('PEI-06 une note liée se colore en entier, liaison comprise', (tester) async {
+  testWidgets('PEI-06 a tied note is colored entirely, tie included', (tester) async {
     adjust(tester, const Size(900, 300));
     await tester.pumpWidget(
       frame(
@@ -198,7 +198,7 @@ void main() {
     );
   });
 
-  testWidgets('PEI-07 peindre un ruban de 17 notes prend moins de 8 ms', (tester) async {
+  testWidgets('PEI-07 painting a ribbon of 17 notes takes less than 8 ms', (tester) async {
     final drawing = read('ruban/03.svg');
     final ids = drawing.notes.keys.toList();
     expect(ids.length, greaterThanOrEqualTo(17));
@@ -229,7 +229,7 @@ void main() {
     });
   });
 
-  testWidgets('PEI-08 la partition a une description', (tester) async {
+  testWidgets('PEI-08 the sheet has a description', (tester) async {
     await tester.pumpWidget(
       frame(DrawnSheet(drawing: readVerovioDrawing(tied), description: 'Passage 2, mesures 5 à 8')),
     );

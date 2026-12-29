@@ -12,7 +12,7 @@ import 'progress_view_model.dart';
 const _header = TokHeader(tab: Tab.progress);
 const _days = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
 
-/// Ce que la carte peut montrer sans défiler.
+/// What the card can show without scrolling.
 const _visiblePieces = 3;
 
 class ProgressView extends ConsumerWidget {
@@ -120,7 +120,7 @@ TokScreen _progress(
   ],
 );
 
-/// Un titre trop long pour une étiquette n'y entre pas : il est déjà en tête de la liste.
+/// A title too long for a label is left out: it is already at the top of the list.
 String _resume(String title) => title.length > 28 ? 'Reprendre ce morceau' : 'Reprendre « $title »';
 
 String _detail(Disc disc) {

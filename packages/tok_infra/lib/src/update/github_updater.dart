@@ -7,7 +7,7 @@ import 'package:tok_domain/tok_domain.dart';
 
 import '../download/verified_download.dart';
 
-/// Les versions publiées dans les releases du dépôt GitHub.
+/// The versions published in the releases of the GitHub repository.
 class GithubUpdater implements Updater {
   GithubUpdater(
     String data,
@@ -21,7 +21,7 @@ class GithubUpdater implements Updater {
 
   static const _timeout = Duration(seconds: 10);
 
-  /// En silence, sans redémarrer Windows. `/relancer` est lu par `tok.iss`.
+  /// Silently, without restarting Windows. `/relancer` is read by `tok.iss`.
   static const installerOptions = [
     '/SILENT',
     '/SUPPRESSMSGBOXES',
@@ -35,10 +35,10 @@ class GithubUpdater implements Updater {
   final HttpClient _client;
   final void Function() _quit;
 
-  /// Où demander la dernière version.
+  /// Where to ask for the latest version.
   final String last;
 
-  /// Un installeur venu d'ailleurs est refusé.
+  /// An installer from elsewhere is refused.
   final String files;
 
   static void _close() => exit(0);
@@ -46,10 +46,10 @@ class GithubUpdater implements Updater {
   @override
   Future<NewVersion?> search() async {
     try {
-      // L'installeur de la dernière fois ne sert plus.
+      // The installer of the last time is no longer needed.
       if (_folder.existsSync()) await _folder.delete(recursive: true);
     } on FileSystemException {
-      // Il finit peut-être de se fermer. Ce sera pour la prochaine fois.
+      // It may still be closing. It will be for next time.
     }
     try {
       final request = await _client.getUrl(Uri.parse(last)).timeout(_timeout);
@@ -63,7 +63,7 @@ class GithubUpdater implements Updater {
       }
       return _read(jsonDecode(await utf8.decodeStream(response).timeout(_timeout)));
     } on Exception {
-      // Pas de connexion, ou une réponse qu'on ne comprend pas : Tok marche sans.
+      // No connection, or an answer we do not understand: Tok works without.
       return null;
     }
   }

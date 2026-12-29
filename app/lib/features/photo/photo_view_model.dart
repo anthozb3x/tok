@@ -8,7 +8,7 @@ import '../import/import_view_model.dart';
 import '../navigation/navigation_view_model.dart';
 import '../services.dart';
 
-/// Une page à lire, et ce qui ne va pas dessus.
+/// A page to read, and what is wrong with it.
 @immutable
 class PageToRead {
   const PageToRead(this.path, this.flaw);
@@ -22,14 +22,14 @@ class PhotoState {
 
   final List<PageToRead> pages;
 
-  /// Le module photo est là.
+  /// The photo module is there.
   final bool installed;
 
-  /// Le téléchargement du module, de 0 à 1, ou `null` s'il n'a pas commencé.
+  /// The download of the module, from 0 to 1, or `null` if it has not started.
   final double? progress;
   final DownloadFailure? failure;
 
-  /// Le rang de la première page à refaire.
+  /// The rank of the first page to redo.
   int? get toRedo {
     final rank = pages.indexWhere((p) => p.flaw != null);
     return rank < 0 ? null : rank;
@@ -41,7 +41,7 @@ class PhotoState {
 
 final photoProvider = NotifierProvider<PhotoViewModel, PhotoState>(PhotoViewModel.new);
 
-/// Le module photo, puis les pages : les ajouter, les ranger, les remplacer et les lire.
+/// The photo module, then the pages: add, sort, replace and read them.
 class PhotoViewModel extends Notifier<PhotoState> {
   static const extensions = ['jpg', 'jpeg', 'png'];
 
@@ -119,7 +119,7 @@ class PhotoViewModel extends Notifier<PhotoState> {
     if (state.pages.isEmpty) return;
     final photos = [for (final p in state.pages) p.path];
     await ref.read(importProvider.notifier).readPhotos(photos);
-    // Les pages restent si la lecture a raté : on peut en changer une et recommencer.
+    // The pages stay if reading failed: one can be changed and tried again.
     if (ref.read(importProvider) is PieceReady) state = state.copy(pages: const []);
   }
 }

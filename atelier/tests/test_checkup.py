@@ -29,7 +29,7 @@ def doubts(*measures, photo=False, fifths=0):
 
 @pytest.fixture
 def fake(tmp_path, capsys):
-    """L'Ode avec une noire lue comme une croche, mesure 6."""
+    """The Ode with a quarter note read as an eighth, measure 6."""
     source = tmp_path / "fausse.musicxml"
     text = ODE.read_text(encoding="utf-8")
     before = '<note id="n27"><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration>'
@@ -53,10 +53,10 @@ def test_ctl_01_a_voice_too_short_or_too_long_raises_a_rhythm_doubt():
     assert doubts(full, note(duration=7), full) == [
         {"genre": "rythme", "mesure": 2, "main": "droite", "statut": "a_verifier", "trouve": 3.5, "attendu": 4}]
     assert [d["trouve"] for d in doubts(full, note(duration=9), full)] == [4.5]
-    # Une deuxième voix peut s'arrêter avant la fin, mais pas déborder.
+    # A second voice may stop before the end, but not overflow.
     assert doubts(full, two_voices + note(duration=4, voice=2), full) == []
     assert [d["trouve"] for d in doubts(full, two_voices + note(duration=10, voice=2), full)] == [5]
-    # Les petites notes et les accords ne comptent pas en plus.
+    # Grace notes and chords do not count twice.
     assert doubts(full, "<note><grace/><pitch><step>C</step><octave>4</octave></pitch></note>" + full
                   + note("E", plus="<chord/>"), full) == []
 
@@ -65,7 +65,7 @@ def test_ctl_02_a_pickup_and_its_ending_raise_no_doubt():
     full = note()
     assert doubts(note(duration=2), full, note(duration=6)) == []
     assert doubts(note(duration=2), full, full) == []
-    # Une fin trop courte sans levée reste un doute, comme une levée qui ne s'accorde pas.
+    # An ending too short without a pickup is still a doubt, and so is a pickup that does not match.
     assert [d["mesure"] for d in doubts(full, full, note(duration=6))] == [3]
     assert [d["mesure"] for d in doubts(note(duration=2), full, note(duration=5))] == [1, 3]
 
@@ -75,7 +75,7 @@ def test_ctl_03_a_lone_accidental_raises_a_doubt_for_a_photo():
     assert doubts(full, sharp, full) == []
     single = doubts(full, sharp, full, photo=True)
     assert [(d["genre"], d["mesure"], d["note"]) for d in single] == [("alteration", 2, "t1-2-1")]
-    # Deux fois la même, c'est voulu. Dans la tonalité aussi.
+    # Twice the same is on purpose. In the key too.
     assert doubts(full, sharp, sharp, photo=True) == []
     assert doubts(note("G"), note("F", altered=1), note("G"), photo=True, fifths=1) == []
     assert len(doubts(note("G"), note("F"), note("G"), photo=True, fifths=1)) == 1
@@ -105,7 +105,7 @@ def test_ctl_07_change_put_a_rest_add_and_delete(fake, capsys):
     right = [(n["id"], n["midi"], n["debut"], n["duree"]) for n in notes(fake, 6) if n["main"] == "droite"]
     assert right == [("n25", 66, 20, 1), ("n27", 64, 22, 0.5), ("c6-1", 61, 22.5, 0.5), ("c6-2", 70, 23, 0.75),
                       ("c6-3", 60, 23.75, 0.25)]
-    # La main gauche n'a pas bougé, ni la mesure d'après.
+    # The left hand has not moved, nor has the next measure.
     assert [(n["id"], n["debut"], n["duree"]) for n in notes(fake, 6) if n["main"] == "gauche"] == [("n29", 20, 4)]
     assert notes(fake, 7)[0]["debut"] == 24
     assert {d["statut"] for d in read_json(fake / "controle.json")["doutes"]} == {"corrigee"}

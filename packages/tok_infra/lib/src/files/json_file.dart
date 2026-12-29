@@ -1,22 +1,22 @@
 import 'dart:convert';
 import 'dart:io';
 
-/// Un fichier JSON écrit d'un coup : on prépare une copie, puis elle prend la place.
-/// Couper le courant laisse l'ancienne version ou la nouvelle, jamais un mélange.
+/// A JSON file written in one go: a copy is prepared, then takes its place. A power cut leaves
+/// the old version or the new one, never a mix.
 class JsonFile {
   JsonFile(String path) : _file = File(path);
 
   final File _file;
   Future<void> _role = Future.value();
 
-  /// `null` s'il n'existe pas encore. Lève une [FormatException] s'il est abîmé.
+  /// `null` if it does not exist yet. Throws a [FormatException] if it is damaged.
   Future<Object?> read() async {
     await _role;
     if (!_file.existsSync()) return null;
     return jsonDecode(await _file.readAsString()) as Object?;
   }
 
-  /// Les écritures se suivent dans l'ordre demandé.
+  /// Writes follow each other in the order asked.
   Future<void> write(Object content) => _role = _role.catchError((_) {}).then((_) async {
     await _file.parent.create(recursive: true);
     final pristine = File('${_file.path}.neuf');
@@ -24,7 +24,7 @@ class JsonFile {
     await pristine.rename(_file.path);
   });
 
-  /// Met un fichier illisible de côté et rend sa nouvelle place.
+  /// Sets an unreadable file aside and returns its new place.
   Future<String?> putAside() async {
     if (!_file.existsSync()) return null;
     var side = '${_file.path}.abime';

@@ -8,13 +8,13 @@ import 'package:tok_design/tok_design.dart';
 
 import 'support/all_screens.dart';
 
-/// Un morceau d'écran qui ne doit en toucher aucun autre.
+/// A bit of screen that must not touch any other.
 typedef Block = ({String name, Rect place});
 
 Rect _place(RenderBox box) =>
     MatrixUtils.transformRect(box.getTransformTo(null), Offset.zero & box.size);
 
-/// Les textes visibles, hors du clavier et des notes qui descendent.
+/// The visible texts, outside the keyboard and the falling notes.
 List<Block> texts(WidgetTester tester) => [
   for (final e in find.byType(RichText).evaluate())
     if (e.findAncestorWidgetOfExactType<DrawnKeyboard>() == null &&
@@ -36,7 +36,7 @@ void verifyTexts(WidgetTester tester, String screen, Size window) {
       reason: '$screen : « ${a.name} » sort de la fenêtre, ${a.place}',
     );
     for (final b in blocks.skip(i + 1)) {
-      // Les interlignes serrés des titres se frôlent sans se toucher.
+      // The tight line spacing of titles brushes without touching.
       final common = a.place.intersect(b.place);
       expect(
         common.width > 1 && common.height > 4,
@@ -48,7 +48,7 @@ void verifyTexts(WidgetTester tester, String screen, Size window) {
   for (final e in find.byType(RichText).evaluate()) {
     final paragraph = e.renderObject! as RenderParagraph;
     if (e.findAncestorWidgetOfExactType<ListView>() != null) continue;
-    // Seul le titre d'un morceau peut finir par « … » : l'utilisateur l'écrit lui-même.
+    // Only a piece's title may end with "…": the user writes it.
     if (paragraph.text.toPlainText().startsWith('Sonate')) continue;
     expect(
       paragraph.didExceedMaxLines,
@@ -58,8 +58,7 @@ void verifyTexts(WidgetTester tester, String screen, Size window) {
   }
 }
 
-/// Un texte ne passe pas sur un dessin, un bouton ne passe pas sur une carte, un mot n'est pas
-/// coupé en deux.
+/// A text does not cross a drawing, a button does not cross a card, a word is not cut in two.
 void verifyDrawings(WidgetTester tester, String screen) {
   final drawings = [
     for (final type in [DrawnDisc, Sleeve, DrawnSheet, PickedImage])
@@ -103,7 +102,7 @@ void verifyDrawings(WidgetTester tester, String screen) {
   }
 }
 
-/// Le contenu ne passe pas sous les étiquettes, ni sous le piano.
+/// The content does not go under the labels, nor under the piano.
 void verifyZones(WidgetTester tester, String screen) {
   final labels = [
     for (final e in find.byType(KeyLabel).evaluate())
@@ -125,7 +124,7 @@ void verifyZones(WidgetTester tester, String screen) {
   }
   final piano = find.byType(WalkingPiano).evaluate().firstOrNull;
   if (piano == null || screen.startsWith('17')) return;
-  // Le dessin du piano n'occupe pas toute sa boîte : 20 % de vide à gauche, 35 % à droite.
+  // The drawing of the piano does not fill its box: 20% is empty on the left, 35% on the right.
   final box = _place(piano.renderObject! as RenderBox);
   final body = Rect.fromLTRB(
     box.left + box.width * 0.2,
@@ -143,7 +142,7 @@ void verifyZones(WidgetTester tester, String screen) {
 
 void main() {
   for (final window in const [Size(1180, 720), Size(1920, 1080), Size(1440, 900)]) {
-    group('FIN-03 à ${window.width.round()} x ${window.height.round()}, rien ne se touche :', () {
+    group('FIN-03 at ${window.width.round()} x ${window.height.round()}, nothing touches:', () {
       for (final screen in allScreens.keys) {
         testWidgets(screen, (tester) async {
           await openScreen(tester, screen, window: window);
@@ -155,7 +154,7 @@ void main() {
     });
   }
 
-  group('FIN-04 avec un texte à 130 %, tout reste lisible :', () {
+  group('FIN-04 with text at 130%, everything stays readable:', () {
     for (final window in const [Size(1440, 900), Size(1180, 720)]) {
       for (final screen in allScreens.keys) {
         testWidgets('$screen, ${window.width.round()}', (tester) async {
@@ -168,7 +167,7 @@ void main() {
     }
   });
 
-  group('FIN-02 au clavier seul, avec un titre pour les lecteurs d’écran :', () {
+  group('FIN-02 with the keyboard alone, and a title for screen readers:', () {
     for (final screen in allScreens.keys) {
       testWidgets(screen, (tester) async {
         final semantics = tester.ensureSemantics();
@@ -179,7 +178,7 @@ void main() {
         );
         expect(routes, findsOne);
 
-        // Tout ce qui se clique s'atteint avec la tabulation.
+        // Everything clickable is reached with the Tab key.
         final expected = <Element>{
           for (final e in find.byType(FocusableActionDetector).evaluate())
             if ((e.widget as FocusableActionDetector).enabled) e,
@@ -201,7 +200,7 @@ void main() {
     }
   });
 
-  test('FIN-05 seuls le module photo et la mise à jour parlent au réseau', () {
+  test('FIN-05 only the photo module and the update talk to the network', () {
     final network = RegExp(
       r'HttpClient\(|package:http/|Socket\.connect|WebSocket|NetworkImage|Image\.network|getUrl\(',
     );
@@ -228,7 +227,7 @@ void main() {
     );
   });
 
-  testWidgets('FIN-05 aucun écran n’ouvre de connexion', (tester) async {
+  testWidgets('FIN-05 no screen opens a connection', (tester) async {
     final before = HttpOverrides.current;
     final watcher = _Watcher();
     HttpOverrides.global = watcher;
@@ -240,7 +239,7 @@ void main() {
     expect(watcher.requests, 0);
   });
 
-  test('FIN-07 le README dit comment installer, construire et contribuer, avec des captures', () {
+  test('FIN-07 the README tells how to install, build and contribute, with screenshots', () {
     final readme = File('../README.md').readAsStringSync();
     for (final title in ['## Installer', '## Construire', '## Participer']) {
       expect(readme, contains(title));
@@ -254,13 +253,13 @@ void main() {
     expect(readme, isNot(contains("Il n'y a pas encore d'app")));
   });
 
-  test('FIN-06 la CI mesure le démarrage et la mémoire de l’app installée', () {
+  test('FIN-06 the CI measures the startup and memory of the installed app', () {
     final trial = File('../installation/try.ps1').readAsStringSync();
-    expect(trial, contains('en moins de 3 secondes'));
-    expect(trial, contains('moins de 400 Mo'));
+    expect(trial, contains('in less than 3 seconds'));
+    expect(trial, contains('less than 400 MB'));
   });
 
-  test('FIN-08 le parcours de test tient en quinze minutes', () {
+  test('FIN-08 the test route fits in fifteen minutes', () {
     final journey = File('../docs/A_TESTER.md').readAsStringSync().split('## Parcours').last;
     final minutes = RegExp(r'^\d+\. \*\*.*\((\d+) min\)', multiLine: true).allMatches(journey);
     expect(minutes.length, greaterThanOrEqualTo(6));

@@ -31,7 +31,7 @@ OpenedPiece odeCopy(String id, String title) {
 Finder sleeves = find.byType(Sleeve);
 
 void main() {
-  testWidgets('REP-01 les pochettes, le titre, le compositeur et la progression', (tester) async {
+  testWidgets('REP-01 the sleeves, the title, the composer and the progress', (tester) async {
     final bench = Bench(
       tester,
       pieces: [
@@ -44,7 +44,7 @@ void main() {
     expect(sleeves, findsNWidgets(5));
     expect(find.text('Ode à la joie'), findsOneWidget);
     expect(find.text('Ludwig van Beethoven. 1 passage sur 4'), findsOneWidget);
-    // Seul le disque du morceau choisi dépasse de sa pochette.
+    // Only the disc of the chosen piece sticks out of its sleeve.
     double exceeds(int i) =>
         tester.getTopLeft(sleeves.at(i)).dy - tester.getTopLeft(find.byType(DrawnDisc).at(i)).dy;
     expect(exceeds(0), 60);
@@ -60,7 +60,7 @@ void main() {
     expect(bench.loaded.piece.title, 'Ode à la joie');
   });
 
-  testWidgets('REP-03 un répertoire vide propose d’ajouter ou d’essayer l’Ode', (tester) async {
+  testWidgets('REP-03 an empty repertoire offers to add a piece or to try the Ode', (tester) async {
     final bench = Bench(tester, pieces: const []);
     await bench.mount();
     await bench.settle();
@@ -75,14 +75,14 @@ void main() {
     expect(bench.loaded.piece.title, 'Ode à la joie');
   });
 
-  testWidgets('REP-04 on choisit un fichier, ou on le dépose n’importe où', (tester) async {
+  testWidgets('REP-04 a file is chosen, or dropped anywhere', (tester) async {
     final bench = Bench(tester);
     await bench.mount();
     await bench.go(const ImportLocation());
     await bench.compare('14-ajouter-un-morceau');
     await tester.tap(find.byType(FormatCard).at(1));
     await bench.settle();
-    // L'utilisateur a changé d'avis : rien ne bouge.
+    // The user changed their mind: nothing moves.
     expect(find.text('Dépose ton morceau.'), findsOneWidget);
     bench.picker.response = '/tmp/valse.mxl';
     await bench.label('Choisir un fichier');
@@ -92,7 +92,7 @@ void main() {
     bench.pieces.job!.cancel();
     await bench.settle();
 
-    // Le dépôt marche depuis tous les écrans, même le livre.
+    // Dropping works from every screen, even the book.
     await bench.vm.open(odeId);
     await bench.go(const PieceLocation());
     final zone = tester.widget<DropTarget>(find.byType(DropTarget));
@@ -109,7 +109,9 @@ void main() {
     await bench.settle();
   });
 
-  testWidgets('REP-05 l’avancement est réel, on annule ou on continue en fond', (tester) async {
+  testWidgets('REP-05 the progress is real, one can cancel or carry on in the background', (
+    tester,
+  ) async {
     final bench = Bench(tester);
     await bench.mount();
     await bench.go(const ImportLocation());
@@ -140,7 +142,7 @@ void main() {
     expect(find.text('C’est prêt.'), findsOneWidget);
   });
 
-  testWidgets('REP-06 « C’est prêt. » montre et laisse changer le titre', (tester) async {
+  testWidgets('REP-06 "C’est prêt." shows the title and lets it be changed', (tester) async {
     final bench = Bench(tester);
     await bench.mount();
     await bench.go(const ImportLocation());
@@ -165,7 +167,7 @@ void main() {
     expect(bench.loaded.phase, isA<AtBook>());
   });
 
-  testWidgets('REP-07 un import raté dit pourquoi et n’ajoute rien', (tester) async {
+  testWidgets('REP-07 a failed import says why and adds nothing', (tester) async {
     final bench = Bench(tester);
     await bench.mount();
     await bench.go(const ImportLocation());
@@ -185,7 +187,7 @@ void main() {
     }
   });
 
-  testWidgets('REP-08 le même fichier propose de remplacer', (tester) async {
+  testWidgets('REP-08 the same file offers to replace', (tester) async {
     final bench = Bench(tester)..progress.discs[odeId] = disc({1: 96});
     await bench.mount();
     await bench.go(const ImportLocation());
@@ -199,11 +201,11 @@ void main() {
     bench.pieces.job!.finish();
     await bench.settle();
     await bench.settle();
-    // Les notes ont les mêmes id : la prise est toujours là.
+    // The notes have the same ids: the take is still there.
     expect(bench.progress.discs[odeId]!.engraved, 1);
   });
 
-  testWidgets('REP-09 renommer, puis supprimer après confirmation', (tester) async {
+  testWidgets('REP-09 rename, then delete after confirming', (tester) async {
     final bench = Bench(tester)..progress.discs[odeId] = disc({1: 96});
     await bench.openOde();
     await bench.go(const RepertoireLocation());
@@ -221,20 +223,20 @@ void main() {
     await bench.settle();
     expect(find.text('Silence radio.'), findsOneWidget);
     expect(bench.progress.discs, isEmpty);
-    // Il était ouvert : l'onglet Morceau ne le montre plus.
+    // It was open: the Piece tab no longer shows it.
     await bench.go(const PieceLocation());
     expect(find.text('Rien sur le pupitre.'), findsOneWidget);
   });
 
-  test('REP-10 une pochette ne change jamais, et toutes les formes servent', () {
+  test('REP-10 a sleeve never changes, and every shape is used', () {
     expect(sleeveOf(odeId), SleeveShape.sun);
-    // Des valeurs écrites ici : si le calcul change, les pochettes des utilisateurs aussi.
+    // Values written here: if the computation changes, so do the users' sleeves.
     expect(sleeveOf(const PieceId('valse')), SleeveShape.round);
     expect(sleeveOf(const PieceId('lune')), SleeveShape.eye);
     expect({for (var i = 0; i < 60; i++) sleeveOf(PieceId('morceau-$i'))}, hasLength(6));
   });
 
-  testWidgets('REP-12 avec 200 morceaux, seules les pochettes visibles existent', (tester) async {
+  testWidgets('REP-12 with 200 pieces, only the visible sleeves exist', (tester) async {
     final ode = readOde();
     final bench = Bench(
       tester,
@@ -251,7 +253,7 @@ void main() {
       await bench.pianoKey(LogicalKeyboardKey.arrowRight);
       await tester.pump(const Duration(milliseconds: 16));
     }
-    // Deux images par touche, sur une machine de test sans carte graphique.
+    // Two frames per key, on a test machine without a graphics card.
     expect(stopwatch.elapsedMilliseconds / 80, lessThan(16));
     await tester.pumpAndSettle();
     expect(sleeves.evaluate().length, lessThan(12));

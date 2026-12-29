@@ -3,8 +3,8 @@ import 'dart:ui';
 final _token = RegExp(r'[A-Za-z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?');
 const _arguments = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'S': 4, 'Q': 4, 'T': 2, 'A': 7, 'Z': 0};
 
-/// Lit l'attribut `d` d'un chemin SVG. Toutes les commandes sont gérées, sauf les
-/// drapeaux d'arc collés (`a1 1 0 01…`), que ni Verovio ni nos formes ne produisent.
+/// Reads the `d` attribute of an SVG path. Every command is handled, except glued arc flags
+/// (`a1 1 0 01…`), which neither Verovio nor our shapes produce.
 Path readSvgPath(String d, {PathFillType filling = PathFillType.nonZero}) {
   final reader = _Reader(Path()..fillType = filling);
   final tokens = _token.allMatches(d).map((m) => m[0]!).toList();
@@ -24,7 +24,7 @@ Path readSvgPath(String d, {PathFillType filling = PathFillType.nonZero}) {
     ];
     i += number;
     reader.execute(command, values);
-    // Après un déplacement, les paires suivantes sont des lignes.
+    // After a move, the following pairs are lines.
     if (command == 'M') command = 'L';
     if (command == 'm') command = 'l';
   }

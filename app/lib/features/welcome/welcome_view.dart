@@ -7,7 +7,7 @@ import '../keyboard/keyboard_view_model.dart';
 import '../simple_screen.dart';
 import 'welcome_view_model.dart';
 
-/// Le premier lancement : écrans 01 à 03.
+/// The first launch: screens 01 to 03.
 class WelcomeView extends ConsumerWidget {
   const WelcomeView({super.key});
 
@@ -62,7 +62,7 @@ TokScreen _plugIn(TokHeader header, WelcomeViewModel vm, MidiKeyboard? active) =
       pianoKey: 83,
       text: 'C’est branché',
       main: true,
-      // Sans clavier, il n'y a rien à régler : l'étiquette attend.
+      // Without a keyboard there is nothing to set up: the label waits.
       action: active == null ? null : vm.adjust,
     ),
   ],

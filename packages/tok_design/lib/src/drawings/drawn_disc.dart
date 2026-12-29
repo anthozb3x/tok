@@ -6,10 +6,10 @@ import '../base/inking.dart';
 import '../base/dimensions.dart';
 import '../base/tones.dart';
 
-/// Les intensités d'une prise gravée, de 0 à 1, dans l'ordre des notes.
+/// The velocities of an engraved take, from 0 to 1, in the order of the notes.
 typedef Groove = List<double>;
 
-/// Un disque : un emplacement par passage, et une trace dans ceux qui sont gravés.
+/// A disc: one slot per passage, and a trace in the engraved ones.
 class DrawnDisc extends StatelessWidget {
   const DrawnDisc({
     super.key,
@@ -20,17 +20,17 @@ class DrawnDisc extends StatelessWidget {
     this.contour = false,
   });
 
-  /// Un sillon par emplacement, ou `null` s'il n'est pas gravé.
+  /// One groove per slot, or `null` if it is not engraved.
   final List<Groove?> grooves;
   final double size;
 
-  /// L'emplacement mis en avant : le dernier gravé.
+  /// The slot put forward: the last engraved.
   final int? last;
 
-  /// Le sillon [dernier] se trace en un tour.
+  /// The [last] groove is traced in one turn.
   final bool trace;
 
-  /// Un anneau de papier, pour l'écran en encre.
+  /// A paper ring, for the ink screen.
   final bool contour;
 
   @override
@@ -94,7 +94,7 @@ class _Disc extends CustomPainter {
     ..style = PaintingStyle.stroke
     ..strokeWidth = thickness;
 
-  /// Une dent sur deux part vers l'extérieur, d'autant plus loin que la note est forte.
+  /// Every other tooth goes outwards, further as the note is louder.
   Path _trace(Groove groove, double radius, double amplitude, double tour) {
     final points = <Offset>[];
     for (var i = 0; i < _points * tour; i++) {

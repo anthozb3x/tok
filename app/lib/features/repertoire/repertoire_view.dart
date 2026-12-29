@@ -26,7 +26,7 @@ class RepertoireView extends ConsumerWidget {
     final state = ref.watch(repertoireProvider);
     final vm = ref.read(repertoireProvider.notifier);
     void add() => navigation.go(const ImportLocation());
-    // Ce que l'utilisateur doit savoir, et où aller pour en savoir plus.
+    // What the user should know, and where to go to learn more.
     final news = ref.watch(importProvider.select((i) => i.news));
     final noSound =
         (ref.watch(soundPreparationProvider).value ?? SoundState.ready) != SoundState.ready;
@@ -172,7 +172,7 @@ TokScreen _delete(Shelving m, RepertoireViewModel vm) => simpleScreen(
   back: vm.cancel,
 );
 
-/// Le titre et le compositeur, à modifier.
+/// The title and the composer, to edit.
 class PieceFields extends StatelessWidget {
   const PieceFields({
     super.key,

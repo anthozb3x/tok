@@ -7,11 +7,11 @@ import 'package:tok_domain/tok_domain.dart';
 
 import '../files/saved_names.dart';
 
-/// Lance l'atelier Python et lit ce qu'il dit, une ligne de JSON à la fois.
+/// Launches the Python atelier and reads what it says, one JSON line at a time.
 class AtelierProcess implements Atelier {
   const AtelierProcess(this.command, {this.workingFolder});
 
-  /// Par exemple `['python3', '-m', 'atelier']`, ou l'exécutable livré.
+  /// For example `['python3', '-m', 'atelier']`, or the shipped executable.
   final List<String> command;
   final String? workingFolder;
 
@@ -132,13 +132,13 @@ class _ProcessJob implements Job {
     }
   }
 
-  /// Sous Windows, un processus arrêté ne range rien derrière lui.
+  /// On Windows, a killed process tidies nothing behind it.
   void _eraseStaging() {
     final staging = Directory(p.join(p.dirname(_folder), '.${p.basename(_folder)}.chantier'));
     try {
       if (staging.existsSync()) staging.deleteSync(recursive: true);
     } on FileSystemException {
-      // Le prochain import de ce morceau l'effacera.
+      // The next import of this piece will erase it.
     }
   }
 }

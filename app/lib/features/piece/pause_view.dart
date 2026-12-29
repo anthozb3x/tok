@@ -11,12 +11,13 @@ import 'passage_sheet.dart';
 
 const _header = TokHeader(tab: Tab.piece);
 
-/// Les tempos proposés en pause.
+/// The tempos offered while paused.
 const _tempos = [50, 60, 70, 80, 100];
 
 typedef _Next = (String text, VoidCallback action);
 
-/// La forme commune des arrêts : un grand mot, une phrase, de quoi voir ou régler, trois suites.
+/// The shape all stops share: a big word, a sentence, something to see or adjust, three ways
+/// on.
 TokScreen _haltScreen({
   required String title,
   required String word,
@@ -130,7 +131,7 @@ TokScreen summary(
   _ => _learned(loaded, phase, vm),
 };
 
-/// La prise est bonne, mais la partition est peut-être fausse.
+/// The take is good, but the sheet may be wrong.
 TokScreen _held(
   LoadedPiece loaded,
   AtSummary phase,
@@ -155,7 +156,7 @@ TokScreen _almost(LoadedPiece loaded, AtSummary phase, PieceViewModel vm) {
   final measure = r.stuckMeasure;
   final mistakes = r.mistakes == 0 ? '' : ' et ${plural(r.mistakes, 'fausse note')}';
   final stuck = measure == null ? '' : ' Ça coince mesure $measure.';
-  // Avec trop de fausses notes, même tout jouer ne suffit pas.
+  // With too many wrong notes, even playing everything is not enough.
   final need = r.correctToEngrave > r.correct ? 'il en faut ${r.correctToEngrave}' : 'c’est trop';
   return _haltScreen(
     title: 'Prise ratée',

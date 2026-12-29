@@ -3,14 +3,14 @@ import 'package:meta/meta.dart';
 import '../sheet/piece.dart';
 import '../sheet/values.dart';
 
-/// L'heure, donnée de l'extérieur : le moteur ne lit jamais celle du système.
+/// The time, given from outside: the engine never reads the system's.
 abstract interface class Clock {
   Duration get now;
 }
 
 enum Mode { listen, learn, take }
 
-/// Les mains que l'utilisateur travaille. Tok joue l'autre.
+/// The hands the user works on. Tok plays the other.
 enum PlayedHands {
   right('Main droite'),
   left('Main gauche'),
@@ -19,7 +19,7 @@ enum PlayedHands {
   const PlayedHands(this.text);
   final String text;
 
-  /// La main droite d'abord, si elle joue.
+  /// The right hand first, if it plays.
   static PlayedHands toBegin(Set<Hand> hands) => hands.contains(Hand.right) ? right : left;
 
   bool includes(Hand hand) => this == both || name == hand.name;
@@ -27,7 +27,7 @@ enum PlayedHands {
   PlayedHands get next => values[(index + 1) % values.length];
 }
 
-/// Le tempo, en pour cent de celui du morceau : de 40 à 120, par pas de 10.
+/// The tempo, as a percentage of the piece's: from 40 to 120, in steps of 10.
 extension type const Speed._(int percent) {
   factory Speed(int percent) {
     if (percent < min || percent > max || percent % steps != 0) {
@@ -41,13 +41,13 @@ extension type const Speed._(int percent) {
   static const steps = 10;
   static const initial = Speed._(70);
 
-  /// Après la plus rapide, on revient à la plus lente.
+  /// After the fastest, back to the slowest.
   Speed get next => Speed._(percent >= max ? min : percent + steps);
 
   Tempo de(Tempo tempo) => tempo.times(percent / 100);
 }
 
-/// La force d'une touche, de 0 à 1.
+/// The force of a key, from 0 to 1.
 extension type const Force._(double value) {
   factory Force(double value) => Force._(value.isNaN ? 0 : value.clamp(0, 1).toDouble());
 
@@ -55,16 +55,16 @@ extension type const Force._(double value) {
   static const soft = Force._(0.45);
 }
 
-/// En pour cent.
+/// As a percentage.
 extension type const Score._(int value) {
   factory Score(int value) =>
       value < 0 || value > 100 ? throw RangeError.range(value, 0, 100, 'score') : Score._(value);
 
-  /// Apprendre : chaque erreur pèse autant qu'une note.
+  /// Learning: every mistake weighs as much as a note.
   factory Score.learn({required int notes, required int mistakes}) =>
       Score((100 * notes / (notes + mistakes)).round());
 
-  /// Prise : une erreur coûte une demi-note.
+  /// Take: a mistake costs half a note.
   factory Score.take({required int correct, required int mistakes, required int notes}) {
     final raw = (100 * (correct - 0.5 * mistakes) / notes).round();
     return Score(raw < 0 ? 0 : raw);
@@ -74,7 +74,7 @@ extension type const Score._(int value) {
 
   bool get low => value >= toEngrave;
 
-  /// Le nombre de notes justes qu'il fallait pour graver.
+  /// The number of correct notes needed to engrave.
   static int correctToEngrave({required int mistakes, required int notes}) {
     var correct = 0;
     while (correct < notes && !Score.take(correct: correct, mistakes: mistakes, notes: notes).low) {
@@ -84,19 +84,19 @@ extension type const Score._(int value) {
   }
 }
 
-/// Les notes à jouer en même temps.
+/// The notes to play at the same time.
 @immutable
 class NoteStep {
   const NoteStep(this.notes);
 
-  /// En noires : en dessous, deux notes commencent ensemble.
+  /// In quarter notes: below that, two notes start together.
   static const gap = 0.02;
 
   final List<Note> notes;
 
   Beat get start => notes.first.start;
 
-  /// [notes] est dans l'ordre du temps. Les petites notes ne sont jamais exigées.
+  /// [notes] is in time order. Grace notes are never required.
   static List<NoteStep> group(Iterable<Note> notes) {
     final groups = <List<Note>>[];
     for (final n in notes.where((n) => !n.grace)) {

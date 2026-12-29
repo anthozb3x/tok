@@ -4,7 +4,7 @@ import 'package:tok_domain/tok_domain.dart';
 import 'support/bench.dart';
 import 'support/fake_services.dart';
 
-/// Un disque où les passages donnés sont gravés.
+/// A disc where the given passages are engraved.
 Disc disc(Map<int, int> scores) => Disc(4, {
   for (final MapEntry(key: p, value: score) in scores.entries)
     p: Groove(
@@ -22,14 +22,14 @@ Disc disc(Map<int, int> scores) => Disc(4, {
 void main() {
   const second = Duration(seconds: 1);
 
-  group('ECR-13 les écrans correspondent à leur image :', () {
-    testWidgets('04 le livre', (tester) async {
+  group('ECR-13 the screens match their picture:', () {
+    testWidgets('04 the book', (tester) async {
       final bench = Bench(tester)..progress.discs[odeId] = disc({1: 96});
       await bench.openOde();
       await bench.compare('04-le-livre');
     });
 
-    testWidgets('05 écouter', (tester) async {
+    testWidgets('05 listening', (tester) async {
       final bench = Bench(tester);
       await bench.openOde(passage: 2);
       await bench.label('Écouter');
@@ -37,7 +37,7 @@ void main() {
       await bench.compare('05-ecouter');
     });
 
-    testWidgets('06 en jeu', (tester) async {
+    testWidgets('06 playing', (tester) async {
       final bench = Bench(tester);
       await bench.openOde(passage: 2);
       await bench.label('Apprendre');
@@ -59,7 +59,7 @@ void main() {
       await bench.compare('08-clavier-debranche');
     });
 
-    testWidgets('09 prise ratée, 10 prise gravée', (tester) async {
+    testWidgets('09 failed take, 10 engraved take', (tester) async {
       final bench = Bench(tester)..progress.discs[odeId] = disc({1: 96});
       await bench.openOde(passage: 2);
       await bench.label('Prise');
@@ -72,7 +72,7 @@ void main() {
       await bench.compare('10-prise-gravee');
     });
 
-    testWidgets('11 tout est gravé', (tester) async {
+    testWidgets('11 everything is engraved', (tester) async {
       final bench = Bench(tester)..progress.discs[odeId] = disc({1: 96, 2: 94, 3: 91});
       await bench.openOde();
       await bench.label('Prise');

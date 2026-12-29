@@ -17,10 +17,10 @@ import '../drawings/walking_piano.dart';
 import 'ambience.dart';
 import 'tok_header.dart';
 
-/// Le cadre de tous les écrans : entête, contenu, piano, étiquettes et clavier.
+/// The frame of every screen: header, content, piano, labels and keyboard.
 ///
-/// Les écrans sont dessinés pour 1440 x 900. Dans une fenêtre plus petite, le contenu et le
-/// piano rétrécissent ensemble pour ne jamais se toucher.
+/// Screens are drawn for 1440 x 900. In a smaller window, the content and the piano shrink
+/// together so they never touch.
 class TokScreen extends StatefulWidget {
   const TokScreen({
     super.key,
@@ -39,29 +39,29 @@ class TokScreen extends StatefulWidget {
     this.freeKeyboard = false,
   });
 
-  /// Le nom de l'écran, pour les lecteurs d'écran.
+  /// The name of the screen, for screen readers.
   final String title;
   final TokHeader header;
   final Widget? content;
 
-  /// Où commence le contenu, sur un écran de 900 px de haut.
+  /// Where the content starts, on a screen 900 px tall.
   final double top;
 
-  /// Des boutons en haut à gauche.
+  /// Buttons in the top left corner.
   final List<Widget> corner;
   final NotesLane? lane;
   final WalkingPiano? piano;
   final bool pianoCentered;
   final List<KeyLabel> labels;
 
-  /// Par défaut, le clavier du joueur au repos.
+  /// By default, the player's keyboard at rest.
   final Widget? keyboard;
   final bool inverse;
 
-  /// Des touches du PC, en plus de la tabulation : Échap, les flèches.
+  /// PC keys, on top of Tab: Escape, the arrows.
   final Map<ShortcutActivator, VoidCallback> shortcuts;
 
-  /// Le clavier répond à l'écran, pas aux étiquettes : on peut y jouer n'importe quelle note.
+  /// The keyboard answers the screen, not the labels: any note can be played.
   final bool freeKeyboard;
 
   static const template = Size(1440, 900);
@@ -91,7 +91,7 @@ class _TokScreenState extends State<TokScreen> {
     super.dispose();
   }
 
-  /// Jouer la touche d'une étiquette la déclenche.
+  /// Playing the key of a label triggers it.
   void _play(int midi) {
     if (widget.freeKeyboard) return;
     final keys = _ambience!.span.place([for (final e in widget.labels) e.pianoKey]);
@@ -132,7 +132,7 @@ class _TokScreenState extends State<TokScreen> {
       widget.labels.isEmpty ? 0.0 : Dimensions.labels + Dimensions.air,
       widget.pianoCentered ? pianoHeight : 0.0,
     );
-    // Les boutons du coin tiennent à gauche de la partition.
+    // The corner buttons fit on the left of the sheet.
     final corner =
         (window.width - Dimensions.sheet * min(1, window.width / TokScreen.template.width)) / 2 -
         Dimensions.margin -
@@ -211,7 +211,7 @@ class _TokScreenState extends State<TokScreen> {
   );
 }
 
-/// Le clavier du joueur : ses touches enfoncées, et la souris pour en jouer.
+/// The player's keyboard: its pressed keys, and the mouse to play it.
 class PlayerKeyboard extends StatelessWidget {
   const PlayerKeyboard({
     super.key,
@@ -223,12 +223,12 @@ class PlayerKeyboard extends StatelessWidget {
     this.wave = false,
   });
 
-  /// Une partie du clavier. Par défaut, on le voit en entier.
+  /// A part of the keyboard. By default, all of it is shown.
   final KeySpan? zoom;
   final Map<int, PianoKeyState> states;
   final Map<int, String> names;
 
-  /// Des touches que Tok joue lui-même.
+  /// Keys Tok plays itself.
   final Set<int> pressed;
   final bool off;
   final bool wave;

@@ -2,12 +2,12 @@ import 'package:meta/meta.dart';
 
 import '../download/download.dart';
 
-/// Un numéro de version, comme `0.2.0`.
+/// A version number, like `0.2.0`.
 @immutable
 class Version implements Comparable<Version> {
   const Version(this.major, this.minor, this.patch);
 
-  /// Lit `0.2.0` ou `v0.2.0`. `null` pour tout le reste, essais compris.
+  /// Reads `0.2.0` or `v0.2.0`. `null` for anything else, previews included.
   static Version? read(String text) {
     final found = RegExp(r'^v?(\d{1,6})\.(\d{1,6})\.(\d{1,6})$').firstMatch(text);
     if (found == null) return null;
@@ -33,7 +33,7 @@ class Version implements Comparable<Version> {
   String toString() => '$major.$minor.$patch';
 }
 
-/// Une version publiée, plus récente que celle de l'utilisateur.
+/// A published version, newer than the user's.
 @immutable
 class NewVersion {
   const NewVersion({
@@ -46,19 +46,19 @@ class NewVersion {
   final Version version;
   final String address;
 
-  /// En octets.
+  /// In bytes.
   final int size;
 
-  /// Le SHA-256 de l'installeur.
+  /// The SHA-256 of the installer.
   final String checksum;
 }
 
-/// Cherche, télécharge et installe une nouvelle version.
+/// Looks for, downloads and installs a new version.
 abstract interface class Updater {
-  /// `null` s'il n'y a rien de neuf, ou pas de connexion.
+  /// `null` if there is nothing new, or no connection.
   Future<NewVersion?> search();
   Download download(NewVersion newVersion);
 
-  /// Lance l'installeur téléchargé et ferme Tok. Faux si l'installeur ne s'ouvre pas.
+  /// Launches the downloaded installer and closes Tok. False if the installer does not open.
   Future<bool> install(NewVersion newVersion);
 }

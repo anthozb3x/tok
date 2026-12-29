@@ -1,6 +1,6 @@
 import 'package:tok_domain/tok_domain.dart';
 
-/// Une horloge qui ne recule jamais, même si l'heure du système change.
+/// A clock that never goes back, even if the system time changes.
 class SystemClock implements Clock {
   final _stopwatch = Stopwatch()..start();
 

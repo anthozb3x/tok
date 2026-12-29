@@ -10,7 +10,7 @@ import 'support/bench.dart';
 import 'support/fake_services.dart';
 
 void main() {
-  testWidgets('PRO-01 une prise gravée se garde aussitôt', (tester) async {
+  testWidgets('PRO-01 an engraved take is kept right away', (tester) async {
     final bench = Bench(tester);
     await bench.openOde();
     await bench.label('Prise');
@@ -21,7 +21,7 @@ void main() {
     expect(kept.date, bench.calendar.today);
   });
 
-  testWidgets('PRO-02 la meilleure prise reste, et l’app le dit', (tester) async {
+  testWidgets('PRO-02 the best take stays, and the app says so', (tester) async {
     final bench = Bench(tester)..progress.discs[odeId] = disc({1: 96, 2: 90});
     await bench.openOde(passage: 1);
     await bench.label('Prise');
@@ -30,7 +30,7 @@ void main() {
     expect(bench.progress.discs[odeId]!.take(1)!.score.value, 96);
   });
 
-  testWidgets('PRO-04 un fichier abîmé est annoncé', (tester) async {
+  testWidgets('PRO-04 a damaged file is announced', (tester) async {
     final bench = Bench(tester)..progress.damaged = ['/x.abime'];
     await bench.mount();
     await bench.settle();
@@ -39,7 +39,7 @@ void main() {
     expect(find.textContaining('Je l’ai gardé de côté'), findsOneWidget);
   });
 
-  testWidgets('PRO-06 écouter et jouer comptent, le livre et la pause non', (tester) async {
+  testWidgets('PRO-06 listening and playing count, the book and the pause do not', (tester) async {
     final bench = Bench(tester);
     int seconds() => bench.progress.played.days.values.fold(0, (s, d) => s + d.inSeconds);
     await bench.openOde();
@@ -59,7 +59,7 @@ void main() {
     expect(seconds(), inInclusiveRange(11, 14));
   });
 
-  testWidgets('PRO-07 l’écran Progrès montre les passages, la semaine et les morceaux', (
+  testWidgets('PRO-07 the Progress screen shows the passages, the week and the pieces', (
     tester,
   ) async {
     final bench = Bench(
@@ -81,7 +81,7 @@ void main() {
     await bench.settle();
     expect(find.text('5 passages gravés'), findsOneWidget);
     expect(find.text('2 h 10 au piano'), findsOneWidget);
-    // Le 29 décembre 2026 est un mardi.
+    // December 29, 2026 is a Tuesday.
     final days = tester.widget<PianoWeek>(find.byType(PianoWeek)).days;
     expect(days.last, (name: 'mar.', minutes: 10, time: '10 min'));
     expect(days.first, (name: 'mer.', minutes: 20, time: '20 min'));
@@ -91,7 +91,7 @@ void main() {
     await bench.compare('22-progres');
   });
 
-  testWidgets('PRO-08 « Reprendre » ouvre le dernier morceau au premier passage non gravé', (
+  testWidgets('PRO-08 "Reprendre" opens the last piece at its first passage not engraved', (
     tester,
   ) async {
     final bench = Bench(tester)
@@ -104,7 +104,7 @@ void main() {
     expect((bench.loaded.desk.open.id, bench.loaded.number), (odeId, 2));
   });
 
-  testWidgets('PRO-09 sans donnée, l’écran invite à jouer', (tester) async {
+  testWidgets('PRO-09 without data, the screen invites to play', (tester) async {
     final bench = Bench(tester);
     await bench.mount();
     await bench.go(const ProgressLocation());

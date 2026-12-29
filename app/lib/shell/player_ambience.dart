@@ -11,14 +11,14 @@ import '../features/navigation/navigation_view_model.dart';
 import '../features/settings/settings_view_model.dart';
 import '../features/services.dart';
 
-/// La souris sur le clavier dessiné.
+/// The mouse on the drawn keyboard.
 typedef KeyboardMouse = ({ValueChanged<int> press, ValueChanged<int> release});
 
 final mouseProvider = Provider<KeyboardMouse>(
   (_) => throw UnimplementedError('souris non fournie'),
 );
 
-/// Relie le clavier du joueur et la navigation à tous les écrans.
+/// Binds the player's keyboard and the navigation to every screen.
 class PlayerAmbience extends ConsumerStatefulWidget {
   const PlayerAmbience({super.key, required this.child});
 

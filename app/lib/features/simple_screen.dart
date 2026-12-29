@@ -2,8 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:tok_design/tok_design.dart';
 
-/// Un écran avec un grand titre, ce qui le suit et des étiquettes : la forme la plus courante.
-/// Échap fait [retour], quand il y en a un.
+/// A screen with a big title, what follows it and labels: the most common shape. Escape does
+/// [back], when there is one.
 TokScreen simpleScreen({
   required String name,
   required ScreenTitle title,

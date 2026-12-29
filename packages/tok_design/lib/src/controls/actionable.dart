@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import '../base/inking.dart';
 import '../base/dimensions.dart';
 
-/// Ce que partagent toutes les commandes : clic, clavier, contour de focus et ressort.
+/// What all controls share: click, keyboard, focus outline and spring.
 class Actionable extends StatefulWidget {
   const Actionable({
     super.key,
@@ -20,7 +20,7 @@ class Actionable extends StatefulWidget {
   final double radius;
   final bool spring;
 
-  /// Des touches du PC en plus d'Entrée et d'Espace.
+  /// PC keys on top of Enter and Space.
   final Map<LogicalKeyboardKey, VoidCallback> keys;
 
   @override
@@ -76,8 +76,8 @@ class _KeyIntent extends Intent {
   final LogicalKeyboardKey pianoKey;
 }
 
-/// Une surface entière qui fait bouton, comme une carte ou une pochette. [nom] est lu à la place
-/// de ce qu'elle contient.
+/// A whole surface acting as a button, like a card or a sleeve. [name] is read instead of what
+/// it contains.
 class ButtonSurface extends StatelessWidget {
   const ButtonSurface({
     super.key,
@@ -94,7 +94,7 @@ class ButtonSurface extends StatelessWidget {
   final double radius;
   final Widget child;
 
-  /// Dans une liste où l'une est choisie.
+  /// In a list where one is chosen.
   final bool? chosen;
   final Map<LogicalKeyboardKey, VoidCallback> keys;
 
@@ -109,7 +109,7 @@ class ButtonSurface extends StatelessWidget {
   );
 }
 
-/// Un trait de 3 px, à 3 px de l'élément.
+/// A 3 px line, 3 px away from the element.
 class FocusContour extends StatelessWidget {
   const FocusContour({super.key, required this.visible, required this.radius, required this.child});
 

@@ -4,7 +4,7 @@ import '../base/tones.dart';
 import '../base/typo.dart';
 import 'keyboard_geometry.dart';
 
-/// Une note au-dessus de sa touche. À jouer, elle est pleine ; à venir, en contour.
+/// A note above its key. To play, it is full; upcoming, outlined.
 class FallingNote extends StatelessWidget {
   const FallingNote({
     super.key,
@@ -19,7 +19,7 @@ class FallingNote extends StatelessWidget {
 
   final int pianoKey;
 
-  /// La distance entre le bas de la note et le bas du couloir, en pixels.
+  /// The distance between the bottom of the note and the bottom of the lane, in pixels.
   final double position;
   final String name;
   final bool toPlay;
@@ -44,7 +44,7 @@ class FallingNote extends StatelessWidget {
   );
 }
 
-/// La zone où descendent les notes, alignée sur les touches de [plage].
+/// The area where notes fall, aligned with the keys of [span].
 class NotesLane extends StatelessWidget {
   const NotesLane({super.key, required this.span, required this.notes});
 

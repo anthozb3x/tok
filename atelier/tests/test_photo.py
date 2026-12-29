@@ -16,7 +16,7 @@ PAGE = ('<score-partwise><part><measure><attributes><divisions>{d}</divisions><k
 NOTE = ("<note><pitch><step>{}</step><alter>{}</alter><octave>4</octave></pitch><duration>{}</duration><voice>1</voice>"
         "</note>")
 
-# Un faux module : il écrit les pages qu'on lui a préparées à côté des images.
+# A fake module: it writes the pages prepared next to the images.
 FAKE = """
 import json, pathlib, shutil, sys
 vers, images = pathlib.Path(sys.argv[2]), sys.argv[3:]
@@ -61,7 +61,7 @@ def test_pho_05_photos_give_a_normal_piece_with_its_doubts(read, tmp_path):
 
 
 def test_pho_06_pages_follow_each_other_in_a_single_piece(read, tmp_path):
-    # La deuxième page compte plus finement : ses durées restent justes.
+    # The second page counts more finely: its durations stay right.
     code, _ = read(PAGE.format(d=1, m=NOTE.format("G", 0, 4)), None, PAGE.format(d=4, m=NOTE.format("A", 0, 8) * 2))
     assert code == 0
     piece = read_json(tmp_path / "lu/morceau.json")
@@ -69,9 +69,9 @@ def test_pho_06_pages_follow_each_other_in_a_single_piece(read, tmp_path):
     assert [(n["mesure"], n["debut"], n["duree"]) for n in piece["notes"]] == [(1, 0, 4), (2, 4, 2), (2, 6, 2)]
     source = (tmp_path / "lu/source.musicxml").read_text(encoding="utf-8")
     assert re.findall(r'<measure number="(\d+)"', source) == ["1", "2"]
-    # La clé et l'armure ne sont pas réécrites à chaque page.
+    # The clef and the key are not written again on every page.
     assert source.count("<clef>") == source.count("<key>") == 1
-    # La page sans portée ne compte pas de mesure.
+    # The page without a staff counts no measure.
     assert read_json(tmp_path / "lu/controle.json")["pages"] == [1, 2, 2]
 
 
@@ -87,8 +87,8 @@ def test_pho_08_an_unreadable_photo_adds_nothing(read, tmp_path):
 
 
 def test_pho_09_a_clean_picture_of_the_ode_gives_its_pitches_back(tmp_path, capsys):
-    """Avec le vrai module : deux pages dessinées par Verovio, puis relues."""
-    subprocess.run([sys.executable, ROOT / "tools/photo_module.py", "preparer"], check=True)
+    """With the real module: two pages drawn by Verovio, then read back."""
+    subprocess.run([sys.executable, ROOT / "tools/photo_module.py", "prepare"], check=True)
     environment = ROOT / "atelier/photo/.venv"
     python = environment / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
     images = []

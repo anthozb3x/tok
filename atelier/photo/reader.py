@@ -1,9 +1,9 @@
-"""Le module photo : lit des pages de partition avec homr. Il vit dans son propre environnement.
+"""The photo module: reads score pages with homr. It lives in its own environment.
 
-lecteur --vers <dossier> page1.jpg page2.png
+lecteur --vers <folder> page1.jpg page2.png
 
-Écrit `1.musicxml`, `2.musicxml`… dans le dossier et dit où il en est, une ligne de JSON par page.
-Une page sans portée ne donne pas de fichier.
+Writes `1.musicxml`, `2.musicxml`… in the folder and tells where it stands, one JSON line per page.
+A page without a staff gives no file.
 """
 import argparse
 import contextlib
@@ -20,7 +20,7 @@ def _report(output, **line):
 
 def _settings():
     from homr.main import ProcessingConfig
-    # Sans débogage ni cache, sans carte graphique, et sans chercher de titre : il se trompe trop.
+    # Without debug or cache, without a graphics card, and without looking for a title: it is wrong too often.
     return ProcessingConfig(False, False, False, False, -1, False, False, False, False)
 
 
@@ -31,7 +31,7 @@ def read(images, target, report):
     for rank, image in enumerate(images, 1):
         report(etape="photo", fait=rank - 1, total=len(images))
         with tempfile.TemporaryDirectory() as tmp:
-            # homr écrit à côté de l'image : on lui donne une copie.
+            # homr writes next to the image: we give it a copy.
             copy = Path(shutil.copy(image, Path(tmp) / f"page{Path(image).suffix.lower()}"))
             with contextlib.suppress(NoStaffDetectedError):
                 shutil.copy(process_image(str(copy), _settings(), XmlGeneratorArguments()), target / f"{rank}.musicxml")
@@ -45,7 +45,7 @@ def main():
     a = analyzer.parse_args()
     a.vers.mkdir(parents=True, exist_ok=True)
     output = sys.stdout
-    # homr et ses bibliothèques bavardent : seule notre conversation sort en clair.
+    # homr and its libraries are chatty: only our own conversation comes out clear.
     with contextlib.redirect_stdout(sys.stderr):
         read(a.images, a.vers, lambda **line: _report(output, **line))
 

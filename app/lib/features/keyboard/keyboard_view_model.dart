@@ -6,7 +6,7 @@ import 'package:tok_domain/tok_domain.dart';
 import '../settings/settings_view_model.dart';
 import '../services.dart';
 
-/// Les claviers MIDI de l'ordinateur, et celui que Tok écoute.
+/// The computer's MIDI keyboards, and the one Tok listens to.
 class KeyboardsState {
   const KeyboardsState({this.active, this.keyboards = const []});
   final MidiKeyboard? active;
@@ -28,7 +28,7 @@ class KeyboardViewModel extends Notifier<KeyboardsState> {
   MidiInput get _take => ref.read(midiInputProvider);
   KeyboardsState _read() => KeyboardsState(active: _take.active, keyboards: _take.keyboards);
 
-  /// Passe au clavier suivant et le retient.
+  /// Moves to the next keyboard and remembers it.
   Future<void> change() async {
     final keyboards = _take.keyboards;
     if (keyboards.isEmpty) return;

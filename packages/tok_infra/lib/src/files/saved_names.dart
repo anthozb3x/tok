@@ -1,7 +1,7 @@
 import 'package:tok_domain/tok_domain.dart';
 
-/// The names written in the user's files and spoken by the atelier.
-/// They are a file format: renaming a Dart value must never change them.
+/// The names written in the user's files and spoken by the atelier. They are a file format:
+/// renaming a Dart value must never change them.
 const savedHand = {Hand.right: 'droite', Hand.left: 'gauche'};
 
 const savedPlayedHands = {

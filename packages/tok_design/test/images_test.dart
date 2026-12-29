@@ -4,7 +4,7 @@ import 'gallery/gallery.dart';
 import 'gallery/preparation.dart';
 
 void main() {
-  group('DES-10 DES-14 la galerie correspond aux images de référence :', () {
+  group('DES-10 DES-14 the gallery matches the reference pictures:', () {
     for (final MapEntry(key: name, value: showcase) in gallery.entries) {
       testWidgets(name, (tester) async {
         adjust(tester, showcase.size);

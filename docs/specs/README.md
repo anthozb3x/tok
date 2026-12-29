@@ -9,7 +9,7 @@ On écrit ce que l'app doit faire avant de la coder. Chaque dossier contient :
 Chaque exigence a un identifiant, comme `JEU-14`. Il doit apparaître dans le nom d'au moins un test. Si l'exigence demande un humain, elle va dans `docs/A_TESTER.md`.
 
 ```
-python outils/verifier.py --spec 06
+python tools/verify.py --spec 06
 ```
 
 L'ordre et l'avancement sont dans [ETAT.md](../ETAT.md).

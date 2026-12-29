@@ -13,7 +13,7 @@ import 'update_view_model.dart';
 import 'settings_view_model.dart';
 import 'latency_view_model.dart';
 
-/// Les réglages : écrans 23 à 26.
+/// The settings: screens 23 to 26.
 class SettingsView extends ConsumerWidget {
   const SettingsView({super.key, required this.page});
 

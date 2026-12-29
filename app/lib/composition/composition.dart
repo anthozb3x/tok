@@ -13,7 +13,7 @@ import '../shell/player_ambience.dart';
 import '../features/services.dart';
 import '../version.dart';
 
-/// Relie chaque interface à sa vraie implémentation. C'est le seul endroit qui les connaît toutes.
+/// Binds every interface to its real implementation. The only place that knows them all.
 Future<List<Override>> compose({String? folder}) async {
   final data = folder ?? (await getApplicationSupportDirectory()).path;
   final clock = SystemClock();
@@ -28,7 +28,7 @@ Future<List<Override>> compose({String? folder}) async {
 
   final sound = Piano();
   final instrument = Instrument(sound)..playerSound = settings.tokSound;
-  // Branché avant tout le reste : le son part en premier.
+  // Plugged in before everything else: sound goes first.
   ListenToPlayer(source, instrument);
 
   final pieces = FolderPieceRepository(
@@ -38,7 +38,7 @@ Future<List<Override>> compose({String? folder}) async {
   );
   await pieces.installExamples();
 
-  // L'écran s'ouvre sans attendre les sons ni les claviers.
+  // The screen opens without waiting for sounds or keyboards.
   pc.open();
   unawaited(midi.open(preferred: settings.keyboard));
   final preparation = _prepareSound(sound, settings);
@@ -61,7 +61,7 @@ Future<List<Override>> compose({String? folder}) async {
       DownloadedPhotoModule(
         data,
         await rootBundle.loadString('assets/module_photo.json'),
-        // Pour essayer un module avant de le publier.
+        // To try a module before publishing it.
         address: Platform.environment['TOK_MODULE_PHOTO'],
       ),
     ),
@@ -81,7 +81,7 @@ Future<SoundState> _prepareSound(SoundOutput sound, Settings settings) async {
   return state;
 }
 
-/// L'atelier livré à côté de l'app, ou celui du dépôt pendant le développement.
+/// The atelier shipped next to the app, or the repository's one during development.
 AtelierProcess _atelier() {
   final executable = Platform.isWindows ? 'atelier.exe' : 'atelier';
   final book = p.join(p.dirname(Platform.resolvedExecutable), 'atelier', executable);

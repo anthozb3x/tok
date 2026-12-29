@@ -1,4 +1,4 @@
-"""Repère les mesures douteuses. Il signale, il ne corrige jamais tout seul."""
+"""Spots doubtful measures. It reports, it never corrects on its own."""
 from collections import defaultdict
 from xml.etree.ElementTree import SubElement
 
@@ -11,7 +11,7 @@ SHARPS_ORDER = "FCGDAEB"
 
 
 def review(root, photo=False):
-    """La liste des doutes, dans l'ordre du morceau."""
+    """The list of doubts, in the order of the piece."""
     doubts = [d for rank, part in enumerate(root.findall("part")) for d in _rhythm(rank, part)]
     if photo:
         doubts += [d for rank, part in enumerate(root.findall("part")) for d in _accidentals(rank, part)]
@@ -23,7 +23,7 @@ def _hand(rank, note):
 
 
 def _rhythm(rank, part):
-    """Une voix qui ne remplit pas sa mesure, ou qui en déborde."""
+    """A voice that does not fill its measure, or overflows it."""
     read, divisions, expected = [], 1.0, 4.0
     for number, measure in enumerate(part.findall("measure"), 1):
         for a in measure.findall("attributes"):
@@ -45,7 +45,7 @@ def _rhythm(rank, part):
 
 
 def _durations(rank, measure, divisions):
-    """`{main: {voix: heure de fin}}`, en noires depuis le début de la mesure."""
+    """`{hand: {voice: end time}}`, in quarter notes from the start of the measure."""
     hands, here = defaultdict(dict), 0.0
     for e in measure:
         duration = float(e.findtext("duration") or 0) / divisions
@@ -62,14 +62,14 @@ def _durations(rank, measure, divisions):
 
 
 def _wrong_duration(voice, expected):
-    """La première voix doit remplir la mesure. Une voix en plus peut s'arrêter avant, pas déborder."""
+    """The first voice must fill the measure. An extra voice may stop earlier, not overflow."""
     if abs(voice[0] - expected) > NO_GAP:
         return voice[0]
     return next((v for v in voice[1:] if v > expected + NO_GAP), None)
 
 
 def _pickup(read):
-    """Le début et la fin d'un morceau peuvent se partager une mesure."""
+    """The start and the end of a piece may share one measure."""
     def length(parsed):
         return max((v for voice in parsed[3].values() for v in voice.values()), default=parsed[2])
 
@@ -80,12 +80,12 @@ def _pickup(read):
         return set()
     if abs(length(first) + length(last) - last[2]) < NO_GAP:
         return {first[0], last[0]}
-    # Une levée sans fin complémentaire reste une levée.
+    # A pickup without a matching ending is still a pickup.
     return {first[0]} if length(last) >= last[2] - NO_GAP else set()
 
 
 def _accidentals(rank, part):
-    """Une altération hors de la tonalité, et seule dans tout le morceau."""
+    """An accidental outside the key, and alone in the whole piece."""
     seen, key_signature = defaultdict(list), {}
     for number, measure in enumerate(part.findall("measure"), 1):
         for e in measure:
@@ -105,7 +105,7 @@ def _key_signature(fifths):
 
 
 def write_pitch(note, midi, fifths):
-    """Écrit la hauteur avec des dièses ou des bémols, selon l'armure."""
+    """Writes the pitch with sharps or flats, according to the key signature."""
     key_signature = _key_signature(fifths)
     signs = (0, 1, -1) if fifths >= 0 else (0, -1, 1)
     choice = [(steps, a) for a in signs for steps, tone in SEMITONES.items() if (tone + a) % 12 == midi % 12]

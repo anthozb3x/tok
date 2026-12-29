@@ -1,10 +1,10 @@
 import '../sheet/values.dart';
 
-/// Relie l'horloge à la partition : à telle heure, on en est à telle noire.
+/// Binds the clock to the sheet: at such a time, we are at such a quarter note.
 class Timeline {
   const Timeline({required this.initial, required this.time, required this.tempo});
 
-  /// En noires. Négatif pendant un décompte au tout début du morceau.
+  /// In quarter notes. Negative during a count-in at the very start of the piece.
   final double initial;
   final Duration time;
   final Tempo tempo;
@@ -14,7 +14,7 @@ class Timeline {
   Duration timeOf(double beats) =>
       time + Duration(microseconds: ((beats - initial) * 60e6 / tempo.perMinute).round());
 
-  /// La même position, à une autre vitesse.
+  /// The same position, at another speed.
   Timeline atTempo(Tempo added, Duration now) =>
       Timeline(initial: position(now), time: now, tempo: added);
 }

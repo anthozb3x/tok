@@ -1,4 +1,4 @@
-# Construit le module photo pour Windows. Il est lourd : seulement quand il change.
+# Builds the photo module for Windows. It is heavy: only when it changes.
 name: module photo
 on:
   push:
@@ -12,14 +12,14 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Lire les versions
+      - name: Read the versions
         shell: bash
         run: cat versions.env >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON }}
       - run: pip install -r atelier/requirements-dev.txt
-      - run: python tools/photo_module.py construire module
+      - run: python tools/photo_module.py build module
       - run: Get-Content module/module_photo.json
       - uses: actions/upload-artifact@v4
         with:

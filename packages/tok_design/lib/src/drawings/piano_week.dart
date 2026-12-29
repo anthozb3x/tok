@@ -5,10 +5,10 @@ import 'package:flutter/widgets.dart';
 import '../base/tones.dart';
 import '../screen/screen_title.dart';
 
-/// Un jour de la semaine : son nom court, les minutes jouées et comment les écrire.
+/// A day of the week: its short name, the minutes played and how to write them.
 typedef PianoDay = ({String name, int minutes, String time});
 
-/// Sept touches blanches. Plus on a joué, plus la noire descend.
+/// Seven white keys. The more we played, the lower the black one goes.
 class PianoWeek extends StatelessWidget {
   const PianoWeek({super.key, required this.days});
 
@@ -18,7 +18,7 @@ class PianoWeek extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Une heure remplit la touche. Au-delà, c'est la meilleure journée qui donne l'échelle.
+    // One hour fills the key. Beyond, the best day sets the scale.
     final peak = days.fold(60, (m, j) => max(m, j.minutes));
     return Row(
       spacing: 5,
@@ -69,7 +69,7 @@ class _Day extends CustomPainter {
     pianoKey(size.width, size.height, 12, Tones.paper);
     if (part <= 0) return;
     final width = size.width * 0.58;
-    // Une minute se voit déjà.
+    // One minute already shows.
     pianoKey(width, max(14, part * (size.height - 10)), width / 2, Tones.ink);
   }
 

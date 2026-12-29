@@ -6,7 +6,7 @@ import 'package:tok_domain/tok_domain.dart';
 import 'json_file.dart';
 import 'saved_names.dart';
 
-/// Un fichier par morceau dans `progression/`, et `temps.json` à côté.
+/// One file per piece in `progression/`, and `temps.json` next to it.
 class FileProgressRepository implements ProgressRepository {
   FileProgressRepository(this.folder);
 
@@ -22,7 +22,7 @@ class FileProgressRepository implements ProgressRepository {
   JsonFile _disc(PieceId id) => _file(p.join('progression', '${id.value}.json'));
   JsonFile get _tracking => _file('temps.json');
 
-  /// Lit un fichier avec [lire]. Illisible, il est mis de côté et signalé.
+  /// Reads a file with [read]. Unreadable, it is set aside and reported.
   Future<T> _open<T>(JsonFile file, T empty, T Function(Map<String, dynamic>) read) async {
     try {
       return switch (await file.read()) {
@@ -51,7 +51,7 @@ class FileProgressRepository implements ProgressRepository {
         });
       });
 
-  /// La version 1 gardait une liste, sans la main ni le tempo.
+  /// Version 1 kept a list, without the hand or the tempo.
   Map<String, dynamic> _fromV1(List<dynamic> old) => {
     for (final a in old)
       if (a case {'numero': final int number})

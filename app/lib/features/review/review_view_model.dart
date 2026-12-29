@@ -11,7 +11,7 @@ export 'review_state.dart';
 
 final reviewProvider = NotifierProvider<ReviewViewModel, ReviewState>(ReviewViewModel.new);
 
-/// Passe en revue les mesures douteuses d'un morceau, une par une.
+/// Reviews the doubtful measures of a piece, one by one.
 class ReviewViewModel extends Notifier<ReviewState> {
   Session? _listening;
   Duration _since = Duration.zero;
@@ -31,7 +31,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
   };
   PieceRepository get _repository => ref.read(pieceRepositoryProvider);
 
-  /// Commence par le doute de [mesure], s'il y en a un.
+  /// Starts with the doubt of [measure], if there is one.
   Future<void> open(PieceId id, {int? measure}) async {
     final open = await _repository.open(id);
     if (open == null) return;
@@ -56,7 +56,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
     );
   }
 
-  /// « C'est bon comme ça. »
+  /// "It's fine as it is."
   Future<void> confirm() async {
     final v = _verification;
     if (v == null) return;
@@ -77,12 +77,12 @@ class ReviewViewModel extends Notifier<ReviewState> {
     };
     state = const ClosedReview();
     if (open == null) return;
-    // Le livre relit le morceau : ses notes ont pu changer.
+    // The book reads the piece again: its notes may have changed.
     await ref.read(pieceProvider.notifier).open(open.id);
     ref.read(navigationProvider.notifier).go(const PieceLocation());
   }
 
-  // L'écoute.
+  // Listening.
 
   void listen() {
     final v = _verification;
@@ -91,7 +91,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
     _play(v.open.piece, v.passage, measure: v.doubt.measure);
   }
 
-  /// Tout le morceau, en suivant la photo.
+  /// The whole piece, along with the photo.
   void followPhoto() {
     if (state case FinishedReview(:final open)) {
       state = PhotoTracking(open, measure: 1);
@@ -99,7 +99,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
     }
   }
 
-  /// « Cette note est fausse », en suivant la photo : la mesure devient un doute.
+  /// "This note is wrong", along with the photo: the measure becomes a doubt.
   Future<void> report() async {
     if (state case PhotoTracking(:final open, :final measure)) {
       _silence();
@@ -132,7 +132,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
 
   bool get listening => _listening != null;
 
-  /// Appelé par la Vue à chaque image pendant l'écoute.
+  /// Called by the view on every frame while listening.
   void advance() => _hear(_listening?.advance() ?? const []);
 
   void _hear(List<GameEvent> events) {
@@ -179,7 +179,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
     _hear(listening?.pause() ?? const []);
   }
 
-  // La correction.
+  // The correction.
 
   void correct() {
     final v = _verification;
@@ -208,7 +208,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
   void choose(int rank) => edit((b) => b.choose(rank));
   void changeDuration(Beat duration) => edit((b) => b.changeDuration(duration));
 
-  /// Revient d'un geste, puis quitte la correction quand il n'y en a plus.
+  /// Goes back one edit, then leaves the correction when none is left.
   void cancel() {
     final v = _verification;
     if (v == null || v.busy) return;
@@ -247,7 +247,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
     );
   }
 
-  /// Annule la dernière correction écrite.
+  /// Undoes the last written correction.
   Future<void> undoCorrection() async {
     if (state case FinishedReview(:final open)) {
       final failure = await ref.read(correctMeasureProvider).cancel(open);

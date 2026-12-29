@@ -8,7 +8,7 @@ void main() {
       Doubt(kind: kind, measure: measure, hand: Hand.right);
   final ode = readOde();
 
-  test('CTL-04 un doute est à vérifier, validé ou corrigé', () {
+  test('CTL-04 a doubt is to check, confirmed or corrected', () {
     final checkup = Checkup([doubt(2), doubt(6)]);
     expect(checkup.toVerify, hasLength(2));
     final confirmed = checkup.confirm(checkup.doubts.first);
@@ -16,7 +16,7 @@ void main() {
     expect(confirmed.toVerify.single.measure, 6);
   });
 
-  test('CTL-05 un doute à vérifier retient son passage, et lui seul', () {
+  test('CTL-05 a doubt to check holds back its passage, and only that one', () {
     final checkup = Checkup([doubt(6)]);
     expect([for (final p in ode.passages) checkup.holds(p)?.measure], [null, 6, null, null]);
     final p = Run(
@@ -28,7 +28,7 @@ void main() {
     expect(p.told<PassageEngraved>(), isEmpty);
   });
 
-  test('CTL-10 signaler deux fois la même mesure ne fait qu’un doute', () {
+  test('CTL-10 reporting the same measure twice makes a single doubt', () {
     var checkup = const Checkup().report(6, Hand.right).report(6, Hand.right);
     expect(checkup.doubts, hasLength(1));
     checkup = checkup.confirm(checkup.doubts.single).report(6, Hand.right);
@@ -36,7 +36,7 @@ void main() {
     expect(checkup.report(2, Hand.left).doubts.first.measure, 2);
   });
 
-  test('CTL-07 le brouillon décale la suite et retient les gestes', () {
+  test('CTL-07 the draft shifts what follows and remembers the edits', () {
     var b = Draft.de(ode, measure: 6, hand: Hand.right, note: NoteId('n27'));
     List<(String, int?, double, double)> notes() => [
       for (final n in b.notes) (n.id.value, n.pitch?.midi, n.start.value, n.duration.value),
@@ -52,11 +52,11 @@ void main() {
     expect(b.notes, hasLength(4));
     expect(b.gestures, hasLength(5));
     expect(b.previous!.notes, hasLength(5));
-    // Rien ne change : aucun geste de plus.
+    // Nothing changes: no extra edit.
     expect(b.changeDuration(b.note!.duration).gestures, hasLength(5));
   });
 
-  test('CTL-07 un accord change de durée d’un bloc', () {
+  test('CTL-07 a chord changes duration as one block', () {
     final chord = smallPiece([note('a', 60, 0), note('b', 64, 0), note('c', 67, 1)]);
     var b = Draft.de(chord, measure: 1, hand: Hand.right).changeDuration(Beat.two);
     expect(b.notes.map((n) => (n.start.value, n.duration.value)), [(0, 2), (0, 2), (2, 1)]);

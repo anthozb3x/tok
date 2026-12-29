@@ -39,7 +39,7 @@ Piece piece(List<ParsedNote> notes, {int length = 4, List<Pedal> pedals = const 
 ) as ImportSucceeded).piece;
 
 void main() {
-  test('PAR-01 les objets valeur refusent une valeur invalide', () {
+  test('PAR-01 value objects refuse an invalid value', () {
     expect(() => Beat(-1), throwsArgumentError);
     expect(() => Beat(double.nan), throwsArgumentError);
     expect(() => Pitch(128), throwsRangeError);
@@ -51,7 +51,7 @@ void main() {
     expect(Tempo(120).beats(const Duration(seconds: 1)).value, 2);
   });
 
-  test('PAR-03 trois notes liées en font une seule, et les id absorbés restent', () {
+  test('PAR-03 three tied notes make one, and the absorbed ids stay', () {
     final m = piece([
       read('a', 0, 4, starts: true),
       read('b', 4, 4, measure: 2, starts: true, ends: true),
@@ -65,7 +65,7 @@ void main() {
     expect(m.notes.first.tied.map((i) => i.value), ['b', 'c']);
   });
 
-  test('PAR-03 une liaison sans suite ou sans début ne perd aucune note', () {
+  test('PAR-03 a tie without an end or a start loses no note', () {
     final m = piece([
       read('a', 0, 1, starts: true),
       read('b', 2, 1, ends: true),
@@ -75,7 +75,7 @@ void main() {
     expect(m.notes.every((n) => n.tied.isEmpty), isTrue);
   });
 
-  test('PAR-05 les petites notes se placent juste avant leur note', () {
+  test('PAR-05 grace notes are placed right before their note', () {
     final m = piece([
       read('p1', 2, 0, grace: true, midi: 62),
       read('p2', 2, 0, grace: true, midi: 64),
@@ -88,7 +88,7 @@ void main() {
     expect(m.notes.firstWhere((n) => n.id.value == 'n').grace, isFalse);
   });
 
-  test('PAR-06 la pédale allonge la résonance, pas la durée', () {
+  test('PAR-06 the pedal extends the resonance, not the duration', () {
     final m = piece(
       [read('a', 0, 1), read('b', 1, 1), read('c', 5, 1, measure: 2)],
       pedals: [(start: 0, end: 4)],
@@ -97,14 +97,14 @@ void main() {
     expect(m.notes.map((n) => n.resonance.value), [4, 3, 1]);
   });
 
-  test('PAR-10 un morceau se découpe en passages de quatre mesures', () {
+  test('PAR-10 a piece is split into passages of four measures', () {
     final m = piece([read('a', 0, 1), read('z', 36, 1, measure: 10)], length: 10);
     expect(m.passages.map((p) => (p.number, p.first, p.last)), [(1, 1, 4), (2, 5, 8), (3, 9, 10)]);
     expect(m.notesOf(m.passages.last).single.id.value, 'z');
     expect(m.passages.last.end.value, 40);
   });
 
-  test('PAR-11 une partition sans note donne une raison claire', () {
+  test('PAR-11 a score without notes gives a clear reason', () {
     final result = assemble(
       ParsedSheet(
         title: '',

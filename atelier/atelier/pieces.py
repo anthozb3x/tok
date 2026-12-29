@@ -1,4 +1,4 @@
-"""Les gestes de l'atelier : importer, redessiner, corriger, annuler."""
+"""What the atelier does: import, redraw, correct, undo."""
 import json
 import shutil
 from pathlib import Path
@@ -66,7 +66,7 @@ def redraw(folder, report):
 
 
 def correct(folder, measure, gestures, report):
-    """Corrige une mesure. L'ancienne version reste dans `avant/`, pour pouvoir annuler."""
+    """Corrects a measure. The old version stays in `avant/`, so it can be undone."""
     folder = Path(folder)
     source, piece = _read(folder)
     root = musicxml.open_score(source, ".musicxml")
@@ -84,7 +84,7 @@ def correct(folder, measure, gestures, report):
 
 
 def cancel(folder, report):
-    """Revient à la partition d'avant la dernière correction."""
+    """Goes back to the score before the last correction."""
     folder = Path(folder)
     _, piece = _read(folder)
     last = max((folder / "avant").glob("*.musicxml"), default=None)
@@ -111,7 +111,7 @@ def _read(folder):
 
 
 def _redo(folder, files, remove=()):
-    """Remplace des fichiers d'un dossier, et tous ses dessins."""
+    """Replaces files of a folder, and all its drawings."""
     with staging(folder) as temporary:
         shutil.copytree(folder, temporary, dirs_exist_ok=True)
         for kind in ("ruban", "passages"):
@@ -122,7 +122,7 @@ def _redo(folder, files, remove=()):
 
 
 def _review(doubts, measure, remaining):
-    """Les doutes de la mesure sont corrigés, sauf si son rythme ne tombe toujours pas juste."""
+    """The doubts of the measure are corrected, unless its rhythm still does not add up."""
     still = [d for d in remaining if d["mesure"] == measure]
     hands = {d["main"] for d in still}
     reviewed = [d | {"statut": CORRECTED} if d["mesure"] == measure and d["statut"] == TO_CHECK else d
@@ -131,11 +131,11 @@ def _review(doubts, measure, remaining):
 
 
 def _prepare(root, title, report, keep=None):
-    """Tout ce qui se déduit d'une partition : la source, le morceau et les dessins."""
+    """Everything derived from a score: the source, the piece and the drawings."""
     parsed = musicxml.read(root, title)
     piece = describe(parsed, True)
     if keep:
-        # L'utilisateur a pu les changer dans l'app.
+        # The user may have changed them in the app.
         piece |= {key: keep[key] for key in ("titre", "compositeur")}
     source = musicxml.write(root)
     report("lecture", 1, 1)

@@ -10,7 +10,7 @@ class FakeClock implements Clock {
   void advance(int ms) => now += Duration(milliseconds: ms);
 }
 
-/// L'Ode à la joie, telle que l'atelier l'a préparée.
+/// The Ode to Joy, as prepared by the atelier.
 Piece readOde() {
   final json = jsonDecode(
     File('../../app/assets/morceaux/ode-a-la-joie/morceau.json').readAsStringSync(),
@@ -73,10 +73,10 @@ Note note(
   grace: grace,
 );
 
-/// Une touche jouée, en millisecondes après le départ de la séance.
+/// A key played, in milliseconds after the start of the session.
 typedef PianoKey = (int ms, int midi);
 
-/// Une séance et tout ce qu'elle a dit.
+/// A session and everything it said.
 class Run {
   Run(this.piece, SessionRequest request) {
     session = Session(piece, request, clock);
@@ -92,7 +92,7 @@ class Run {
   List<T> told<T extends GameEvent>() => log.whereType<T>().toList();
   Result? get result => told<SessionFinished>().single.result;
 
-  /// Laisse passer le temps, image par image.
+  /// Lets time go by, frame by frame.
   void wait(int ms) {
     for (var remaining = ms; remaining > 0; remaining -= 16) {
       clock.advance(remaining < 16 ? remaining : 16);
@@ -104,7 +104,7 @@ class Run {
   void play(int midi, [Force force = Force.average]) =>
       log.addAll(session.play(Pitch(midi), force));
 
-  /// Rejoue une partie enregistrée, puis laisse finir.
+  /// Replays a recorded run, then lets it finish.
   void replay(List<PianoKey> keys, {int end = 5000}) {
     for (final (ms, midi) in keys) {
       wait(ms - _ms);
@@ -113,7 +113,7 @@ class Run {
     wait(end);
   }
 
-  /// La partie parfaite d'une prise : chaque note à son heure, décompte compris.
+  /// The perfect run of a take: every note on time, count-in included.
   List<PianoKey> perfectRun({int latency = 0}) {
     final d = session.request;
     final tempo = d.speed.de(piece.tempo);

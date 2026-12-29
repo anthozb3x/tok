@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'gestures.dart';
 
-/// Rejoue des gestes à leur heure, comptée depuis [lancer]. Sert aux tests et aux démonstrations.
+/// Replays gestures at their time, counted from [launch]. For tests and demos.
 class RecordedRun implements NoteSource {
   RecordedRun(this.run);
 
@@ -28,7 +28,7 @@ class RecordedRun implements NoteSource {
   }
 }
 
-/// Plusieurs sources écoutées comme une seule.
+/// Several sources listened to as one.
 class MergedSources implements NoteSource {
   MergedSources(List<NoteSource> sources) {
     for (final source in sources) {

@@ -10,7 +10,7 @@ final class ClosedReview extends ReviewState {
   const ClosedReview();
 }
 
-/// On regarde une mesure : on l'écoute, on la valide ou on la corrige.
+/// We look at a measure: listen to it, confirm it or correct it.
 final class Verification extends ReviewState {
   const Verification({
     required this.open,
@@ -26,18 +26,18 @@ final class Verification extends ReviewState {
   final OpenedPiece open;
   final Doubt doubt;
 
-  /// « Doute 1 sur 3 ».
+  /// "Doubt 1 of 3".
   final int rank;
   final int total;
 
-  /// La correction en cours, ou `null` tant qu'on vérifie.
+  /// The correction in progress, or `null` while checking.
   final Draft? draft;
 
-  /// L'atelier est en train d'écrire.
+  /// The atelier is writing.
   final bool busy;
   final String? message;
 
-  /// Les touches que Tok joue pendant l'écoute.
+  /// The keys Tok plays while listening.
   final Set<Pitch> tok;
 
   Passage get passage =>
@@ -57,7 +57,7 @@ final class Verification extends ReviewState {
       );
 }
 
-/// Tok joue tout le morceau, et montre la photo de la page en cours.
+/// Tok plays the whole piece, and shows the photo of the current page.
 final class PhotoTracking extends ReviewState {
   const PhotoTracking(this.open, {required this.measure, this.tok = const {}});
   final OpenedPiece open;
@@ -67,7 +67,7 @@ final class PhotoTracking extends ReviewState {
   int get page => open.checkup.pageOf(measure);
 }
 
-/// Plus aucun doute à vérifier.
+/// No doubt left to check.
 final class FinishedReview extends ReviewState {
   const FinishedReview(this.open, {this.message});
   final OpenedPiece open;

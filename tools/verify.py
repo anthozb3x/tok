@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Vérifie le projet : architecture, code en double, exigences, formatage, analyse et tests.
+"""Verifies the project: architecture, duplicated code, requirements, formatting, analysis and tests.
 
-python tools/verify.py                 vérification générale (specs « fait » comprises)
-python tools/verify.py --spec 06       la même chose, plus toutes les exigences de la spec 06
-python tools/verify.py --rapide        sans formatage, analyse ni tests
-python tools/verify.py --reste         affiche les specs à faire, code 0 s'il n'en reste aucune
+python tools/verify.py                 general verification ("fait" specs included)
+python tools/verify.py --spec 06       the same, plus every requirement of spec 06
+python tools/verify.py --rapide        without formatting, analysis or tests
+python tools/verify.py --reste         shows the specs left to do, code 0 if there are none
 """
 import argparse
 import re
@@ -83,7 +83,7 @@ def architecture():
 
 
 def useful_lines(text):
-    """Les lignes qui comptent, sans commentaires ni imports. Textes et nombres sont remplacés : une copie retouchée se voit."""
+    """The lines that matter, without comments or imports. Texts and numbers are replaced: a retouched copy shows."""
     for n, line in enumerate(text.splitlines(), 1):
         l = re.sub(r"\s+", " ", line.strip())
         if not re.search(r"\w", l) or l.startswith(("//", "#", "import ", "export ", "from ", "part ", "library ")):

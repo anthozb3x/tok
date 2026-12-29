@@ -4,7 +4,7 @@ import '../base/tones.dart';
 import '../base/typo.dart';
 import 'picked_image.dart';
 
-/// Une partition qu'on n'arrive pas à lire : des vagues qui s'épaississent.
+/// A sheet that cannot be read: waves getting thicker.
 class BlurryPhoto extends StatelessWidget {
   const BlurryPhoto({super.key});
 
@@ -20,7 +20,7 @@ class BlurryPhoto extends StatelessWidget {
 class _Waves extends CustomPainter {
   const _Waves();
 
-  // De la plus floue à la plus nette, sans autre teinte que celles de la palette.
+  // From the blurriest to the sharpest, with no tone outside the palette.
   static const _tones = [
     Tones.offKey,
     Tones.darkPaper,
@@ -53,7 +53,7 @@ class _Waves extends CustomPainter {
   bool shouldRepaint(_Waves old) => false;
 }
 
-/// Une page de partition prise en photo, avec ce qui ne va pas dessous.
+/// A photographed score page, with what is wrong underneath.
 class PhotoPage extends StatelessWidget {
   const PhotoPage({
     super.key,
@@ -65,7 +65,7 @@ class PhotoPage extends StatelessWidget {
 
   final String title;
 
-  /// Le chemin de la photo.
+  /// The path of the photo.
   final String image;
   final String? warning;
   final double width;

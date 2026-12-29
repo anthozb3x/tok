@@ -20,20 +20,20 @@ class Note {
   final Pitch pitch;
   final Hand hand;
 
-  /// Le rang de sa mesure, à partir de 1.
+  /// The rank of its measure, from 1.
   final int measure;
   final Beat start;
 
-  /// La durée écrite, liaisons comprises.
+  /// The written duration, ties included.
   final Beat duration;
 
-  /// Combien de temps elle sonne : plus que [duree] avec la pédale.
+  /// How long it sounds: more than [duration] with the pedal.
   final Beat resonance;
 
-  /// Une petite note : jouée si on veut, jamais exigée.
+  /// A grace note: played if wanted, never required.
   final bool grace;
 
-  /// Les notes que la liaison a absorbées, à colorer avec elle.
+  /// The notes the tie absorbed, to color with it.
   final List<NoteId> tied;
 
   Beat get end => start + duration;
@@ -61,14 +61,14 @@ class Measure {
     this.unit = 4,
   });
 
-  /// Son rang dans le morceau, à partir de 1.
+  /// Its rank in the piece, from 1.
   final int number;
   final Beat start;
 
-  /// Sa vraie longueur : une levée est plus courte que son chiffrage.
+  /// Its real length: a pickup is shorter than its time signature.
   final Beat duration;
 
-  /// Le chiffrage : [temps] fois une note d'[unite].
+  /// The time signature: [beats] times a note of [unit].
   final int beats;
   final int unit;
 
@@ -77,14 +77,14 @@ class Measure {
   Beat get expectedDuration => Beat(beats * 4 / unit);
 }
 
-/// Quatre mesures, l'unité de travail.
+/// Four measures, the unit of work.
 @immutable
 class Passage {
   const Passage({required this.number, required this.measures});
 
   static const length = 4;
 
-  /// À partir de 1.
+  /// From 1.
   final int number;
   final List<Measure> measures;
 
@@ -93,7 +93,7 @@ class Passage {
   Beat get start => measures.first.start;
   Beat get end => measures.last.end;
 
-  /// La mesure jouée à cette position, en noires. Pendant un décompte, c'est la première.
+  /// The measure played at this position, in quarter notes. During a count-in, the first one.
   Measure measureAt(double position) => measures.lastWhere(
     (m) => m.start.value <= position + Beat.noGap,
     orElse: () => measures.first,
@@ -102,7 +102,7 @@ class Passage {
   bool contains(Note note) => note.measure >= first && note.measure <= last;
 }
 
-/// Une partition importée.
+/// An imported score.
 @immutable
 class Piece {
   Piece({
@@ -122,7 +122,7 @@ class Piece {
   final Tempo tempo;
   final List<Measure> measures;
 
-  /// Dans l'ordre où on les joue, de la plus grave à la plus aiguë.
+  /// In playing order, from the lowest to the highest.
   final List<Note> notes;
   final List<Passage> passages;
 

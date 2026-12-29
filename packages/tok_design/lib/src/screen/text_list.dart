@@ -3,10 +3,10 @@ import 'package:flutter/widgets.dart';
 import 'tok_card.dart';
 import 'screen_title.dart';
 
-/// Un texte et son titre.
+/// A text and its title.
 typedef LongText = ({String title, String text});
 
-/// De longs textes à faire défiler, comme des licences.
+/// Long texts to scroll through, like licenses.
 class TextList extends StatelessWidget {
   const TextList({super.key, required this.texts, this.height = 380});
 

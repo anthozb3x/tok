@@ -6,14 +6,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_midi_command/flutter_midi_command.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tok_domain/tok_domain.dart';
-import 'package:tok_infra/src/midi/traduction.dart';
+import 'package:tok_infra/src/midi/translation.dart';
 import 'package:tok_infra/src/sound/bank.dart';
 import 'package:tok_infra/src/sound/audio_engine.dart';
 import 'package:tok_infra/tok_infra.dart';
 
 const sounds = '../../app/assets/sons';
 
-/// Lit les vrais fichiers de l'app, et compte les lectures.
+/// Reads the app's real files, and counts the reads.
 class RepositoryAssets extends CachingAssetBundle {
   RepositoryAssets([this.folder = sounds]);
   final String folder;
@@ -67,7 +67,7 @@ class FakeEngine implements AudioEngine {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('MAT-07 le volume et le timbre suivent la force', () {
+  test('MAT-07 the volume and the timbre follow the force', () {
     Sample sound(double f) => SampleBank.choose(Pitch(60), Force(f));
     expect(
       [
@@ -76,7 +76,7 @@ void main() {
       ['60_1', '60_2', '60_3', '60_4'],
     );
     expect(sound(0.45).volume, greaterThan(sound(0.3).volume));
-    // Une note absente vient de sa voisine, jouée un peu plus vite ou plus lentement.
+    // A missing note comes from its neighbor, played a little faster or slower.
     final when = SampleBank.choose(Pitch(61), Force.average);
     expect(when.file, '60_3');
     expect(when.speed, closeTo(1.0595, 0.0001));
@@ -87,7 +87,7 @@ void main() {
     }
   });
 
-  test('MAT-07 la banque est complète, légère et créditée', () {
+  test('MAT-07 the bank is complete, light and credited', () {
     var weight = 0;
     for (final name in SampleBank.files) {
       final f = File('$sounds/$name.ogg');
@@ -99,7 +99,7 @@ void main() {
     expect(credits, allOf(contains('Alexander Holm'), contains('CC-BY 3.0')));
   });
 
-  test('MAT-08 relâcher une touche fond le son au lieu de le couper', () async {
+  test('MAT-08 releasing a key fades the sound instead of cutting it', () async {
     final engine = FakeEngine();
     final piano = Piano(engine: engine, assets: RepositoryAssets());
     await piano.prepare();
@@ -107,7 +107,7 @@ void main() {
     expect(engine.off.single.$2.inMilliseconds, inInclusiveRange(80, 400));
   });
 
-  test('MAT-10 tout est en mémoire avant de jouer', () async {
+  test('MAT-10 everything is in memory before playing', () async {
     final assets = RepositoryAssets();
     final engine = FakeEngine();
     final piano = Piano(engine: engine, assets: assets);
@@ -121,7 +121,7 @@ void main() {
     expect(assets.reads, before);
   });
 
-  test('MAT-11 au moins 32 notes sonnent ensemble', () async {
+  test('MAT-11 at least 32 notes sound together', () async {
     final engine = FakeEngine();
     final piano = Piano(engine: engine, assets: RepositoryAssets());
     await piano.prepare();
@@ -134,7 +134,7 @@ void main() {
     expect(engine.off, isEmpty);
   });
 
-  test('MAT-12 du message MIDI à l’ordre de jouer : moins de 2 ms', () async {
+  test('MAT-12 from the MIDI message to the order to play: under 2 ms', () async {
     final engine = FakeEngine();
     final piano = Piano(engine: engine, assets: RepositoryAssets());
     await piano.prepare();
@@ -154,7 +154,7 @@ void main() {
     expect(stopwatch.elapsedMicroseconds / 1000, lessThan(2000));
   });
 
-  test('MAT-13 sans carte son ou sans banque, le piano se tait et l’explique', () async {
+  test('MAT-13 without a sound card or a bank, the piano stays silent and explains', () async {
     final noOutput = Piano(engine: FakeEngine(noOutput: true), assets: RepositoryAssets());
     final withoutBank = Piano(engine: FakeEngine(), assets: RepositoryAssets('/absent'));
     for (final (piano, state) in [
@@ -173,7 +173,7 @@ void main() {
     expect(noOutput.outputs, isEmpty);
   });
 
-  test('MAT-13 des réglages abîmés sont mis de côté', () async {
+  test('MAT-13 damaged settings are set aside', () async {
     final tmp = Directory.systemTemp.createTempSync('tok');
     addTearDown(() => tmp.deleteSync(recursive: true));
     final file = File('${tmp.path}/reglages.json')..writeAsStringSync('{"volume": 0.');

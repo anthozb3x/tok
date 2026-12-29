@@ -3,18 +3,18 @@ import 'dart:math';
 import 'package:meta/meta.dart';
 import 'package:tok_domain/tok_domain.dart';
 
-/// Un son enregistré, et comment le jouer pour obtenir une note.
+/// A recorded sound, and how to play it to get a note.
 @immutable
 class Sample {
   const Sample(this.file, this.speed, this.volume);
   final String file;
 
-  /// Un son lu plus vite est plus aigu.
+  /// A sound read faster is higher.
   final double speed;
   final double volume;
 }
 
-/// La banque fabriquée par `outils/sons.py` : une note sur trois, quatre niveaux de force.
+/// The bank made by `tools/sounds.py`: one note out of three, four levels of force.
 abstract final class SampleBank {
   static const _low = 21;
   static const _high = 108;
@@ -31,12 +31,12 @@ abstract final class SampleBank {
     otherTime,
   ];
 
-  /// La note enregistrée la plus proche, à la bonne force.
+  /// The closest recorded note, with the right force.
   static Sample choose(Pitch pitch, Force force) {
     final rank = ((pitch.midi - _low) / _gap).round().clamp(0, (_high - _low) ~/ _gap);
     final midi = _low + rank * _gap;
     final layer = (force.value * _layers).ceil().clamp(1, _layers);
-    // Dans une couche, le volume continue de suivre la force.
+    // Within a layer, the volume keeps following the force.
     final inLayer = (force.value * _layers - (layer - 1)).clamp(0.0, 1.0);
     return Sample(
       '${midi}_$layer',

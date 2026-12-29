@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fabrique l'icône de l'app Windows depuis formes.json : le piano sur son papier. Il faut cairosvg et Pillow."""
+"""Makes the Windows app icon from formes.json: the piano on its paper. Needs cairosvg and Pillow."""
 import io
 import json
 from pathlib import Path

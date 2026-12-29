@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../base/tones.dart';
 
-/// Un contour en tirets : une place à remplir.
+/// A dashed outline: a place to fill.
 class DashedFrame extends StatelessWidget {
   const DashedFrame({
     super.key,
@@ -12,7 +12,7 @@ class DashedFrame extends StatelessWidget {
     this.margin = 14,
   });
 
-  /// Une place vide de la taille d'une pochette.
+  /// An empty place the size of a sleeve.
   const DashedFrame.empty({super.key, double size = 190})
     : child = const SizedBox.shrink(),
       radius = 8,

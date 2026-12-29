@@ -3,11 +3,11 @@ import 'package:flutter/widgets.dart';
 import '../base/tones.dart';
 import 'drawn_disc.dart';
 
-/// Deux disques et un pont : les lunettes de Tok. [avancee] trace leur monture.
+/// Two discs and a bridge: Tok's glasses. [progress] traces their frame.
 class Glasses extends StatelessWidget {
   const Glasses({super.key, this.progress});
 
-  /// L'avancement d'un téléchargement, de 0 à 1.
+  /// The progress of a download, from 0 to 1.
   final double? progress;
 
   static const _glass = 200.0;
@@ -15,7 +15,7 @@ class Glasses extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Chaque verre montre la moitié de l'avancement.
+    // Each lens shows half of the progress.
     Widget glass(double part) => DrawnDisc(
       size: _glass,
       grooves: [

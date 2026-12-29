@@ -11,9 +11,9 @@ import 'drawing.dart';
 
 enum NoteState { upcoming, toPlay, played, missed, doubtful }
 
-/// Peint une partition de Verovio. Changer [etats] ou [pas] ne relit pas le dessin.
+/// Paints a Verovio sheet. Changing [states] or [steps] does not read the drawing again.
 ///
-/// Elle remplit la place donnée. Un ruban trop long pour sa hauteur glisse et suit [pas].
+/// It fills the given room. A ribbon too long for its height slides and follows [steps].
 class DrawnSheet extends StatelessWidget {
   const DrawnSheet({
     super.key,
@@ -29,20 +29,20 @@ class DrawnSheet extends StatelessWidget {
 
   final Drawing drawing;
 
-  /// Lue par les lecteurs d'écran.
+  /// Read by screen readers.
   final String description;
   final Map<String, NoteState> states;
 
-  /// Pour chaque note absorbée par une liaison, la note qui commence : elles partagent un état.
+  /// For every note absorbed by a tie, the note that starts it: they share a state.
   final Map<String, String> ties;
 
-  /// Les notes à jouer maintenant, sous la surbrillance.
+  /// The notes to play now, under the highlight.
   final List<String> steps;
 
-  /// Le rang d'une mesure à surligner, à partir de 0.
+  /// The rank of a measure to highlight, from 0.
   final int? highlightedMeasure;
 
-  /// Le rang d'une mesure à montrer seule, agrandie.
+  /// The rank of a measure to show alone, enlarged.
   final int? singleMeasure;
   final bool ribbon;
 
@@ -100,7 +100,7 @@ class SheetPainter extends CustomPainter {
   final Rect? strip;
   final bool ribbon;
 
-  /// La partie du dessin à montrer. Par défaut, tout.
+  /// The part of the drawing to show. By default, all of it.
   final Rect? frame;
 
   @override
@@ -110,7 +110,7 @@ class SheetPainter extends CustomPainter {
     if (ribbon) canvas.clipRect(Offset.zero & size);
     canvas.translate(origin.dx, origin.dy);
     canvas.scale(scale);
-    // Une mesure seule cache ses voisines.
+    // A single measure hides its neighbors.
     if (frame != null) canvas.clipRect(frame!);
     if (strip != null) {
       canvas.drawRRect(
@@ -173,7 +173,7 @@ class SheetPainter extends CustomPainter {
     }
   }
 
-  /// Une tête ratée grossit un peu et se remplit de hachures.
+  /// A missed head grows a little and fills with hatching.
   void _strike(Canvas canvas, Path head) {
     final center = head.getBounds().center;
     canvas.save();

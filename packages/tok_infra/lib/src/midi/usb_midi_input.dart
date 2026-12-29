@@ -4,9 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_midi_command/flutter_midi_command.dart';
 import 'package:tok_domain/tok_domain.dart';
 
-import 'traduction.dart';
+import 'translation.dart';
 
-/// Les claviers MIDI branchés en USB, vus par le système.
+/// The MIDI keyboards plugged in by USB, as seen by the system.
 class UsbMidiInput implements MidiInput {
   UsbMidiInput(this._clock, {MidiCommand? midi}) : _midi = midi ?? MidiCommand() {
     _midi.configureTransportPolicy(
@@ -14,12 +14,12 @@ class UsbMidiInput implements MidiInput {
     );
   }
 
-  /// Des entrées que le système ajoute et qui ne sont pas des claviers.
+  /// Inputs the system adds that are not keyboards.
   static final _virtual = RegExp('wavetable|midi through|virtual raw', caseSensitive: false);
 
   final MidiCommand _midi;
   final Clock _clock;
-  // Synchrone : la note part vers le son sans attendre son tour.
+  // Synchronous: the note goes to the sound without waiting its turn.
   final _gestures = StreamController<Gesture>.broadcast(sync: true);
   final _events = StreamController<HardwareEvent>.broadcast();
   final _subscriptions = <StreamSubscription<Object>>[];
@@ -59,7 +59,7 @@ class UsbMidiInput implements MidiInput {
     if (gesture != null) _gestures.add(gesture);
   }
 
-  /// Une mise à jour à la fois, dans l'ordre.
+  /// One update at a time, in order.
   Future<void> _refresh() => _put = _put.then((_) => _raise());
 
   Future<void> _raise() async {
@@ -100,7 +100,7 @@ class UsbMidiInput implements MidiInput {
       _active = device;
       _events.add(KeyboardPlugged(_keyboard(device)));
     } on Exception {
-      // Pris par une autre app : on réessaiera au prochain changement.
+      // Taken by another app: we will try again at the next change.
     }
   }
 

@@ -25,7 +25,7 @@ List<(int, double, double)> notes(Piece m) => [
 void main() {
   final ode = File('../../morceaux/ode-a-la-joie/source.musicxml').readAsBytesSync();
 
-  test('PAR-01 un MusicXML donne le titre, le compositeur, le tempo, les mesures et les notes', () {
+  test('PAR-01 a MusicXML gives the title, composer, tempo, measures and notes', () {
     final m = readXml(
       sheet(
         measure(
@@ -40,7 +40,7 @@ void main() {
     expect(m.measures.single.duration.value, 4);
     expect(notes(m), [(60, 0, 1), (66, 1, 3)]);
     expect(m.notes.first.measure, 1);
-    // Le tempo peut aussi être une indication de métronome.
+    // The tempo may also be a metronome mark.
     final eighth = readXml(
       sheet(
         measure(
@@ -53,7 +53,7 @@ void main() {
     expect(eighth.title, 'essai');
   });
 
-  test('PAR-02 retours, avances, accords, voix et divisions donnent les bons débuts', () {
+  test('PAR-02 backups, forwards, chords, voices and divisions give the right starts', () {
     final m = readXml(
       sheet(
         measure(
@@ -69,7 +69,7 @@ void main() {
     expect(notes(m), [(72, 0, 2), (76, 0, 2), (67, 1, 1), (74, 2, 2), (72, 4, 1), (74, 6, 2)]);
   });
 
-  test('PAR-03 les notes liées du fichier se rejoignent', () {
+  test('PAR-03 the tied notes of the file join', () {
     final m = readXml(
       sheet(
         measure('$attributes${note('C4', 8, 'tie type="start"')}') +
@@ -80,7 +80,7 @@ void main() {
     expect(m.notes.first.tied, hasLength(1));
   });
 
-  test('PAR-04 la portée ou la partie donne la main', () {
+  test('PAR-04 the staff or the part gives the hand', () {
     final staves = readXml(
       sheet(
         measure(
@@ -96,12 +96,12 @@ void main() {
     expect(runs.notes.map((n) => n.hand), [Hand.left, Hand.right]);
   });
 
-  test('PAR-05 une petite note est marquée et ne décale rien', () {
+  test('PAR-05 a grace note is marked and shifts nothing', () {
     final m = readXml(sheet(measure('$attributes${note('C4', 4)}$grace${note('E4', 4)}')));
     expect(m.notes.map((n) => (n.grace, n.start.value)), [(false, 0), (true, 1.875), (false, 2)]);
   });
 
-  test('PAR-06 la pédale écrite allonge la résonance', () {
+  test('PAR-06 the written pedal extends the resonance', () {
     final m = readXml(
       sheet(
         measure(
@@ -112,7 +112,7 @@ void main() {
     expect(m.notes.map((n) => (n.duration.value, n.resonance.value)), [(1, 2), (1, 1), (2, 2)]);
   });
 
-  test('PAR-07 un .mxl donne la même chose que son contenu', () {
+  test('PAR-07 a .mxl gives the same thing as its content', () {
     final archive = Archive()
       ..addFile(
         ArchiveFile.string(
@@ -126,12 +126,12 @@ void main() {
     expect(notes(mxl.piece), notes(xml.piece));
   });
 
-  test('PAR-08 un MIDI à deux pistes : la plus aiguë est la main droite', () {
+  test('PAR-08 a two-track MIDI: the highest is the right hand', () {
     final m = readMid(
       midi([
         [...on(0, 40), ...off(96, 40)],
         [...on(0, 72), ...off(95, 72), ...on(1, 74), ...off(96, 74)],
-        // Le canal 10 est la batterie.
+        // Channel 10 is the drums.
         [0, 0x99, 36, 90, 96, 0x89, 36, 0],
       ]),
     );
@@ -142,7 +142,7 @@ void main() {
     ]);
   });
 
-  test('PAR-08 une seule piste se coupe au do 60, et les débuts s’arrondissent', () {
+  test('PAR-08 a single track is split at C 60, and starts are rounded', () {
     final m = readMid(
       midi([
         [...on(1, 59), ...off(95, 59), ...on(33, 60), ...off(63, 60)],
@@ -150,11 +150,11 @@ void main() {
     );
     expect(m.notes.map((n) => n.hand), [Hand.left, Hand.right]);
     expect(m.notes.first.start.value, 0);
-    // 129 ticks sur 96 : 1,34 noire, soit 32/24.
+    // 129 ticks out of 96: 1.34 quarter notes, so 32/24.
     expect(m.notes.last.start.value, closeTo(32 / 24, 1e-9));
   });
 
-  test('PAR-08 le statut répété, la pédale et le chiffrage sont compris', () {
+  test('PAR-08 running status, pedal and time signature are understood', () {
     final m = readMid(
       midi([
         [
@@ -171,7 +171,7 @@ void main() {
     expect(m.notes.last.measure, 2);
   });
 
-  test('PAR-09 sans tempo : 100 pour un MusicXML, 120 pour un MIDI', () {
+  test('PAR-09 without a tempo: 100 for a MusicXML, 120 for a MIDI', () {
     expect(readXml(sheet(measure('$attributes${note('C4', 8)}'))).tempo.perMinute, 100);
     final mute = [...on(0, 60), ...off(96, 60)];
     expect(readMid(midi([mute])).tempo.perMinute, 120);
@@ -183,7 +183,7 @@ void main() {
     expect(slow.tempo.perMinute, 60);
   });
 
-  test('PAR-11 un mauvais fichier donne une raison, jamais une exception', () {
+  test('PAR-11 a bad file gives a reason, never an exception', () {
     expect(failure([], 'a.musicxml'), FailureReason.empty);
     expect(failure(utf8.encode('bonjour'), 'a.musicxml'), FailureReason.unreadable);
     expect(failure(utf8.encode('<html/>'), 'a.xml'), FailureReason.unreadable);
@@ -192,7 +192,7 @@ void main() {
     expect(failure([1, 2, 3], 'a.mid'), FailureReason.unreadable);
     expect(failure(midi([[]]), 'a.mid'), FailureReason.noNote);
     expect(failure([1], 'a.pdf'), FailureReason.unknownFormat);
-    // Un MIDI coupé n'importe où ne fait jamais tomber la lecture.
+    // A MIDI cut anywhere never crashes the reader.
     final whole = midi([
       [...on(0, 60), ...off(96, 60)],
     ]);
@@ -201,7 +201,7 @@ void main() {
     }
   });
 
-  test('PAR-12 l’Ode à la joie a ses 81 notes, 16 mesures et 4 passages', () {
+  test('PAR-12 the Ode to Joy has its 81 notes, 16 measures and 4 passages', () {
     final m = (reader.read(ode, 'ode.musicxml') as ImportSucceeded).piece;
     expect((m.title, m.composer), ('Ode à la joie', 'Ludwig van Beethoven'));
     expect((m.notes.length, m.measures.length, m.passages.length), (81, 16, 4));
@@ -211,7 +211,7 @@ void main() {
     expect([for (final p in m.passages) count(p, Hand.left)], [4, 5, 5, 5]);
   });
 
-  test('PAR-13 deux lectures donnent les mêmes id, tous différents', () {
+  test('PAR-13 two readings give the same ids, all different', () {
     final text = sheet(
       measure('$attributes<note id="a"><rest/><duration>2</duration></note>${note('C4', 2)}') +
           measure(

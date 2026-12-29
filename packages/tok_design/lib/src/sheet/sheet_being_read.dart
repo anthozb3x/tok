@@ -7,11 +7,11 @@ import '../base/dimensions.dart';
 import '../base/tones.dart';
 import '../drawings/walking_piano.dart';
 
-/// L'avancement d'une lecture : les notes s'encrent et le piano marche au-dessus.
+/// The progress of a reading: notes get inked and the piano walks above.
 class SheetBeingRead extends StatelessWidget {
   const SheetBeingRead({super.key, required this.progress, required this.description});
 
-  /// De 0 à 1.
+  /// From 0 to 1.
   final double progress;
   final String description;
 
@@ -37,7 +37,7 @@ class SheetBeingRead extends StatelessWidget {
               child: CustomPaint(size: const Size(_width, _height), painter: _Reading(t)),
             ),
             Positioned(
-              // Les pieds du piano sont au premier tiers de son dessin.
+              // The feet of the piano are in the first third of its drawing.
               left: _Reading.start + t * (_width - _Reading.start) - _piano * 0.42,
               bottom: _height - 20,
               child: const WalkingPiano(pose: PianoPose.walking, tempo: 90, size: _piano),

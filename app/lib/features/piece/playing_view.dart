@@ -11,7 +11,7 @@ import 'piece_state.dart';
 import 'piece_view_model.dart';
 import 'passage_sheet.dart';
 
-/// Écouter, apprendre et prise : la même vue, seul l'état change.
+/// Listening, learning and taking: the same view, only the state changes.
 class GameView {
   GameView(this.loaded, this.game, this.vm, {required this.names, required this.span});
 
@@ -20,10 +20,10 @@ class GameView {
   final PieceViewModel vm;
   final NoteNames names;
 
-  /// Les touches du vrai clavier.
+  /// The keys of the real keyboard.
   final KeySpan span;
 
-  /// Les notes que l'utilisateur joue, ou entend.
+  /// The notes the user plays, or hears.
   late final _notes = [
     for (final n in loaded.piece.notesOf(loaded.passage))
       if (loaded.hands.includes(n.hand) && !n.grace) n,
@@ -105,12 +105,12 @@ class GameView {
     );
   }
 
-  /// La partition se trompe parfois plus que le joueur. Un fichier MIDI ne se corrige pas.
+  /// The sheet is sometimes more wrong than the player. A MIDI file cannot be corrected.
   Widget? get _report => loaded.desk.open.correctable && !game.finished
       ? TokButton('Cette note est fausse', action: vm.report)
       : null;
 
-  /// Une ligne sous la partition : le décompte, puis ce qu'il faut chercher.
+  /// A line under the sheet: the count-in, then what to look for.
   String get _instruction {
     final countIn = game.countIn;
     final index = game.index;
@@ -134,7 +134,7 @@ class GameView {
     const SingleActivator(LogicalKeyboardKey.escape): escape,
   };
 
-  /// Les noires n'ont un nom que si elles sont à jouer : la place manque.
+  /// Black keys are only named if they are to be played: there is no room.
   Map<int, String> _name(Iterable<int> keys) {
     final useful = {for (final n in _notes) n.pitch.midi};
     return {
@@ -144,7 +144,7 @@ class GameView {
     };
   }
 
-  /// Pour chaque note, le temps avant que sa touche resserve.
+  /// For every note, the time before its key is needed again.
   late final _gaps = () {
     final gaps = <NoteId, double>{};
     final next = <Pitch, double>{};
@@ -155,7 +155,7 @@ class GameView {
     return gaps;
   }();
 
-  /// Une noire fait 81 px. Plus si une touche se répète si vite que ses notes se toucheraient.
+  /// A quarter note is 81 px tall. More if a key repeats so fast that its notes would touch.
   late final double _pixelsPerBeat =
       (_minNote + _noteSpacing) /
       _gaps.values
@@ -167,7 +167,7 @@ class GameView {
   Iterable<FallingNote> _lane(double position) sync* {
     for (final n in _notes) {
       if (game.played.contains(n.id) || game.missed.contains(n.id)) continue;
-      // Une note touche le clavier pile quand il faut la jouer.
+      // A note touches the keyboard exactly when it must be played.
       final bottom = (n.start.value - position) * _pixelsPerBeat;
       if (bottom > 900 || bottom < -FallingNote.maxHeight) continue;
       yield FallingNote(
@@ -180,7 +180,7 @@ class GameView {
     }
   }
 
-  /// Avec « moins d'animations », les notes sautent d'un pas à l'autre au lieu de glisser.
+  /// With "reduced motion", notes jump from one step to the next instead of sliding.
   double withoutSliding(double position) =>
       game.current.isEmpty ? position : game.current.first.start.value;
 }

@@ -5,7 +5,7 @@ import '../drawings/photo_page.dart';
 import 'actionable.dart';
 import 'tok_button.dart';
 
-/// Des pages à ranger : on les glisse à la souris, ou on les déplace avec les flèches.
+/// Pages to sort: drag them with the mouse, or move them with the arrows.
 class PageRow extends StatelessWidget {
   const PageRow({super.key, required this.pages, required this.onMove, required this.onRemove});
 
@@ -13,7 +13,7 @@ class PageRow extends StatelessWidget {
   final void Function(int de, int to) onMove;
   final ValueChanged<int> onRemove;
 
-  /// Au-delà, la rangée défile.
+  /// Beyond that, the row scrolls.
   static const _visible = 5;
   static const _case = 218.0;
 

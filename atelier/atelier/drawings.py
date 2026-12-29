@@ -1,4 +1,4 @@
-"""Dessine chaque passage avec Verovio : sur une ligne pour le jeu, en page pour le livre."""
+"""Draws every passage with Verovio: on one line for playing, as a page for the book."""
 import re
 
 import verovio
@@ -14,12 +14,12 @@ KINDS = {
     "passages": {"breaks": "auto", "pageWidth": 900, "minLastJustification": 0},
 }
 
-# Le nom de la partie prend la place de deux notes et n'apprend rien au pianiste.
+# The part name takes the room of two notes and teaches the pianist nothing.
 _UNNAMED = re.compile(r"(<part-(?:name|abbreviation)[^>]*>)[^<]*(</part-(?:name|abbreviation)>)")
 
 
 def draw(source, measures, advance):
-    """Rend `{"ruban/01.svg": "<svg…"}` et appelle `avancer(fait, total)` après chaque dessin."""
+    """Returns `{"ruban/01.svg": "<svg…"}` and calls `advance(done, total)` after each drawing."""
     source = _UNNAMED.sub(r"\1\2", source)
     verovio.enableLog(verovio.LOG_OFF)
     number = -(-measures // PASSAGE)
@@ -40,7 +40,7 @@ def _draw(source, settings, span):
     if not tool.loadData(source) or not tool.getPageCount():
         raise Failure("dessin", f"mesures {span}")
     if settings["breaks"] == "auto" and tool.getPageCount() > 1:
-        # Un passage tient toujours sur une seule page.
+        # A passage always fits on a single page.
         tool.setOptions({"pageHeight": 60000})
         tool.redoLayout()
     return tool.renderToSVG(1)
