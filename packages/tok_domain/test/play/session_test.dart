@@ -392,8 +392,9 @@ void main() {
       expect(p.result!.stuckMeasure, 6);
       final engraved = p.told<PassageEngraved>();
       expect(engraved, hasLength(engraves ? 1 : 0));
-      if (engraves)
+      if (engraves) {
         expect(engraved.single.take.velocities.where((f) => f.value == 0), hasLength(3));
+      }
     }
   });
 
