@@ -30,15 +30,13 @@ Tok parle français et anglais.
 
 ## Installer
 
-Il n'y a pas encore de version publiée. L'installeur Windows est fabriqué à chaque changement :
-
-1. Ouvre la dernière exécution réussie dans [Actions](https://github.com/anthozb3x/tok/actions/workflows/ci.yml).
-2. Télécharge `tok-installeur`, tout en bas de la page. Il faut un compte GitHub.
-3. Lance l'installeur. Windows prévient que l'éditeur est inconnu, parce que l'app n'est pas signée : « Informations complémentaires », puis « Exécuter quand même ».
+1. Ouvre la [dernière version](https://github.com/anthozb3x/tok/releases/latest).
+2. Télécharge l'installeur Windows, `Tok-….exe`.
+3. Lance-le. Windows prévient que l'éditeur est inconnu, parce que l'app n'est pas signée : « Informations complémentaires », puis « Exécuter quand même ».
 
 Tok s'installe pour toi seul, sans droits d'administrateur. Tes morceaux et tes prises restent sur ton PC, même si tu le désinstalles.
 
-À partir de la version 0.2, Tok demande à GitHub au lancement s'il existe une nouvelle version, et l'installe si tu cliques. Rien d'autre n'est envoyé, et un réglage coupe cette vérification.
+Tok demande à GitHub au lancement s'il existe une nouvelle version, et l'installe si tu cliques. Rien d'autre n'est envoyé, et un réglage coupe cette vérification.
 
 ## Construire
 

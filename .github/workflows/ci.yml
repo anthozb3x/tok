@@ -31,6 +31,14 @@ jobs:
           flutter-version: ${{ env.FLUTTER }}
           cache: true
       - run: python tools/verify.py
+      # A new version number changes the picture of "About": the new one is here.
+      - name: Keep the pictures that differ
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: images-differentes
+          path: "**/test/**/failures/*"
+          if-no-files-found: ignore
 
   windows:
     runs-on: windows-latest
