@@ -133,6 +133,12 @@ class Piece {
       if (passage.contains(n)) n,
   ];
 
+  /// The passage played at this position, in quarter notes.
+  Passage passageAt(double position) => passages.lastWhere(
+    (p) => p.start.value <= position + Beat.noGap,
+    orElse: () => passages.first,
+  );
+
   /// The numbers of the passages whose notes are not the same in [other]. Where a passage starts
   /// does not matter: changing one measure shifts all that follow.
   Set<int> passagesUnlike(Piece other) => {

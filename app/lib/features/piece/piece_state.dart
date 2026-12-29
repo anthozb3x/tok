@@ -81,6 +81,7 @@ final class Playing extends Phase {
     this.index,
     this.countIn,
     this.finished = false,
+    this.from,
   });
 
   @override
@@ -104,6 +105,9 @@ final class Playing extends Phase {
   /// A finished listening stays on screen.
   final bool finished;
 
+  /// Straight through: the number of the passage the music left from. Otherwise `null`.
+  final int? from;
+
   Playing copy({
     Set<NoteId>? played,
     Set<NoteId>? missed,
@@ -123,6 +127,7 @@ final class Playing extends Phase {
     index: index == null ? this.index : index(),
     countIn: countIn == null ? this.countIn : countIn(),
     finished: finished ?? this.finished,
+    from: from,
   );
 }
 

@@ -7,6 +7,7 @@ import 'package:tok_domain/tok_domain.dart';
 import '../review/review_view_model.dart';
 import '../navigation/navigation_view_model.dart';
 import '../photo/photo_view_model.dart';
+import '../piece/piece_view_model.dart';
 import '../repertoire/repertoire_view_model.dart';
 import '../services.dart';
 import 'import_state.dart';
@@ -128,12 +129,22 @@ class ImportViewModel extends Notifier<ImportState> {
     atRepertoire();
   }
 
-  Future<void> play() async {
+  Future<void> play() => _open();
+
+  /// The whole piece, from its first note.
+  Future<void> listenAll() async {
+    if (await _open()) ref.read(pieceProvider.notifier).listenStraight();
+  }
+
+  /// Opens the piece that is ready, at its first passage.
+  Future<bool> _open() async {
     if (state case PieceReady(:final card)) {
       await _keepNames();
       restart();
       await _repertoire.openIndex(card.id, passage: 1);
+      return true;
     }
+    return false;
   }
 
   /// A doubtful piece is checked before it is played. Read from paper, it is then listened to

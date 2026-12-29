@@ -118,8 +118,17 @@ class SheetPainter extends CustomPainter {
         Paint()..color = Tones.darkPaper,
       );
     }
-    for (final t in drawing.traces) {
-      _paint(canvas, t);
+    // Of a long row, only what shows is painted.
+    final left = -origin.dx / scale;
+    final right = left + size.width / scale;
+    for (final (offset, part) in drawing.parts) {
+      if (ribbon && (offset.dx > right || offset.dx + part.size.width < left)) continue;
+      canvas.save();
+      canvas.translate(offset.dx, offset.dy);
+      for (final t in part.traces) {
+        _paint(canvas, t);
+      }
+      canvas.restore();
     }
     for (final MapEntry(key: id, value: state) in states.entries) {
       final place = drawing.notes[id];

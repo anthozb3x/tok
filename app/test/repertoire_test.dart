@@ -167,6 +167,24 @@ void main() {
     expect(bench.loaded.phase, isA<AtBook>());
   });
 
+  testWidgets('TRA-13 "C’est prêt." plays the whole piece', (tester) async {
+    final bench = Bench(tester);
+    await bench.mount();
+    await bench.go(const ImportLocation());
+    bench.picker.response = '/tmp/valse.mxl';
+    await bench.label('Choisir un fichier');
+    await bench.settle();
+    bench.pieces.job!.finish();
+    await bench.settle();
+    await bench.settle();
+    await bench.label('Tout écouter');
+    await bench.settle();
+    expect(bench.loaded.desk.open.id, const PieceId('valse'));
+    await bench.wait(const Duration(seconds: 56), image: 100);
+    expect(bench.loaded.number, 4);
+    expect(bench.sound.played, hasLength(81));
+  });
+
   testWidgets('REP-07 a failed import says why and adds nothing', (tester) async {
     final bench = Bench(tester);
     await bench.mount();

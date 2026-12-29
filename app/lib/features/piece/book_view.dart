@@ -31,6 +31,11 @@ TokScreen book(
           ),
   ),
   corner: [
+    TokButton(
+      tr('Listen straight through'),
+      style: TokButtonStyle.light,
+      action: vm.listenStraight,
+    ),
     if (loaded.doubt case final doubt?)
       TokButton(
         tr('Check measure {0}', [doubt.measure]),

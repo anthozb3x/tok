@@ -70,8 +70,8 @@ class GameView {
     ),
     labels: [
       KeyLabel(pianoKey: 47, text: tr('To the book'), action: vm.atBook),
-      KeyLabel(pianoKey: 57, text: tr('Listen again'), action: vm.listen),
-      KeyLabel(pianoKey: 71, text: tr('Your turn'), main: true, action: vm.learn),
+      KeyLabel(pianoKey: 57, text: tr('Listen again'), action: vm.restart),
+      KeyLabel(pianoKey: 71, text: tr('Your turn'), main: true, action: vm.yourTurn),
     ],
     keyboard: PlayerKeyboard(
       states: {

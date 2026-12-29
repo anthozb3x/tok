@@ -156,12 +156,13 @@ TokScreen _ready(PieceReady e, ImportViewModel vm) => simpleScreen(
     ),
   ],
   labels: [
-    KeyLabel(pianoKey: 50, text: tr('Put it in the repertoire'), action: vm.tidy),
+    KeyLabel(pianoKey: 45, text: tr('Put it in the repertoire'), action: vm.tidy),
+    KeyLabel(pianoKey: 53, text: tr('Listen to it all'), action: vm.listenAll),
     // Check first, play next.
     if (e.card.doubts > 0 || e.card.onPaper) ...[
       KeyLabel(pianoKey: 60, text: tr('Play passage 1'), action: vm.play),
       KeyLabel(
-        pianoKey: 71,
+        pianoKey: 72,
         text: switch (e.card.doubts) {
           0 => tr('Listen along with the photo'),
           1 => tr('Check the doubt'),

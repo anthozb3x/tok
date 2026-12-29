@@ -48,6 +48,11 @@ class Disc {
     };
   }
 
+  /// The same for the whole piece.
+  Map<NoteId, Force> allForces(Piece piece) => {
+    for (final p in piece.passages) ...forces(piece, p.number),
+  };
+
   Score? get bestScore => grooves.isEmpty
       ? null
       : grooves.values.map((s) => s.take.score).reduce((a, b) => a.value >= b.value ? a : b);

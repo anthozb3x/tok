@@ -78,6 +78,11 @@ final Map<String, Future<void> Function(Bench)> allScreens = {
     b.vm.listen();
     await b.wait(const Duration(seconds: 2), image: 100);
   },
+  '05 écouter d’une traite': (b) async {
+    await b.openWithoutRewind();
+    b.vm.listenStraight();
+    await b.wait(const Duration(seconds: 15), image: 100);
+  },
   '06 apprendre': (b) async {
     await b.openWithoutRewind(passage: 2);
     b.vm.learn();
