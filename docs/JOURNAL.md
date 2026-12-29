@@ -9,3 +9,4 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **02 Partition, fait.** MusicXML, MXL et MIDI donnent un `Morceau`. Le lecteur MIDI est maison.
 - **03 Atelier, fait.** Import de l’Ode en 0,2 s, dessins identiques d’une fois à l’autre grâce à `xmlIdSeed`.
 - **04 Peinture, fait.** Même dessin que CairoSVG, à l’œil. Un ruban de 20 notes se peint en 2,6 ms ici, image comprise.
+- **06 Moteur de jeu, fait** avant la 05, qui n’en dépend pas : c’est du Dart pur, sans matériel.
