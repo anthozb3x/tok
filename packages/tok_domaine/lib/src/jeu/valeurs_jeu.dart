@@ -19,6 +19,10 @@ enum MainsJouees {
   const MainsJouees(this.texte);
   final String texte;
 
+  /// La main droite d'abord, si elle joue.
+  static MainsJouees pourCommencer(Set<Main> mains) =>
+      mains.contains(Main.droite) ? droite : gauche;
+
   bool comprend(Main main) => this == lesDeux || name == main.name;
 
   MainsJouees get suivante => values[(index + 1) % values.length];

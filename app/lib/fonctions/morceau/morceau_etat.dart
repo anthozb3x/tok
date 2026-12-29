@@ -59,6 +59,9 @@ final class MorceauPose extends EtatMorceau {
 
 sealed class Phase {
   const Phase();
+
+  /// Ce qu'on joue, ou qu'on vient de jouer.
+  Mode? get mode => null;
 }
 
 final class AuLivre extends Phase {
@@ -80,6 +83,7 @@ final class EnJeu extends Phase {
     this.fini = false,
   });
 
+  @override
   final Mode mode;
   final Set<IdNote> jouees;
   final Set<IdNote> ratees;
@@ -132,12 +136,16 @@ final class EnPause extends Phase {
   /// Le clavier est parti pendant le jeu.
   final bool debranche;
 
+  @override
+  Mode get mode => jeu.mode;
+
   EnPause get rebranche => EnPause(jeu: jeu, mesure: mesure);
 }
 
 /// La fin d'un « apprendre », ou d'une prise qui n'a pas suffi.
 final class AuBilan extends Phase {
   const AuBilan({required this.mode, required this.resultat});
+  @override
   final Mode mode;
   final Resultat resultat;
 }

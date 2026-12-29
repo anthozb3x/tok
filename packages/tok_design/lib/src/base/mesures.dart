@@ -14,6 +14,9 @@ abstract final class Mesures {
 
   /// Ce qu'une étiquette occupe au-dessus du clavier : bouton, trait et espaces.
   static const etiquettes = 78.0;
+
+  /// L'air entre le contenu et ce qui l'entoure.
+  static const air = 10.0;
 }
 
 /// Les durées et les courbes de docs/design/README.md.

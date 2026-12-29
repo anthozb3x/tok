@@ -83,8 +83,8 @@ void main() {
     expect(find.text('2 h 10 au piano'), findsOneWidget);
     // Le 29 décembre 2026 est un mardi.
     final jours = tester.widget<SemaineAuPiano>(find.byType(SemaineAuPiano)).jours;
-    expect(jours.last, (nom: 'mar.', minutes: 10));
-    expect(jours.first, (nom: 'mer.', minutes: 20));
+    expect(jours.last, (nom: 'mar.', minutes: 10, temps: '10 min'));
+    expect(jours.first, (nom: 'mer.', minutes: 20, temps: '20 min'));
     expect(find.text('1 passage sur 4, meilleure prise 96 %'), findsOneWidget);
     expect(find.text('4 passages sur 4, en entier'), findsOneWidget);
     expect(find.text('Pas commencé'), findsOneWidget);

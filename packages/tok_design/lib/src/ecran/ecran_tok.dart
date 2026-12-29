@@ -129,9 +129,14 @@ class _EcranTokState extends State<EcranTok> {
     final piano = widget.piano;
     final hauteurPiano = (piano?.taille ?? 0) * 0.76 * echelle;
     final reserve = max(
-      widget.etiquettes.isEmpty ? 0.0 : Mesures.etiquettes,
+      widget.etiquettes.isEmpty ? 0.0 : Mesures.etiquettes + Mesures.air,
       widget.pianoCentre ? hauteurPiano : 0.0,
     );
+    // Les boutons du coin tiennent à gauche de la partition.
+    final coin =
+        (fenetre.width - Mesures.partition * min(1, fenetre.width / EcranTok.modele.width)) / 2 -
+        Mesures.marge -
+        Mesures.air;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -165,7 +170,13 @@ class _EcranTokState extends State<EcranTok> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 10,
-            children: widget.coin,
+            children: [
+              for (final bouton in widget.coin)
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: coin),
+                  child: FittedBox(fit: BoxFit.scaleDown, child: bouton),
+                ),
+            ],
           ),
         ),
         Positioned(

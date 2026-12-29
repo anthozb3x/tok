@@ -40,16 +40,21 @@ class Banc {
   late final source = SourceFausse(horloge);
   late ProviderContainer conteneur;
 
+  /// Ce qui se garde d'une fois à l'autre. En mémoire ici, sur le disque dans le bout en bout.
+  List<Override> get depots => [
+    depotReglagesProvider.overrideWithValue(depotReglages),
+    reglagesDeDepartProvider.overrideWithValue(reglages),
+    depotMorceauxProvider.overrideWithValue(morceaux),
+    depotProgressionProvider.overrideWithValue(progression),
+  ];
+
   List<Override> get services => [
     horlogeProvider.overrideWithValue(horloge),
     calendrierProvider.overrideWithValue(calendrier),
     sourceNotesProvider.overrideWithValue(source),
     priseMidiProvider.overrideWithValue(prise),
     sortieSonProvider.overrideWithValue(son),
-    depotReglagesProvider.overrideWithValue(depotReglages),
-    reglagesDeDepartProvider.overrideWithValue(reglages),
-    depotMorceauxProvider.overrideWithValue(morceaux),
-    depotProgressionProvider.overrideWithValue(progression),
+    ...depots,
     selecteurProvider.overrideWithValue(selecteur),
     clavierDuPcProvider.overrideWithValue(clavierDuPc),
     modulePhotoProvider.overrideWithValue(module),
