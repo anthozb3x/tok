@@ -19,4 +19,4 @@ Prends la première spec `en cours`, sinon la première `à faire` dont les dép
 | 11 | Contrôle et correction | 08 | fait |
 | 12 | Installation Windows | 08 | fait |
 | 13 | Lecture de photo | 11 | fait |
-| 14 | Finitions | 09, 10, 11 | en cours |
+| 14 | Finitions | 09, 10, 11 | fait |
