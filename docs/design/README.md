@@ -38,6 +38,21 @@ Chaque composant des maquettes devient **un seul** widget public de `tok_design`
 | `.champ` | `ChampTexte` | libellé, valeur |
 | `.curseur` | `CurseurTok` | valeur |
 | `.entete-ecran` | `TitreEcran` | titre, phrase, taille |
+| `h2`, `.chiffre`, `.petit`, `.fort` | `TexteTok` | texte, écriture, taille |
+| écran 13, rangée de pochettes | `BacDeDisques` | nombre, pochette, choisi |
+| écran 14, `a.carte` | `CarteDeFormat` | format, titre, aide, action |
+| écrans 12 et 14, `dashed` | `CadreEnPointilles` | contenu, rayon, ton |
+| écran 18, les quatre carrés | `BoitesDeTemps` | trouvés, attendus |
+| écran 19, la portée | `MesureAModifier` | notes, choisie, temps, grave |
+| écran 19, les durées | `BoutonDeFigure` | durée, nom, choisie |
+| écran 22, « Cette semaine » | `SemaineAuPiano` | jours |
+| écran 22, « Tes morceaux » | `LigneDeMorceau` | titre, détail, sillons, action |
+| `.menu-reglages` | `MenuDeReglages` | titre, pages, ouverte |
+| aucun, les licences | `ListeDeTextes` | textes, hauteur |
+| écran 15, les deux disques | `Lunettes` | avancée |
+| écran 16, la rangée | `RangeeDePages` | pages, déplacer, retirer |
+| écran 21, les vagues | `PhotoFloue` | |
+| écran 17, partition et piano | `PartitionQuiSeLit` | avancée |
 
 ## Traduire un écran
 

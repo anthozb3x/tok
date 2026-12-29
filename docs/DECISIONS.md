@@ -1,3 +1,28 @@
 # Décisions
 
 Un choix pris sans pouvoir demander. Format : date, choix, raison, comment revenir en arrière.
+
+- **2026-12-28, branche.** Cette session ne peut pousser que sur `claude/fervent-euler-gjb7hr`, pas sur `construction`. La CI écoute aussi `claude/**`. Retour en arrière : fusionner cette branche dans `construction`, puis retirer le motif de `ci.yml`.
+- **2026-12-28, fenêtre.** Taille et minimum sont dans le code natif, sans `window_manager`. Retour en arrière : ajouter le paquet et retirer `WM_GETMINMAXINFO`.
+- **2026-12-28, touche noire à jouer.** Elle est déjà pleine, donc un point clair la signale. Retour en arrière : `touche_dessinee.dart`.
+- **2026-12-28, tons du disque.** Les maquettes utilisent deux gris hors palette pour les sillons. L'app prend `portee` et `sillon`, qui sont dans la palette.
+- **2026-12-28, reprises.** Un morceau se joue comme il est écrit, une seule fois : les barres de reprise ne sont pas dépliées. Sinon un même passage aurait deux places. À revoir avec des utilisateurs.
+- **2026-12-28, petites notes.** Elles durent un huitième de noire et se placent juste avant leur note, même si elles tombent dans la mesure d'avant.
+- **2026-12-29, page du livre.** `pageWidth` vaut 900 au lieu des 1050 conseillés, et le nom « Piano » n'est pas dessiné : les quatre mesures font alors deux lignes de deux, comme la maquette. Retour en arrière : `atelier/dessins.py`.
+- **2026-12-29, notes jouées pendant le décompte.** Plus de 240 ms avant la première note, elles ne comptent pas : on peut se chauffer les doigts.
+- **2026-12-29, note répétée dans un accord.** En mode Apprendre, rejouer une note déjà juste d'un accord incomplet n'est pas une erreur.
+- **2026-12-29, Bluetooth.** Tok n'écoute que les claviers USB. Le Bluetooth demande un paquet de plus et ne peut pas être essayé ici. Retour en arrière : ajouter `flutter_midi_command_ble` et ouvrir le transport dans `prise_midi_usb.dart`.
+- **2026-12-29, clavier du PC.** Les deux premières touches du bas (W et X en français) changent d'octave.
+- **2026-12-29, fin d'un « apprendre ».** Aucune maquette ne la montre. Elle reprend la forme de « Presque. » avec « Ça rentre. », le score et « Faire une prise ».
+- **2026-12-29, « Réécouter mes prises ».** Le disque garde la force des notes, pas l'enregistrement : Tok rejoue tout le morceau avec cette force.
+- **2026-12-29, titres au masculin.** « Joue-la à quelqu'un » devient « Joue ce morceau à quelqu'un », pour marcher avec n'importe quel titre.
+- **2026-12-29, renommer et supprimer.** Les maquettes ne les montrent pas : deux boutons sous le titre du morceau, et un écran pour confirmer.
+- **2026-12-29, morceau déjà ajouté.** Même nom de fichier ou même contenu : Tok propose de remplacer, de garder les deux ou d'annuler.
+- **2026-12-29, réglages retirés des maquettes.** Pas d'interrupteur Bluetooth (voir plus haut) ni de « version complète » du piano : la télécharger demanderait un appel réseau qu'aucune spec ne prévoit.
+- **2026-12-29, semaine.** « Cette semaine » montre les sept derniers jours et finit par aujourd'hui, comme le dit PRO-07, au lieu d'aller du lundi au dimanche.
+- **2026-12-29, retard.** « Mesurer » donne le temps passé dans Tok, tampon audio compris. Le retard de la carte son ne se mesure pas sans micro.
+- **2026-12-29, voix en plus.** Une deuxième voix qui s'arrête avant la fin de la mesure ne crée pas de doute : beaucoup de logiciels n'écrivent pas les silences. Elle en crée un si elle déborde.
+- **2026-12-29, dessin de l'éditeur.** La mesure qu'on corrige est un dessin simplifié, qui réagit tout de suite. Verovio redessine quand on valide.
+- **2026-12-29, éditeur.** Trois boutons de plus que la maquette : pointer, ajouter et supprimer une note, demandés par CTL-07.
+- **2026-12-29, photo.** Le titre deviné par `homr` est ignoré : sur l'Ode, il lisait le tempo. Le morceau s'appelle « Sans titre » et « C'est prêt. » laisse l'écrire.
+- **2026-12-29, module photo.** La fiche du module est livrée avec l'app, pour annoncer sa taille sans appel réseau.

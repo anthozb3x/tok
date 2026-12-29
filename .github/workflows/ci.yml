@@ -1,0 +1,81 @@
+name: ci
+on:
+  push:
+    branches: [construction, main, "claude/**"]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire les versions
+        run: cat versions.env >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON }}
+          cache: pip
+          cache-dependency-path: atelier/requirements*.txt
+      - run: pip install -r atelier/requirements-dev.txt
+      - name: Garder l'environnement du module photo d'une fois à l'autre
+        uses: actions/cache@v4
+        with:
+          path: atelier/photo/.venv
+          key: photo-${{ runner.os }}-${{ env.PYTHON }}-${{ hashFiles('atelier/photo/requirements.txt') }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER }}
+          cache: true
+      - run: python outils/verifier.py
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire les versions
+        shell: bash
+        run: |
+          cat versions.env >> "$GITHUB_ENV"
+          echo "VERSION=$(sed -n 's/^version: \([0-9.]*\).*/\1/p' app/pubspec.yaml)" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON }}
+          cache: pip
+          cache-dependency-path: atelier/requirements*.txt
+      - run: pip install -r atelier/requirements-dev.txt
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER }}
+          cache: true
+      - run: flutter build windows --release
+        working-directory: app
+      - name: Ajouter les bibliothèques de Visual C++
+        run: |
+          foreach ($dll in "msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll") {
+            Copy-Item "$env:SystemRoot\System32\$dll" app/build/windows/x64/runner/Release
+          }
+      - name: Livrer l'atelier et l'essayer sur l'Ode à la joie
+        run: python outils/livrer.py app/build/windows/x64/runner/Release
+      - name: Construire l'installeur
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc /Qp "/DVersion=$env:VERSION" installation/tok.iss
+          if ($LASTEXITCODE) { throw "Inno Setup a échoué" }
+          $taille = (Get-Item "installation/sortie/Tok-$env:VERSION.exe").Length / 1MB
+          "Taille de l'installeur : {0:N0} Mo" -f $taille | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
+      - name: Installer, ouvrir, mettre à jour et désinstaller
+        run: ./installation/essayer.ps1 "installation/sortie/Tok-$env:VERSION.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tok-windows
+          path: app/build/windows/x64/runner/Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tok-installeur
+          path: installation/sortie/*.exe

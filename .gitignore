@@ -13,11 +13,12 @@ __pycache__/
 *.pyc
 .venv/
 dist/
+/installation/sortie/
 *.egg-info/
 
 # Local : partitions privées et progression
-morceaux-prives/
-progression/
+/morceaux-prives/
+/progression/
 
 # Secrets et système
 .env

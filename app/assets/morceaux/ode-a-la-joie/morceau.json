@@ -1,0 +1,771 @@
+{
+ "version": 1,
+ "titre": "Ode à la joie",
+ "compositeur": "Ludwig van Beethoven",
+ "tempo": 100.0,
+ "dessins": true,
+ "mesures": [
+  {
+   "numero": 1,
+   "debut": 0.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 2,
+   "debut": 4.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 3,
+   "debut": 8.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 4,
+   "debut": 12.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 5,
+   "debut": 16.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 6,
+   "debut": 20.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 7,
+   "debut": 24.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 8,
+   "debut": 28.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 9,
+   "debut": 32.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 10,
+   "debut": 36.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 11,
+   "debut": 40.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 12,
+   "debut": 44.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 13,
+   "debut": 48.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 14,
+   "debut": 52.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 15,
+   "debut": 56.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  },
+  {
+   "numero": 16,
+   "debut": 60.0,
+   "duree": 4.0,
+   "temps": 4,
+   "unite": 4
+  }
+ ],
+ "notes": [
+  {
+   "id": "n5",
+   "midi": 48,
+   "main": "gauche",
+   "mesure": 1,
+   "debut": 0.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n1",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 1,
+   "debut": 0.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n2",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 1,
+   "debut": 1.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n3",
+   "midi": 65,
+   "main": "droite",
+   "mesure": 1,
+   "debut": 2.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n4",
+   "midi": 67,
+   "main": "droite",
+   "mesure": 1,
+   "debut": 3.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n10",
+   "midi": 43,
+   "main": "gauche",
+   "mesure": 2,
+   "debut": 4.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n6",
+   "midi": 67,
+   "main": "droite",
+   "mesure": 2,
+   "debut": 4.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n7",
+   "midi": 65,
+   "main": "droite",
+   "mesure": 2,
+   "debut": 5.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n8",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 2,
+   "debut": 6.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n9",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 2,
+   "debut": 7.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n15",
+   "midi": 48,
+   "main": "gauche",
+   "mesure": 3,
+   "debut": 8.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n11",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 3,
+   "debut": 8.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n12",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 3,
+   "debut": 9.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n13",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 3,
+   "debut": 10.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n14",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 3,
+   "debut": 11.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n19",
+   "midi": 43,
+   "main": "gauche",
+   "mesure": 4,
+   "debut": 12.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n16",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 4,
+   "debut": 12.0,
+   "duree": 1.5
+  },
+  {
+   "id": "n17",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 4,
+   "debut": 13.5,
+   "duree": 0.5
+  },
+  {
+   "id": "n18",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 4,
+   "debut": 14.0,
+   "duree": 2.0
+  },
+  {
+   "id": "n24",
+   "midi": 48,
+   "main": "gauche",
+   "mesure": 5,
+   "debut": 16.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n20",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 5,
+   "debut": 16.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n21",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 5,
+   "debut": 17.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n22",
+   "midi": 65,
+   "main": "droite",
+   "mesure": 5,
+   "debut": 18.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n23",
+   "midi": 67,
+   "main": "droite",
+   "mesure": 5,
+   "debut": 19.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n29",
+   "midi": 43,
+   "main": "gauche",
+   "mesure": 6,
+   "debut": 20.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n25",
+   "midi": 67,
+   "main": "droite",
+   "mesure": 6,
+   "debut": 20.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n26",
+   "midi": 65,
+   "main": "droite",
+   "mesure": 6,
+   "debut": 21.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n27",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 6,
+   "debut": 22.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n28",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 6,
+   "debut": 23.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n34",
+   "midi": 48,
+   "main": "gauche",
+   "mesure": 7,
+   "debut": 24.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n30",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 7,
+   "debut": 24.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n31",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 7,
+   "debut": 25.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n32",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 7,
+   "debut": 26.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n33",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 7,
+   "debut": 27.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n38",
+   "midi": 43,
+   "main": "gauche",
+   "mesure": 8,
+   "debut": 28.0,
+   "duree": 2.0
+  },
+  {
+   "id": "n35",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 8,
+   "debut": 28.0,
+   "duree": 1.5
+  },
+  {
+   "id": "n36",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 8,
+   "debut": 29.5,
+   "duree": 0.5
+  },
+  {
+   "id": "n39",
+   "midi": 48,
+   "main": "gauche",
+   "mesure": 8,
+   "debut": 30.0,
+   "duree": 2.0
+  },
+  {
+   "id": "n37",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 8,
+   "debut": 30.0,
+   "duree": 2.0
+  },
+  {
+   "id": "n44",
+   "midi": 43,
+   "main": "gauche",
+   "mesure": 9,
+   "debut": 32.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n40",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 9,
+   "debut": 32.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n41",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 9,
+   "debut": 33.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n42",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 9,
+   "debut": 34.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n43",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 9,
+   "debut": 35.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n50",
+   "midi": 43,
+   "main": "gauche",
+   "mesure": 10,
+   "debut": 36.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n45",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 10,
+   "debut": 36.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n46",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 10,
+   "debut": 37.0,
+   "duree": 0.5
+  },
+  {
+   "id": "n47",
+   "midi": 65,
+   "main": "droite",
+   "mesure": 10,
+   "debut": 37.5,
+   "duree": 0.5
+  },
+  {
+   "id": "n48",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 10,
+   "debut": 38.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n49",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 10,
+   "debut": 39.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n56",
+   "midi": 43,
+   "main": "gauche",
+   "mesure": 11,
+   "debut": 40.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n51",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 11,
+   "debut": 40.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n52",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 11,
+   "debut": 41.0,
+   "duree": 0.5
+  },
+  {
+   "id": "n53",
+   "midi": 65,
+   "main": "droite",
+   "mesure": 11,
+   "debut": 41.5,
+   "duree": 0.5
+  },
+  {
+   "id": "n54",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 11,
+   "debut": 42.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n55",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 11,
+   "debut": 43.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n60",
+   "midi": 50,
+   "main": "gauche",
+   "mesure": 12,
+   "debut": 44.0,
+   "duree": 2.0
+  },
+  {
+   "id": "n57",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 12,
+   "debut": 44.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n58",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 12,
+   "debut": 45.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n61",
+   "midi": 43,
+   "main": "gauche",
+   "mesure": 12,
+   "debut": 46.0,
+   "duree": 2.0
+  },
+  {
+   "id": "n59",
+   "midi": 55,
+   "main": "droite",
+   "mesure": 12,
+   "debut": 46.0,
+   "duree": 2.0
+  },
+  {
+   "id": "n66",
+   "midi": 48,
+   "main": "gauche",
+   "mesure": 13,
+   "debut": 48.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n62",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 13,
+   "debut": 48.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n63",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 13,
+   "debut": 49.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n64",
+   "midi": 65,
+   "main": "droite",
+   "mesure": 13,
+   "debut": 50.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n65",
+   "midi": 67,
+   "main": "droite",
+   "mesure": 13,
+   "debut": 51.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n71",
+   "midi": 43,
+   "main": "gauche",
+   "mesure": 14,
+   "debut": 52.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n67",
+   "midi": 67,
+   "main": "droite",
+   "mesure": 14,
+   "debut": 52.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n68",
+   "midi": 65,
+   "main": "droite",
+   "mesure": 14,
+   "debut": 53.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n69",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 14,
+   "debut": 54.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n70",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 14,
+   "debut": 55.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n76",
+   "midi": 48,
+   "main": "gauche",
+   "mesure": 15,
+   "debut": 56.0,
+   "duree": 4.0
+  },
+  {
+   "id": "n72",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 15,
+   "debut": 56.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n73",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 15,
+   "debut": 57.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n74",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 15,
+   "debut": 58.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n75",
+   "midi": 64,
+   "main": "droite",
+   "mesure": 15,
+   "debut": 59.0,
+   "duree": 1.0
+  },
+  {
+   "id": "n80",
+   "midi": 43,
+   "main": "gauche",
+   "mesure": 16,
+   "debut": 60.0,
+   "duree": 2.0
+  },
+  {
+   "id": "n77",
+   "midi": 62,
+   "main": "droite",
+   "mesure": 16,
+   "debut": 60.0,
+   "duree": 1.5
+  },
+  {
+   "id": "n78",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 16,
+   "debut": 61.5,
+   "duree": 0.5
+  },
+  {
+   "id": "n81",
+   "midi": 48,
+   "main": "gauche",
+   "mesure": 16,
+   "debut": 62.0,
+   "duree": 2.0
+  },
+  {
+   "id": "n79",
+   "midi": 60,
+   "main": "droite",
+   "mesure": 16,
+   "debut": 62.0,
+   "duree": 2.0
+  }
+ ]
+}
