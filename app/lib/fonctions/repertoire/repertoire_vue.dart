@@ -8,6 +8,7 @@ import '../ecran_simple.dart';
 import '../import/import_view_model.dart';
 import '../morceau/livre_vue.dart';
 import '../navigation/navigation_view_model.dart';
+import '../reglages/mise_a_jour_view_model.dart';
 import '../services.dart';
 import '../textes.dart';
 import 'pochettes.dart';
@@ -30,6 +31,9 @@ class RepertoireVue extends ConsumerWidget {
     final sansSon = (ref.watch(preparationDuSonProvider).value ?? EtatSon.pret) != EtatSon.pret;
     final avis = {
       ?nouvelle: ajouter,
+      if (ref.watch(miseAJourVmProvider.select((m) => m.nouvelle != null)))
+        'Une nouvelle version est là': () =>
+            navigation.aller(const LieuReglages(PageDeReglages.aPropos)),
       if (etat.abime) 'Un fichier était illisible': () => navigation.aller(const LieuProgres()),
       if (sansSon)
         'Pas de son. Pourquoi ?': () => navigation.aller(const LieuReglages(PageDeReglages.son)),

@@ -44,6 +44,8 @@ final compterLeJeuProvider = Provider(
 final selecteurProvider = Provider<SelecteurDeFichiers>(_aFournir);
 final ouvreurProvider = Provider<Ouvreur>(_aFournir);
 
+/// `null` là où Tok ne sait pas se mettre à jour.
+final miseAJourProvider = Provider<MiseAJour?>(_aFournir);
 final modulePhotoProvider = Provider<ModulePhoto>(_aFournir);
 final examinateurProvider = Provider<ExaminateurDePhotos>(_aFournir);
 

@@ -198,7 +198,7 @@ void main() {
     }
   });
 
-  test('FIN-05 le seul code qui parle au réseau est le téléchargement du module photo', () {
+  test('FIN-05 seuls le module photo et la mise à jour parlent au réseau', () {
     final reseau = RegExp(
       r'HttpClient\(|package:http/|Socket\.connect|WebSocket|NetworkImage|Image\.network|getUrl\(',
     );
@@ -210,7 +210,11 @@ void main() {
               reseau.hasMatch(f.readAsStringSync()))
             f.uri.pathSegments.last,
     ];
-    expect(fautifs, ['module_photo_telecharge.dart']);
+    expect(fautifs.toSet(), {
+      'module_photo_telecharge.dart',
+      'mise_a_jour_github.dart',
+      'telechargement_verifie.dart',
+    });
     final atelier = [
       for (final f in Directory('../atelier/atelier').listSync().whereType<File>())
         if (f.path.endsWith('.py')) f.readAsStringSync(),

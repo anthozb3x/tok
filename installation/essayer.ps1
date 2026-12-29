@@ -76,6 +76,21 @@ Verifier ($demarrage -lt 3) "l'app démarre en moins de 3 secondes"
 Verifier ($memoire -lt 400) "l'app prend moins de 400 Mo"
 Verifier ((Get-Content "$donnees\reglages.json" -Raw) -match "0.42") "une mise à jour garde les réglages"
 
+# Tok se met à jour lui-même : mêmes options que MiseAJourGithub, app ouverte.
+$avant = Start-Process "$app\tok.exe" -PassThru
+Start-Sleep 5
+$options = "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/relancer=1"
+$p = Start-Process $Installeur -ArgumentList $options -PassThru
+Stop-Process $avant
+$p.WaitForExit()
+Verifier ($p.ExitCode -eq 0) "la mise à jour lancée par Tok finit bien"
+Start-Sleep 5
+$apres = @(Get-Process tok -ErrorAction SilentlyContinue)
+Verifier ($apres.Count -eq 1 -and $apres[0].Id -ne $avant.Id) "Tok se rouvre tout seul"
+Verifier ((Get-Content "$donnees\reglages.json" -Raw) -match "0.42") "et garde les réglages"
+$apres | Stop-Process
+Start-Sleep 2
+
 $p = Start-Process "$app\unins000.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES" -Wait -PassThru
 Start-Sleep 3
 Verifier (-not (Test-Path "$app\tok.exe")) "l'app est retirée"

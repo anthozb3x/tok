@@ -1,3 +1,5 @@
+import '../telechargement/telechargement.dart';
+
 import 'package:meta/meta.dart';
 
 /// Ce qui ne va pas sur une photo, vu avant de la lire.
@@ -45,26 +47,6 @@ class ExamenDePhoto {
 abstract interface class ExaminateurDePhotos {
   /// `null` si le fichier n'est pas une image.
   Future<ExamenDePhoto?> examiner(String chemin);
-}
-
-enum EchecModule {
-  reseau('Le téléchargement s’est arrêté. Vérifie ta connexion et recommence.'),
-  abime('Le fichier reçu est abîmé. Recommence le téléchargement.'),
-  disque('Je n’ai pas pu écrire le module. Il manque peut-être de la place sur ton disque.'),
-  annule('');
-
-  const EchecModule(this.message);
-  final String message;
-}
-
-/// Un téléchargement en cours.
-abstract interface class Telechargement {
-  /// De 0 à 1.
-  Stream<double> get avancee;
-
-  /// `null` quand le module est prêt.
-  Future<EchecModule?> get fin;
-  void annuler();
 }
 
 /// Le module qui lit les photos. Il est lourd : on le télécharge à la première photo,

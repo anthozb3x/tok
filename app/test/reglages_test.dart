@@ -13,8 +13,6 @@ import 'package:tok_infra/tok_infra.dart';
 
 import 'soutien/banc.dart';
 
-Finder interrupteur(String nom) => find.byWidgetPredicate((w) => w is Interrupteur && w.nom == nom);
-
 void main() {
   const neuf = Reglages();
 
@@ -174,7 +172,7 @@ void main() {
     await banc.aller(const LieuReglages(PageDeReglages.aPropos));
     await banc.comparer('26-reglages-a-propos');
     expect(find.textContaining('Version $versionDeTok.'), findsOneWidget);
-    expect(File('pubspec.yaml').readAsStringSync(), contains('version: $versionDeTok.'));
+    expect(File('pubspec.yaml').readAsStringSync(), contains('version: $versionDeTok+'));
     await banc.bouton('Voir le code');
     await banc.bouton('Ouvrir le dossier');
     expect(banc.ouvreur.ouverts, [adresseDuCode, '/donnees']);
@@ -207,6 +205,7 @@ void main() {
         priseAuTempo: true,
         moinsDAnimations: false,
         accueilVu: true,
+        chercherMisesAJour: false,
       ),
     );
     final r = await DepotReglagesFichier(chemin).lire();
@@ -214,6 +213,7 @@ void main() {
     expect((r.volume, r.metronome, r.sortie, r.noms), (0.3, true, 'Casque', NomDesNotes.aucun));
     expect((r.tempoDeDepart.pourcent, r.decompte, r.attendre), (100, false, false));
     expect((r.moinsDAnimations, r.accueilVu, r.priseAuTempo), (false, true, true));
+    expect(r.chercherMisesAJour, isFalse);
   });
 
   testWidgets('REG-09 « moins d’animations » suit le système jusqu’à un choix', (tester) async {

@@ -4,6 +4,7 @@ import 'package:tok_app/fonctions/accueil/accueil_view_model.dart';
 import 'package:tok_app/fonctions/import/import_view_model.dart';
 import 'package:tok_app/fonctions/navigation/navigation_view_model.dart';
 import 'package:tok_app/fonctions/photo/photo_view_model.dart';
+import 'package:tok_app/fonctions/reglages/mise_a_jour_view_model.dart';
 import 'package:tok_app/fonctions/repertoire/repertoire_view_model.dart';
 import 'package:tok_domaine/tok_domaine.dart';
 
@@ -44,6 +45,13 @@ Banc bancCharge(WidgetTester tester) {
     ..tempsDeJeu = const TempsDeJeu().ajouter(DateTime(2026, 12, 28), const Duration(minutes: 135));
   return banc;
 }
+
+const nouvelleVersion = NouvelleVersion(
+  version: Version(9, 0, 0),
+  adresse: 'https://exemple/Tok-9.0.0.exe',
+  taille: 35000000,
+  empreinte: '',
+);
 
 /// Chaque écran de l'app, et comment y arriver.
 final Map<String, Future<void> Function(Banc)> tousLesEcrans = {
@@ -124,6 +132,8 @@ final Map<String, Future<void> Function(Banc)> tousLesEcrans = {
   '13 répertoire': (b) async {
     b.son.etat = EtatSon.sansSortie;
     b.progression.abimes = ['/x'];
+    b.miseAJour.publiee = nouvelleVersion;
+    b.conteneur.invalidate(miseAJourVmProvider);
     b.conteneur.read(repertoireProvider.notifier).suivant();
     await b.conteneur.read(repertoireProvider.notifier).actualiser();
   },
@@ -198,6 +208,14 @@ final Map<String, Future<void> Function(Banc)> tousLesEcrans = {
   '22 progrès': (b) => b.aller(const LieuProgres()),
   for (final page in PageDeReglages.values)
     '${23 + page.index} réglages, ${page.titre}': (b) => b.aller(LieuReglages(page)),
+  '26 nouvelle version': (b) async {
+    b.miseAJour.publiee = nouvelleVersion;
+    b.conteneur.invalidate(miseAJourVmProvider);
+    await b.aller(const LieuReglages(PageDeReglages.aPropos));
+    await b.souffler();
+    await b.bouton('Mettre à jour');
+    b.miseAJour.finir(EchecTelechargement.disque);
+  },
   '26 licences': (b) => b.aller(const LieuLicences()),
 };
 

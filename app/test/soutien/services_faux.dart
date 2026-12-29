@@ -176,7 +176,7 @@ class TravailFaux implements Travail {
   void annuler() => finir(RaisonEchec.annule);
 }
 
-class ModuleFaux implements ModulePhoto {
+class ModuleFaux extends TelechargementFaux implements ModulePhoto {
   @override
   bool installe = true;
   @override
@@ -186,32 +186,67 @@ class ModuleFaux implements ModulePhoto {
   @override
   List<String> get commande => const ['lecteur'];
 
-  final avancee = StreamController<double>.broadcast(sync: true);
-  Completer<EchecModule?> fin = Completer();
   int demandes = 0;
 
   @override
   Telechargement telecharger() {
     demandes++;
-    fin = Completer();
-    return _TelechargementFaux(this);
+    return recommencer();
   }
 
-  void finir([EchecModule? echec]) {
+  @override
+  void finir([EchecTelechargement? echec]) {
     installe = echec == null;
-    fin.complete(echec);
+    super.finir(echec);
   }
 }
 
-class _TelechargementFaux implements Telechargement {
-  _TelechargementFaux(this._module);
-  final ModuleFaux _module;
+/// Une release prête à l'emploi. Rien ne sort de la mémoire.
+class MiseAJourFausse extends TelechargementFaux implements MiseAJour {
+  NouvelleVersion? publiee;
+  bool ouvreLInstalleur = true;
+  int recherches = 0;
+  int demandes = 0;
+  final installees = <Version>[];
+
   @override
-  Stream<double> get avancee => _module.avancee.stream;
+  Future<NouvelleVersion?> chercher() async {
+    recherches++;
+    return publiee;
+  }
+
   @override
-  Future<EchecModule?> get fin => _module.fin.future;
+  Telechargement telecharger(NouvelleVersion nouvelle) {
+    demandes++;
+    return recommencer();
+  }
+
   @override
-  void annuler() => _module.finir(EchecModule.annule);
+  Future<bool> installer(NouvelleVersion nouvelle) async {
+    installees.add(nouvelle.version);
+    return ouvreLInstalleur;
+  }
+}
+
+/// Un téléchargement que le test fait avancer et finir.
+class TelechargementFaux implements Telechargement {
+  final _avancee = StreamController<double>.broadcast(sync: true);
+  Completer<EchecTelechargement?> _fin = Completer();
+
+  Telechargement recommencer() {
+    _fin = Completer();
+    return this;
+  }
+
+  void avancer(double part) => _avancee.add(part);
+  void finir([EchecTelechargement? echec]) => _fin.complete(echec);
+
+  @override
+  Stream<double> get avancee => _avancee.stream;
+  @override
+  Future<EchecTelechargement?> get fin => _fin.future;
+  @override
+  void annuler() => finir(EchecTelechargement.annule);
 }
 
 /// Une photo est bonne, sauf si son nom dit le contraire.

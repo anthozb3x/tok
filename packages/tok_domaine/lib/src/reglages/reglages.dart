@@ -22,6 +22,7 @@ class Reglages {
     this.priseAuTempo = false,
     this.moinsDAnimations,
     this.accueilVu = false,
+    this.chercherMisesAJour = true,
   });
 
   /// L'`id` du clavier MIDI choisi.
@@ -48,6 +49,9 @@ class Reglages {
   final bool? moinsDAnimations;
   final bool accueilVu;
 
+  /// Demander à GitHub, au lancement, s'il existe une version plus récente.
+  final bool chercherMisesAJour;
+
   /// La sortie audio d'après, puis celle du système.
   Reglages sortieSuivante(List<String> sorties) {
     final rang = sortie == null ? 0 : sorties.indexOf(sortie!) + 1;
@@ -69,6 +73,7 @@ class Reglages {
     bool? priseAuTempo,
     bool? moinsDAnimations,
     bool? accueilVu,
+    bool? chercherMisesAJour,
   }) => Reglages(
     clavier: clavier ?? this.clavier,
     etendue: etendue ?? this.etendue,
@@ -84,6 +89,7 @@ class Reglages {
     priseAuTempo: priseAuTempo ?? this.priseAuTempo,
     moinsDAnimations: moinsDAnimations ?? this.moinsDAnimations,
     accueilVu: accueilVu ?? this.accueilVu,
+    chercherMisesAJour: chercherMisesAJour ?? this.chercherMisesAJour,
   );
 }
 
