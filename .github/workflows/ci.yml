@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches: [construction, main, "claude/**"]
+    branches: [construction, main, develop]
   pull_request:
   # Actions, "ci", "Run workflow" on main: publishes the version of app/pubspec.yaml.
   workflow_dispatch:

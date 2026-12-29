@@ -2,7 +2,7 @@
 name: module photo
 on:
   push:
-    branches: [construction, main, "claude/**"]
+    branches: [construction, main, develop]
     paths: [atelier/photo/**, tools/photo_module.py, .github/workflows/module-photo.yml]
 permissions:
   contents: read
