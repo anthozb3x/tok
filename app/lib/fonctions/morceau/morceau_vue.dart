@@ -52,13 +52,17 @@ class _MorceauVueState extends ConsumerState<MorceauVue> with SingleTickerProvid
   }
 
   EcranTok _phase(MorceauPose pose) => switch (pose.phase) {
-    AuLivre() => livre(pose, _vm),
+    AuLivre() => livre(pose, _vm, horsClavier: _horsClavier(pose)),
     final EnJeu jeu => _jeu(pose, jeu),
     final EnPause p => pause(pose, p, _vm),
     final AuBilan b => bilan(pose, b, _vm),
     final PriseGravee g => gravee(pose, g, _vm),
     ToutEstGrave() => toutEstGrave(pose, _vm, autreMorceau: _auRepertoire),
   };
+
+  int _horsClavier(MorceauPose pose) => ref
+      .watch(reglagesProvider.select((r) => r.etendue))
+      .manquantes(pose.morceau.notesDe(pose.passage).where((n) => pose.mains.comprend(n.main)));
 
   EcranTok _jeu(MorceauPose pose, EnJeu jeu) {
     final vue = VueDuJeu(

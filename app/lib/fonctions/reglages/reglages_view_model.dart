@@ -13,7 +13,9 @@ class ReglagesViewModel extends Notifier<Reglages> {
   Reglages build() => ref.watch(reglagesDeDepartProvider);
 
   void changer(Reglages Function(Reglages) modifier) {
-    state = modifier(state);
+    final avant = state;
+    state = modifier(avant);
+    ref.read(appliquerReglagesProvider)(avant, state);
     unawaited(ref.read(depotReglagesProvider).garder(state));
   }
 }

@@ -23,27 +23,21 @@ class CarteDeFormat extends StatelessWidget {
   final VoidCallback? action;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: '$titre. $aide',
-    excludeSemantics: true,
-    onTap: action,
-    child: Actionnable(
-      action: action,
-      rayon: 22,
-      ressort: false,
-      enfant: CarteTok(
-        largeur: 330,
-        contenu: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CustomPaint(size: const Size.square(96), painter: _Format(format)),
-            const SizedBox(height: 40),
-            Text(titre, style: Typo.titre(32)),
-            Text(aide, style: Typo.note()),
-          ],
-        ),
+  Widget build(BuildContext context) => SurfaceBouton(
+    nom: '$titre. $aide',
+    action: action,
+    rayon: 22,
+    enfant: CarteTok(
+      largeur: 330,
+      contenu: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CustomPaint(size: const Size.square(96), painter: _Format(format)),
+          const SizedBox(height: 40),
+          Text(titre, style: Typo.titre(32)),
+          Text(aide, style: Typo.note()),
+        ],
       ),
     ),
   );

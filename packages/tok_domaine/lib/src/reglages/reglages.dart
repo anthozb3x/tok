@@ -44,6 +44,12 @@ class Reglages {
   final bool? moinsDAnimations;
   final bool accueilVu;
 
+  /// La sortie audio d'après, puis celle du système.
+  Reglages sortieSuivante(List<String> sorties) {
+    final rang = sortie == null ? 0 : sorties.indexOf(sortie!) + 1;
+    return copie(sortie: () => sorties.elementAtOrNull(rang));
+  }
+
   Reglages copie({
     String? clavier,
     EtendueClavier? etendue,

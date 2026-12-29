@@ -18,8 +18,11 @@ import 'services_faux.dart';
 
 /// Toute l'app, avec un faux clavier, un faux son et une horloge qu'on avance à la main.
 class Banc {
-  Banc(this.tester, {List<MorceauOuvert>? morceaux, this.reglages = const Reglages()})
-    : morceaux = MorceauxEnMemoire(morceaux ?? [lireOde()]);
+  Banc(
+    this.tester, {
+    List<MorceauOuvert>? morceaux,
+    this.reglages = const Reglages(accueilVu: true),
+  }) : morceaux = MorceauxEnMemoire(morceaux ?? [lireOde()]);
 
   final WidgetTester tester;
   final Reglages reglages;
@@ -31,6 +34,7 @@ class Banc {
   final progression = ProgressionEnMemoire();
   final depotReglages = ReglagesEnMemoire();
   final selecteur = SelecteurFaux();
+  final clavierDuPc = ClavierDuPcFaux();
   final ouvreur = OuvreurFaux();
   late final source = SourceFausse(horloge);
   late ProviderContainer conteneur;
@@ -46,6 +50,8 @@ class Banc {
     depotMorceauxProvider.overrideWithValue(morceaux),
     depotProgressionProvider.overrideWithValue(progression),
     selecteurProvider.overrideWithValue(selecteur),
+    clavierDuPcProvider.overrideWithValue(clavierDuPc),
+    preparationDuSonProvider.overrideWith((_) => son.preparer()),
     ouvreurProvider.overrideWithValue(ouvreur),
     sourisProvider.overrideWithValue((enfoncer: source.enfoncer, relacher: source.relacher)),
   ];
@@ -63,6 +69,10 @@ class Banc {
 
   Future<void> ouvrirOde({int? passage}) async {
     await monter();
+    await ouvrirSansRemonter(passage: passage);
+  }
+
+  Future<void> ouvrirSansRemonter({int? passage}) async {
     conteneur.read(navigationProvider.notifier).aller(const LieuMorceau());
     await vm.ouvrir(idOde, passage: passage);
     await tester.pump();

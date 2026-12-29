@@ -30,6 +30,9 @@ abstract interface class SortieSon {
   /// De 0 à 1.
   void regler(double volume);
 
+  /// Le temps que la carte son garde en réserve avant de jouer.
+  Duration get tampon;
+
   List<String> get sorties;
   Future<void> choisirSortie(String? nom);
   Future<void> fermer();

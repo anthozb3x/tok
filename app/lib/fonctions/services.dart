@@ -16,6 +16,18 @@ final reglagesDeDepartProvider = Provider<Reglages>((_) => const Reglages());
 final depotMorceauxProvider = Provider<DepotMorceaux>(_aFournir);
 final depotProgressionProvider = Provider<DepotProgression>(_aFournir);
 
+final clavierDuPcProvider = Provider<SourceCoupable>(_aFournir);
+
+/// Le chargement du piano, commencé au lancement.
+final preparationDuSonProvider = FutureProvider<EtatSon>(_aFournir);
+
+final appliquerReglagesProvider = Provider(
+  (ref) => AppliquerReglages(
+    ref.watch(instrumentProvider),
+    ref.watch(sortieSonProvider),
+    ref.watch(clavierDuPcProvider),
+  ),
+);
 final instrumentProvider = Provider((ref) => Instrument(ref.watch(sortieSonProvider)));
 final faireSonnerProvider = Provider((ref) => FaireSonner(ref.watch(instrumentProvider)));
 final preparerSeanceProvider = Provider((ref) => PreparerSeance(ref.watch(horlogeProvider)));

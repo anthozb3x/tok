@@ -140,6 +140,52 @@ final galerie = <String, Vitrine>{
     340,
     const PartitionQuiSeLit(avancee: 0.6, description: 'Lecture en cours'),
   ),
+  'semaine_au_piano': _vitrine(
+    620,
+    320,
+    const CarteTok(
+      largeur: 600,
+      contenu: SemaineAuPiano(
+        jours: [
+          (nom: 'lun.', minutes: 20),
+          (nom: 'mar.', minutes: 0),
+          (nom: 'mer.', minutes: 1),
+          (nom: 'jeu.', minutes: 60),
+        ],
+      ),
+    ),
+  ),
+  'ligne_de_morceau': _vitrine(
+    520,
+    160,
+    CarteTok(
+      largeur: 470,
+      contenu: LigneDeMorceau(
+        titre: 'Ode à la joie',
+        detail: '1 passage sur 4',
+        sillons: [_sillon(1), null],
+        action: _rien,
+      ),
+    ),
+  ),
+  'menu_de_reglages': _vitrine(
+    300,
+    300,
+    MenuDeReglages(
+      titre: 'Réglages',
+      pages: const ['Clavier', 'Son', 'Jeu'],
+      ouverte: 1,
+      onChoix: (_) {},
+    ),
+  ),
+  'liste_de_textes': _vitrine(
+    1200,
+    260,
+    const ListeDeTextes(
+      hauteur: 160,
+      textes: [(titre: 'Onest', texte: 'SIL Open Font License'), (titre: 'Tok', texte: 'AGPL-3.0')],
+    ),
+  ),
   'pochette': _vitrine(
     1320,
     230,

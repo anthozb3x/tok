@@ -28,6 +28,13 @@ class SourceFausse implements SourceNotes {
   void relacher(int midi) => _gestes.add(NoteJouee.relachee(_horloge.maintenant, Hauteur(midi)));
 }
 
+class ClavierDuPcFaux implements SourceCoupable {
+  @override
+  bool actif = true;
+  @override
+  Stream<Geste> get gestes => const Stream.empty();
+}
+
 class PriseFausse implements PriseMidi {
   final _evenements = StreamController<EvenementMateriel>.broadcast(sync: true);
   @override
@@ -80,6 +87,8 @@ class SonFaux implements SortieSon {
   void relacher(Voix voix) {}
   @override
   void regler(double volume) => this.volume = volume;
+  @override
+  Duration get tampon => const Duration(milliseconds: 6);
   @override
   List<String> get sorties => const ['Haut-parleurs', 'Casque'];
   @override
