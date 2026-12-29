@@ -22,3 +22,4 @@ Prends la première spec `en cours`, sinon la première `à faire` dont les dép
 | 14 | Finitions | 09, 10, 11 | fait |
 | 15 | Mise à jour | 12 | fait |
 | 16 | Langues | 10 | fait |
+| 17 | Jeux | 06, 07, 09, 10, 11 | à faire |

@@ -38,3 +38,8 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **Rangement.** Renommer un morceau, graver et nommer une main ne s'écrivent plus qu'une fois. Les réglages passent par leurs ViewModels. `GameRun` sort la séance en cours de `PieceViewModel`. `Score.engraves` remplace `Score.low`, un nom mal traduit.
 - **Lecteurs MusicXML et MIDI en Dart gardés.** Ils ne servent qu'aux tests, comme contrôle de l'atelier Python qui lit les fichiers pour l'app. Voir `docs/DECISIONS.md`.
 - **Version 1.0.0**, demandée par le propriétaire : `develop` est fusionnée dans `main`, puis la CI publie l’installeur. Le module photo n’est pas encore hébergé, et le parcours de `docs/A_TESTER.md` reste à faire.
+
+## Des jeux
+
+- **17 Jeux, spec écrite.** Trou de mémoire, L'échauffement et L'usure, après une comparaison avec d'autres apps de piano. Aucun code.
+- **Prochaine action** : le propriétaire relit la spec. Ensuite, les maquettes `27` à `33`, puis `plan.md`.
