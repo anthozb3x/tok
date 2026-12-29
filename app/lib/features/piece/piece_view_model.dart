@@ -187,9 +187,10 @@ class PieceViewModel extends Notifier<PieceState> {
       state = loaded.copy(phase: _tracking!.follow(game, events, now));
     }
     final end = events.whereType<SessionFinished>().firstOrNull;
-    final low = events.whereType<PassageEngraved>().firstOrNull;
-    if (low != null) {
-      _engrave(low.take);
+    final engraved = events.whereType<PassageEngraved>().firstOrNull;
+    // A measure reported during the take holds the passage back.
+    if (engraved != null && loaded.doubt == null) {
+      _engrave(engraved.take);
     } else if (end != null) {
       _finish(end.result);
     }
