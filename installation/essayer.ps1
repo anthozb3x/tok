@@ -1,0 +1,50 @@
+# Installe Tok pour de vrai, l'ouvre, le met à jour, puis le désinstalle.
+# powershell installation/essayer.ps1 installation\sortie\Tok-0.1.0.exe
+param([Parameter(Mandatory)] [string] $Installeur)
+$ErrorActionPreference = "Stop"
+$app = "$env:LOCALAPPDATA\Programs\Tok"
+$donnees = "$env:APPDATA\fr.tok\Tok"
+
+function Verifier($vrai, $quoi) {
+  if (-not $vrai) { throw "ÉCHEC : $quoi" }
+  Write-Host "ok   $quoi"
+}
+
+function Installer {
+  $p = Start-Process $Installeur -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/CURRENTUSER" -Wait -PassThru
+  Verifier ($p.ExitCode -eq 0) "l'installeur finit bien"
+}
+
+function Ouvrir {
+  $p = Start-Process "$app\tok.exe" -PassThru
+  Start-Sleep 12
+  $p.Refresh()
+  Verifier (-not $p.HasExited) "l'app reste ouverte"
+  Verifier ($p.MainWindowTitle -eq "Tok") "la fenêtre s'appelle Tok"
+  Stop-Process $p
+  Start-Sleep 2
+}
+
+Installer
+Verifier (Test-Path "$app\atelier\atelier.exe") "l'atelier est là"
+Verifier ((Get-ChildItem "$app\licences").Count -ge 8) "les licences sont là"
+Ouvrir
+Verifier (Test-Path "$donnees\morceaux\ode-a-la-joie\morceau.json") "l'Ode à la joie est installée"
+
+# L'atelier installé marche sans Python.
+$chemin = $env:PATH
+$env:PATH = "$env:SystemRoot\System32"
+& "$app\atelier\atelier.exe" importer "$PWD\morceaux\ode-a-la-joie\source.musicxml" --vers "$env:TEMP\ode-installee"
+Verifier ($LASTEXITCODE -eq 0) "l'atelier installé importe l'Ode"
+$env:PATH = $chemin
+
+# Mettre à jour garde les données.
+Set-Content "$donnees\reglages.json" '{"version": 1, "volume": 0.42, "accueilVu": true}'
+Installer
+Ouvrir
+Verifier ((Get-Content "$donnees\reglages.json" -Raw) -match "0.42") "une mise à jour garde les réglages"
+
+$p = Start-Process "$app\unins000.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES" -Wait -PassThru
+Start-Sleep 3
+Verifier (-not (Test-Path "$app\tok.exe")) "l'app est retirée"
+Verifier (Test-Path "$donnees\morceaux\ode-a-la-joie\morceau.json") "les données restent"
