@@ -50,3 +50,8 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 ## Essai de la version 1.0.0
 
 - Le propriétaire a essayé la 1.0.0 avec son vrai clavier : elle fonctionne bien. Le détail, point par point, de `docs/A_TESTER.md` n’a pas été relevé.
+
+## D'une traite
+
+- **21 D'une traite, spec écrite.** Écouter, apprendre et prendre tout le morceau sans s'arrêter entre les passages, comme demandé par le propriétaire. Aucun code ni maquette.
+- **Prochaine action** : le propriétaire relit la spec, surtout le nom et la prise qui grave chaque passage en passant (TRA-08), puis dit si elle passe avant les specs 17 à 20.
