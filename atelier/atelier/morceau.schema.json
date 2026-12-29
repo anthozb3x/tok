@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "morceau.json, le contrat entre l'atelier et l'app",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "titre", "compositeur", "tempo", "dessins", "mesures", "notes"],
+  "properties": {
+    "version": { "const": 1 },
+    "titre": { "type": "string" },
+    "compositeur": { "type": "string" },
+    "tempo": { "type": "number", "exclusiveMinimum": 0 },
+    "dessins": { "type": "boolean" },
+    "mesures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["numero", "debut", "duree", "temps", "unite"],
+        "properties": {
+          "numero": { "type": "integer", "minimum": 1 },
+          "debut": { "type": "number", "minimum": 0 },
+          "duree": { "type": "number", "exclusiveMinimum": 0 },
+          "temps": { "type": "integer", "minimum": 1 },
+          "unite": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "midi", "main", "mesure", "debut", "duree"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "midi": { "type": "integer", "minimum": 0, "maximum": 127 },
+          "main": { "enum": ["droite", "gauche"] },
+          "mesure": { "type": "integer", "minimum": 1 },
+          "debut": { "type": "number", "minimum": 0 },
+          "duree": { "type": "number", "exclusiveMinimum": 0 },
+          "resonance": { "type": "number", "exclusiveMinimum": 0 },
+          "petite": { "type": "boolean" },
+          "liees": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}
