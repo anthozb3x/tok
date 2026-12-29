@@ -80,9 +80,21 @@ abstract interface class DepotMorceaux {
   Future<void> renommer(IdMorceau id, {required String titre, required String compositeur});
   Future<void> supprimer(IdMorceau id);
 
-  /// Pose les morceaux livrés avec l'app, la première fois seulement.
-  Future<void> installerExemples();
+  /// Pose les morceaux livrés avec l'app : la première fois, ou [encore] si on le demande.
+  Future<void> installerExemples({bool encore = false});
 
   /// Le dossier des données, à montrer à l'utilisateur.
   String get dossier;
+}
+
+/// Demande un fichier à l'utilisateur.
+abstract interface class SelecteurDeFichiers {
+  /// `null` s'il change d'avis. [extensions] sans le point.
+  Future<String?> choisir({required String quoi, required List<String> extensions});
+}
+
+/// Ouvre un dossier ou une adresse dans une autre app.
+abstract interface class Ouvreur {
+  Future<void> dossier(String chemin);
+  Future<void> adresse(String url);
 }

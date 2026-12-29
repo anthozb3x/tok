@@ -30,6 +30,8 @@ class Banc {
   final son = SonFaux();
   final progression = ProgressionEnMemoire();
   final depotReglages = ReglagesEnMemoire();
+  final selecteur = SelecteurFaux();
+  final ouvreur = OuvreurFaux();
   late final source = SourceFausse(horloge);
   late ProviderContainer conteneur;
 
@@ -43,6 +45,8 @@ class Banc {
     reglagesDeDepartProvider.overrideWithValue(reglages),
     depotMorceauxProvider.overrideWithValue(morceaux),
     depotProgressionProvider.overrideWithValue(progression),
+    selecteurProvider.overrideWithValue(selecteur),
+    ouvreurProvider.overrideWithValue(ouvreur),
     sourisProvider.overrideWithValue((enfoncer: source.enfoncer, relacher: source.relacher)),
   ];
 
@@ -68,6 +72,18 @@ class Banc {
   Future<void> regler(Reglages reglages) async {
     conteneur.read(reglagesProvider.notifier).changer((_) => reglages);
     await tester.pump();
+  }
+
+  /// Laisse finir ce qui attend un disque ou un outil, sans faire avancer l'heure.
+  Future<void> souffler() async {
+    for (var i = 0; i < 6; i++) {
+      await tester.pump();
+    }
+  }
+
+  Future<void> aller(Lieu lieu) async {
+    conteneur.read(navigationProvider.notifier).aller(lieu);
+    await souffler();
   }
 
   MorceauViewModel get vm => conteneur.read(morceauProvider.notifier);

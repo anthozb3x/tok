@@ -3,9 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_design/tok_design.dart';
 
 import 'cadre/ambiance_du_joueur.dart';
+import 'cadre/zone_de_depot.dart';
+import 'fonctions/import/import_vue.dart';
 import 'fonctions/morceau/morceau_vue.dart';
 import 'fonctions/navigation/navigation_view_model.dart';
 import 'fonctions/reglages/reglages_view_model.dart';
+import 'fonctions/repertoire/repertoire_vue.dart';
 
 /// L'app : un seul écran à la fois, choisi par la navigation.
 class AppTok extends ConsumerWidget {
@@ -25,7 +28,9 @@ class AppTok extends ConsumerWidget {
         return MediaQuery(
           // Sans choix de l'utilisateur, on suit le système.
           data: media.copyWith(disableAnimations: immobile ?? media.disableAnimations),
-          child: Overlay.wrap(child: const AmbianceDuJoueur(enfant: _LieuActuel())),
+          child: Overlay.wrap(
+            child: const ZoneDeDepot(enfant: AmbianceDuJoueur(enfant: _LieuActuel())),
+          ),
         );
       },
     );
@@ -38,6 +43,7 @@ class _LieuActuel extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => switch (ref.watch(navigationProvider)) {
     LieuMorceau() => const MorceauVue(),
-    LieuRepertoire() => const MorceauVue(),
+    LieuRepertoire() => const RepertoireVue(),
+    LieuImport() => const ImportVue(),
   };
 }

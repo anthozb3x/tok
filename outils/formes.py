@@ -31,4 +31,6 @@ const cheminsPochettes = <String, ({{Color fond, Color trait, String chemin}})>{
 
 const boiteMot = Size({largeur}, {hauteur});
 const cheminMot = '{formes['mot']['chemin']}';
+
+const cheminCle = '{formes['cle']}';
 """, encoding="utf-8")

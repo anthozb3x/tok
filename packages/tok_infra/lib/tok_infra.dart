@@ -10,3 +10,4 @@ export 'src/midi/prise_midi_usb.dart';
 export 'src/morceaux/depot_morceaux_dossier.dart';
 export 'src/morceaux/morceau_json.dart';
 export 'src/son/piano.dart';
+export 'src/systeme/bureau.dart';

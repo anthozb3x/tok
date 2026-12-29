@@ -52,6 +52,8 @@ Future<List<Override>> composer({String? dossier}) async {
     depotReglagesProvider.overrideWithValue(depotReglages),
     reglagesDeDepartProvider.overrideWithValue(reglages),
     depotMorceauxProvider.overrideWithValue(morceaux),
+    selecteurProvider.overrideWithValue(const SelecteurDuSysteme()),
+    ouvreurProvider.overrideWithValue(const OuvreurDuSysteme()),
     depotProgressionProvider.overrideWithValue(DepotProgressionFichier(donnees)),
     sourisProvider.overrideWithValue((enfoncer: ecran.enfoncer, relacher: ecran.relacher)),
   ];

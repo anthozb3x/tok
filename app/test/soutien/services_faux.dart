@@ -149,6 +149,39 @@ FicheMorceau ficheDe(MorceauOuvert o) => FicheMorceau(
   mains: o.morceau.mains.length,
 );
 
+class TravailFaux implements Travail {
+  final _avancement = StreamController<Avancement>.broadcast(sync: true);
+  final _fin = Completer<EchecImport?>();
+
+  void avancer(int fait, int total) => _avancement.add((etape: 'dessin', fait: fait, total: total));
+  void finir([RaisonEchec? raison]) => _fin.complete(raison == null ? null : EchecImport(raison));
+
+  @override
+  Stream<Avancement> get avancement => _avancement.stream;
+  @override
+  Future<EchecImport?> get fin => _fin.future;
+  @override
+  void annuler() => finir(RaisonEchec.annule);
+}
+
+class SelecteurFaux implements SelecteurDeFichiers {
+  String? reponse;
+  List<String> extensions = const [];
+  @override
+  Future<String?> choisir({required String quoi, required List<String> extensions}) async {
+    this.extensions = extensions;
+    return reponse;
+  }
+}
+
+class OuvreurFaux implements Ouvreur {
+  final ouverts = <String>[];
+  @override
+  Future<void> dossier(String chemin) async => ouverts.add(chemin);
+  @override
+  Future<void> adresse(String url) async => ouverts.add(url);
+}
+
 class MorceauxEnMemoire implements DepotMorceaux {
   MorceauxEnMemoire(Iterable<MorceauOuvert> morceaux)
     : ouverts = {for (final m in morceaux) m.id: m};
@@ -163,9 +196,29 @@ class MorceauxEnMemoire implements DepotMorceaux {
   @override
   Future<MorceauOuvert?> ouvrir(IdMorceau id) async => ouverts[id];
   @override
-  Future<FicheMorceau?> dejaLa(String fichier) async => null;
+  Future<FicheMorceau?> dejaLa(String fichier) async =>
+      fichier.contains('ode') ? fiches[idOde] : null;
+
+  /// L'import en cours : le test décide de son avancement et de sa fin.
+  TravailFaux? travail;
+  String? remplace;
+
   @override
-  ImportEnCours ajouter(String fichier, {IdMorceau? remplace}) => throw UnimplementedError();
+  ImportEnCours ajouter(String fichier, {IdMorceau? remplace}) {
+    final t = travail = TravailFaux();
+    this.remplace = remplace?.valeur;
+    return ImportEnCours(
+      travail: t,
+      resultat: t.fin.then<ResultatAjout>((echec) {
+        if (echec != null) return AjoutEchoue(echec);
+        final id = remplace ?? const IdMorceau('valse');
+        final ode = lireOde();
+        ouverts[id] = MorceauOuvert(id: id, morceau: ode.morceau, dessins: ode.dessins);
+        return MorceauAjoute(fiches[id] = ficheDe(ouverts[id]!));
+      }),
+    );
+  }
+
   @override
   Future<void> renommer(IdMorceau id, {required String titre, required String compositeur}) async {
     final f = fiches[id]!;
@@ -182,5 +235,8 @@ class MorceauxEnMemoire implements DepotMorceaux {
   @override
   Future<void> supprimer(IdMorceau id) async => fiches.remove(id);
   @override
-  Future<void> installerExemples() async {}
+  Future<void> installerExemples({bool encore = false}) async {
+    if (encore) ouverts[idOde] = lireOde();
+    if (encore) fiches[idOde] = ficheDe(ouverts[idOde]!);
+  }
 }

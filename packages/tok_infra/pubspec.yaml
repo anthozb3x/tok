@@ -10,13 +10,16 @@ dependencies:
     sdk: flutter
   archive: ^4.0.0
   crypto: ^3.0.6
+  file_selector: ^1.1.0
   flutter_midi_command: ^1.4.0
   flutter_soloud: ^5.6.1
   meta: ^1.17.0
   path: ^1.9.0
   tok_domaine: any
+  url_launcher: ^6.3.3
   xml: ^7.0.0
 dev_dependencies:
+  tok_application: any
   flutter_midi_command_platform_interface: ^1.4.0
   flutter_test:
     sdk: flutter
