@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tok_application/tok_application.dart';
 import 'package:tok_domaine/tok_domaine.dart';
 
 import '../reglages/reglages_view_model.dart';
@@ -136,6 +137,7 @@ class MorceauViewModel extends Notifier<EtatMorceau> {
         vitesse: pose.vitesse,
         reglages: ref.read(reglagesProvider),
         mesure: mesure,
+        gravable: pose.doute == null,
       );
     } on SeanceImpossible catch (e) {
       state = pose.copie(phase: const AuLivre(), message: e.message);
@@ -219,20 +221,31 @@ class MorceauViewModel extends Notifier<EtatMorceau> {
     );
   }
 
+  /// « Cette note est fausse. » La mesure en cours est à vérifier.
+  void signaler() {
+    final pose = _pose;
+    if (pose?.phase is! EnJeu) return;
+    final ouvert = pose!.pupitre.ouvert;
+    final mesure = pose.passage.mesureA(position).numero;
+    final main = (pose.phase as EnJeu).courantes.firstOrNull?.main ?? Main.droite;
+    final relecture = ouvert.relecture.signaler(mesure, main);
+    unawaited(ref.read(depotMorceauxProvider).garderRelecture(ouvert.id, relecture));
+    state = pose.copie(
+      pupitre: Pupitre(ouvert.avecRelecture(relecture), pose.pupitre.disque),
+      message: 'C’est noté, mesure $mesure. On la vérifiera ensemble.',
+    );
+  }
+
   // La pause.
 
   void pause({bool debranche = false}) {
     final pose = _pose;
     if (pose?.phase case final EnJeu jeu when !jeu.fini) {
-      final passage = pose!.passage;
-      final mesure = passage.mesures.lastWhere(
-        (m) => m.debut.valeur <= position + Beat.ecartNul,
-        orElse: () => passage.mesures.first,
-      );
+      final mesure = pose!.passage.mesureA(position).numero;
       _traiter(_seance!.pause());
       _rangerLeTemps();
       state = pose.copie(
-        phase: EnPause(jeu: jeu, mesure: mesure.numero, debranche: debranche),
+        phase: EnPause(jeu: jeu, mesure: mesure, debranche: debranche),
       );
     }
   }
@@ -266,10 +279,8 @@ class MorceauViewModel extends Notifier<EtatMorceau> {
       case ClavierDebranche():
         pause(debranche: true);
       case ClavierBranche():
-        if (_pose?.phase case EnPause(debranche: true, :final jeu, :final mesure)) {
-          state = _pose!.copie(
-            phase: EnPause(jeu: jeu, mesure: mesure),
-          );
+        if (_pose?.phase case final EnPause p when p.debranche) {
+          state = _pose!.copie(phase: p.rebranche);
         }
     }
   }

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../base/tons.dart';
 import '../base/typo.dart';
+import 'image_de_fichier.dart';
 
 /// Une page de partition prise en photo, avec ce qui ne va pas dessous.
 class PageDePhoto extends StatelessWidget {
@@ -14,7 +15,9 @@ class PageDePhoto extends StatelessWidget {
   });
 
   final String titre;
-  final ImageProvider image;
+
+  /// Le chemin de la photo.
+  final String image;
   final String? avertissement;
   final double largeur;
 
@@ -32,12 +35,7 @@ class PageDePhoto extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: avertissement == null ? null : Border.all(color: Tons.encre, width: 4),
         ),
-        child: Image(
-          image: image,
-          fit: BoxFit.cover,
-          excludeFromSemantics: true,
-          errorBuilder: (_, _, _) => const SizedBox.expand(),
-        ),
+        child: ImageDeFichier(image, cadrage: BoxFit.cover),
       ),
       Text(avertissement == null ? titre : '$titre, $avertissement', style: Typo.fort()),
     ],

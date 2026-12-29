@@ -64,6 +64,7 @@ class VueDuJeu {
       enfoncees: _tok,
       noms: _nommer(plage.nombre <= 36 ? _notes.map((n) => n.hauteur.midi) : const []),
     ),
+    coin: [?_signaler],
     raccourcis: _raccourcis(vm.auLivre),
   );
 
@@ -83,6 +84,7 @@ class VueDuJeu {
       coin: [
         BoutonTok('Au livre', style: StyleBouton.plein, action: vm.auLivre),
         BoutonTok('Pause', style: StyleBouton.clair, action: vm.pause),
+        ?_signaler,
       ],
       couloir: CouloirDeNotes(plage: zoom, notes: _couloir(position).toList()),
       piano: PianoQuiMarche(pose: _pose, tempo: _tempo, taille: 320),
@@ -99,12 +101,17 @@ class VueDuJeu {
     );
   }
 
+  /// La partition se trompe parfois plus que le joueur. Un fichier MIDI ne se corrige pas.
+  Widget? get _signaler => pose.pupitre.ouvert.corrigible && !jeu.fini
+      ? BoutonTok('Cette note est fausse', action: vm.signaler)
+      : null;
+
   /// Une ligne sous la partition : le décompte, puis ce qu'il faut chercher.
   String get _consigne {
     final decompte = jeu.decompte;
     final indice = jeu.indice;
     if (decompte != null) return '$decompte';
-    if (indice == null) return '';
+    if (indice == null) return pose.message ?? '';
     if (indice.isEmpty) return 'Rien à jouer là.';
     return 'Cherche ${enumerer(indice.map((h) => nomParle(h, noms)).toSet())}.';
   }

@@ -23,6 +23,7 @@ class PartitionDessinee extends StatelessWidget {
     this.liaisons = const {},
     this.pas = const [],
     this.mesureSurlignee,
+    this.mesureSeule,
     this.ruban = false,
   });
 
@@ -40,6 +41,9 @@ class PartitionDessinee extends StatelessWidget {
 
   /// Le rang d'une mesure à surligner, à partir de 0.
   final int? mesureSurlignee;
+
+  /// Le rang d'une mesure à montrer seule, agrandie.
+  final int? mesureSeule;
   final bool ruban;
 
   Rect? get _cible {
@@ -75,6 +79,7 @@ class PartitionDessinee extends StatelessWidget {
       liaisons: liaisons,
       bande: bande,
       ruban: ruban,
+      cadre: mesureSeule == null ? null : dessin.cadreDeLaMesure(mesureSeule!),
     ),
   );
 }
@@ -86,6 +91,7 @@ class PeintreDePartition extends CustomPainter {
     this.liaisons = const {},
     this.bande,
     this.ruban = false,
+    this.cadre,
   });
 
   final Dessin dessin;
@@ -94,6 +100,9 @@ class PeintreDePartition extends CustomPainter {
   final Rect? bande;
   final bool ruban;
 
+  /// La partie du dessin à montrer. Par défaut, tout.
+  final Rect? cadre;
+
   @override
   void paint(Canvas toile, Size taille) {
     final (echelle, origine) = _cadrer(taille);
@@ -101,6 +110,8 @@ class PeintreDePartition extends CustomPainter {
     if (ruban) toile.clipRect(Offset.zero & taille);
     toile.translate(origine.dx, origine.dy);
     toile.scale(echelle);
+    // Une mesure seule cache ses voisines.
+    if (cadre != null) toile.clipRect(cadre!);
     if (bande != null) {
       toile.drawRRect(
         RRect.fromRectAndRadius(bande!, const Radius.circular(17)),
@@ -118,6 +129,12 @@ class PeintreDePartition extends CustomPainter {
   }
 
   (double, Offset) _cadrer(Size taille) {
+    final zone = cadre;
+    if (zone != null) {
+      final echelle = min(taille.width / zone.width, taille.height / zone.height);
+      final centre = taille.center(Offset.zero);
+      return (echelle, centre - zone.center * echelle);
+    }
     final parHauteur = taille.height / dessin.taille.height;
     if (ruban && dessin.taille.width * parHauteur > taille.width) {
       final long = dessin.taille.width * parHauteur;
@@ -187,5 +204,6 @@ class PeintreDePartition extends CustomPainter {
       ancien.dessin != dessin ||
       ancien.bande != bande ||
       ancien.ruban != ruban ||
+      ancien.cadre != cadre ||
       !mapEquals(ancien.etats, etats);
 }

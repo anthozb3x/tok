@@ -16,6 +16,7 @@ EcranTok ecranSimple({
   bool pianoCentre = false,
   Widget? clavier,
   VoidCallback? retour,
+  bool clavierLibre = false,
 }) => EcranTok(
   titre: nom,
   entete: entete,
@@ -25,5 +26,6 @@ EcranTok ecranSimple({
   pianoCentre: pianoCentre,
   clavier: clavier,
   etiquettes: etiquettes,
+  clavierLibre: clavierLibre,
   raccourcis: {const SingleActivator(LogicalKeyboardKey.escape): ?retour},
 );

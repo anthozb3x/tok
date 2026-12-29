@@ -140,6 +140,54 @@ final galerie = <String, Vitrine>{
     340,
     const PartitionQuiSeLit(avancee: 0.6, description: 'Lecture en cours'),
   ),
+  'boites_de_temps': _vitrine(
+    600,
+    240,
+    _pile(const [
+      BoitesDeTemps(trouves: 3.5, attendus: 4),
+      BoitesDeTemps(trouves: 5, attendus: 4),
+      BoitesDeTemps(trouves: 11, attendus: 12),
+    ]),
+  ),
+  'mesure_a_modifier': _vitrine(
+    1240,
+    260,
+    CarteTok(
+      contenu: _rangee([
+        for (final grave in [false, true])
+          MesureAModifier(
+            grave: grave,
+            temps: 6,
+            choisie: 1,
+            onChoix: (_) {},
+            notes: [
+              (midi: grave ? 48 : 67, debut: 0, duree: 1, nom: 'a'),
+              (midi: grave ? 54 : 78, debut: 1, duree: 1.5, nom: 'b'),
+              (midi: null, debut: 2.5, duree: 0.5, nom: 'silence'),
+              (midi: grave ? 36 : 60, debut: 3, duree: 0.25, nom: 'c'),
+              (midi: grave ? 60 : 84, debut: 3.5, duree: 0.5, nom: 'd'),
+              (midi: null, debut: 4, duree: 1, nom: 'silence'),
+              (midi: grave ? 43 : 64, debut: 5, duree: 2, nom: 'e'),
+            ],
+          ),
+      ]),
+    ),
+  ),
+  'bouton_de_figure': _vitrine(
+    640,
+    180,
+    CarteTok(
+      contenu: _rangee([
+        for (final (duree, nom) in [
+          (4.0, 'Ronde'),
+          (2.0, 'Blanche'),
+          (1.0, 'Noire'),
+          (0.5, 'Croche'),
+        ])
+          BoutonDeFigure(duree: duree, nom: nom, choisie: duree == 1, action: _rien),
+      ]),
+    ),
+  ),
   'semaine_au_piano': _vitrine(
     620,
     320,
@@ -195,8 +243,8 @@ final galerie = <String, Vitrine>{
     520,
     340,
     _rangee(const [
-      PageDePhoto(titre: 'Page 1', image: AssetImage('absente')),
-      PageDePhoto(titre: 'Page 2', image: AssetImage('absente'), avertissement: 'trop sombre'),
+      PageDePhoto(titre: 'Page 1', image: '/absente'),
+      PageDePhoto(titre: 'Page 2', image: '/absente', avertissement: 'trop sombre'),
     ]),
   ),
   'prise_dessinee': _vitrine(

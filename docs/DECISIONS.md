@@ -21,3 +21,6 @@ Un choix pris sans pouvoir demander. Format : date, choix, raison, comment reven
 - **2026-12-29, réglages retirés des maquettes.** Pas d'interrupteur Bluetooth (voir plus haut) ni de « version complète » du piano : la télécharger demanderait un appel réseau qu'aucune spec ne prévoit.
 - **2026-12-29, semaine.** « Cette semaine » montre les sept derniers jours et finit par aujourd'hui, comme le dit PRO-07, au lieu d'aller du lundi au dimanche.
 - **2026-12-29, retard.** « Mesurer » donne le temps passé dans Tok, tampon audio compris. Le retard de la carte son ne se mesure pas sans micro.
+- **2026-12-29, voix en plus.** Une deuxième voix qui s'arrête avant la fin de la mesure ne crée pas de doute : beaucoup de logiciels n'écrivent pas les silences. Elle en crée un si elle déborde.
+- **2026-12-29, dessin de l'éditeur.** La mesure qu'on corrige est un dessin simplifié, qui réagit tout de suite. Verovio redessine quand on valide.
+- **2026-12-29, éditeur.** Trois boutons de plus que la maquette : pointer, ajouter et supprimer une note, demandés par CTL-07.

@@ -90,6 +90,7 @@ EcranTok _regler(EnteteTok entete, AccueilViewModel vm, EtatAccueil etat, PlageD
           ),
     piano: const PianoQuiMarche(),
     pianoCentre: true,
+    clavierLibre: true,
     clavier: ClavierDuJoueur(
       etats: grave == null
           ? {plage.premiere: EtatTouche.aJouer}

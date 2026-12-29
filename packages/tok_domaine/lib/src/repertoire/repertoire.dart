@@ -1,5 +1,6 @@
 import 'package:meta/meta.dart';
 
+import '../controle/relecture.dart';
 import '../partition/atelier.dart';
 import '../partition/import.dart';
 import '../partition/morceau.dart';
@@ -39,10 +40,36 @@ class DessinsDuMorceau {
 
 @immutable
 class MorceauOuvert {
-  const MorceauOuvert({required this.id, required this.morceau, required this.dessins});
+  const MorceauOuvert({
+    required this.id,
+    required this.morceau,
+    required this.dessins,
+    this.relecture = const Relecture(),
+    this.photos = const [],
+    this.corrige = false,
+  });
   final IdMorceau id;
   final Morceau morceau;
   final DessinsDuMorceau dessins;
+  final Relecture relecture;
+
+  /// Les chemins des photos d'origine, dans l'ordre des pages.
+  final List<String> photos;
+
+  /// Il y a une correction à annuler.
+  final bool corrige;
+
+  /// Un fichier MIDI n'a pas de partition à corriger.
+  bool get corrigible => !dessins.absents;
+
+  MorceauOuvert avecRelecture(Relecture relecture) => MorceauOuvert(
+    id: id,
+    morceau: morceau,
+    dessins: dessins,
+    relecture: relecture,
+    photos: photos,
+    corrige: corrige,
+  );
 }
 
 /// Un import en cours. À la fin, [resultat] dit quel morceau a été ajouté.
@@ -79,6 +106,16 @@ abstract interface class DepotMorceaux {
   ImportEnCours ajouter(String fichier, {IdMorceau? remplace});
   Future<void> renommer(IdMorceau id, {required String titre, required String compositeur});
   Future<void> supprimer(IdMorceau id);
+
+  Future<void> garderRelecture(IdMorceau id, Relecture relecture);
+
+  /// `null` si la correction est faite. Sinon, rien n'a changé.
+  Future<EchecImport?> corriger(
+    IdMorceau id, {
+    required int mesure,
+    required List<Correction> gestes,
+  });
+  Future<EchecImport?> annulerCorrection(IdMorceau id);
 
   /// Pose les morceaux livrés avec l'app : la première fois, ou [encore] si on le demande.
   Future<void> installerExemples({bool encore = false});

@@ -42,6 +42,9 @@ Chaque composant des maquettes devient **un seul** widget public de `tok_design`
 | écran 13, rangée de pochettes | `BacDeDisques` | nombre, pochette, choisi |
 | écran 14, `a.carte` | `CarteDeFormat` | format, titre, aide, action |
 | écrans 12 et 14, `dashed` | `CadreEnPointilles` | contenu, rayon, ton |
+| écran 18, les quatre carrés | `BoitesDeTemps` | trouvés, attendus |
+| écran 19, la portée | `MesureAModifier` | notes, choisie, temps, grave |
+| écran 19, les durées | `BoutonDeFigure` | durée, nom, choisie |
 | écran 22, « Cette semaine » | `SemaineAuPiano` | jours |
 | écran 22, « Tes morceaux » | `LigneDeMorceau` | titre, détail, sillons, action |
 | `.menu-reglages` | `MenuDeReglages` | titre, pages, ouverte |

@@ -93,6 +93,12 @@ class Passage {
   Beat get debut => mesures.first.debut;
   Beat get fin => mesures.last.fin;
 
+  /// La mesure jouée à cette position, en noires. Pendant un décompte, c'est la première.
+  Mesure mesureA(double position) => mesures.lastWhere(
+    (m) => m.debut.valeur <= position + Beat.ecartNul,
+    orElse: () => mesures.first,
+  );
+
   bool contient(Note note) => note.mesure >= premiere && note.mesure <= derniere;
 }
 

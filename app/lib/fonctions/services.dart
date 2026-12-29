@@ -47,6 +47,9 @@ final ouvreurProvider = Provider<Ouvreur>(_aFournir);
 final ajouterMorceauProvider = Provider(
   (ref) => AjouterMorceau(ref.watch(depotMorceauxProvider), ref.watch(depotProgressionProvider)),
 );
+final corrigerMesureProvider = Provider(
+  (ref) => CorrigerMesure(ref.watch(depotMorceauxProvider), ref.watch(depotProgressionProvider)),
+);
 final listerRepertoireProvider = Provider(
   (ref) => ListerRepertoire(ref.watch(depotMorceauxProvider), ref.watch(depotProgressionProvider)),
 );

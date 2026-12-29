@@ -15,3 +15,5 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **07 Écrans de jeu, fait.** L’Ode à la joie se joue du livre à « Tout est gravé » dans un test. L’app construite pour Linux a été lancée ici pour de vrai : elle s’ouvre, installe l’Ode et charge le son.
 - **08 Répertoire et import, fait.** Surprise : attendre la fin d’un abonnement (`cancel`) bloque dans les tests de widgets.
 - **09 Progression et 10 Réglages, faits.** Premier lancement, réglages, progrès et licences.
+- **11 Contrôle et correction, fait.** Les doutes et les corrections passent par l’atelier. Le brouillon de l’app et le résultat de l’atelier sont comparés dans un test.
+  Surprise : `.gitignore` cachait tout dossier `progression/`, donc aussi celui du domaine. Les tests passaient ici et la CI échouait depuis la 07. Toujours regarder la CI après un push.

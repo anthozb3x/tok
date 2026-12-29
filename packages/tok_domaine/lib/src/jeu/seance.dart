@@ -17,6 +17,7 @@ class Demande {
     this.mesure,
     this.decompte = true,
     this.attendre = true,
+    this.gravable = true,
   });
 
   final Passage passage;
@@ -32,6 +33,9 @@ class Demande {
 
   /// Sans attendre, « apprendre » avance au tempo comme une prise, mais ne grave rien.
   final bool attendre;
+
+  /// Faux si une mesure du passage est à vérifier : la prise se joue, mais ne se grave pas.
+  final bool gravable;
 
   bool get auTempo => mode == Mode.prise || (mode == Mode.apprendre && !attendre);
 }
@@ -220,7 +224,10 @@ class Seance {
     _etat = EtatSeance.finie;
     final resultat = _juge?.resultat;
     final grave =
-        demande.mode == Mode.prise && demande.mesure == null && (resultat?.score.grave ?? false);
+        demande.mode == Mode.prise &&
+        demande.mesure == null &&
+        demande.gravable &&
+        (resultat?.score.grave ?? false);
     return [
       ..._taire(),
       SeanceFinie(resultat),

@@ -36,6 +36,7 @@ class EcranTok extends StatefulWidget {
     this.clavier,
     this.inverse = false,
     this.raccourcis = const {},
+    this.clavierLibre = false,
   });
 
   /// Le nom de l'écran, pour les lecteurs d'écran.
@@ -59,6 +60,9 @@ class EcranTok extends StatefulWidget {
 
   /// Des touches du PC, en plus de la tabulation : Échap, les flèches.
   final Map<ShortcutActivator, VoidCallback> raccourcis;
+
+  /// Le clavier répond à l'écran, pas aux étiquettes : on peut y jouer n'importe quelle note.
+  final bool clavierLibre;
 
   static const modele = Size(1440, 900);
 
@@ -89,6 +93,7 @@ class _EcranTokState extends State<EcranTok> {
 
   /// Jouer la touche d'une étiquette la déclenche.
   void _jouer(int midi) {
+    if (widget.clavierLibre) return;
     final touches = _ambiance!.plage.placer([for (final e in widget.etiquettes) e.touche]);
     final rang = touches.indexOf(midi);
     if (rang >= 0) widget.etiquettes[rang].action?.call();

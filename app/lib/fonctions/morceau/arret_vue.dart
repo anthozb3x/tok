@@ -122,8 +122,38 @@ EcranTok _debranche(EnPause phase, MorceauViewModel vm) => EcranTok(
   ],
 );
 
-EcranTok bilan(MorceauPose pose, AuBilan phase, MorceauViewModel vm) =>
-    phase.mode == Mode.prise ? _presque(pose, phase, vm) : _appris(pose, phase, vm);
+EcranTok bilan(
+  MorceauPose pose,
+  AuBilan phase,
+  MorceauViewModel vm, {
+  required VoidCallback verifier,
+}) => switch (phase) {
+  AuBilan(mode: Mode.prise, :final resultat) =>
+    resultat.score.grave && pose.doute != null
+        ? _retenue(pose, phase, vm, pose.doute!, verifier)
+        : _presque(pose, phase, vm),
+  _ => _appris(pose, phase, vm),
+};
+
+/// La prise est bonne, mais la partition est peut-être fausse.
+EcranTok _retenue(
+  MorceauPose pose,
+  AuBilan phase,
+  MorceauViewModel vm,
+  Doute doute,
+  VoidCallback verifier,
+) => _arret(
+  titre: 'Prise réussie, à vérifier',
+  mot: 'Bien joué.',
+  phrase:
+      '${pourcent(phase.resultat.score.valeur)}, mais je ne la grave pas : '
+      'je ne suis pas sûr d’avoir bien lu la mesure ${doute.mesure}.',
+  details: [CarteDuRuban(pose: pose, mesureSurlignee: doute.mesure)],
+  piano: const PianoQuiMarche(taille: 270),
+  vm: vm,
+  autre: ('Recommencer', vm.recommencer),
+  principale: ('Vérifier la mesure ${doute.mesure}', verifier),
+);
 
 EcranTok _presque(MorceauPose pose, AuBilan phase, MorceauViewModel vm) {
   final r = phase.resultat;

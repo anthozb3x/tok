@@ -76,6 +76,19 @@ class Dessin {
     ).inflate(marge);
   }
 
+  /// La mesure et ce qui dépasse de ses portées, sans déborder sur ses voisines.
+  Rect? cadreDeLaMesure(int rang) {
+    final mesure = mesures.elementAtOrNull(rang);
+    if (mesure == null) return null;
+    final dedans = notes.values.where(
+      (n) => mesure.overlaps(Rect.fromLTRB(n.left, -1e9, n.right, 1e9)),
+    );
+    // Une page a plusieurs lignes : les notes d'une autre ligne ne comptent pas.
+    final proches = dedans.where((n) => (n.center.dy - mesure.center.dy).abs() < mesure.height);
+    final zone = proches.fold(mesure, (z, n) => z.expandToInclude(n));
+    return Rect.fromLTRB(mesure.left - 2, zone.top - 30, mesure.right + 2, zone.bottom + 14);
+  }
+
   /// L'air autour d'une surbrillance.
   static const marge = 9.0;
 

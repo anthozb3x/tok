@@ -4,8 +4,8 @@ import json
 import signal
 import sys
 
+from atelier import morceaux
 from atelier.echecs import Echec
-from atelier.morceaux import importer, redessiner
 
 
 def _ecrire(**ligne):
@@ -28,12 +28,22 @@ def principal(arguments=None):
     geste.add_argument("--remplacer", action="store_true")
     geste = gestes.add_parser("redessiner", help="refait les dessins d'un dossier")
     geste.add_argument("dossier")
+    geste = gestes.add_parser("corriger", help="corrige une mesure et refait les dessins")
+    geste.add_argument("dossier")
+    geste.add_argument("--mesure", type=int, required=True)
+    geste.add_argument("--gestes", type=json.loads, required=True, help="les corrections, en JSON")
+    geste = gestes.add_parser("annuler", help="annule la dernière correction")
+    geste.add_argument("dossier")
     a = analyseur.parse_args(arguments)
     try:
         if a.geste == "importer":
-            importer(a.fichier, a.vers, _dire, a.remplacer)
+            morceaux.importer(a.fichier, a.vers, _dire, a.remplacer)
+        elif a.geste == "redessiner":
+            morceaux.redessiner(a.dossier, _dire)
+        elif a.geste == "corriger":
+            morceaux.corriger(a.dossier, a.mesure, a.gestes, _dire)
         else:
-            redessiner(a.dossier, _dire)
+            morceaux.annuler(a.dossier, _dire)
     except Echec as e:
         _ecrire(erreur=e.code, message=e.message, detail=e.detail)
         return 1

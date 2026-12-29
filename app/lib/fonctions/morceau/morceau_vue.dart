@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_design/tok_design.dart';
 
+import '../controle/controle_view_model.dart';
 import '../navigation/navigation_view_model.dart';
 import '../reglages/reglages_view_model.dart';
 import 'arret_vue.dart';
@@ -52,10 +53,10 @@ class _MorceauVueState extends ConsumerState<MorceauVue> with SingleTickerProvid
   }
 
   EcranTok _phase(MorceauPose pose) => switch (pose.phase) {
-    AuLivre() => livre(pose, _vm, horsClavier: _horsClavier(pose)),
+    AuLivre() => livre(pose, _vm, verifier: () => _verifier(pose), horsClavier: _horsClavier(pose)),
     final EnJeu jeu => _jeu(pose, jeu),
     final EnPause p => pause(pose, p, _vm),
-    final AuBilan b => bilan(pose, b, _vm),
+    final AuBilan b => bilan(pose, b, _vm, verifier: () => _verifier(pose)),
     final PriseGravee g => gravee(pose, g, _vm),
     ToutEstGrave() => toutEstGrave(pose, _vm, autreMorceau: _auRepertoire),
   };
@@ -76,6 +77,10 @@ class _MorceauVueState extends ConsumerState<MorceauVue> with SingleTickerProvid
     final position = _vm.position;
     return vue.ecran(position: immobile ? vue.sansGlisser(position) : position);
   }
+
+  void _verifier(MorceauPose pose) => ref
+      .read(controleProvider.notifier)
+      .ouvrir(pose.pupitre.ouvert.id, mesure: pose.doute?.mesure);
 
   void _auRepertoire() => ref.read(navigationProvider.notifier).aller(const LieuRepertoire());
 

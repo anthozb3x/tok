@@ -243,6 +243,35 @@ class MorceauxEnMemoire implements DepotMorceaux {
 
   @override
   Future<void> supprimer(IdMorceau id) async => fiches.remove(id);
+  final corrections = <(int, List<Correction>)>[];
+  EchecImport? echecDeCorrection;
+
+  @override
+  Future<void> garderRelecture(IdMorceau id, Relecture relecture) async =>
+      ouverts[id] = ouverts[id]!.avecRelecture(relecture);
+  @override
+  Future<EchecImport?> corriger(
+    IdMorceau id, {
+    required int mesure,
+    required List<Correction> gestes,
+  }) async {
+    if (echecDeCorrection != null) return echecDeCorrection;
+    corrections.add((mesure, gestes));
+    final o = ouverts[id]!;
+    ouverts[id] = o.avecRelecture(
+      Relecture([
+        for (final d in o.relecture.doutes) d.mesure == mesure ? d.avec(StatutDeDoute.corrigee) : d,
+      ]),
+    );
+    return null;
+  }
+
+  @override
+  Future<EchecImport?> annulerCorrection(IdMorceau id) async {
+    corrections.removeLast();
+    return null;
+  }
+
   @override
   Future<void> installerExemples({bool encore = false}) async {
     if (encore) ouverts[idOde] = lireOde();

@@ -37,6 +37,9 @@ final class MorceauPose extends EtatMorceau {
   Morceau get morceau => pupitre.morceau;
   Passage get passage => morceau.passages[numero - 1];
 
+  /// La mesure à vérifier avant de pouvoir graver ce passage.
+  Doute? get doute => pupitre.ouvert.relecture.retient(passage);
+
   MorceauPose copie({
     Pupitre? pupitre,
     int? numero,
@@ -128,6 +131,8 @@ final class EnPause extends Phase {
 
   /// Le clavier est parti pendant le jeu.
   final bool debranche;
+
+  EnPause get rebranche => EnPause(jeu: jeu, mesure: mesure);
 }
 
 /// La fin d'un « apprendre », ou d'une prise qui n'a pas suffi.
