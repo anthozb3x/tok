@@ -6,7 +6,7 @@ import '../base/inking.dart';
 import '../controls/tok_button.dart';
 import 'keyboard_geometry.dart';
 
-/// Une action posée sur une touche : la jouer ou cliquer fait la même chose.
+/// An action set on a key: playing it or clicking does the same thing.
 class KeyLabel extends StatelessWidget {
   const KeyLabel({
     super.key,
@@ -26,7 +26,7 @@ class KeyLabel extends StatelessWidget {
       TokButton(text, style: main ? TokButtonStyle.full : TokButtonStyle.simple, action: action);
 }
 
-/// Pose les étiquettes au-dessus de leur touche, sans qu'elles se chevauchent.
+/// Lays the labels above their key, without overlap.
 class LabelRow extends StatelessWidget {
   const LabelRow({super.key, required this.labels, required this.span});
 
@@ -76,7 +76,7 @@ class _Placement extends MultiChildLayoutDelegate {
       lefts.add(max(end, geometry.center(keys[i]) - box.width / 2));
       end = lefts[i] + box.width + _space;
     }
-    // Ce qui dépasse à droite repousse les étiquettes vers la gauche.
+    // Whatever sticks out on the right pushes the labels to the left.
     var limit = size.width - _edge;
     for (var i = keys.length - 1; i >= 0; i--) {
       lefts[i] = min(lefts[i], limit - widths[i]);

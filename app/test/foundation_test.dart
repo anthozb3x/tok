@@ -11,7 +11,7 @@ final python = Platform.isWindows ? 'python' : 'python3';
 
 String read(String path) => File('${root.path}/$path').readAsStringSync().replaceAll('\r\n', '\n');
 
-/// Une copie de ce que le vérificateur lit, pour y glisser une faute.
+/// A copy of what the verifier reads, to slip a mistake in.
 Directory repositoryCopy() {
   final copy = Directory.systemTemp.createTempSync('tok');
   addTearDown(() => copy.deleteSync(recursive: true));
@@ -43,7 +43,7 @@ String verifyWith(String path, String content) {
 }
 
 void main() {
-  test('SOC-01 le dépôt est un espace de travail avec app et les quatre paquets', () {
+  test('SOC-01 the repository is a workspace with the app and the four packages', () {
     final pubspec = read('pubspec.yaml');
     for (final member in [
       'app',
@@ -57,7 +57,7 @@ void main() {
     }
   });
 
-  testWidgets("SOC-02 l'app démarre et s'appelle Tok", (tester) async {
+  testWidgets('SOC-02 the app starts and is called Tok', (tester) async {
     await Bench(tester).mount();
     expect(tester.widget<WidgetsApp>(find.byType(WidgetsApp)).title, 'Tok');
     final main = read('app/windows/runner/main.cpp');
@@ -69,13 +69,13 @@ void main() {
     expect(window, contains('case WM_GETMINMAXINFO'));
   });
 
-  test('SOC-03 le vérificateur réussit sur le dépôt', () {
+  test('SOC-03 the verifier succeeds on the repository', () {
     final result = verify(repositoryCopy());
     expect(result.stdout, contains('Tout est bon.'));
     expect(result.exitCode, 0);
   });
 
-  test('SOC-04 un import interdit dans le domaine fait échouer la vérification', () {
+  test('SOC-04 a forbidden import in the domain fails the verification', () {
     final output = verifyWith(
       'packages/tok_domain/lib/faute.dart',
       "import 'package:flutter/widgets.dart';\n",
@@ -83,7 +83,7 @@ void main() {
     expect(output, contains('le domaine est en Dart pur'));
   });
 
-  test('SOC-05 la CI vérifie sur Linux et construit sur Windows', () {
+  test('SOC-05 the CI verifies on Linux and builds on Windows', () {
     final ci = read('.github/workflows/ci.yml');
     expect(ci, contains('branches: [construction, main'));
     expect(ci, contains('python tools/verify.py'));
@@ -92,11 +92,11 @@ void main() {
     expect(ci, contains('versions.env'));
   });
 
-  test("SOC-06 la CI publie l'app Windows en artefact", () {
+  test('SOC-06 the CI publishes the Windows app as an artifact', () {
     expect(read('.github/workflows/ci.yml'), contains('actions/upload-artifact'));
   });
 
-  testWidgets('SOC-07 les polices et leur licence sont dans les assets', (tester) async {
+  testWidgets('SOC-07 the fonts and their license are in the assets', (tester) async {
     for (final (font, license) in [
       ('BricolageGrotesque', 'OFL-BricolageGrotesque'),
       ('Onest', 'OFL-Onest'),
@@ -108,7 +108,7 @@ void main() {
     }
   });
 
-  test('SOC-08 un bloc copié, un fichier trop long et un style écrit à la main sont refusés', () {
+  test('SOC-08 a copied block, a file too long and a handwritten style are refused', () {
     final block = [for (var i = 0; i < 12; i++) 'final v$i = calcul$i(1);'].join('\n');
     final copy = repositoryCopy();
     File('${copy.path}/packages/tok_domain/lib/un.dart').writeAsStringSync(block);

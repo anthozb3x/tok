@@ -10,13 +10,14 @@ import 'package:tok_infra/tok_infra.dart';
 
 import 'support/bench.dart';
 
-/// L'app avec les vrais dépôts et le vrai atelier. Seuls le temps, le clavier et le son sont faux.
+/// The app with the real repositories and the real atelier. Only time, keyboard and sound are
+/// fake.
 class RealBench extends Bench {
   RealBench(super.tester, this._data, Settings read) : super(settings: read);
 
   final String _data;
 
-  /// Relit le disque, comme un vrai lancement.
+  /// Reads the disk again, like a real launch.
   static Future<RealBench> launch(WidgetTester tester, String data) async {
     final read = await tester.runAsync(FileSettingsRepository('$data/reglages.json').read);
     final bench = RealBench(tester, data, read!);
@@ -41,7 +42,7 @@ class RealBench extends Bench {
     progressRepositoryProvider.overrideWithValue(FileProgressRepository(_data)),
   ];
 
-  /// Laisse travailler le disque et l'atelier jusqu'à voir [texte].
+  /// Lets the disk and the atelier work until [text] shows up.
   Future<void> waitFor(String text) async {
     for (var i = 0; i < 200; i++) {
       await tester.pump(const Duration(milliseconds: 20));
@@ -52,14 +53,14 @@ class RealBench extends Bench {
   }
 
   Future<void> close() async {
-    // Les dernières écritures finissent, puis l'app disparaît.
+    // The last writes finish, then the app goes away.
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pumpWidget(const SizedBox());
   }
 }
 
 void main() {
-  testWidgets('FIN-01 du premier lancement à la progression retrouvée après un redémarrage', (
+  testWidgets('FIN-01 from the first launch to the progress found again after a restart', (
     tester,
   ) async {
     final tmp = Directory.systemTemp.createTempSync('tok');
@@ -68,7 +69,7 @@ void main() {
     final file = File('${tmp.path}/Ma partition.musicxml')
       ..writeAsBytesSync(File('../morceaux/ode-a-la-joie/source.musicxml').readAsBytesSync());
 
-    // Le premier lancement : bienvenue, brancher, régler.
+    // The first launch: welcome, plug in, set up.
     var bench = await RealBench.launch(tester, data);
     expect(find.text('Apprends un vrai morceau.'), findsOneWidget);
     await bench.label('Commencer');
@@ -77,7 +78,7 @@ void main() {
     await bench.play(96);
     await bench.waitFor('Silence radio.');
 
-    // Importer un morceau.
+    // Import a piece.
     await bench.label('Ajouter un morceau');
     bench.picker.response = file.path;
     await bench.label('Choisir un fichier');
@@ -86,14 +87,14 @@ void main() {
     await bench.label('Jouer le passage 1');
     await bench.waitFor('À graver');
 
-    // Le jouer et le graver.
+    // Play it and engrave it.
     await bench.label('Prise');
     await bench.playUnhurried(mistakes: {4});
     expect(bench.loaded.phase, isA<EngravedTake>());
     expect(find.text('93 %'), findsOneWidget);
     await bench.close();
 
-    // Redémarrer : pas de bienvenue, le morceau et la prise sont là.
+    // Restart: no welcome, the piece and the take are there.
     bench = await RealBench.launch(tester, data);
     await bench.waitFor('Hymne');
     expect(find.textContaining('1 passage sur 4'), findsOneWidget);

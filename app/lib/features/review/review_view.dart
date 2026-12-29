@@ -11,7 +11,7 @@ import 'review_view_model.dart';
 import 'correction_view.dart';
 import 'tracking_view.dart';
 
-/// Vérifier et corriger : écrans 18 et 19.
+/// Check and correct: screens 18 and 19.
 class ReviewView extends ConsumerStatefulWidget {
   const ReviewView({super.key});
 
@@ -93,7 +93,7 @@ class _ReviewViewState extends ConsumerState<ReviewView> with SingleTickerProvid
 
 String _hand(Doubt d) => d.hand == Hand.right ? 'main droite' : 'main gauche';
 
-/// La raison du doute, en une phrase.
+/// The reason for the doubt, in one sentence.
 String _question(Verification v) {
   final doubt = v.doubt;
   switch (doubt.kind) {

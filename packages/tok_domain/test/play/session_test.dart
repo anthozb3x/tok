@@ -26,7 +26,7 @@ void main() {
         speed: speed,
         measure: measure,
         countIn: countIn,
-        // Sauf demande contraire, les prises de ces tests sont au tempo.
+        // Unless asked otherwise, the takes of these tests are at tempo.
         wait: wait ?? mode != Mode.take,
       ),
     );
@@ -34,12 +34,12 @@ void main() {
 
   List<int> pitches(Iterable<Note> notes) => [for (final n in notes) n.pitch.midi];
 
-  test('JEU-01 une séance porte sur un passage, une main, un mode et un tempo', () {
+  test('JEU-01 a session is about a passage, a hand, a mode and a tempo', () {
     final p = run(Mode.learn, passage: 2, hands: PlayedHands.left, speed: Speed(100));
     expect(p.session.position, 16);
     expect(pitches(p.session.expected!.notes), [48]);
     expect(p.session.speed.percent, 100);
-    // On peut aussi ne travailler qu'une mesure.
+    // One can also work on a single measure.
     final m = run(Mode.learn, passage: 2, measure: 6);
     expect(m.session.position, 20);
     [67, 65, 64, 62].forEach(m.play);
@@ -47,7 +47,7 @@ void main() {
     expect(m.result!.notes, hasLength(4));
   });
 
-  test('JEU-02 moins de 0,02 noire d’écart : un seul pas', () {
+  test('JEU-02 less than 0.02 quarter note apart: a single step', () {
     final steps = NoteStep.group([
       note('a', 60, 0),
       note('b', 64, 0.019),
@@ -57,10 +57,10 @@ void main() {
     expect(steps.map((p) => p.notes.length), [2, 1, 1]);
   });
 
-  test('JEU-03 en écoute, tout le passage est joué au tempo, avec sa résonance', () {
+  test('JEU-03 while listening, the whole passage is played at tempo, with its resonance', () {
     final p = run(Mode.listen, speed: Speed(100));
     expect(pitches(p.told<TokPlayed>().map((e) => e.note)), [48, 64]);
-    // 100 noires par minute : une noire toutes les 600 ms.
+    // 100 quarter notes per minute: one every 600 ms.
     p.wait(590);
     expect(p.told<TokPlayed>(), hasLength(2));
     p.wait(20);
@@ -81,7 +81,7 @@ void main() {
     expect(pedal.told<TokReleased>(), hasLength(1));
   });
 
-  test('JEU-04 apprendre attend, et un pas se joue dans n’importe quel ordre', () {
+  test('JEU-04 learning waits, and a step is played in any order', () {
     final chord = smallPiece([note('a', 60, 0), note('b', 64, 0), note('c', 67, 1)]);
     final p = run(Mode.learn, piece: chord);
     p.wait(60000);
@@ -97,7 +97,7 @@ void main() {
     expect(p.result!.score.value, 100);
   });
 
-  test('JEU-05 une note inattendue est une erreur, donne les noms et ne recule pas', () {
+  test('JEU-05 an unexpected note is a mistake, gives the names and does not step back', () {
     final p = run(Mode.learn);
     p.play(64);
     p.wait(1000);
@@ -109,18 +109,18 @@ void main() {
     expect(p.told<StepDone>(), hasLength(2));
   });
 
-  test('JEU-06 rejouer le pas d’avant est permis pendant 120 ms', () {
+  test('JEU-06 playing the previous step again is allowed for 120 ms', () {
     for (final (ms, mistakes) in [(119, 0), (120, 1)]) {
       final p = run(Mode.learn);
       [64, 64].forEach(p.play);
       p.clock.advance(ms);
-      // Le pas attendu est un fa : le mi vient d'être joué.
+      // The expected step is an F: the E has just been played.
       p.play(64);
       expect(p.told<NoteWrong>(), hasLength(mistakes));
     }
   });
 
-  test('JEU-07 Tok joue l’autre main jusqu’au pas suivant, puis attend', () {
+  test('JEU-07 Tok plays the other hand up to the next step, then waits', () {
     final m = smallPiece([
       note('a', 72, 0),
       note('b', 74, 2),
@@ -145,7 +145,7 @@ void main() {
     expect(p.session.state, SessionState.finished);
   });
 
-  test('JEU-08 une prise commence par un décompte d’une mesure', () {
+  test('JEU-08 a take starts with a count-in of one measure', () {
     final p = run(Mode.take, speed: Speed(100));
     expect(p.session.position, -4);
     p.wait(2399);
@@ -157,7 +157,7 @@ void main() {
     expect(run(Mode.take, countIn: false).session.position, 0);
   });
 
-  test('JEU-09 une note est juste à moins de 240 ms, quel que soit le tempo', () {
+  test('JEU-09 a note is correct within 240 ms, whatever the tempo', () {
     for (final speed in [Speed(40), Speed(120)]) {
       for (final (offset, correct) in [(-239, 1), (239, 1), (-240, 0), (240, 0)]) {
         final p = run(
@@ -173,7 +173,7 @@ void main() {
     }
   });
 
-  test('JEU-09 la note la plus proche est choisie et ne compte qu’une fois', () {
+  test('JEU-09 the closest note is chosen and only counts once', () {
     final p = run(
       Mode.take,
       countIn: false,
@@ -189,18 +189,18 @@ void main() {
     expect(p.told<NoteWrong>(), hasLength(1));
   });
 
-  test('JEU-10 une note oubliée est ratée, une note en trop est une erreur', () {
+  test('JEU-10 a forgotten note is missed, an extra note is a mistake', () {
     final p = run(Mode.take);
     final perfect = p.perfectRun();
     p.replay([...perfect.take(3), (perfect[3].$1, 80), ...perfect.skip(4)]);
     expect(p.told<NoteMissed>().single.note.id.value, 'n4');
     expect(p.told<NoteWrong>().single.expected.single.midi, 67);
     expect((p.result!.correct, p.result!.mistakes), (14, 1));
-    // (14 - 0,5) / 15
+    // (14 - 0.5) / 15
     expect(p.result!.score.value, 90);
   });
 
-  test('JEU-11 une petite note à sa place n’est jamais une erreur', () {
+  test('JEU-11 a grace note in its place is never a mistake', () {
     final m = smallPiece([
       note('a', 60, 0),
       note('p', 62, 0.875, duration: 0.125, grace: true),
@@ -217,7 +217,7 @@ void main() {
     expect((take.result!.mistakes, take.result!.score.value), (0, 100));
   });
 
-  test('JEU-12 le score d’apprendre', () {
+  test('JEU-12 the score of learning', () {
     expect(Score.learn(notes: 15, mistakes: 0).value, 100);
     expect(Score.learn(notes: 15, mistakes: 3).value, 83);
     final p = run(Mode.learn);
@@ -231,13 +231,13 @@ void main() {
     expect(p.told<PassageEngraved>(), isEmpty);
   });
 
-  test('JEU-13 le score d’une prise', () {
+  test('JEU-13 the score of a take', () {
     expect(Score.take(correct: 15, mistakes: 0, notes: 15).value, 100);
     expect(Score.take(correct: 12, mistakes: 3, notes: 15).value, 70);
     expect(Score.take(correct: 1, mistakes: 9, notes: 15).value, 0);
   });
 
-  test('JEU-14 il faut 80 % pour graver : 12 notes sur 15, pas 11', () {
+  test('JEU-14 engraving takes 80%: 12 notes out of 15, not 11', () {
     expect(Score(80).low, isTrue);
     expect(Score(79).low, isFalse);
     expect(Score.correctToEngrave(mistakes: 0, notes: 15), 12);
@@ -247,21 +247,21 @@ void main() {
       expect(p.result!.correct, correct);
       expect(p.told<PassageEngraved>(), hasLength(low ? 1 : 0));
     }
-    // Une seule mesure ne grave pas tout le passage.
+    // A single measure does not engrave the whole passage.
     final p = run(Mode.take, measure: 1);
     p.replay(p.perfectRun().take(4).toList(), end: 9000);
     expect(p.result!.score.value, 100);
     expect(p.told<PassageEngraved>(), isEmpty);
   });
 
-  test('JEU-14 la mesure qui coince est celle où il manque le plus de notes', () {
+  test('JEU-14 the stuck measure is the one missing the most notes', () {
     final p = run(Mode.take, passage: 2);
     final keys = p.perfectRun()..removeRange(4, 7);
     p.replay(keys.take(11).toList(), end: 9000);
     expect(p.result!.stuckMeasure, 6);
   });
 
-  test('JEU-15 une prise gravée garde l’intensité de chaque note', () {
+  test('JEU-15 an engraved take keeps the velocity of every note', () {
     final p = run(Mode.take);
     final keys = p.perfectRun();
     var before = 0;
@@ -278,7 +278,7 @@ void main() {
     expect((take.passage, take.score.value, take.hands), (1, 93, PlayedHands.right));
   });
 
-  test('JEU-16 le tempo va de 40 à 120 par pas de 10, et ne bouge pas en prise', () {
+  test('JEU-16 the tempo goes from 40 to 120 in steps of 10, and does not move during a take', () {
     expect(Speed.initial.percent, 70);
     for (final fake in [30, 45, 130]) {
       expect(() => Speed(fake), throwsArgumentError);
@@ -299,11 +299,11 @@ void main() {
     expect(listening.session.position, closeTo(2, 0.001));
   });
 
-  test('JEU-17 pause et reprise gardent la position', () {
+  test('JEU-17 pausing and resuming keep the position', () {
     final listening = run(Mode.listen, speed: Speed(100));
     listening.wait(900);
     listening.log.addAll(listening.session.pause());
-    // Rien ne continue de sonner pendant la pause.
+    // Nothing keeps sounding during the pause.
     expect(listening.told<TokReleased>(), hasLength(listening.told<TokPlayed>().length));
     listening.wait(60000);
     expect(listening.session.position, closeTo(1.5, 0.001));
@@ -322,7 +322,7 @@ void main() {
     expect(learn.told<StepDone>(), hasLength(2));
   });
 
-  test('JEU-17 une prise reprise repart du début, après un nouveau décompte', () {
+  test('JEU-17 a resumed take starts over, after a new count-in', () {
     final p = run(Mode.take);
     p.play(64);
     p.wait(5000);
@@ -336,7 +336,7 @@ void main() {
     expect(p.result!.score.value, 100);
   });
 
-  test('JEU-18 si la main ne joue pas ici, la séance dit pourquoi', () {
+  test('JEU-18 if the hand does not play here, the session says why', () {
     final m = smallPiece([note('a', 60, 0)]);
     for (final mode in [Mode.learn, Mode.take]) {
       expect(
@@ -349,7 +349,7 @@ void main() {
     expect(run(Mode.listen, piece: m, hands: PlayedHands.left).log, isNotEmpty);
   });
 
-  test('JEU-19 la même partie donne toujours le même résultat', () {
+  test('JEU-19 the same run always gives the same result', () {
     List<String> replay(List<PianoKey> Function(Run) keys) {
       final p = run(Mode.take, passage: 3);
       p.replay(keys(p));
@@ -375,13 +375,13 @@ void main() {
     expect(int.parse(replay(tooLate).last.split(' ').first), lessThan(80));
   });
 
-  test('JEU-20 une prise attend la bonne note et grave à 12 notes trouvées sur 15', () {
+  test('JEU-20 a take waits for the right note and engraves with 12 notes found out of 15', () {
     for (final (mistakes, low) in [(3, true), (4, false)]) {
       final p = run(Mode.take, passage: 2, wait: true);
       expect(p.told<MetronomeBeat>(), isEmpty);
       final notes = ode.notesOf(ode.passages[1]).where((n) => n.hand == Hand.right).toList();
       for (final (i, n) in notes.indexed) {
-        // On prend tout son temps, et on se trompe deux fois de suite sur certaines notes.
+        // We take our time, and get some notes wrong twice in a row.
         p.wait(4000);
         if (i >= 4 && i < 4 + mistakes) [90, 91].forEach(p.play);
         p.play(n.pitch.midi);
@@ -396,7 +396,7 @@ void main() {
     }
   });
 
-  test('JEU-20 une prise qui attend reprend où elle en était', () {
+  test('JEU-20 a take that waits resumes where it was', () {
     final p = run(Mode.take, wait: true);
     [64, 64].forEach(p.play);
     p.session.pause();
@@ -405,7 +405,7 @@ void main() {
     expect(p.session.expected!.notes.single.id.value, 'n3');
   });
 
-  test('JEU-16 sans attendre, apprendre avance au tempo mais ne grave rien', () {
+  test('JEU-16 without waiting, learning moves at tempo but engraves nothing', () {
     final p = run(Mode.learn, wait: false);
     p.replay(p.perfectRun());
     expect(p.result!.score.value, 100);

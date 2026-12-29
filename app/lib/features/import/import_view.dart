@@ -10,7 +10,7 @@ import '../repertoire/sleeves.dart';
 import '../repertoire/repertoire_view.dart';
 import 'import_view_model.dart';
 
-/// Ajouter un morceau : du choix du fichier à « C'est prêt. »
+/// Adding a piece: from choosing the file to "It's ready."
 class ImportView extends ConsumerWidget {
   const ImportView({super.key});
 
@@ -147,7 +147,7 @@ TokScreen _ready(PieceReady e, ImportViewModel vm) => simpleScreen(
   ],
   labels: [
     KeyLabel(pianoKey: 50, text: 'Ranger au répertoire', action: vm.tidy),
-    // D'abord vérifier, ensuite jouer.
+    // Check first, play next.
     if (e.card.doubts > 0 || e.card.onPaper) ...[
       KeyLabel(pianoKey: 60, text: 'Jouer le passage 1', action: vm.play),
       KeyLabel(

@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/import/import_view_model.dart';
 
-/// Toute la fenêtre accepte un fichier déposé.
+/// The whole window accepts a dropped file.
 class DropZone extends ConsumerWidget {
   const DropZone({super.key, required this.child});
 

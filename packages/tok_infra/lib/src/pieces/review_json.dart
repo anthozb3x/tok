@@ -2,7 +2,7 @@ import 'package:tok_domain/tok_domain.dart';
 
 import '../files/saved_names.dart';
 
-/// Lit `controle.json`. Lève une [FormatException] s'il est abîmé.
+/// Reads `controle.json`. Throws a [FormatException] if it is damaged.
 Checkup readReviewJson(Object? content) => switch (content) {
   null => const Checkup(),
   {'doutes': final List<dynamic> doubts} => Checkup(

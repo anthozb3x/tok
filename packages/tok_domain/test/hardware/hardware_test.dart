@@ -35,14 +35,14 @@ void main() {
   late Instrument instrument;
   setUp(() => instrument = Instrument(sound = FakeSound()));
 
-  test('MAT-04 la pédale garde les notes jusqu’à ce qu’on la lâche', () {
+  test('MAT-04 the pedal holds the notes until it is released', () {
     instrument
       ..pedal(pressed: true)
       ..press(do_, Force.average)
       ..release(do_)
       ..press(mi, Force.average);
     expect(sound.gestures, ['joue 60', 'joue 64']);
-    // La touche encore enfoncée continue de sonner.
+    // The key still pressed keeps sounding.
     instrument.pedal(pressed: false);
     expect(sound.gestures.last, 'éteint 1');
     expect(sound.gestures, hasLength(3));
@@ -50,7 +50,7 @@ void main() {
     expect(sound.gestures.last, 'éteint 2');
   });
 
-  test('MAT-06 une partie enregistrée se rejoue à son heure', () async {
+  test('MAT-06 a recorded run is replayed on time', () async {
     const ms = Duration(milliseconds: 1);
     final source = RecordedRun([
       NotePlayed(ms * 20, do_, Force.average, pressed: true),
@@ -68,7 +68,7 @@ void main() {
     await merged.close();
   });
 
-  test('MAT-08 relâcher éteint la note, et la rejouer éteint l’ancienne', () {
+  test('MAT-08 releasing stops the note, and replaying it stops the old one', () {
     instrument
       ..press(do_, Force.average)
       ..press(do_, Force.average)
@@ -76,7 +76,7 @@ void main() {
     expect(sound.gestures, ['joue 60', 'éteint 1', 'joue 60', 'éteint 2']);
   });
 
-  test('MAT-09 avec « Mon piano », Tok joue seulement sa part et le métronome', () {
+  test('MAT-09 with "Mon piano", Tok only plays its part and the metronome', () {
     instrument.playerSound = false;
     instrument
       ..press(do_, Force.average)
@@ -87,7 +87,7 @@ void main() {
     expect(sound.gestures, ['joue 64', 'tic', 'éteint 1']);
   });
 
-  test('MAT-01 un clavier a une étendue d’au moins deux octaves', () {
+  test('MAT-01 a keyboard has a range of at least two octaves', () {
     expect(KeyboardRange.complete.keys, 61);
     expect(KeyboardRange(Pitch(21), Pitch(108)).includes(Pitch(108)), isTrue);
     expect(KeyboardRange.complete.includes(Pitch(35)), isFalse);

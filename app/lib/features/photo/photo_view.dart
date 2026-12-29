@@ -6,7 +6,7 @@ import '../simple_screen.dart';
 import '../texts.dart';
 import 'photo_view_model.dart';
 
-/// Lire une partition papier : le module (écran 15), puis les pages (écran 16).
+/// Reading a paper score: the module (screen 15), then the pages (screen 16).
 class PhotoView extends ConsumerWidget {
   const PhotoView({super.key});
 

@@ -8,7 +8,7 @@ import 'review_view_model.dart';
 
 const _names = ['Ronde', 'Blanche', 'Noire', 'Croche'];
 
-/// L'écran 19 : on choisit une note, on joue la bonne, on choisit sa durée.
+/// Screen 19: choose a note, play the right one, choose its duration.
 TokScreen correction(Verification v, ReviewViewModel vm, {required NoteNames names}) {
   final b = v.draft!;
   final note = b.note;

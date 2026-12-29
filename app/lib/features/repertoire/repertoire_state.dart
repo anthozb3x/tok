@@ -1,7 +1,7 @@
 import 'package:meta/meta.dart';
 import 'package:tok_domain/tok_domain.dart' hide Gesture;
 
-/// Ce qu'on fait au morceau choisi.
+/// What is being done to the chosen piece.
 enum Gesture { browse, rename, delete }
 
 @immutable
@@ -15,16 +15,16 @@ class RepertoireState {
     this.damaged = false,
   });
 
-  /// `null` pendant la première lecture.
+  /// `null` during the first read.
   final List<Shelving>? pieces;
   final int chosen;
   final Gesture gesture;
 
-  /// Ce que l'utilisateur écrit pendant qu'il renomme.
+  /// What the user types while renaming.
   final String title;
   final String composer;
 
-  /// Un fichier de progression illisible a été mis de côté.
+  /// An unreadable progress file was set aside.
   final bool damaged;
 
   Shelving? get current => pieces?.elementAtOrNull(chosen);

@@ -6,7 +6,7 @@ import '../base/inking.dart';
 import '../base/dimensions.dart';
 import '../base/tones.dart';
 
-/// Un livre ouvert. Quand [numero] change, une page tourne autour de la reliure.
+/// An open book. When [number] changes, a page turns around the binding.
 class OpenBook extends StatefulWidget {
   const OpenBook({super.key, required this.left, required this.right, this.number = 0});
 
@@ -66,7 +66,7 @@ class _OpenBookState extends State<OpenBook> with SingleTickerProviderStateMixin
     final t = Motions.pageCurve.transform(_turn.value);
     final oldPage = _Page(left: true, child: old.left);
     final oldNextPage = _Page(left: false, child: old.right);
-    // La page qui tourne montre l'ancien recto, puis le nouveau verso.
+    // The turning page shows the old recto, then the new verso.
     final onRight = progress ? t < 0.5 : t >= 0.5;
     final angle = pi * (t < 0.5 ? t : 1 - t);
     final flying = onRight ? (progress ? oldNextPage : nextPage) : (progress ? newPage : oldPage);

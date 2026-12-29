@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:tok_domain/tok_domain.dart';
 
-/// Reçoit un fichier, vérifie son empreinte, puis le confie à [poser].
-/// Rien ne reste si ça rate.
+/// Receives a file, verifies its checksum, then hands it to [_place]. Nothing is left if it
+/// fails.
 class VerifiedDownload implements Download {
   VerifiedDownload({
     required this._client,
@@ -74,7 +74,7 @@ class VerifiedDownload implements Download {
         if (_cancelled) return DownloadFailure.cancelled;
         output.add(block);
         received += block.length;
-        // Sans cette attente, un disque lent remplirait la mémoire.
+        // Without this wait, a slow disk would fill the memory.
         if (received % (1 << 22) < block.length) await output.flush();
         if (total > 0) _progress.add((received / total).clamp(0, 1).toDouble());
       }

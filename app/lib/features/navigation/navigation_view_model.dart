@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../services.dart';
 
-/// Où l'on est dans l'app.
+/// Where we are in the app.
 sealed class Location {
   const Location();
 }
@@ -15,17 +15,17 @@ final class RepertoireLocation extends Location {
   const RepertoireLocation();
 }
 
-/// Choisir un fichier, suivre l'import, puis « C'est prêt. »
+/// Choose a file, follow the import, then "It's ready."
 final class ImportLocation extends Location {
   const ImportLocation();
 }
 
-/// Préparer des photos avant de les lire.
+/// Prepare photos before reading them.
 final class PhotoLocation extends Location {
   const PhotoLocation();
 }
 
-/// Vérifier et corriger les mesures douteuses du morceau ouvert.
+/// Check and correct the doubtful measures of the open piece.
 final class ReviewLocation extends Location {
   const ReviewLocation();
 }
@@ -34,7 +34,7 @@ final class ProgressLocation extends Location {
   const ProgressLocation();
 }
 
-/// Le premier lancement, et ses étapes quand on les refait depuis les réglages.
+/// The first launch, and its stages when redone from the settings.
 final class WelcomeLocation extends Location {
   const WelcomeLocation();
 }
@@ -68,7 +68,7 @@ class NavigationViewModel extends Notifier<Location> {
 
   void go(Location location) => state = location;
 
-  /// Un onglet de l'entête, par son nom.
+  /// A tab of the header, by its name.
   void openTab(String tab) => state = switch (tab) {
     'piece' => const PieceLocation(),
     'progress' => const ProgressLocation(),

@@ -4,7 +4,7 @@ import '../base/inking.dart';
 import '../base/dimensions.dart';
 import '../base/tones.dart';
 
-/// Une feuille de papier clair, coins arrondis.
+/// A sheet of light paper, with rounded corners.
 class TokCard extends StatelessWidget {
   const TokCard({super.key, required this.content, this.margins = wide, this.width});
 

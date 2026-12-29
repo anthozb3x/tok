@@ -7,7 +7,7 @@ enum DoubtKind { rhythm, accidental, reported }
 
 enum DoubtStatus { toVerify, confirmed, corrected }
 
-/// Une mesure dont Tok, ou l'utilisateur, n'est pas sûr.
+/// A measure Tok, or the user, is not sure of.
 @immutable
 class Doubt {
   const Doubt({
@@ -25,11 +25,11 @@ class Doubt {
   final Hand hand;
   final DoubtStatus status;
 
-  /// Pour un doute de rythme, la durée lue et celle du chiffrage.
+  /// For a rhythm doubt, the duration read and the one of the time signature.
   final Beat? found;
   final Beat? expected;
 
-  /// La note en cause, si on la connaît.
+  /// The note in question, if known.
   final NoteId? note;
 
   bool get toVerify => status == DoubtStatus.toVerify;
@@ -45,15 +45,15 @@ class Doubt {
   );
 }
 
-/// Les doutes d'un morceau. Un passage qui en contient un à vérifier se joue, mais ne se grave pas.
+/// The doubts of a piece. A passage with one to check can be played, but not engraved.
 @immutable
 class Checkup {
   const Checkup([this.doubts = const [], this.pages = const []]);
 
-  /// La première mesure de chaque photo, pour un morceau lu sur papier.
+  /// The first measure of each photo, for a piece read from paper.
   final List<int> pages;
 
-  /// Le rang de la photo où se trouve [mesure].
+  /// The rank of the photo [measure] is on.
   int pageOf(int measure) {
     final rank = pages.lastIndexWhere((start) => start <= measure);
     return rank < 0 ? 0 : rank;
@@ -66,16 +66,16 @@ class Checkup {
       if (d.toVerify) d,
   ];
 
-  /// Le premier doute qui empêche de graver [passage].
+  /// The first doubt that keeps [passage] from being engraved.
   Doubt? holds(Passage passage) =>
       toVerify.where((d) => d.measure >= passage.first && d.measure <= passage.last).firstOrNull;
 
-  /// « C'est bon comme ça. »
+  /// "It's fine as it is."
   Checkup confirm(Doubt doubt) => Checkup([
     for (final d in doubts) identical(d, doubt) ? d.using(DoubtStatus.confirmed) : d,
   ], pages);
 
-  /// « Cette note est fausse. » Signaler deux fois la même mesure ne fait qu'un doute.
+  /// "This note is wrong." Reporting the same measure twice makes a single doubt.
   Checkup report(int measure, Hand hand) =>
       doubts.any(
         (d) => d.toVerify && d.kind == DoubtKind.reported && d.measure == measure && d.hand == hand,
@@ -88,14 +88,14 @@ class Checkup {
         );
 }
 
-/// Un geste sur la partition. L'atelier les applique dans l'ordre.
+/// An edit of the score. The atelier applies them in order.
 @immutable
 sealed class Correction {
   const Correction(this.id);
   final NoteId id;
 }
 
-/// Une autre hauteur, une autre durée, ou les deux.
+/// Another pitch, another duration, or both.
 final class ChangeNote extends Correction {
   const ChangeNote(super.id, {this.pitch, this.duration});
   final Pitch? pitch;
@@ -110,7 +110,7 @@ final class DeleteNote extends Correction {
   const DeleteNote(super.id);
 }
 
-/// [id] est celui de la nouvelle note.
+/// [id] is the new note's.
 final class AddNote extends Correction {
   const AddNote(super.id, {required this.after, required this.pitch, required this.duration});
   final NoteId after;

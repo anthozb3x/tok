@@ -8,11 +8,11 @@ import '../base/typo.dart';
 
 enum PianoKeyState { normal, toPlay, wrong, off }
 
-/// Le fond derrière les touches.
+/// The background behind the keys.
 Color readsKeyboard(BuildContext context) =>
     Inking.isInverted(context) ? Tones.ink : Tones.readsKeyboard;
 
-/// Une touche. Enfoncée, elle descend de 6 px.
+/// A key. Pressed, it goes down by 6 px.
 class DrawnKey extends StatelessWidget {
   const DrawnKey({
     super.key,
@@ -97,7 +97,7 @@ class _Key extends CustomPainter {
     final shape = _shape(zone, size.width / 2);
     if (state == PianoKeyState.wrong) return paintHatching(canvas, shape, thickness: 4, steps: 9);
     canvas.drawPath(shape, Paint()..color = Tones.ink);
-    // Une touche noire est déjà pleine : un point clair dit « joue-moi ».
+    // A black key is already full: a light dot says "play me".
     if (state == PianoKeyState.toPlay) {
       canvas.drawCircle(
         Offset(size.width / 2, size.height * 0.62),

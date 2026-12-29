@@ -4,7 +4,7 @@ import '../base/tones.dart';
 import '../base/typo.dart';
 import 'actionable.dart';
 
-/// Un champ d'une ligne, avec son libellé au-dessus.
+/// A one-line field, with its caption above.
 class TokTextField extends StatefulWidget {
   const TokTextField({
     super.key,

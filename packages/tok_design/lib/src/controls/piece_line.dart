@@ -4,7 +4,7 @@ import '../drawings/drawn_disc.dart';
 import '../screen/screen_title.dart';
 import 'actionable.dart';
 
-/// Un morceau en une ligne : son petit disque, son titre et où il en est.
+/// A piece on one line: its small disc, its title and where it stands.
 class PieceLine extends StatelessWidget {
   const PieceLine({
     super.key,

@@ -8,7 +8,7 @@ import 'actionable.dart';
 
 enum TokButtonStyle { full, light, simple }
 
-/// Un bouton en pilule. Avec [icone] seule, il est rond.
+/// A pill button. With [icon] alone, it is round.
 class TokButton extends StatelessWidget {
   const TokButton(
     this.text, {
@@ -19,7 +19,7 @@ class TokButton extends StatelessWidget {
     this.after,
   }) : icon = null;
 
-  /// [texte] est lu par les lecteurs d'écran.
+  /// [text] is read by screen readers.
   const TokButton.round(
     this.text, {
     super.key,

@@ -6,7 +6,7 @@ import '../controls/actionable.dart';
 
 final _names = {4.0: 'ronde', 2.0: 'blanche', 1.0: 'noire', 0.5: 'croche', 0.25: 'double croche'};
 
-/// « noire », « blanche pointée »… ou la durée si aucune figure ne va.
+/// "noire", "blanche pointée"… or the duration if no figure fits.
 String figureName(double duration) {
   final simple = _names[duration];
   if (simple != null) return simple;
@@ -14,7 +14,7 @@ String figureName(double duration) {
   return dotted == null ? '${duration.toStringAsFixed(2)} temps' : '$dotted pointée';
 }
 
-/// Les symboles de la police Leipzig, celle de Verovio.
+/// The symbols of the Leipzig font, Verovio's own.
 enum MusicalSymbol {
   bassClef(0xE062),
   sharp(0xE262),
@@ -28,7 +28,7 @@ enum MusicalSymbol {
   final int code;
 }
 
-/// Pose un symbole dont la ligne de base est à [ou].
+/// Sets a symbol whose baseline is at [where].
 void paintSymbol(Canvas canvas, MusicalSymbol symbol, Offset folder, double body) {
   final text = TextPainter(
     text: TextSpan(
@@ -43,7 +43,7 @@ void paintSymbol(Canvas canvas, MusicalSymbol symbol, Offset folder, double body
   );
 }
 
-/// Un silence, centré sur la ligne du milieu.
+/// A rest, centered on the middle line.
 void paintRest(Canvas canvas, double duration, Offset middle) {
   final (symbol, offset) = switch (duration) {
     >= 4 => (MusicalSymbol.wholeRest, -12.0),
@@ -55,7 +55,7 @@ void paintRest(Canvas canvas, double duration, Offset middle) {
   paintSymbol(canvas, symbol, middle + Offset(-6, offset), 48);
 }
 
-/// Une note : sa tête en [tete], sa queue, son crochet et son point.
+/// A note: its head at [head], its stem, its flag and its dot.
 void paintFigure(Canvas canvas, double duration, Offset head, Color tone, {bool downward = false}) {
   final stroke = Paint()
     ..color = tone
@@ -91,7 +91,7 @@ void paintFigure(Canvas canvas, double duration, Offset head, Color tone, {bool 
   }
 }
 
-/// Un gros bouton pour choisir une durée.
+/// A big button to choose a duration.
 class FigureButton extends StatelessWidget {
   const FigureButton({
     super.key,

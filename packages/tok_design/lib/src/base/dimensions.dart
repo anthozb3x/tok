@@ -1,6 +1,6 @@
 import 'package:flutter/animation.dart';
 
-/// Les mesures partagées par les écrans, en pixels logiques.
+/// The dimensions the screens share, in logical pixels.
 abstract final class Dimensions {
   static const keyboard = 196.0;
   static const blackKey = 122.0;
@@ -12,14 +12,14 @@ abstract final class Dimensions {
   static const sleeve = 190.0;
   static const piano = 262.0;
 
-  /// Ce qu'une étiquette occupe au-dessus du clavier : bouton, trait et espaces.
+  /// What a label takes above the keyboard: button, line and gaps.
   static const labels = 78.0;
 
-  /// L'air entre le contenu et ce qui l'entoure.
+  /// The air between the content and what surrounds it.
   static const air = 10.0;
 }
 
-/// Les durées et les courbes de docs/design/README.md.
+/// The durations and curves of docs/design/README.md.
 abstract final class Motions {
   static const page = Duration(milliseconds: 780);
   static const zoom = Duration(milliseconds: 900);

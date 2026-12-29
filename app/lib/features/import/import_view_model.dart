@@ -33,7 +33,7 @@ class ImportViewModel extends Notifier<ImportState> {
     if (file != null) await propose(file);
   }
 
-  /// Ce qu'on a déposé dans la fenêtre : un morceau, ou les photos de ses pages.
+  /// What was dropped on the window: a piece, or photos of its pages.
   Future<void> drop(List<String> files) async {
     final photos = [
       for (final f in files)
@@ -53,7 +53,7 @@ class ImportViewModel extends Notifier<ImportState> {
 
   static String _extension(String file) => file.split('.').last.toLowerCase();
 
-  /// Un fichier choisi ou déposé dans la fenêtre. Un import à la fois.
+  /// A file chosen or dropped on the window. One import at a time.
   Future<void> propose(String file) async {
     if (_job != null) return;
     _navigation.go(const ImportLocation());
@@ -135,8 +135,8 @@ class ImportViewModel extends Notifier<ImportState> {
     }
   }
 
-  /// Un morceau douteux se vérifie avant de se jouer. Lu sur papier, il s'écoute ensuite en
-  /// suivant la photo.
+  /// A doubtful piece is checked before it is played. Read from paper, it is then listened to
+  /// along with the photo.
   Future<void> verify() async {
     if (state case PieceReady(:final card)) {
       await _keepNames();

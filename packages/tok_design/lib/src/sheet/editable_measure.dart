@@ -8,10 +8,10 @@ import '../keyboard/keyboard_geometry.dart';
 import '../controls/actionable.dart';
 import 'figures.dart';
 
-/// Une note de l'éditeur. Sans [midi], c'est un silence. Les temps sont en noires.
+/// A note of the editor. Without [midi], it is a rest. Times are in quarter notes.
 typedef EditableNote = ({int? midi, double start, double duration, String name});
 
-/// Une mesure simplifiée où l'on choisit une note. Le vrai dessin revient quand on valide.
+/// A simplified measure where a note is chosen. The real drawing comes back once confirmed.
 class EditableMeasure extends StatelessWidget {
   const EditableMeasure({
     super.key,
@@ -25,10 +25,10 @@ class EditableMeasure extends StatelessWidget {
   final List<EditableNote> notes;
   final int chosen;
 
-  /// La durée prévue par le chiffrage.
+  /// The duration the time signature expects.
   final double beats;
 
-  /// En clé de fa, pour la main gauche.
+  /// In bass clef, for the left hand.
   final bool low;
   final ValueChanged<int> onChoice;
 
@@ -75,7 +75,7 @@ const _top = 71.0;
 const _step = 6.0;
 const _bottom = _top + 8 * _step;
 
-/// Le bas de la portée est un mi en clé de sol, un sol en clé de fa.
+/// The bottom of the staff is an E in treble clef, a G in bass clef.
 double _pitchOf(int midi, {required bool low}) =>
     _bottom - (whiteRank(midi) - whiteRank(low ? 43 : 64)) * _step;
 
@@ -132,7 +132,7 @@ class _Note extends CustomPainter {
       paintRest(canvas, note.duration, const Offset(20, _top + 4 * _step));
       return;
     }
-    // Loin de la portée, une note reste au bord : on la reconnaît à son nom et à sa touche.
+    // Far from the staff, a note stays at the edge: its name and its key tell it apart.
     final y = _pitchOf(midi, low: low).clamp(14.0, size.height - 14);
     final supplement = Paint()
       ..color = Tones.ink

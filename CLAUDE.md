@@ -32,14 +32,15 @@ Le détail est dans `docs/architecture.md`. L'essentiel :
 - Une Vue ne connaît que son ViewModel. Un ViewModel ne connaît que les cas d'usage et le domaine.
 - Les interfaces des dépôts sont dans le domaine, leurs implémentations dans `tok_infra`.
 - Rien de ce qui se passe entre une touche et le son ou l'écran ne passe par Python.
-- Le code du domaine parle français, avec les mots du glossaire. Pas d'accents dans les identifiants.
+- Le code, les commentaires et les tests sont en anglais, avec les mots du glossaire. Les textes de l'app, la documentation et les commits sont en français.
+- Les clés des fichiers déjà enregistrés ne changent jamais, même quand le code est renommé.
 
 ## Code propre : rien en double
 
 - **Cherche avant d'écrire.** Avant de créer un widget, une fonction ou une constante, cherche s'il existe déjà (`docs/design/README.md` pour les widgets, le glossaire pour le domaine). S'il est presque bon, ajoute-lui un paramètre.
 - **Une règle vit à un seul endroit.** Une règle de jeu est dans le domaine, un ton ou une mesure dans `tok_design`, un texte partagé dans un seul fichier.
 - **Un écran assemble, il ne dessine pas.** Dans `app/lib/features`, pas de `TextStyle`, `BoxDecoration`, `CustomPaint`, bouton Material ou couleur : passe par `tok_design`.
-- **Tous les écrans passent par `EcranTok`**, qui pose l'entête, le clavier, le piano et les étiquettes.
+- **Tous les écrans passent par `TokScreen`**, qui pose l'entête, le clavier, le piano et les étiquettes.
 - **Compose, n'hérite pas.** Pas de classe de base fourre-tout, pas de fichier `utils` ou `helpers`.
 - **Fais simple.** Un widget ou une classe fait une seule chose. Un fichier reste sous 300 lignes. Pas d'abstraction pour un besoin qui n'existe pas encore.
 - **Supprime le code mort** au lieu de le commenter.

@@ -51,7 +51,7 @@ void main() {
     return File('${tmp.path}/$name')..writeAsStringSync(retouch?.call(text) ?? text);
   }
 
-  test('REP-02 l’Ode est là au premier lancement, et ne revient pas toute seule', () async {
+  test('REP-02 the Ode is there at first launch, and does not come back on its own', () async {
     expect(await repository.list(), isEmpty);
     await repository.installExamples();
     final card = (await repository.list()).single;
@@ -65,7 +65,7 @@ void main() {
     expect(await repository.list(), hasLength(1));
   });
 
-  test('REP-07 un import raté n’ajoute rien', () async {
+  test('REP-07 a failed import adds nothing', () async {
     final fake = File('${tmp.path}/faux.musicxml')..writeAsStringSync('bonjour');
     final result = await repository.add(fake.path).result;
     expect((result as AdditionFailed).failure.reason, FailureReason.unreadable);
@@ -73,14 +73,14 @@ void main() {
     expect(Directory('${tmp.path}/morceaux').listSync(), isEmpty);
   });
 
-  test('REP-08 remplacer garde la progression si les id des notes n’ont pas changé', () async {
+  test('REP-08 replacing keeps the progress if the note ids have not changed', () async {
     final add = AddPiece(repository, progress);
     final file = copy('Für Élise.musicxml');
     final card = ((await add(file.path).result) as PieceAdded).card;
     expect(card.id.value, 'fur-elise');
     await progress.keep(card.id, Disc(4).engrave(take(1, 90), yesterday).disc);
 
-    // Le même contenu sous un autre nom est reconnu.
+    // The same content under another name is recognized.
     expect((await add.alreadyThere(copy('autre.musicxml').path))?.id, card.id);
     expect(await add.alreadyThere(copy('x.musicxml', retouch: (t) => '$t\n').path), isNull);
 
@@ -93,12 +93,12 @@ void main() {
     await (await add.replace(file.path, card.id)).result;
     expect(await engraved(), 0);
     expect(await repository.list(), hasLength(1));
-    // « Garder les deux » trouve un nouveau nom.
+    // "Garder les deux" finds a new name.
     final two = (await add(file.path).result) as PieceAdded;
     expect(two.card.id.value, 'fur-elise-2');
   });
 
-  test('REP-09 renommer reste après un redémarrage', () async {
+  test('REP-09 renaming stays after a restart', () async {
     await repository.installExamples();
     await repository.rename(odeId, title: 'Hymne', composer: 'L. v. B.');
     final card = (await FolderPieceRepository(tmp.path, const AtelierProcess([''])).list()).single;
@@ -106,23 +106,20 @@ void main() {
     expect((await repository.open(odeId))!.piece.notes, hasLength(81));
   });
 
-  test(
-    'REP-11 les morceaux sont dans le dossier des données, un dossier abîmé est ignoré',
-    () async {
-      expect(repository.folder, tmp.path);
-      await repository.installExamples();
-      expect(Directory('${tmp.path}/morceaux/ode-a-la-joie').existsSync(), isTrue);
-      File('${tmp.path}/morceaux/casse/morceau.json')
-        ..createSync(recursive: true)
-        ..writeAsStringSync('{"version": 1');
-      expect(await repository.list(), hasLength(1));
-      expect(await repository.open(const PieceId('casse')), isNull);
-      File('${tmp.path}/morceaux/ode-a-la-joie/ruban/02.svg').deleteSync();
-      expect((await repository.open(odeId))!.drawings.absent, isTrue);
-    },
-  );
+  test('REP-11 the pieces are in the data folder, a damaged folder is ignored', () async {
+    expect(repository.folder, tmp.path);
+    await repository.installExamples();
+    expect(Directory('${tmp.path}/morceaux/ode-a-la-joie').existsSync(), isTrue);
+    File('${tmp.path}/morceaux/casse/morceau.json')
+      ..createSync(recursive: true)
+      ..writeAsStringSync('{"version": 1');
+    expect(await repository.list(), hasLength(1));
+    expect(await repository.open(const PieceId('casse')), isNull);
+    File('${tmp.path}/morceaux/ode-a-la-joie/ruban/02.svg').deleteSync();
+    expect((await repository.open(odeId))!.drawings.absent, isTrue);
+  });
 
-  test('PRO-01 une prise se garde avec son score, sa main, ses intensités et sa date', () async {
+  test('PRO-01 a take is kept with its score, hand, velocities and date', () async {
     await progress.keep(odeId, Disc(4).engrave(take(2, 87), yesterday).disc);
     final disc = await FileProgressRepository(tmp.path).read(odeId, passages: 4);
     final Groove(take: reread, :date) = disc.grooves[2]!;
@@ -131,21 +128,21 @@ void main() {
     expect(date, yesterday);
   });
 
-  test('PRO-03 une écriture coupée laisse l’ancienne version', () async {
+  test('PRO-03 an interrupted write leaves the old version', () async {
     final disc = Disc(4).engrave(take(1, 90), yesterday).disc;
     await progress.keep(odeId, disc);
-    // L'app est tuée pendant qu'elle prépare la nouvelle version.
+    // The app is killed while preparing the new version.
     File('${tmp.path}/progression/ode-a-la-joie.json.neuf')
         .writeAsStringSync('{"version": 2, "pri');
     final after = FileProgressRepository(tmp.path);
     expect((await after.read(odeId, passages: 4)).engraved, 1);
     expect(after.damaged, isEmpty);
-    // Et des écritures lancées ensemble se suivent sans se mélanger.
+    // And writes launched together follow each other without mixing.
     await Future.wait([for (var i = 0; i < 20; i++) after.keep(odeId, i.isEven ? disc : Disc(4))]);
     expect((await after.read(odeId, passages: 4)).engraved, 0);
   });
 
-  test('PRO-04 un fichier illisible est mis de côté, pas effacé', () async {
+  test('PRO-04 an unreadable file is set aside, not erased', () async {
     final file = File('${tmp.path}/progression/ode-a-la-joie.json')
       ..createSync(recursive: true)
       ..writeAsStringSync('{"version": 2, "prises": {"1": {"score": 900}}}');
@@ -156,7 +153,7 @@ void main() {
     expect((await progress.read(odeId, passages: 4)).engraved, 1);
   });
 
-  test('PRO-05 le format a une version, et l’ancien est converti', () async {
+  test('PRO-05 the format has a version, and the old one is converted', () async {
     final file = File('${tmp.path}/progression/ode-a-la-joie.json')
       ..createSync(recursive: true)
       ..writeAsStringSync(
@@ -171,7 +168,7 @@ void main() {
     expect(progress.damaged, isEmpty);
   });
 
-  test('PRO-06 PRO-08 le temps de jeu et le dernier morceau se gardent', () async {
+  test('PRO-06 PRO-08 the play time and the last piece are kept', () async {
     await progress.addTime(yesterday, const Duration(minutes: 3));
     await progress.addTime(yesterday, const Duration(seconds: 30));
     await progress.holdLast(odeId);
@@ -183,51 +180,54 @@ void main() {
     expect((await after.playTime()).days, hasLength(1));
   });
 
-  test('CTL-08 CTL-09 une correction passe par l’atelier, se relit et s’annule', () async {
-    final file = copy(
-      'fausse.musicxml',
-      retouch: (t) => t.replaceFirst(
-        '<note id="n27"><pitch><step>E</step><octave>4</octave></pitch><duration>2',
-        '<note id="n27"><pitch><step>E</step><octave>4</octave></pitch><duration>1',
-      ),
-    );
-    final card = ((await repository.add(file.path).result) as PieceAdded).card;
-    await progress.keep(
-      card.id,
-      Disc(4).engrave(take(1, 90), yesterday).disc.engrave(take(2, 90), yesterday).disc,
-    );
-    final open = (await repository.open(card.id))!;
-    final doubt = open.checkup.toVerify.single;
-    expect((doubt.kind, doubt.measure, doubt.found!.value), (DoubtKind.rhythm, 6, 3.5));
-    expect(open.corrected, isFalse);
+  test(
+    'CTL-08 CTL-09 a correction goes through the atelier, reads back and can be undone',
+    () async {
+      final file = copy(
+        'fausse.musicxml',
+        retouch: (t) => t.replaceFirst(
+          '<note id="n27"><pitch><step>E</step><octave>4</octave></pitch><duration>2',
+          '<note id="n27"><pitch><step>E</step><octave>4</octave></pitch><duration>1',
+        ),
+      );
+      final card = ((await repository.add(file.path).result) as PieceAdded).card;
+      await progress.keep(
+        card.id,
+        Disc(4).engrave(take(1, 90), yesterday).disc.engrave(take(2, 90), yesterday).disc,
+      );
+      final open = (await repository.open(card.id))!;
+      final doubt = open.checkup.toVerify.single;
+      expect((doubt.kind, doubt.measure, doubt.found!.value), (DoubtKind.rhythm, 6, 3.5));
+      expect(open.corrected, isFalse);
 
-    final draft = Draft.de(
-      open.piece,
-      measure: 6,
-      hand: Hand.right,
-    ).choose(2).changeDuration(Beat.one).changePitch(Pitch(61)).add().delete();
-    final correct = CorrectMeasure(repository, progress);
-    expect(await correct(open, draft), isNull);
-    final after = (await repository.open(card.id))!;
-    // Ce que l'éditeur montrait est ce que l'atelier a écrit.
-    expect(
-      [
-        for (final n in Draft.de(after.piece, measure: 6, hand: Hand.right).notes)
-          (n.id, n.pitch, n.start.value, n.duration.value),
-      ],
-      [for (final n in draft.notes) (n.id, n.pitch, n.start.value, n.duration.value)],
-    );
-    expect(after.checkup.toVerify, isEmpty);
-    expect(after.corrected, isTrue);
-    expect((await progress.read(card.id, passages: 4)).grooves.keys, [1]);
+      final draft = Draft.de(
+        open.piece,
+        measure: 6,
+        hand: Hand.right,
+      ).choose(2).changeDuration(Beat.one).changePitch(Pitch(61)).add().delete();
+      final correct = CorrectMeasure(repository, progress);
+      expect(await correct(open, draft), isNull);
+      final after = (await repository.open(card.id))!;
+      // What the editor showed is what the atelier wrote.
+      expect(
+        [
+          for (final n in Draft.de(after.piece, measure: 6, hand: Hand.right).notes)
+            (n.id, n.pitch, n.start.value, n.duration.value),
+        ],
+        [for (final n in draft.notes) (n.id, n.pitch, n.start.value, n.duration.value)],
+      );
+      expect(after.checkup.toVerify, isEmpty);
+      expect(after.corrected, isTrue);
+      expect((await progress.read(card.id, passages: 4)).grooves.keys, [1]);
 
-    expect(await correct.cancel(after), isNull);
-    final returned = (await repository.open(card.id))!;
-    expect(returned.checkup.toVerify, hasLength(1));
-    expect(returned.piece.notes.firstWhere((n) => n.id.value == 'n27').duration.value, 0.5);
-  });
+      expect(await correct.cancel(after), isNull);
+      final returned = (await repository.open(card.id))!;
+      expect(returned.checkup.toVerify, hasLength(1));
+      expect(returned.piece.notes.firstWhere((n) => n.id.value == 'n27').duration.value, 0.5);
+    },
+  );
 
-  test('CTL-04 le statut d’un doute se garde, et un contrôle abîmé ne bloque rien', () async {
+  test('CTL-04 the status of a doubt is kept, and a damaged review blocks nothing', () async {
     await repository.installExamples();
     final checkup = const Checkup().report(6, Hand.left);
     await repository.keepCheckup(odeId, checkup.confirm(checkup.doubts.single));

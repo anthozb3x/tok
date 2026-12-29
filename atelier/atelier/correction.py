@@ -1,4 +1,4 @@
-"""Applique des corrections à une mesure, sans toucher aux `id` des autres notes."""
+"""Applies corrections to a measure, without touching the ids of the other notes."""
 import copy
 import xml.etree.ElementTree as ET
 from fractions import Fraction
@@ -8,13 +8,13 @@ from atelier.failures import Failure
 
 FIGURES = {4: ("whole", 0), 3: ("half", 1), 2: ("half", 0), 1.5: ("quarter", 1), 1: ("quarter", 0),
            0.75: ("eighth", 1), 0.5: ("eighth", 0), 0.375: ("16th", 1), 0.25: ("16th", 0)}
-# Ce qui décrivait l'ancienne note et serait faux sur la nouvelle.
+# What described the old note and would be wrong on the new one.
 STALE = ("tie", "accidental", "stem", "beam", "notations", "notehead", "time-modification", "lyric")
 AFTER_TYPE = ("staff", "notehead", "stem", "accidental", "time-modification", "beam", "notations", "lyric")
 
 
 def correct(root, number, gestures):
-    """`gestes` : `changer`, `silence`, `supprimer` ou `ajouter`, avec l'`id` de la note visée."""
+    """`gestures`: `changer`, `silence`, `supprimer` or `ajouter`, with the `id` of the target note."""
     for part in root.findall("part"):
         measures = part.findall("measure")
         if not 1 <= number <= len(measures):
@@ -53,7 +53,7 @@ class _Measure:
         self._realign(returns)
 
     def _refine(self, duration):
-        """Une durée doit tomber juste : on compte plus finement dans toute la partie s'il le faut."""
+        """A duration must come out even: the whole part is counted more finely if needed."""
         factor = Fraction(duration * self.divisions).limit_denominator(16).denominator
         if factor == 1:
             return
@@ -63,7 +63,7 @@ class _Measure:
         self.divisions *= factor
 
     def _returns(self):
-        """Où chaque `backup` ramène, en divisions depuis le début de la mesure."""
+        """Where each `backup` leads, in divisions from the start of the measure."""
         here, returns = 0.0, []
         for e in self.measure:
             here += _step_of(e)
@@ -73,7 +73,7 @@ class _Measure:
         return returns
 
     def _realign(self, returns):
-        """Après un changement de durée, chaque `backup` revient au même endroit qu'avant."""
+        """After a duration change, each `backup` goes back to the same place as before."""
         targets, here = dict(returns), 0.0
         for e in list(self.measure):
             here += _step_of(e)
@@ -86,7 +86,7 @@ class _Measure:
                     self.measure.remove(e)
 
     def _chord(self, note):
-        """La note et celles jouées avec elle, la première d'abord."""
+        """The note and those played with it, the first one first."""
         notes = list(self.measure)
         i = notes.index(note)
         while notes[i].find("chord") is not None:
@@ -134,7 +134,7 @@ class _Measure:
     def _delete(self, note, _):
         group = self._chord(note)
         if group[0] is note and len(group) > 1:
-            # L'accord garde sa place : la note suivante en devient la première.
+            # The chord keeps its place: the next note becomes its first one.
             group[1].remove(group[1].find("chord"))
         self.measure.remove(note)
 

@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 
-/// Ce qu'un trait représente, pour savoir de quel ton le peindre.
+/// What a stroke stands for, to know which tone to paint it with.
 enum Role { staff, head, ink }
 
-/// Un élément du dessin, déjà placé : une forme, ou un texte.
+/// An element of the drawing, already placed: a shape, or a text.
 class Trace {
   const Trace.shape(
     this.path, {
@@ -28,7 +28,7 @@ class Trace {
   final Path? path;
   final Role role;
 
-  /// L'`id` de la note à laquelle il appartient.
+  /// The `id` of the note it belongs to.
   final String? note;
   final bool full;
   final double thickness;
@@ -38,7 +38,7 @@ class Trace {
   final Offset origin;
 }
 
-/// Une partition prête à peindre, à sa taille d'origine.
+/// A sheet ready to paint, at its original size.
 class Drawing {
   Drawing({
     required this.size,
@@ -51,22 +51,22 @@ class Drawing {
   final Size size;
   final List<Trace> traces;
 
-  /// La place de chaque note, par `id`.
+  /// The place of every note, by `id`.
   final Map<String, Rect> notes;
 
-  /// La place de chaque mesure, dans l'ordre.
+  /// The place of every measure, in order.
   final List<Rect> measures;
 
-  /// Les éléments que le lecteur ne sait pas dessiner.
+  /// The elements the reader cannot draw.
   final Set<String> unknown;
 
-  /// La bande à surligner pour jouer ces notes ensemble, sur la hauteur de leurs portées.
+  /// The strip to highlight to play these notes together, as tall as their staves.
   Rect? strip(Iterable<String> ids) {
     final places = [for (final id in ids) ?notes[id]];
     if (places.isEmpty) return null;
     final zone = places.reduce((a, b) => a.expandToInclude(b));
     final measure = measures.where((m) => m.inflate(1).contains(places.first.center)).firstOrNull;
-    // Une note hors de la portée peut sortir de sa mesure.
+    // A note outside the staff may leave its measure.
     final staves = measure ?? _nearest(places.first.center) ?? zone;
     return Rect.fromLTRB(
       zone.left,
@@ -76,20 +76,20 @@ class Drawing {
     ).inflate(margin);
   }
 
-  /// La mesure et ce qui dépasse de ses portées, sans déborder sur ses voisines.
+  /// The measure and what sticks out of its staves, without spilling over its neighbors.
   Rect? measureFrame(int rank) {
     final measure = measures.elementAtOrNull(rank);
     if (measure == null) return null;
     final inside = notes.values.where(
       (n) => measure.overlaps(Rect.fromLTRB(n.left, -1e9, n.right, 1e9)),
     );
-    // Une page a plusieurs lignes : les notes d'une autre ligne ne comptent pas.
+    // A page has several lines: notes of another line do not count.
     final near = inside.where((n) => (n.center.dy - measure.center.dy).abs() < measure.height);
     final zone = near.fold(measure, (z, n) => z.expandToInclude(n));
     return Rect.fromLTRB(measure.left - 2, zone.top - 30, measure.right + 2, zone.bottom + 14);
   }
 
-  /// L'air autour d'une surbrillance.
+  /// The air around a highlight.
   static const margin = 9.0;
 
   Rect? _nearest(Offset point) {

@@ -12,8 +12,8 @@ import 'book_view.dart';
 import 'piece_state.dart';
 import 'piece_view_model.dart';
 
-/// L'onglet « Morceau ». Toutes les phases partagent un seul `EcranTok` : le clavier zoome
-/// et l'écran passe en encre sans coupure.
+/// The "Piece" tab. Every phase shares a single `TokScreen`: the keyboard zooms and the screen
+/// turns to ink without a cut.
 class PieceView extends ConsumerStatefulWidget {
   const PieceView({super.key});
 

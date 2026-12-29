@@ -8,7 +8,7 @@ import 'package:xml/xml.dart';
 import 'midi_reader.dart';
 import 'musicxml_reader.dart';
 
-/// Lit un `.musicxml`, un `.mxl` ou un `.mid`, d'après son extension.
+/// Reads a `.musicxml`, a `.mxl` or a `.mid`, by its extension.
 class FileReader implements SheetReader {
   const FileReader();
 
@@ -25,7 +25,7 @@ class FileReader implements SheetReader {
       };
     } on Exception catch (e) {
       return ImportFailure(FailureReason.unreadable, '$e');
-      // Un fichier abîmé peut aussi déclencher une erreur de calcul ou d'indice.
+      // A damaged file may also cause a computation or index error.
       // ignore: avoid_catching_errors
     } on Error catch (e) {
       return ImportFailure(FailureReason.unreadable, '$e');
@@ -51,7 +51,7 @@ class FileReader implements SheetReader {
   }
 }
 
-/// MusicXML est en UTF-8, ou en UTF-16 avec une marque d'ordre.
+/// MusicXML is in UTF-8, or in UTF-16 with a byte order mark.
 String decodeText(List<int> octets) {
   if (octets.length > 1 && (octets[0] == 0xFE || octets[0] == 0xFF)) {
     final (loud, weak) = octets[0] == 0xFE ? (0, 1) : (1, 0);

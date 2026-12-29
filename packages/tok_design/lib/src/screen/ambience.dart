@@ -14,8 +14,8 @@ enum KeyboardStatus {
   final String text;
 }
 
-/// Ce que tous les écrans partagent : le clavier du joueur et la navigation.
-/// L'app le fournit une fois, `EcranTok` et `EnteteTok` s'en servent.
+/// What every screen shares: the player's keyboard and the navigation. The app provides it
+/// once, `TokScreen` and `TokHeader` use it.
 class Ambience extends InheritedWidget {
   const Ambience({
     super.key,
@@ -32,11 +32,11 @@ class Ambience extends InheritedWidget {
 
   final KeyboardStatus keyboardStatus;
 
-  /// Les touches du vrai clavier.
+  /// The keys of the real keyboard.
   final KeySpan span;
   final ValueListenable<Set<int>> pressed;
 
-  /// Chaque touche jouée, d'où qu'elle vienne.
+  /// Every key played, wherever it comes from.
   final Stream<int> presses;
   final ValueChanged<int>? onPress;
   final ValueChanged<int>? onRelease;

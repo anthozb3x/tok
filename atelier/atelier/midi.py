@@ -1,4 +1,4 @@
-"""Lit un fichier MIDI, comme `lecteur_midi.dart`."""
+"""Reads a MIDI file, like `midi_reader.dart`."""
 from math import floor
 
 from atelier.failures import Failure
@@ -16,7 +16,7 @@ def read(octets, title):
         raise Failure("illisible", str(e)) from e
 
     def beat(tick):
-        # L'arrondi de Python va au pair le plus proche, pas celui de Dart.
+        # Python rounds half to even, Dart does not.
         return floor(tick / steps * GRID + 0.5) / GRID
 
     events = sorted((e for p in tracks for e in p), key=lambda e: e[0])

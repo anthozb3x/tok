@@ -4,7 +4,7 @@ import 'import.dart';
 import 'piece.dart';
 import 'values.dart';
 
-/// Une note telle qu'elle est écrite dans le fichier, avant toute règle.
+/// A note as written in the file, before any rule.
 @immutable
 class ParsedNote {
   const ParsedNote({
@@ -32,7 +32,7 @@ class ParsedNote {
 
 typedef Pedal = ({double start, double end});
 
-/// Ce qu'un lecteur a trouvé dans un fichier.
+/// What a reader found in a file.
 @immutable
 class ParsedSheet {
   const ParsedSheet({
@@ -52,10 +52,10 @@ class ParsedSheet {
   final List<Pedal> pedals;
 }
 
-/// La durée donnée à une petite note.
+/// The duration given to a grace note.
 const graceDuration = 0.125;
 
-/// Applique les règles de la partition : liaisons, petites notes et pédale.
+/// Applies the rules of the sheet: ties, grace notes and pedal.
 ImportResult assemble(ParsedSheet read) {
   if (read.notes.isEmpty) return const ImportFailure(FailureReason.noNote);
   final notes = [for (final n in _tie(_placeGraceNotes(read.notes))) _resonate(n, read.pedals)]
@@ -76,8 +76,8 @@ int _order(Note a, Note b) {
   return order != 0 ? order : a.pitch.midi.compareTo(b.pitch.midi);
 }
 
-/// Les petites notes arrivent avec l'heure de la note qu'elles précèdent : elles
-/// s'alignent juste avant elle, dans l'ordre d'écriture.
+/// Grace notes come with the time of the note they precede: they line up right before it, in
+/// writing order.
 List<ParsedNote> _placeGraceNotes(List<ParsedNote> notes) {
   final groups = <(Hand, double), int>{};
   for (final n in notes.where((n) => n.grace)) {
@@ -139,7 +139,7 @@ List<Note> _tie(List<ParsedNote> read) {
   return [...finished, ...open.values];
 }
 
-/// Une note qui finit pendant la pédale sonne jusqu'à ce qu'on la lâche.
+/// A note ending while the pedal is down sounds until it is released.
 Note _resonate(Note note, List<Pedal> pedals) {
   for (final p in pedals) {
     final end = note.end.value;

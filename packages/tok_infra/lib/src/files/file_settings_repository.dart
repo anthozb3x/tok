@@ -3,7 +3,7 @@ import 'package:tok_domain/tok_domain.dart';
 import 'json_file.dart';
 import 'saved_names.dart';
 
-/// Les réglages dans `reglages.json`. Une valeur illisible reprend celle de départ.
+/// The settings in `reglages.json`. An unreadable value goes back to the initial one.
 class FileSettingsRepository implements SettingsRepository {
   FileSettingsRepository(String path) : _file = JsonFile(path);
 
@@ -48,7 +48,7 @@ class FileSettingsRepository implements SettingsRepository {
     if (low == null || high == null) return KeyboardRange.complete;
     try {
       return KeyboardRange(Pitch(low), Pitch(high));
-      // Une étendue impossible dans le fichier reprend celle de départ.
+      // An impossible range in the file goes back to the initial one.
       // ignore: avoid_catching_errors
     } on ArgumentError {
       return KeyboardRange.complete;

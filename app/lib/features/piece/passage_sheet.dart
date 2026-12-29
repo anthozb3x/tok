@@ -4,8 +4,8 @@ import 'package:tok_domain/tok_domain.dart';
 
 import 'piece_state.dart';
 
-/// La partition d'un passage, en page pour le livre ou en ruban pour le jeu.
-/// Le dessin n'est relu que s'il change.
+/// The sheet of a passage, as a page for the book or as a ribbon for playing. The drawing is
+/// only read again when it changes.
 class PassageSheet extends StatefulWidget {
   const PassageSheet({
     super.key,
@@ -21,7 +21,7 @@ class PassageSheet extends StatefulWidget {
   final Playing? game;
   final Set<NoteId> missed;
 
-  /// Le numéro d'une mesure à surligner.
+  /// The number of a measure to highlight.
   final int? highlightedMeasure;
 
   @override
@@ -73,7 +73,7 @@ class _PassageSheetState extends State<PassageSheet> {
   }
 }
 
-/// Un fichier MIDI n'a que des notes.
+/// A MIDI file only has notes.
 class _NoDrawing extends StatelessWidget {
   const _NoDrawing();
 
@@ -87,7 +87,7 @@ class _NoDrawing extends StatelessWidget {
   );
 }
 
-/// Le ruban dans sa carte, en haut des écrans de jeu.
+/// The ribbon in its card, at the top of the playing screens.
 class RibbonCard extends StatelessWidget {
   const RibbonCard({
     super.key,

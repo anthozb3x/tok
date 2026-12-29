@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../base/tones.dart';
 
-/// Une boîte par temps de la mesure, remplie par ce qui a été lu.
+/// One box per beat of the measure, filled by what was read.
 class BeatBoxes extends StatelessWidget {
   const BeatBoxes({super.key, required this.found, required this.expected});
 
@@ -16,7 +16,7 @@ class BeatBoxes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Au-delà de huit, elles rétrécissent plutôt que de sortir de la carte.
+    // Beyond eight, they shrink rather than leave the card.
     final number = max(expected, found).ceil().clamp(1, 24);
     final scale = min(1.0, 8 / number);
     return ExcludeSemantics(

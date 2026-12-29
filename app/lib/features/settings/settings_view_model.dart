@@ -7,7 +7,7 @@ import '../services.dart';
 
 final settingsProvider = NotifierProvider<SettingsViewModel, Settings>(SettingsViewModel.new);
 
-/// Un changement s'applique tout de suite, puis se garde.
+/// A change applies at once, then is kept.
 class SettingsViewModel extends Notifier<Settings> {
   @override
   Settings build() => ref.watch(startSettingsProvider);

@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:tok_design/tok_design.dart';
 
-/// Un composant de la galerie, dans tous ses états.
+/// A component of the gallery, in all its states.
 typedef Showcase = ({Size size, bool inverse, Widget child});
 
 Showcase _showcase(double l, double h, Widget child, {bool inverse = false}) =>
@@ -16,7 +16,7 @@ Widget _row(List<Widget> children) =>
 Widget _stack(List<Widget> children) =>
     Column(mainAxisSize: MainAxisSize.min, spacing: 24, children: children);
 
-/// Toutes les vitrines. Absente de l'app : elle sert aux tests d'image.
+/// Every showcase. Absent from the app: it is for picture tests.
 final gallery = <String, Showcase>{
   'tok_logo': _showcase(420, 120, _row(const [TokLogo(), TokLogo(size: 200)])),
   'walking_piano': _showcase(

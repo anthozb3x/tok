@@ -1,4 +1,4 @@
-; L'installeur de Tok, avec Inno Setup 6.
+; Tok's installer, with Inno Setup 6.
 ; iscc /DVersion=0.1.0 installation\tok.iss
 #ifndef Version
   #define Version "0.0.0"
@@ -11,7 +11,7 @@ AppName=Tok
 AppVersion={#Version}
 AppPublisher=Anthony Béal
 AppPublisherURL=https://github.com/anthozb3x/tok
-; Pour l'utilisateur seul : aucun droit d'administrateur.
+; For the current user only: no administrator rights.
 PrivilegesRequired=lowest
 DefaultDirName={autopf}\Tok
 DisableProgramGroupPage=yes
@@ -39,7 +39,7 @@ fr.UninstalledAll=%1 est désinstallé.%n%nTes morceaux, tes prises et tes régl
 Name: "bureau"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 
 [InstallDelete]
-; Une mise à jour ne garde rien de l'ancien atelier.
+; An update keeps nothing of the old atelier.
 Type: filesandordirs; Name: "{app}\atelier"
 
 [Files]
@@ -51,11 +51,11 @@ Name: "{autodesktop}\Tok"; Filename: "{app}\tok.exe"; Tasks: bureau
 
 [Run]
 Filename: "{app}\tok.exe"; Description: "{cm:LaunchProgram,Tok}"; Flags: nowait postinstall skipifsilent
-; Une mise à jour lancée par Tok le rouvre.
-Filename: "{app}\tok.exe"; Flags: nowait; Check: Relancer
+; An update launched by Tok opens it again.
+Filename: "{app}\tok.exe"; Flags: nowait; Check: Relaunch
 
 [Code]
-function Relancer: Boolean;
+function Relaunch: Boolean;
 begin
   Result := ExpandConstant('{param:relancer|0}') = '1';
 end;

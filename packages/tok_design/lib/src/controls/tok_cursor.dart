@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import '../base/tones.dart';
 import 'actionable.dart';
 
-/// Un curseur de 0 à 1. Les flèches avancent d'un pas de 0,05.
+/// A slider from 0 to 1. The arrows move in steps of 0.05.
 class TokCursor extends StatelessWidget {
   const TokCursor({super.key, required this.name, required this.value, this.onChange});
 

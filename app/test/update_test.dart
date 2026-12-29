@@ -19,7 +19,7 @@ Future<Bench> _repertoire(WidgetTester tester, {bool search = true, bool publish
 }
 
 void main() {
-  testWidgets('MAJ-02 l’avis est au répertoire et mène au bouton', (tester) async {
+  testWidgets('MAJ-02 the notice is in the repertoire and leads to the button', (tester) async {
     final bench = await _repertoire(tester);
     expect(bench.updater.requests, 0);
     await bench.button(_notices);
@@ -27,13 +27,13 @@ void main() {
     expect(bench.updater.requests, 0);
   });
 
-  testWidgets('MAJ-02 sans rien de neuf, aucun avis', (tester) async {
+  testWidgets('MAJ-02 without anything new, no notice', (tester) async {
     final bench = await _repertoire(tester, published: false);
     expect(bench.updater.searches, 1);
     expect(find.text(_notices), findsNothing);
   });
 
-  testWidgets('MAJ-03 télécharger, annuler, rater, puis installer', (tester) async {
+  testWidgets('MAJ-03 download, cancel, fail, then install', (tester) async {
     final bench = await _repertoire(tester);
     await bench.button(_notices);
     await bench.button('Mettre à jour');
@@ -57,7 +57,7 @@ void main() {
     expect(bench.updater.installed, [const Version(9, 0, 0)]);
   });
 
-  testWidgets('MAJ-05 si Windows bloque l’installeur, Tok le dit et reste ouvert', (tester) async {
+  testWidgets('MAJ-05 if Windows blocks the installer, Tok says so and stays open', (tester) async {
     final bench = await _repertoire(tester);
     bench.updater.installerOpens = false;
     await bench.button(_notices);
@@ -68,7 +68,9 @@ void main() {
     expect(find.text('Mettre à jour'), findsOneWidget);
   });
 
-  testWidgets('MAJ-06 réglage éteint, Tok ne demande rien ; rallumé, il cherche', (tester) async {
+  testWidgets('MAJ-06 with the setting off, Tok asks nothing; back on, it searches', (
+    tester,
+  ) async {
     final bench = await _repertoire(tester, search: false);
     expect(bench.updater.searches, 0);
     await bench.go(const SettingsLocation(SettingsPage.about));
@@ -78,7 +80,7 @@ void main() {
     expect(find.text('Version 9.0.0'), findsOneWidget);
   });
 
-  testWidgets('MAJ-06 couper le réglage arrête aussi un téléchargement', (tester) async {
+  testWidgets('MAJ-06 turning the setting off also stops a download', (tester) async {
     final bench = await _repertoire(tester);
     await bench.button(_notices);
     await bench.button('Mettre à jour');
@@ -88,10 +90,10 @@ void main() {
     expect(bench.updater.installed, isEmpty);
   });
 
-  test('MAJ-07 publier demande un humain, main et des tests réussis', () {
+  test('MAJ-07 publishing takes a human, main and passing tests', () {
     final ci = File('../.github/workflows/ci.yml').readAsStringSync();
-    final job = ci.split('\n  publier:').last;
-    expect(job, contains('needs: [verifier, windows]'));
+    final job = ci.split('\n  publish:').last;
+    expect(job, contains('needs: [verify, windows]'));
     expect(job, contains("github.event_name == 'workflow_dispatch'"));
     expect(job, contains("github.ref == 'refs/heads/main'"));
   });

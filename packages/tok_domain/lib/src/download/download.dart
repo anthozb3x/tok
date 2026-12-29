@@ -8,12 +8,12 @@ enum DownloadFailure {
   final String message;
 }
 
-/// Un téléchargement en cours.
+/// A download in progress.
 abstract interface class Download {
-  /// De 0 à 1.
+  /// From 0 to 1.
   Stream<double> get progress;
 
-  /// `null` quand tout est prêt.
+  /// `null` when everything is ready.
   Future<DownloadFailure?> get end;
   void cancel();
 }

@@ -4,20 +4,20 @@ import '../sheet/piece.dart';
 import '../sheet/values.dart';
 import 'checkup.dart';
 
-/// Une note de la mesure qu'on corrige. Sans [hauteur], c'est un silence.
+/// A note of the measure being corrected. Without [pitch], it is a rest.
 @immutable
 class DraftNote {
   const DraftNote(this.id, this.pitch, this.start, this.duration);
   final NoteId id;
   final Pitch? pitch;
 
-  /// Depuis le début de la mesure.
+  /// From the start of the measure.
   final Beat start;
   final Beat duration;
 }
 
-/// Une mesure, pour une main, pendant qu'on la corrige. Rien n'est écrit avant de valider :
-/// chaque geste donne un nouveau brouillon, et [precedent] permet d'annuler.
+/// A measure, for one hand, while it is being corrected. Nothing is written before confirming:
+/// every edit gives a new draft, and [previous] allows undoing.
 @immutable
 class Draft {
   const Draft._(this.measure, this.hand, this.notes, this.chosen, this.gestures, this.previous);
@@ -33,7 +33,7 @@ class Draft {
     return Draft._(measure, hand, notes, rank < 0 ? 0 : rank, const [], null);
   }
 
-  /// Les figures que l'éditeur propose, en noires. Pointées, elles durent la moitié de plus.
+  /// The figures the editor offers, in quarter notes. Dotted, they last half as long again.
   static const figures = [Beat.four, Beat.two, Beat.one, Beat.half];
 
   final int measure;
@@ -41,14 +41,14 @@ class Draft {
   final List<DraftNote> notes;
   final int chosen;
 
-  /// Ce que l'atelier devra faire.
+  /// What the atelier will have to do.
   final List<Correction> gestures;
   final Draft? previous;
 
   DraftNote? get note => notes.elementAtOrNull(chosen);
   bool get change => gestures.isNotEmpty;
 
-  /// La durée remplie, pour dire s'il manque ou s'il reste du temps.
+  /// The filled duration, to tell whether time is missing or left.
   Beat get filled =>
       notes.fold(Beat.zero, (end, n) => n.start + n.duration > end ? n.start + n.duration : end);
 
@@ -75,7 +75,7 @@ class Draft {
     );
   }
 
-  /// Les notes d'un accord changent ensemble, et la suite se décale.
+  /// The notes of a chord change together, and what follows shifts.
   Draft changeDuration(Beat duration) {
     final n = note;
     if (n == null || n.duration.equal(duration)) return this;
@@ -118,7 +118,7 @@ class Draft {
     );
   }
 
-  /// Une copie de la note choisie, juste après elle.
+  /// A copy of the chosen note, right after it.
   Draft add() {
     final n = note;
     if (n == null) return this;

@@ -22,7 +22,7 @@ final doubt = Doubt(
   note: NoteId('n27'),
 );
 
-/// Un morceau au titre long, avec des photos et un doute : le cas le plus chargé.
+/// A piece with a long title, photos and a doubt: the busiest case.
 OpenedPiece loadedPiece() {
   final ode = odeCopy('charge', 'Sonate pour piano n° 14 en do dièse mineur, « Clair de lune »');
   return OpenedPiece(
@@ -50,7 +50,7 @@ const newVersion = NewVersion(
   checksum: '',
 );
 
-/// Chaque écran de l'app, et comment y arriver.
+/// Every screen of the app, and how to get there.
 final Map<String, Future<void> Function(Bench)> allScreens = {
   '01 bienvenue': (b) => b.go(const WelcomeLocation()),
   '02 brancher': (b) async {
@@ -219,7 +219,7 @@ final Map<String, Future<void> Function(Bench)> allScreens = {
 void _import(Bench b) => b.container.read(importProvider.notifier).propose('/valse.mxl');
 void _photo(Bench b) => b.container.read(importProvider.notifier).readPhotos(['/1.jpg']);
 
-/// Ouvre un écran et le laisse se poser.
+/// Opens a screen and lets it settle.
 Future<Bench> openScreen(
   WidgetTester tester,
   String name, {
@@ -233,7 +233,7 @@ Future<Bench> openScreen(
   await bench.settle();
   await allScreens[name]!(bench);
   await bench.settle();
-  // Les animations finissent ; un jeu en cours, lui, continue.
+  // Animations finish; a running game carries on.
   for (var i = 0; i < 12; i++) {
     await tester.pump(const Duration(milliseconds: 200));
   }

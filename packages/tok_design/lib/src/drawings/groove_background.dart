@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../base/tones.dart';
 
-/// Le fond de la prise gravée : des cercles tous les 34 px.
+/// The background of an engraved take: circles every 34 px.
 class GrooveBackground extends StatelessWidget {
   const GrooveBackground({super.key});
 

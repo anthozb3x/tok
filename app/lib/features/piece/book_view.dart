@@ -8,8 +8,8 @@ import 'piece_state.dart';
 import 'piece_view_model.dart';
 import 'passage_sheet.dart';
 
-/// Le livre : un passage par double page.
-/// [horsClavier] notes demandent une touche que le clavier du joueur n'a pas.
+/// The book: one passage per double page. [offKeyboard] notes need a key the player's keyboard
+/// does not have.
 TokScreen book(
   LoadedPiece loaded,
   PieceViewModel vm, {
@@ -46,7 +46,7 @@ TokScreen book(
   },
 );
 
-/// Une prise vient d'être gravée : le même livre, sur fond d'encre.
+/// A take has just been engraved: the same book, on an ink background.
 TokScreen engraved(LoadedPiece loaded, EngravedTake phase, PieceViewModel vm) {
   final best = phase.best;
   return TokScreen(
@@ -70,7 +70,7 @@ TokScreen engraved(LoadedPiece loaded, EngravedTake phase, PieceViewModel vm) {
 TokHeader pieceHeader(LoadedPiece loaded, PieceViewModel vm) =>
     TokHeader(tab: Tab.piece, tempo: loaded.speed.percent, onTempo: vm.changeSpeed);
 
-/// Les sillons du disque, un par passage.
+/// The grooves of the disc, one per passage.
 List<Groove?> groovesOf(Disc disc) => [
   for (var p = 1; p <= disc.passages; p++)
     if (disc.take(p) case final take?) [for (final i in take.velocities) i.value] else null,
@@ -127,7 +127,7 @@ class _PassagePage extends StatelessWidget {
             TokText('Passage ${loaded.number}', role: TextRole.title, size: 50),
             TokText('$measures\n${(take?.hands ?? loaded.hands).text}', role: TextRole.note),
             const Spacer(),
-            // Le disque prend l'autre moitié de la page.
+            // The disc takes the other half of the page.
             SizedBox(
               width: 172,
               child: FittedBox(

@@ -7,7 +7,7 @@ import 'actionable.dart';
 
 enum FileFormat { sheet, midi, photo }
 
-/// Une façon d'ajouter un morceau : un dessin, un titre et une explication.
+/// A way to add a piece: a drawing, a title and an explanation.
 class FormatCard extends StatelessWidget {
   const FormatCard({
     super.key,

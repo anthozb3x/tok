@@ -1,4 +1,4 @@
-/// Un moment ou une durée, en noires depuis le début du morceau.
+/// A moment or a duration, in quarter notes from the start of the piece.
 extension type const Beat._(double value) {
   factory Beat(num value) {
     if (!value.isFinite || value < 0) throw ArgumentError.value(value, 'beat');
@@ -11,12 +11,12 @@ extension type const Beat._(double value) {
   static const two = Beat._(2);
   static const four = Beat._(4);
 
-  /// Deux moments plus proches que ça sont le même.
+  /// Two moments closer than that are the same.
   static const noGap = 0.001;
 
   Beat operator +(Beat other) => Beat._(value + other.value);
 
-  /// Jamais avant le début du morceau.
+  /// Never before the start of the piece.
   Beat operator -(Beat other) => Beat._(value < other.value ? 0 : value - other.value);
   bool operator <(Beat other) => value < other.value;
   bool operator >(Beat other) => value > other.value;
@@ -25,10 +25,10 @@ extension type const Beat._(double value) {
   bool equal(Beat other) => (value - other.value).abs() < noGap;
 }
 
-/// L'écriture du nom des notes.
+/// How note names are written.
 enum NoteNames { french, english, none }
 
-/// Une hauteur, en numéro MIDI : le do central est 60.
+/// A pitch, as a MIDI number: middle C is 60.
 extension type const Pitch._(int midi) {
   factory Pitch(int midi) =>
       midi < 0 || midi > 127 ? throw RangeError.range(midi, 0, 127, 'hauteur') : Pitch._(midi);
@@ -47,7 +47,7 @@ extension type const Pitch._(int midi) {
   };
 }
 
-/// Une vitesse, en noires par minute.
+/// A speed, in quarter notes per minute.
 extension type const Tempo._(double perMinute) {
   factory Tempo(num perMinute) {
     if (!perMinute.isFinite || perMinute <= 0 || perMinute > 1000) {
@@ -66,7 +66,7 @@ extension type const Tempo._(double perMinute) {
   Tempo times(double factor) => Tempo(perMinute * factor);
 }
 
-/// L'identifiant d'une note, le même dans la partition, le morceau et les dessins.
+/// The identifier of a note, the same in the score, the piece and the drawings.
 extension type const NoteId._(String value) {
   factory NoteId(String value) =>
       value.isEmpty ? throw ArgumentError('id de note vide') : NoteId._(value);

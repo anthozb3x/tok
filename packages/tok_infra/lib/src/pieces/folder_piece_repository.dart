@@ -9,10 +9,10 @@ import '../files/json_file.dart';
 import 'review_json.dart';
 import 'piece_json.dart';
 
-/// Les fichiers d'un morceau livré avec l'app, par chemin dans son dossier.
+/// The files of a piece shipped with the app, by path in its folder.
 typedef Example = Future<Map<String, List<int>>> Function();
 
-/// Un dossier par morceau, dans `morceaux/`, tel que l'atelier les écrit.
+/// One folder per piece, in `morceaux/`, as the atelier writes them.
 class FolderPieceRepository implements PieceRepository {
   FolderPieceRepository(this._data, this._atelier, {this.examples = const {}});
 
@@ -20,7 +20,7 @@ class FolderPieceRepository implements PieceRepository {
   final Atelier _atelier;
   final Map<String, Example> examples;
 
-  /// Ce que Tok sait de l'origine d'un morceau, à côté des fichiers de l'atelier.
+  /// What Tok knows about where a piece comes from, next to the atelier's files.
   static const _origin = 'origine.json';
   static const _review = 'controle.json';
 
@@ -50,7 +50,7 @@ class FolderPieceRepository implements PieceRepository {
       return null;
     } on FormatException {
       return null;
-      // Une valeur impossible dans le fichier, comme une hauteur de 200.
+      // An impossible value in the file, like a pitch of 200.
       // ignore: avoid_catching_errors
     } on ArgumentError {
       return null;
@@ -87,7 +87,7 @@ class FolderPieceRepository implements PieceRepository {
         drawn = PieceDrawings(ribbons: await drawings('ruban'), pages: await drawings('passages'));
       }
     } on IOException {
-      // Un dessin manque : on peut jouer quand même.
+      // A drawing is missing: the piece can still be played.
     }
     return OpenedPiece(
       id: id,
@@ -152,7 +152,7 @@ class FolderPieceRepository implements PieceRepository {
     }
   }
 
-  /// Un nom de dossier simple, tiré du nom du fichier : « Für Élise.mxl » donne `fur-elise`.
+  /// A simple folder name, from the file name: "Für Élise.mxl" gives `fur-elise`.
   static String folderName(String file) {
     const using = 'àâäãáçéèêëíìîïñóòôöõúùûüýÿ';
     const sans = 'aaaaaceeeeiiiinooooouuuuyy';

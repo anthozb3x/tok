@@ -10,7 +10,7 @@ import 'painted_shape.dart';
 
 enum PianoPose { waiting, walking, step, running, jump, asleep, failed }
 
-/// Le personnage. En [Pose.marche], il change de pied à chaque temps.
+/// The character. In [PianoPose.walking], it changes foot on every beat.
 class WalkingPiano extends StatefulWidget {
   const WalkingPiano({
     super.key,
@@ -21,7 +21,7 @@ class WalkingPiano extends StatefulWidget {
 
   final PianoPose pose;
 
-  /// En temps par minute.
+  /// In beats per minute.
   final double tempo;
   final double size;
 
@@ -75,7 +75,7 @@ class _WalkingPianoState extends State<WalkingPiano> {
   }
 }
 
-/// Une seule pose, immobile.
+/// A single pose, still.
 class DrawnPose extends StatelessWidget {
   const DrawnPose({super.key, required this.pose, required this.size});
 

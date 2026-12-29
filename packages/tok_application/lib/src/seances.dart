@@ -1,11 +1,11 @@
 import 'package:tok_domain/tok_domain.dart';
 
-/// Prépare une séance avec les réglages de l'utilisateur.
+/// Prepares a session with the user's settings.
 class PrepareSession {
   const PrepareSession(this._clock);
   final Clock _clock;
 
-  /// Lève [SeanceImpossible] si la main choisie n'a rien à jouer.
+  /// Throws [SessionImpossible] if the chosen hand has nothing to play.
   Session call(
     Piece piece, {
     required Passage passage,
@@ -31,12 +31,12 @@ class PrepareSession {
   );
 }
 
-/// Fait entendre ce qui se passe dans une séance.
+/// Makes what happens in a session heard.
 class PlayNotes {
   const PlayNotes(this._instrument);
   final Instrument _instrument;
 
-  /// [intensites] rejoue une prise avec sa force, note par note.
+  /// [velocities] replays a take with its force, note by note.
   void call(
     List<GameEvent> events, {
     required bool metronome,
@@ -56,7 +56,7 @@ class PlayNotes {
   }
 }
 
-/// Rend un changement de réglage audible tout de suite.
+/// Makes a settings change heard at once.
 class ApplySettings {
   const ApplySettings(this._instrument, this._sound, this._pcKeyboard);
   final Instrument _instrument;
@@ -71,7 +71,7 @@ class ApplySettings {
   }
 }
 
-/// Fait sonner ce que l'utilisateur joue, d'où que ça vienne. Le son part avant tout le reste.
+/// Sounds what the user plays, wherever it comes from. The sound goes before everything else.
 class ListenToPlayer {
   ListenToPlayer(NoteSource source, Instrument instrument) {
     source.gestures.listen((gesture) {

@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_application/tok_application.dart';
 import 'package:tok_domain/tok_domain.dart';
 
-/// Ce dont les ViewModels ont besoin. `composition/` donne les vraies implémentations,
-/// les tests donnent des fausses.
+/// What the ViewModels need. `composition/` gives the real implementations, tests give fake
+/// ones.
 Never _mustProvide(Ref _) => throw UnimplementedError('service non fourni');
 
 final clockProvider = Provider<Clock>(_mustProvide);
@@ -18,7 +18,7 @@ final progressRepositoryProvider = Provider<ProgressRepository>(_mustProvide);
 
 final pcKeyboardProvider = Provider<MutableSource>(_mustProvide);
 
-/// Le chargement du piano, commencé au lancement.
+/// The loading of the piano, started at launch.
 final soundPreparationProvider = FutureProvider<SoundState>(_mustProvide);
 
 final applySettingsProvider = Provider(
@@ -44,7 +44,7 @@ final countPlayTimeProvider = Provider(
 final pickerProvider = Provider<FilesPicker>(_mustProvide);
 final openerProvider = Provider<Opener>(_mustProvide);
 
-/// `null` là où Tok ne sait pas se mettre à jour.
+/// `null` where Tok cannot update itself.
 final updaterProvider = Provider<Updater?>(_mustProvide);
 final photoModuleProvider = Provider<PhotoModule>(_mustProvide);
 final examinerProvider = Provider<PhotoExaminer>(_mustProvide);

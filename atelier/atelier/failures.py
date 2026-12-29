@@ -1,4 +1,4 @@
-"""Les échecs prévus. Les codes sont ceux de `RaisonEchec`, dans tok_domain."""
+"""The expected failures. The codes are those of `savedFailureReason`, in tok_infra."""
 
 MESSAGES = {
     "illisible": "Je n’arrive pas à lire ce fichier.",

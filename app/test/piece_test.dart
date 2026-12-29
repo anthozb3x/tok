@@ -16,7 +16,7 @@ DrawnSheet sheet(WidgetTester t) => t.widget(find.byType(DrawnSheet));
 Iterable<FallingNote> notes(WidgetTester t) => t.widgetList(find.byType(FallingNote));
 
 void main() {
-  testWidgets('ECR-01 le livre montre le passage, sa prise et sa partition, et se feuillette', (
+  testWidgets('ECR-01 the book shows the passage, its take and its sheet, and can be browsed', (
     tester,
   ) async {
     final bench = Bench(tester);
@@ -27,7 +27,7 @@ void main() {
     expect(find.byType(DrawnDisc), findsOneWidget);
     expect(sheet(tester).drawing.notes, contains('n1'));
     await bench.label('Page d’après');
-    // Pendant l'animation, les deux pages sont visibles.
+    // During the animation, both pages are visible.
     await tester.pump(const Duration(milliseconds: 200));
     expect(find.text('Passage 1'), findsOneWidget);
     await tester.pumpAndSettle();
@@ -36,7 +36,7 @@ void main() {
     expect(sheet(tester).drawing.notes, contains('n20'));
   });
 
-  testWidgets('ECR-02 jouer la touche et cliquer l’étiquette font la même chose', (tester) async {
+  testWidgets('ECR-02 playing the key and clicking the label do the same thing', (tester) async {
     final bench = Bench(tester);
     await bench.openOde();
     await bench.play(47);
@@ -56,7 +56,7 @@ void main() {
     ]) {
       await bench.play(pianoKey);
       expect((bench.loaded.phase as Playing).mode, mode);
-      // La touche qui lance le jeu n'est pas une fausse note.
+      // The key that starts the game is not a wrong note.
       expect((bench.loaded.phase as Playing).wrong, isEmpty);
       bench.vm.atBook();
       await tester.pump();
@@ -67,7 +67,7 @@ void main() {
     }
   });
 
-  testWidgets('ECR-03 en écoute, les touches et la partition suivent le son', (tester) async {
+  testWidgets('ECR-03 while listening, the keys and the sheet follow the sound', (tester) async {
     final bench = Bench(tester);
     await bench.openOde();
     await bench.label('Écouter');
@@ -75,7 +75,7 @@ void main() {
     expect(keyboard(tester).states, {64: PianoKeyState.toPlay});
     expect(keyboard(tester).pressed, contains(48));
     expect(sheet(tester).steps, ['n1']);
-    // À 70 %, une noire dure 857 ms.
+    // At 70%, a quarter note lasts 857 ms.
     await bench.wait(const Duration(milliseconds: 1750));
     expect(keyboard(tester).states, {65: PianoKeyState.toPlay});
     expect(sheet(tester).steps, ['n3']);
@@ -87,7 +87,7 @@ void main() {
     expect((bench.loaded.phase as Playing).mode, Mode.learn);
   });
 
-  testWidgets('ECR-04 les notes descendent vers leur touche, puis attendent', (tester) async {
+  testWidgets('ECR-04 notes fall towards their key, then wait', (tester) async {
     final bench = Bench(tester);
     await bench.openOde();
     await bench.label('Apprendre');
@@ -105,12 +105,12 @@ void main() {
     expect(sheet(tester).states, {'n1': NoteState.played});
   });
 
-  testWidgets('ECR-15 une note touche le clavier pile quand il faut la jouer', (tester) async {
+  testWidgets('ECR-15 a note touches the keyboard exactly when it must be played', (tester) async {
     final bench = Bench(tester);
     await bench.openOde();
     await bench.label('Prise');
     double bottom() => tester.getBottomLeft(find.byType(FallingNote).first).dy;
-    // Le décompte dure quatre temps : 3 428 ms à 70 %.
+    // The count-in lasts four beats: 3,428 ms at 70%.
     await bench.wait(const Duration(milliseconds: 2571));
     final keyboard = tester.getTopLeft(find.byType(DrawnKeyboard)).dy;
     expect(keyboard - bottom(), closeTo(81, 2));
@@ -120,9 +120,7 @@ void main() {
     expect((bench.loaded.phase as Playing).played, hasLength(1));
   });
 
-  testWidgets('JEU-20 par défaut, une prise attend et se grave en prenant son temps', (
-    tester,
-  ) async {
+  testWidgets('JEU-20 by default, a take waits and is engraved at one’s own pace', (tester) async {
     final bench = Bench(tester, settings: const Settings(welcomeSeen: true));
     await bench.openOde();
     await bench.label('Prise');
@@ -132,7 +130,7 @@ void main() {
     expect(bench.progress.discs[odeId]!.engraved, 1);
   });
 
-  testWidgets('ECR-05 le clavier zoome sur le passage et nomme les touches', (tester) async {
+  testWidgets('ECR-05 the keyboard zooms on the passage and names the keys', (tester) async {
     final bench = Bench(tester);
     await bench.openOde();
     expect(keyboard(tester).span.number, 36);
@@ -147,23 +145,26 @@ void main() {
     expect(keyboard(tester).names[60], 'C');
   });
 
-  testWidgets('ECR-06 une fausse note raye la touche, fait trébucher et dit quoi chercher', (
+  testWidgets(
+    'ECR-06 a wrong note stripes the key, makes the piano stumble and says what to look for',
+    (tester) async {
+      final bench = Bench(tester);
+      await bench.openOde();
+      await bench.label('Apprendre');
+      await bench.play(60);
+      expect(keyboard(tester).states[60], PianoKeyState.wrong);
+      expect(piano(tester).pose, PianoPose.failed);
+      expect(find.text('Cherche mi.'), findsOneWidget);
+      await bench.wait(second);
+      expect(keyboard(tester).states, {64: PianoKeyState.toPlay});
+      expect(find.text('Cherche mi.'), findsNothing);
+      expect(piano(tester).pose, PianoPose.walking);
+    },
+  );
+
+  testWidgets('ECR-07 the pause sets the tempo and the hand, and offers three ways on', (
     tester,
   ) async {
-    final bench = Bench(tester);
-    await bench.openOde();
-    await bench.label('Apprendre');
-    await bench.play(60);
-    expect(keyboard(tester).states[60], PianoKeyState.wrong);
-    expect(piano(tester).pose, PianoPose.failed);
-    expect(find.text('Cherche mi.'), findsOneWidget);
-    await bench.wait(second);
-    expect(keyboard(tester).states, {64: PianoKeyState.toPlay});
-    expect(find.text('Cherche mi.'), findsNothing);
-    expect(piano(tester).pose, PianoPose.walking);
-  });
-
-  testWidgets('ECR-07 la pause règle le tempo et la main, et propose trois suites', (tester) async {
     final bench = Bench(tester);
     await bench.openOde();
     await bench.label('Apprendre');
@@ -190,7 +191,7 @@ void main() {
     expect(bench.loaded.phase, isA<AtBook>());
   });
 
-  testWidgets('ECR-08 une prise ratée montre où ça coince et propose d’y travailler', (
+  testWidgets('ECR-08 a failed take shows where it gets stuck and offers to work on it', (
     tester,
   ) async {
     final bench = Bench(tester);
@@ -213,7 +214,7 @@ void main() {
     expect((bench.loaded.phase as Playing).mode, Mode.take);
   });
 
-  testWidgets('ECR-09 une prise gravée passe en encre, trace le sillon et saute', (tester) async {
+  testWidgets('ECR-09 an engraved take turns to ink, traces the groove and jumps', (tester) async {
     final bench = Bench(tester);
     await bench.openOde();
     await bench.label('Prise');
@@ -229,14 +230,14 @@ void main() {
     expect(bench.loaded.number, 2);
   });
 
-  testWidgets('ECR-11 le clavier débranché met en pause, le rebrancher permet de reprendre', (
+  testWidgets('ECR-11 an unplugged keyboard pauses, plugging it back in lets us resume', (
     tester,
   ) async {
     final bench = Bench(tester);
     await bench.openOde();
     bench.take.unplug();
     await tester.pump();
-    // Au livre, rien ne s'interrompt.
+    // In the book, nothing is interrupted.
     expect(bench.loaded.phase, isA<AtBook>());
     bench.take.plugIn();
     await bench.label('Apprendre');
@@ -256,7 +257,7 @@ void main() {
     expect(bench.loaded.phase, isA<Playing>());
   });
 
-  testWidgets('ECR-12 Échap met en pause, les flèches tournent les pages, Tab atteint tout', (
+  testWidgets('ECR-12 Escape pauses, the arrows turn the pages, Tab reaches everything', (
     tester,
   ) async {
     final bench = Bench(tester);
@@ -266,7 +267,7 @@ void main() {
     expect(bench.loaded.number, 3);
     await bench.pianoKey(LogicalKeyboardKey.arrowLeft);
     expect(bench.loaded.number, 2);
-    // La tabulation passe par chaque étiquette : on valide la première « Apprendre ».
+    // Tab goes through every label: we confirm the first "Apprendre".
     for (var i = 0; i < 30 && bench.loaded.phase is AtBook; i++) {
       await bench.pianoKey(LogicalKeyboardKey.tab);
       final focus = FocusManager.instance.primaryFocus!.context!;
@@ -284,7 +285,7 @@ void main() {
     expect(bench.loaded.phase, isA<Playing>());
   });
 
-  testWidgets('ECR-10 ECR-14 l’Ode à la joie, passage par passage, jusqu’à « Tout est gravé »', (
+  testWidgets('ECR-10 ECR-14 the Ode to Joy, passage by passage, up to "Tout est gravé"', (
     tester,
   ) async {
     final bench = Bench(tester);
@@ -300,14 +301,14 @@ void main() {
     for (var p = 1; p <= 4; p++) {
       expect(find.text('Passage $p'), findsOneWidget);
     }
-    // 14 notes sur 15, sauf le passage 3 : 16 sur 17.
+    // 14 notes out of 15, except passage 3: 16 out of 17.
     expect(find.text('93 %'), findsNWidgets(3));
     expect(find.text('94 %'), findsOneWidget);
     expect(bench.progress.discs[odeId]!.complete, isTrue);
     final disc = tester.widget<DrawnDisc>(find.byType(DrawnDisc));
     expect(disc.grooves.nonNulls, hasLength(4));
 
-    // « Réécouter mes prises » joue tout le morceau à la suite.
+    // "Réécouter mes prises" plays the whole piece in a row.
     bench.sound.played.clear();
     await bench.label('Réécouter mes prises');
     await bench.wait(const Duration(seconds: 58), image: 100);
@@ -315,7 +316,7 @@ void main() {
     expect(bench.sound.played, hasLength(81));
   });
 
-  testWidgets('ECR-07 changer d’onglet en plein jeu met en pause', (tester) async {
+  testWidgets('ECR-07 changing tabs while playing pauses', (tester) async {
     final bench = Bench(tester);
     await bench.openOde();
     await bench.label('Apprendre');
@@ -328,7 +329,7 @@ void main() {
     expect(bench.progress.played.days.values.single, greaterThan(Duration.zero));
   });
 
-  testWidgets('ECR-03 un morceau MIDI se joue sans partition', (tester) async {
+  testWidgets('ECR-03 a MIDI piece is played without a sheet', (tester) async {
     final bench = Bench(tester, pieces: [readOde(drawings: false)]);
     await bench.openOde();
     expect(find.textContaining('fichier MIDI'), findsOneWidget);

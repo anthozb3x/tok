@@ -6,10 +6,10 @@ import 'midi_file.dart';
 
 typedef _RawNote = ({int midi, double start, double end});
 
-/// Les débuts et les fins s'arrondissent au 1/24 de noire : assez fin pour les triolets.
+/// Starts and ends round to 1/24 of a quarter note: fine enough for triplets.
 const _grid = 24;
 
-/// Lit un fichier MIDI. Il n'a pas de partition, seulement des notes.
+/// Reads a MIDI file. It has no sheet, only notes.
 ParsedSheet readMidi(List<int> octets, String defaultTitle) {
   final file = MidiFile.read(octets);
   double beat(int tick) => (tick / file.ticksPerBeat * _grid).round() / _grid;
@@ -62,7 +62,7 @@ List<_RawNote> _notes(List<MidiEvent> track, double Function(int) beat) {
   return notes;
 }
 
-/// La piste la plus aiguë est la main droite. Seule, une piste se coupe au do central.
+/// The highest track is the right hand. A single track is split at middle C.
 List<(Hand, _RawNote)> _separate(List<List<_RawNote>> tracks) {
   double average(List<_RawNote> p) => p.fold(0, (s, n) => s + n.midi) / p.length;
   final high = tracks.isEmpty ? null : tracks.reduce((a, b) => average(b) > average(a) ? b : a);

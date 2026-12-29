@@ -14,12 +14,12 @@ class ProgressState {
     this.damaged = const [],
   });
 
-  /// Le dernier joué d'abord, puis les plus avancés.
+  /// The last one played first, then the most advanced.
   final List<Shelving> pieces;
   final List<(DateTime, Duration)> week;
   final Shelving? last;
 
-  /// Les fichiers illisibles que Tok a mis de côté.
+  /// The unreadable files Tok has set aside.
   final List<String> damaged;
 
   int get engraved => pieces.fold(0, (n, m) => n + m.disc.engraved);
@@ -27,7 +27,7 @@ class ProgressState {
   bool get empty => engraved == 0 && total == Duration.zero;
 }
 
-/// Relu à chaque visite : on vient souvent de jouer.
+/// Read again on every visit: we have often just played.
 final progressProvider = AsyncNotifierProvider.autoDispose<ProgressViewModel, ProgressState>(
   ProgressViewModel.new,
 );
@@ -49,7 +49,7 @@ class ProgressViewModel extends AsyncNotifier<ProgressState> {
     );
   }
 
-  /// Ouvre un morceau à son premier passage non gravé.
+  /// Opens a piece at its first passage not engraved yet.
   Future<void> open(Shelving piece) =>
       ref.read(repertoireProvider.notifier).openIndex(piece.card.id);
 }

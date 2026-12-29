@@ -12,7 +12,7 @@ void main() {
   late String base;
   late Object? release;
   var closed = false;
-  // Un faux installeur, qui note ce qu'on lui demande.
+  // A fake installer, which notes what it is asked.
   final installer = utf8.encode('#!/bin/sh\necho "\$@" > "\$(dirname "\$0")/../options"\n');
 
   setUp(() async {
@@ -63,7 +63,7 @@ void main() {
       );
 
   test(
-    'MAJ-01 hors ligne ou avec une réponse inattendue, rien',
+    'MAJ-01 offline or with an unexpected answer, nothing',
     () => using((update) async {
       for (final response in [
         null,
@@ -81,7 +81,7 @@ void main() {
   );
 
   test(
-    'MAJ-02 seule une version plus récente compte',
+    'MAJ-02 only a newer version counts',
     () => using((update) async {
       for (final (version, expected) in [('0.1.9', false), ('0.2.0', false), ('0.10.0', true)]) {
         release = publish(version);
@@ -91,7 +91,7 @@ void main() {
   );
 
   test(
-    'MAJ-04 un installeur venu d’ailleurs ou sans empreinte est refusé',
+    'MAJ-04 an installer from elsewhere or without a checksum is refused',
     () => using((update) async {
       release = publish('0.3.0', address: 'https://ailleurs.exemple/Tok-0.3.0.exe');
       expect(await update.search(), isNull);
@@ -101,7 +101,7 @@ void main() {
   );
 
   test(
-    'MAJ-04 un installeur abîmé est effacé',
+    'MAJ-04 a damaged installer is erased',
     () => using((update) async {
       release = publish('0.3.0', checksum: '0' * 64);
       final newVersion = (await update.search())!;
@@ -113,7 +113,7 @@ void main() {
   );
 
   test(
-    'MAJ-05 l’installeur part en silence, Tok se ferme, puis tout est rangé',
+    'MAJ-05 the installer starts silently, Tok closes, then everything is tidied',
     () => using((update) async {
       release = publish('0.3.0');
       final newVersion = (await update.search())!;
@@ -135,5 +135,5 @@ void main() {
   );
 }
 
-/// Les tests de Flutter coupent le réseau. Ici, on parle à un serveur local.
+/// Flutter tests cut the network. Here, we talk to a local server.
 class _RealNetwork extends HttpOverrides {}

@@ -1,4 +1,4 @@
-/// Un événement qui compte pour Tok, à une heure donnée en « ticks ».
+/// An event that matters to Tok, at a time given in ticks.
 sealed class MidiEvent {
   const MidiEvent(this.tick);
   final int tick;
@@ -31,7 +31,7 @@ class MidiTitle extends MidiEvent {
   final String text;
 }
 
-/// Un fichier MIDI standard, réduit à ses événements utiles.
+/// A standard MIDI file, reduced to its useful events.
 class MidiFile {
   MidiFile._(this.ticksPerBeat, this.tracks);
 
@@ -58,7 +58,7 @@ class MidiFile {
   final int ticksPerBeat;
   final List<List<MidiEvent>> tracks;
 
-  /// Le canal 10, compté à partir de 0 : la batterie.
+  /// Channel 10, counted from 0: the drums.
   static const _drums = 9;
 
   static List<MidiEvent> _readTrack(_Stream stream) {

@@ -16,7 +16,7 @@ import 'package:tok_domain/tok_domain.dart' hide Groove;
 
 import 'fake_services.dart';
 
-/// Toute l'app, avec un faux clavier, un faux son et une horloge qu'on avance à la main.
+/// The whole app, with a fake keyboard, a fake sound and a clock moved by hand.
 class Bench {
   Bench(
     this.tester, {
@@ -41,7 +41,7 @@ class Bench {
   late final source = FakeSource(clock);
   late ProviderContainer container;
 
-  /// Ce qui se garde d'une fois à l'autre. En mémoire ici, sur le disque dans le bout en bout.
+  /// What is kept from one time to the next. In memory here, on disk in the end-to-end test.
   List<Override> get repositories => [
     settingsRepositoryProvider.overrideWithValue(settingsRepository),
     startSettingsProvider.overrideWithValue(settings),
@@ -88,13 +88,13 @@ class Bench {
     await tester.pump();
   }
 
-  /// Change les réglages sans relancer l'app.
+  /// Changes the settings without relaunching the app.
   Future<void> adjust(Settings settings) async {
     container.read(settingsProvider.notifier).change((_) => settings);
     await tester.pump();
   }
 
-  /// Laisse finir ce qui attend un disque ou un outil, sans faire avancer l'heure.
+  /// Lets whatever waits for a disk or a tool finish, without moving the clock.
   Future<void> settle() async {
     for (var i = 0; i < 6; i++) {
       await tester.pump();
@@ -109,7 +109,7 @@ class Bench {
   PieceViewModel get vm => container.read(pieceProvider.notifier);
   LoadedPiece get loaded => container.read(pieceProvider) as LoadedPiece;
 
-  /// Laisse passer du temps, image par image.
+  /// Lets time go by, frame by frame.
   Future<void> wait(Duration duration, {int image = 16}) async {
     for (var remaining = duration.inMilliseconds; remaining > 0; remaining -= image) {
       final steps = Duration(milliseconds: remaining < image ? remaining : image);
@@ -118,7 +118,7 @@ class Bench {
     }
   }
 
-  /// Une touche brève, un instant plus tard.
+  /// A short key press, a moment later.
   Future<void> play(int midi, [Force force = Force.average]) async {
     await wait(const Duration(milliseconds: 4));
     source.press(midi, force);
@@ -141,7 +141,7 @@ class Bench {
     await tester.pump();
   }
 
-  /// Joue une prise qui attend. [fautes] : les notes cherchées à côté avant d'être trouvées.
+  /// Plays a take that waits. [mistakes]: the notes searched for before being found.
   Future<void> playUnhurried({Set<int> mistakes = const {}}) async {
     final notes = loaded.piece
         .notesOf(loaded.passage)
@@ -155,7 +155,7 @@ class Bench {
     await wait(const Duration(seconds: 6), image: 100);
   }
 
-  /// Joue une prise au tempo du passage ouvert. [garder] choisit les notes jouées.
+  /// Plays a take at tempo of the open passage. [keep] chooses the notes played.
   Future<void> playTake({bool Function(int rank)? keep}) async {
     final tempo = loaded.speed.de(loaded.piece.tempo);
     final initial = clock.now;
@@ -174,7 +174,7 @@ class Bench {
     await wait(tempo.duration(Beat(3)), image: 100);
   }
 
-  /// Compare l'écran à son image, sous Linux seulement comme dans tok_design.
+  /// Compares the screen to its picture, on Linux only as in tok_design.
   Future<void> compare(String name) async {
     if (Platform.isLinux) {
       await expectLater(find.byType(AppTok), matchesGoldenFile('images/$name.png'));

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// Une forme de la marque, agrandie de [boite] à la taille du widget.
+/// A shape of the brand, scaled from [box] to the size of the widget.
 class PaintedShape extends CustomPainter {
   const PaintedShape({required this.path, required this.box, required this.tone, this.background});
 

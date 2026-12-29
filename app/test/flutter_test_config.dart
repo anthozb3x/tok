@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Charge les vraies polices : sans elles, les tests n'affichent que des carrés.
+/// Loads the real fonts: without them, tests only show squares.
 Future<void> testExecutable(FutureOr<void> Function() tests) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   const fonts = {

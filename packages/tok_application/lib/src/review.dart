@@ -1,6 +1,6 @@
 import 'package:tok_domain/tok_domain.dart';
 
-/// Écrit une correction, ou revient dessus. Les prises des autres passages restent.
+/// Writes a correction, or undoes it. The takes of the other passages stay.
 class CorrectMeasure {
   const CorrectMeasure(this._pieces, this._progress);
   final PieceRepository _pieces;
@@ -16,7 +16,7 @@ class CorrectMeasure {
     return failure;
   }
 
-  /// La prise du passage corrigé ne correspond plus à ses notes.
+  /// The take of the corrected passage no longer matches its notes.
   Future<void> _eraseTake(OpenedPiece open, int measure) async {
     final passages = open.piece.passages;
     final passage = passages.firstWhere((p) => measure >= p.first && measure <= p.last);

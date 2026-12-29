@@ -23,7 +23,7 @@ Bench benchWith(WidgetTester tester, List<Doubt> doubts) =>
 void main() {
   Verification verification(Bench b) => b.container.read(reviewProvider) as Verification;
 
-  testWidgets('CTL-05 un passage douteux se joue mais ne se grave pas, et l’app dit pourquoi', (
+  testWidgets('CTL-05 a doubtful passage can be played but not engraved, and the app says why', (
     tester,
   ) async {
     final bench = benchWith(tester, [missing]);
@@ -36,14 +36,14 @@ void main() {
     await bench.label('Vérifier la mesure 6');
     await bench.settle();
     expect(find.text('Il manque un demi-temps.'), findsOneWidget);
-    // Un passage sans doute se grave, lui.
+    // A passage without doubt does get engraved.
     await bench.openWithoutRewind(passage: 1);
     await bench.label('Prise');
     await bench.playTake();
     expect(bench.progress.discs[odeId]!.engraved, 1);
   });
 
-  testWidgets('CTL-06 la vérification montre, fait écouter et laisse valider', (tester) async {
+  testWidgets('CTL-06 checking shows, plays and lets one confirm', (tester) async {
     final bench = benchWith(tester, [
       missing,
       Doubt(kind: DoubtKind.accidental, measure: 9, hand: Hand.left, note: NoteId('n44')),
@@ -71,7 +71,7 @@ void main() {
     expect(bench.loaded.doubt, isNull);
   });
 
-  testWidgets('CTL-06 la photo d’origine s’affiche si elle existe', (tester) async {
+  testWidgets('CTL-06 the original photo is shown if it exists', (tester) async {
     final ode = readOde();
     final bench = Bench(
       tester,
@@ -92,18 +92,16 @@ void main() {
     expect(tester.widget<PickedImage>(find.byType(PickedImage)).path, '/photos/1.jpg');
   });
 
-  testWidgets('CTL-07 on choisit une note, on joue la bonne et on choisit sa durée', (
-    tester,
-  ) async {
+  testWidgets('CTL-07 choose a note, play the right one and choose its duration', (tester) async {
     final bench = benchWith(tester, [missing]);
     await bench.openOde(passage: 2);
     await bench.button('Vérifier la mesure 6');
     await bench.settle();
     await bench.label('Corriger');
-    // La note en cause est déjà choisie.
+    // The note in question is already chosen.
     expect(verification(bench).draft!.note!.id.value, 'n27');
     await bench.compare('19-corriger-une-mesure');
-    // La touche de l'étiquette « Annuler » est une note comme les autres.
+    // The key of the "Annuler" label is a note like any other.
     await bench.play(47);
     expect(verification(bench).draft!.note!.pitch!.midi, 47);
     await tester.tap(find.byType(FigureButton).last);
@@ -130,7 +128,7 @@ void main() {
     expect(find.text('Tout est vérifié.'), findsOneWidget);
   });
 
-  testWidgets('CTL-08 une correction efface la prise du passage et garde les autres', (
+  testWidgets('CTL-08 a correction erases the take of its passage and keeps the others', (
     tester,
   ) async {
     final bench = benchWith(tester, [missing])..progress.discs[odeId] = disc({1: 96, 2: 90, 4: 91});
@@ -142,7 +140,7 @@ void main() {
     bench.pieces.correctionFailure = const ImportFailure(FailureReason.drawing);
     await bench.label('Valider la mesure');
     await bench.settle();
-    // Un échec garde le brouillon et les prises.
+    // A failure keeps the draft and the takes.
     expect(find.textContaining('Je n’ai pas pu écrire'), findsOneWidget);
     expect(verification(bench).draft!.change, isTrue);
     expect(bench.progress.discs[odeId]!.engraved, 3);
@@ -152,7 +150,7 @@ void main() {
     expect(bench.progress.discs[odeId]!.grooves.keys, [1, 4]);
   });
 
-  testWidgets('CTL-09 on annule un geste, ou une correction déjà écrite', (tester) async {
+  testWidgets('CTL-09 an edit can be undone, or a correction already written', (tester) async {
     final ode = readOde();
     final bench = Bench(
       tester,
@@ -188,7 +186,7 @@ void main() {
     expect(bench.pieces.corrections, isEmpty);
   });
 
-  testWidgets('CTL-10 « Cette note est fausse » crée un doute sur la mesure', (tester) async {
+  testWidgets('CTL-10 "Cette note est fausse" raises a doubt on the measure', (tester) async {
     final bench = Bench(tester);
     await bench.openOde(passage: 2);
     await bench.label('Écouter');
@@ -197,7 +195,7 @@ void main() {
     await bench.button('Cette note est fausse');
     final doubt = bench.pieces.opened[odeId]!.checkup.toVerify.single;
     expect((doubt.kind, doubt.measure), (DoubtKind.reported, 6));
-    // L'écoute continue.
+    // Listening carries on.
     expect(bench.loaded.phase, isA<Playing>());
     await bench.label('À toi de jouer');
     for (final midi in [64, 64, 65, 67, 67, 65, 64, 62]) {

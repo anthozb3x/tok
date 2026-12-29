@@ -4,7 +4,7 @@ import '../play/play_values.dart';
 import '../hardware/gestures.dart';
 import '../sheet/values.dart';
 
-/// Les préférences de l'utilisateur.
+/// The user's preferences.
 @immutable
 class Settings {
   const Settings({
@@ -25,34 +25,34 @@ class Settings {
     this.checkForUpdates = true,
   });
 
-  /// L'`id` du clavier MIDI choisi.
+  /// The `id` of the chosen MIDI keyboard.
   final String? keyboard;
   final KeyboardRange range;
   final bool pcKeyboard;
 
-  /// Faux : le piano de l'utilisateur fait déjà le son.
+  /// False: the user's piano already makes the sound.
   final bool tokSound;
   final double volume;
   final bool metronome;
 
-  /// Le nom de la sortie audio, ou `null` pour celle du système.
+  /// The name of the audio output, or `null` for the system's.
   final String? output;
   final NoteNames names;
   final Speed startTempo;
   final bool countIn;
   final bool wait;
 
-  /// Une prise n'attend pas : chaque note se joue à son heure.
+  /// A take does not wait: every note is played on time.
   final bool takeAtTempo;
 
-  /// `null` tant que l'utilisateur n'a rien choisi : on suit le système.
+  /// `null` until the user chooses: we follow the system.
   final bool? reducedMotion;
   final bool welcomeSeen;
 
-  /// Demander à GitHub, au lancement, s'il existe une version plus récente.
+  /// Ask GitHub, at launch, whether there is a newer version.
   final bool checkForUpdates;
 
-  /// La sortie audio d'après, puis celle du système.
+  /// The next audio output, then the system's.
   Settings nextOutput(List<String> outputs) {
     final rank = output == null ? 0 : outputs.indexOf(output!) + 1;
     return copy(output: () => outputs.elementAtOrNull(rank));
@@ -93,9 +93,9 @@ class Settings {
   );
 }
 
-/// Garde les préférences d'une fois à l'autre.
+/// Keeps the preferences from one time to the next.
 abstract interface class SettingsRepository {
-  /// Les réglages gardés, ou ceux de départ si rien n'est lisible.
+  /// The kept settings, or the initial ones if nothing can be read.
   Future<Settings> read();
   Future<void> keep(Settings settings);
 }

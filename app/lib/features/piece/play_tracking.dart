@@ -2,7 +2,7 @@ import 'package:tok_domain/tok_domain.dart';
 
 import 'piece_state.dart';
 
-/// Traduit les événements du moteur en ce que l'écran de jeu montre.
+/// Turns the engine's events into what the playing screen shows.
 class PlayTracking {
   PlayTracking(Piece piece, this._request)
     : _step = NoteStep.group(
@@ -15,7 +15,7 @@ class PlayTracking {
             ),
       );
 
-  /// Combien de temps une fausse note reste rayée.
+  /// How long a wrong note stays striped.
   static const stripe = Duration(milliseconds: 900);
 
   final SessionRequest _request;
@@ -73,7 +73,7 @@ class PlayTracking {
     );
   }
 
-  /// En écoute, la surbrillance suit la main choisie. Un accord avance d'un bloc.
+  /// While listening, the highlight follows the chosen hand. A chord moves as one block.
   List<Note> _add(List<Note> current, Note note, Set<NoteId> played) {
     if (!_request.hands.includes(note.hand) || note.grace) return current;
     final set = current.isNotEmpty && note.start.value - current.first.start.value < NoteStep.gap;
@@ -93,7 +93,7 @@ class PlayTracking {
     return const [];
   }
 
-  /// Efface la rayure d'une fausse note quand son temps est passé.
+  /// Clears the stripes of a wrong note when its time is over.
   Playing soothe(Playing game, Duration now) =>
       game.wrong.isEmpty || now < _stripeEnd ? game : game.copy(wrong: const {}, index: () => null);
 }

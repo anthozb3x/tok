@@ -21,7 +21,7 @@ double contrast(Color a, Color b) {
 void main() {
   final readme = File('../../docs/design/README.md').readAsStringSync();
 
-  test('DES-01 les tons du design sont là, et aucune autre couleur', () {
+  test('DES-01 the tones of the design are there, and no other color', () {
     final expected = {
       ...RegExp(r'\| `#([0-9A-F]{6})` \|').allMatches(readme).map((m) => m[1]!),
       ...RegExp(r'sillons `#([0-9A-F]{6})`').allMatches(readme).map((m) => m[1]!),
@@ -41,7 +41,7 @@ void main() {
     }
   });
 
-  test('DES-02 les styles de texte prennent les deux polices de la marque', () {
+  test('DES-02 the text styles use the two fonts of the brand', () {
     for (final style in [Typo.title(Typo.screenTitleSize), Typo.title()]) {
       expect(style.fontFamily, contains('Bricolage Grotesque'));
       expect(style.fontWeight, FontWeight.w800);
@@ -53,7 +53,7 @@ void main() {
     }
   });
 
-  test('DES-11 chaque couple texte et fond a un contraste d’au moins 4,5', () {
+  test('DES-11 every pair of text and background has a contrast of at least 4.5', () {
     for (final (text, background) in [
       (Tones.ink, Tones.paper),
       (Tones.ink, Tones.lightPaper),
@@ -70,7 +70,7 @@ void main() {
         reason: '$text sur $background',
       );
     }
-    // Les tons trop pâles ne servent jamais à écrire.
+    // Tones too pale are never used to write.
     for (final f in sources('lib').where((f) => !f.path.endsWith('tones.dart'))) {
       expect(
         RegExp(r'Typo\.\w+\([^)]*(dejaJoue|portee|papierSombre)').hasMatch(f.readAsStringSync()),
@@ -80,7 +80,7 @@ void main() {
     }
   });
 
-  test('DES-12 chaque composant du tableau a un seul widget public', () {
+  test('DES-12 every component of the table has a single public widget', () {
     final board = readme.split('## Un composant, un widget')[1].split('## Traduire')[0];
     final widgets = RegExp(
       r'^\| `[^|]+\| `(\w+)` \|',
@@ -94,7 +94,7 @@ void main() {
     }
   });
 
-  test('DES-14 la galerie montre tous les composants et reste hors de l’app', () {
+  test('DES-14 the gallery shows every component and stays out of the app', () {
     String fileNameOf(String w) =>
         w.replaceAllMapped(RegExp('(?<=.)[A-Z]'), (m) => '_${m[0]}').toLowerCase();
     final board = readme.split('## Un composant, un widget')[1].split('## Traduire')[0];

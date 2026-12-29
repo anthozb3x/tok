@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Ce que Tok livre et que Flutter ne connaît pas : sons, polices, Verovio.
+/// What Tok ships that Flutter does not know about: sounds, fonts, Verovio.
 const _books = {
   'Tok, sons du piano (Salamander Grand Piano)': 'assets/sons/CREDITS.md',
   'Tok, police Bricolage Grotesque':

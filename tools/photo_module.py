@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Le module photo : homr, ses modèles et Python, dans un dossier autonome que l'app télécharge.
+"""The photo module: homr, its models and Python, in a self-contained folder the app downloads.
 
-python tools/photo_module.py preparer              crée atelier/photo/.venv, avec les modèles
-python tools/photo_module.py construire <dossier>  fait l'archive, l'essaie et note sa taille
+python tools/photo_module.py prepare          creates atelier/photo/.venv, with the models
+python tools/photo_module.py build <folder>   makes the archive, tries it and notes its size
 
-La description va dans app/assets/module_photo.json. L'adresse de l'archive y est vide tant que
-personne n'a choisi où l'héberger : voir docs/A_TESTER.md.
+The description goes in app/assets/module_photo.json. The archive's address is empty there until
+someone chooses where to host it: see docs/A_TESTER.md.
 """
 import hashlib
 import json
@@ -61,7 +61,7 @@ def attempt(reader):
 
 
 def _without_python():
-    # Windows a besoin de SystemRoot et de TEMP. Le Python installé, lui, ne doit pas servir.
+    # Windows needs SystemRoot and TEMP. The installed Python must not be used.
     return {k: v for k, v in os.environ.items() if not k.startswith("PYTHON") and k != "PATH"}
 
 
@@ -74,9 +74,9 @@ def note(archive):
 
 def main():
     match sys.argv[1:]:
-        case ["preparer"]:
+        case ["prepare"]:
             prepare()
-        case ["construire", target]:
+        case ["build", target]:
             build(Path(target))
         case _:
             raise SystemExit(__doc__)

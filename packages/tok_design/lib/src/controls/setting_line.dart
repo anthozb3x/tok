@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../base/tones.dart';
 import '../base/typo.dart';
 
-/// Un réglage : son titre, une aide et le contrôle à droite.
+/// A setting: its title, a hint and the control on the right.
 class SettingLine extends StatelessWidget {
   const SettingLine({super.key, required this.title, this.hint, this.review});
 
@@ -33,7 +33,7 @@ class SettingLine extends StatelessWidget {
   );
 }
 
-/// Des réglages l'un sous l'autre, séparés par un trait de papier.
+/// Settings one under the other, separated by a paper line.
 class SettingsList extends StatelessWidget {
   const SettingsList({super.key, required this.lines});
 

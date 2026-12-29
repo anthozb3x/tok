@@ -7,8 +7,8 @@ import 'package:tok_domain/tok_domain.dart';
 
 import '../download/verified_download.dart';
 
-/// Le module photo, téléchargé dans le dossier des données. [fiche] est `module_photo.json` :
-/// version, adresse, taille et empreinte de l'archive.
+/// The photo module, downloaded in the data folder. [card] is `module_photo.json`: version,
+/// address, size and checksum of the archive.
 class DownloadedPhotoModule implements PhotoModule {
   DownloadedPhotoModule(this._data, String card, {String? address, HttpClient? client})
     : _client = client ?? HttpClient() {
@@ -62,7 +62,7 @@ class DownloadedPhotoModule implements PhotoModule {
       if (staging.existsSync()) await staging.delete(recursive: true);
       await extractFileToDisk(archive.path, staging.path);
       if (!Platform.isWindows) await Process.run('chmod', ['-R', 'u+x', staging.path]);
-      // Le dossier ne prend son nom qu'une fois complet.
+      // The folder only takes its name once complete.
       await staging.rename(_folder.path);
     } finally {
       if (staging.existsSync()) staging.deleteSync(recursive: true);

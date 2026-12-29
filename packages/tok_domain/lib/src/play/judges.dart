@@ -4,18 +4,18 @@ import 'events.dart';
 import 'timeline.dart';
 import 'play_values.dart';
 
-/// Dit si ce que joue l'utilisateur est juste.
+/// Tells whether what the user plays is correct.
 abstract interface class Judge {
   List<GameEvent> play(Pitch pitch, Force force, Duration now);
 
-  /// Ce que le temps qui passe décide.
+  /// What passing time decides.
   List<GameEvent> advance(Duration now);
   bool get finished;
   Result get result;
   List<Force> get velocities;
 }
 
-/// Apprendre : le morceau attend la bonne note.
+/// Learning: the piece waits for the right note.
 class LearnJudge implements Judge {
   LearnJudge(List<Note> notes, {this.asTake = false})
     : steps = NoteStep.group(notes),
@@ -24,10 +24,10 @@ class LearnJudge implements Judge {
           if (n.grace) n,
       ];
 
-  /// Rejouer le pas d'avant juste après l'avoir réussi n'est pas une erreur.
+  /// Playing the previous step again right after passing it is not a mistake.
   static const tolerance = Duration(milliseconds: 120);
 
-  /// Une prise qui attend : une note n'est juste que si on la trouve sans se tromper.
+  /// A take that waits: a note is only correct if found without a mistake.
   final bool asTake;
 
   final List<NoteStep> steps;
@@ -81,7 +81,7 @@ class LearnJudge implements Judge {
         steps[_rank - 1].notes.any((n) => n.pitch == pitch);
   }
 
-  /// Entre le pas d'avant et le pas d'après, une petite note est à sa place.
+  /// Between the previous step and the next, a grace note is in its place.
   bool _graceNote(Pitch pitch) {
     final before = _rank == 0 ? Beat.zero : steps[_rank - 1].start;
     final after = _rank + 1 < steps.length ? steps[_rank + 1].start : null;
@@ -119,7 +119,7 @@ class LearnJudge implements Judge {
   ];
 }
 
-/// Prise au tempo : chaque note se joue à son heure.
+/// A take at tempo: every note is played on time.
 class TakeJudge implements Judge {
   TakeJudge(List<Note> notes, this._timeline)
     : _notes = [
@@ -131,7 +131,7 @@ class TakeJudge implements Judge {
           if (n.grace) n,
       ];
 
-  /// De part et d'autre de l'heure exacte, quel que soit le tempo.
+  /// On either side of the exact time, whatever the tempo.
   static const window = Duration(milliseconds: 240);
 
   final Timeline _timeline;
@@ -147,7 +147,7 @@ class TakeJudge implements Judge {
 
   @override
   List<GameEvent> play(Pitch pitch, Force force, Duration now) {
-    // Avant le départ, on peut se chauffer les doigts.
+    // Before the start, fingers may warm up.
     if (now + window < _timeline.timeOf(_notes.first.start.value)) return const [];
     Note? near;
     for (final n in _notes) {

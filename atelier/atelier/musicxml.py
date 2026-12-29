@@ -1,4 +1,4 @@
-"""Lit un MusicXML et en tire les notes, comme `lecteur_musicxml.dart`."""
+"""Reads a MusicXML file and extracts its notes, like `musicxml_reader.dart`."""
 import io
 import xml.etree.ElementTree as ET
 import zipfile
@@ -14,7 +14,7 @@ HEADER = ('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE score-partwise PUBL
 
 
 def open_score(octets, extension):
-    """La racine de la partition, d'un `.musicxml` ou d'un `.mxl`."""
+    """The root of the score, from a `.musicxml` or a `.mxl`."""
     try:
         root = ET.fromstring(_decompress(octets) if extension == ".mxl" else octets)
     except (ET.ParseError, zipfile.BadZipFile, KeyError, StopIteration, ValueError) as e:
@@ -40,9 +40,9 @@ def write(root):
 
 
 def identifier(root):
-    """Donne un `id` unique à chaque note, sans toucher à ceux qui existent.
+    """Gives every note a unique `id`, without touching the existing ones.
 
-    La règle est la même dans `lecteur_musicxml.dart`.
+    The rule is the same in `musicxml_reader.dart`.
     """
     reserves = Counter(n.get("id") for n in root.iter("note") if n.get("id"))
     given = set()
@@ -59,7 +59,7 @@ def identifier(root):
 
 
 def read(root, title):
-    """`identifier` doit être passé avant."""
+    """`identifier` must have run before."""
     parts = [_Part(rank) for rank, _ in enumerate(root.findall("part"))]
     try:
         for reading, part in zip(parts, root.findall("part")):

@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tok_design/tok_design.dart';
 
-/// Les tests n'affichent que des carrés tant que les vraies polices ne sont pas chargées.
+/// Tests only show squares until the real fonts are loaded.
 Future<void> loadFonts() async {
   TestWidgetsFlutterBinding.ensureInitialized();
   const fonts = {
@@ -26,7 +26,7 @@ void adjust(WidgetTester tester, Size window) {
   addTearDown(tester.view.reset);
 }
 
-/// Le minimum pour afficher un composant seul.
+/// The minimum to show a single component.
 Widget frame(Widget child, {bool still = false, bool inverse = false}) => WidgetsApp(
   color: Tones.paper,
   debugShowCheckedModeBanner: false,
@@ -44,7 +44,7 @@ Widget frame(Widget child, {bool still = false, bool inverse = false}) => Widget
   ),
 );
 
-/// Les images de référence viennent de Linux : ailleurs, on vérifie seulement que ça se dessine.
+/// The reference pictures come from Linux: elsewhere, we only check that it draws.
 Future<void> compare(String name) async {
   if (Platform.isLinux) {
     await expectLater(find.byType(WidgetsApp), matchesGoldenFile('images/$name.png'));

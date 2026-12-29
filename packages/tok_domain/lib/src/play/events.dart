@@ -4,13 +4,13 @@ import '../sheet/piece.dart';
 import '../sheet/values.dart';
 import 'play_values.dart';
 
-/// Ce qui se passe pendant une séance.
+/// What happens during a session.
 @immutable
 sealed class GameEvent {
   const GameEvent();
 }
 
-/// Tok joue une note : l'autre main, ou tout le passage en écoute.
+/// Tok plays a note: the other hand, or the whole passage while listening.
 final class TokPlayed extends GameEvent {
   const TokPlayed(this.note);
   final Note note;
@@ -21,7 +21,7 @@ final class TokReleased extends GameEvent {
   final Note note;
 }
 
-/// Un temps passe. [decompte] vaut 1, 2, 3… avant le départ, puis `null`.
+/// A beat goes by. [countIn] is 1, 2, 3… before the start, then `null`.
 final class MetronomeBeat extends GameEvent {
   const MetronomeBeat({required this.first, this.countIn});
   final bool first;
@@ -33,13 +33,13 @@ final class NoteCorrect extends GameEvent {
   final Note note;
 }
 
-/// Toutes les notes d'un pas sont jouées.
+/// All the notes of a step are played.
 final class StepDone extends GameEvent {
   const StepDone(this.steps);
   final NoteStep steps;
 }
 
-/// Une touche de trop, et les notes qu'il fallait chercher.
+/// One key too many, and the notes to look for.
 final class NoteWrong extends GameEvent {
   const NoteWrong(this.pitch, this.expected);
   final Pitch pitch;
@@ -54,7 +54,7 @@ final class NoteMissed extends GameEvent {
 final class SessionFinished extends GameEvent {
   const SessionFinished(this.result);
 
-  /// `null` en écoute.
+  /// `null` while listening.
   final Result? result;
 }
 
@@ -63,7 +63,7 @@ final class PassageEngraved extends GameEvent {
   final Take take;
 }
 
-/// Le bilan d'une séance.
+/// The summary of a session.
 @immutable
 class Result {
   const Result({
@@ -75,7 +75,7 @@ class Result {
 
   final Score score;
 
-  /// Toutes les notes demandées.
+  /// All the notes asked for.
   final List<Note> notes;
   final List<Note> missed;
   final int mistakes;
@@ -83,7 +83,7 @@ class Result {
   int get correct => notes.length - missed.length;
   int get correctToEngrave => Score.correctToEngrave(mistakes: mistakes, notes: notes.length);
 
-  /// La mesure où il manque le plus de notes, la première en cas d'égalité.
+  /// The measure missing the most notes, the first one in case of a tie.
   int? get stuckMeasure {
     final byMeasure = <int, int>{};
     for (final n in missed) {
@@ -94,7 +94,7 @@ class Result {
   }
 }
 
-/// Une prise réussie, gravée sur le disque.
+/// A successful take, engraved on the disc.
 @immutable
 class Take {
   const Take({
@@ -105,12 +105,12 @@ class Take {
     required this.velocities,
   });
 
-  /// Le numéro du passage.
+  /// The number of the passage.
   final int passage;
   final Score score;
   final PlayedHands hands;
   final Speed speed;
 
-  /// La force de chaque note demandée, 0 si elle est ratée. C'est le sillon.
+  /// The force of every note asked for, 0 if it is missed. This is the groove.
   final List<Force> velocities;
 }

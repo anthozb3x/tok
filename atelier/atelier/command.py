@@ -1,4 +1,4 @@
-"""La ligne de commande. Elle parle en JSON, une ligne par étape."""
+"""The command line. It speaks JSON, one line per stage."""
 import argparse
 import json
 import signal
@@ -18,7 +18,7 @@ def _report(stage, done, total):
 
 def main(arguments=None):
     sys.stdout.reconfigure(encoding="utf-8")
-    # Un arrêt demandé par l'app passe par les `finally` : rien ne traîne.
+    # A stop requested by the app goes through the `finally` blocks: nothing is left behind.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(130))
     analyzer = argparse.ArgumentParser(prog="atelier", description="Prépare les morceaux de Tok.")
     gestures = analyzer.add_subparsers(dest="geste", required=True)

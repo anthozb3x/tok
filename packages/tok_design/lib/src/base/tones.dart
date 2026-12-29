@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// Les seules couleurs de Tok : du papier et de l'encre.
+/// Tok's only colors: paper and ink.
 abstract final class Tones {
   static const paper = Color(0xFFEFEBDD);
   static const ink = Color(0xFF111113);

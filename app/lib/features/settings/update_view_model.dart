@@ -13,22 +13,22 @@ class UpdateState {
 
   final NewVersion? newVersion;
 
-  /// De 0 à 1 pendant le téléchargement, sinon `null`.
+  /// From 0 to 1 during the download, otherwise `null`.
   final double? progress;
 
-  /// Ce qui a raté, à dire à l'utilisateur.
+  /// What failed, to tell the user.
   final String? message;
 }
 
 final updateVmProvider = NotifierProvider<UpdateViewModel, UpdateState>(UpdateViewModel.new);
 
-/// Cherche une nouvelle version au lancement. Ne télécharge que si on le demande.
+/// Looks for a new version at launch. Only downloads when asked.
 class UpdateViewModel extends Notifier<UpdateState> {
   Download? _download;
 
   @override
   UpdateState build() {
-    // Couper le réglage oublie l'avis, le rallumer cherche tout de suite.
+    // Turning the setting off forgets the notice, turning it on searches at once.
     final allowed = ref.watch(settingsProvider.select((r) => r.checkForUpdates));
     ref.onDispose(() {
       cancel();
@@ -58,7 +58,7 @@ class UpdateViewModel extends Notifier<UpdateState> {
     });
     final failure = await t.end;
     unawaited(tracking.cancel());
-    // Le réglage a pu être coupé entre-temps.
+    // The setting may have been turned off in the meantime.
     if (!identical(_download, t)) return;
     _download = null;
     if (failure != null) {

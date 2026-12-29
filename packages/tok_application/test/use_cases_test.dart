@@ -84,7 +84,7 @@ void main() {
     velocities: [Force.average],
   );
 
-  test('PRO-02 une prise égale ou meilleure est gardée, une moins bonne non', () async {
+  test('PRO-02 an equal or better take is kept, a worse one is not', () async {
     final repository = FakeProgress();
     final open = OpenPiece(FakePieces(ode), repository);
     final engrave = EngraveTake(repository, FixedCalendar());
@@ -98,7 +98,7 @@ void main() {
     expect(repository.last, ode.id);
   });
 
-  test('PRO-06 un temps nul ne s’écrit pas', () async {
+  test('PRO-06 a zero time is not written', () async {
     final repository = FakeProgress();
     final count = CountPlayTime(repository, FixedCalendar());
     await count(Duration.zero);
@@ -106,7 +106,7 @@ void main() {
     expect(repository.time_.inSeconds, 3);
   });
 
-  test('MAT-09 Tok fait sonner sa part, et le métronome seulement si on le veut', () {
+  test('MAT-09 Tok sounds its part, and the metronome only if wanted', () {
     final sound = FakeSound();
     final ring = PlayNotes(Instrument(sound));
     const beats = MetronomeBeat(first: true);
@@ -118,7 +118,7 @@ void main() {
     expect(sound.gestures, ['60 à 1.0', 'clic']);
   });
 
-  test('MAT-04 ce que joue l’utilisateur sonne aussitôt, pédale comprise', () {
+  test('MAT-04 what the user plays sounds at once, pedal included', () {
     final sound = FakeSound();
     final source = FakeSource();
     ListenToPlayer(source, Instrument(sound));

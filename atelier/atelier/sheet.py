@@ -1,4 +1,4 @@
-"""Les règles de la partition, les mêmes que `assemblage.dart` : liaisons, petites notes et pédale."""
+"""The rules of the sheet, the same as `assembly.dart`: ties, grace notes and pedal."""
 from collections import Counter
 from dataclasses import dataclass, field, replace
 
@@ -47,7 +47,7 @@ class ParsedSheet:
 
 
 def describe(parsed, drawings):
-    """Le contenu de `morceau.json`."""
+    """The content of `morceau.json`."""
     if not parsed.notes:
         raise Failure("sansNote")
     notes = sorted(_tie(_place_grace_notes(parsed.notes)), key=lambda n: (n.start, n.midi))

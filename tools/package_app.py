@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Rend l'app construite autonome : l'atelier en exécutable à côté d'elle, et toutes les licences.
+"""Makes the built app self-contained: the atelier as an executable next to it, and every license.
 
-python tools/package_app.py <dossier de l'app construite>
+python tools/package_app.py <folder of the built app>
 """
 import json
 import os
@@ -26,7 +26,7 @@ LICENSES = {
 
 
 def build_atelier(target):
-    """Un dossier, pas un fichier unique : il démarre plus vite et inquiète moins les antivirus."""
+    """A folder, not a single file: it starts faster and worries antivirus software less."""
     with tempfile.TemporaryDirectory() as job:
         subprocess.run(
             [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onedir", "--console", "--log-level", "ERROR",
@@ -38,7 +38,7 @@ def build_atelier(target):
 
 
 def attempt(atelier):
-    """Lance l'atelier livré, sans le Python du système, et compare l'Ode à celle de l'app."""
+    """Runs the shipped atelier, without the system's Python, and compares the Ode to the app's."""
     executable = atelier / ("atelier.exe" if sys.platform == "win32" else "atelier")
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp) / "ode"

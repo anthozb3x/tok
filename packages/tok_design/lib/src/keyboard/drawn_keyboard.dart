@@ -7,7 +7,7 @@ import '../base/dimensions.dart';
 import 'keyboard_geometry.dart';
 import 'drawn_key.dart';
 
-/// Le clavier en bas de l'écran. Changer de [plage] zoome.
+/// The keyboard at the bottom of the screen. Changing [span] zooms.
 class DrawnKeyboard extends StatefulWidget {
   const DrawnKeyboard({
     super.key,
@@ -27,7 +27,7 @@ class DrawnKeyboard extends StatefulWidget {
   final Map<int, String> names;
   final bool off;
 
-  /// Une vague parcourt les touches, après une prise gravée.
+  /// A wave runs along the keys, after an engraved take.
   final bool wave;
   final ValueChanged<int>? onPress;
   final ValueChanged<int>? onRelease;

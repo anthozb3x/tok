@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fabrique la version légère du piano : 30 notes, 4 niveaux de force, en OGG, dans app/assets/sons/.
+"""Makes the light version of the piano: 30 notes, 4 levels of force, as OGG, in app/assets/sons/.
 
-python tools/sounds.py <dossier des .wav de Salamander Grand Piano V3>
+python tools/sounds.py <folder of the .wav files of Salamander Grand Piano V3>
 
-La banque : https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html (44 kHz, 16 bits). Il faut ffmpeg.
+The bank: https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html (44 kHz, 16 bits). Needs ffmpeg.
 """
 import subprocess
 import sys
@@ -22,7 +22,7 @@ def ffmpeg(*arguments):
 
 
 def convert(source, midi, layer):
-    # Une corde grave sonne longtemps, une aiguë s'éteint vite.
+    # A low string sounds for long, a high one dies out fast.
     duration = 15 - 11 * (midi - LOW) / (HIGH - LOW)
     filter = f"silenceremove=start_periods=1:start_threshold=-60dB,atrim=0:{duration:.2f},afade=t=out:st={duration - 1.5:.2f}:d=1.5"
     ffmpeg("-i", source, "-af", filter, "-c:a", "libvorbis", "-q:a", 3, "-bitexact", SOUNDS / f"{midi}_{layer}.ogg")

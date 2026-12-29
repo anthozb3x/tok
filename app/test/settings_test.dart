@@ -16,9 +16,7 @@ import 'support/bench.dart';
 void main() {
   const pristine = Settings();
 
-  testWidgets('REG-01 le premier lancement : bienvenue, brancher, régler, répertoire', (
-    tester,
-  ) async {
+  testWidgets('REG-01 the first launch: welcome, plug in, set up, repertoire', (tester) async {
     final bench = Bench(tester, settings: pristine);
     await bench.mount();
     expect(find.text('Apprends un vrai morceau.'), findsOneWidget);
@@ -27,7 +25,7 @@ void main() {
     await bench.label('Commencer');
     expect(find.text('Branche ton piano.'), findsOneWidget);
     await bench.compare('02-brancher-le-clavier');
-    // Rien à régler tant que rien n'est branché.
+    // Nothing to set up while nothing is plugged in.
     await bench.label('C’est branché');
     expect(find.text('Branche ton piano.'), findsOneWidget);
     bench.take.plugIn();
@@ -42,7 +40,7 @@ void main() {
     expect(bench.settingsRepository.kept.welcomeSeen, isTrue);
   });
 
-  testWidgets('REG-01 chaque étape peut être passée', (tester) async {
+  testWidgets('REG-01 every stage can be skipped', (tester) async {
     for (final path in [
       ['Aller au répertoire'],
       ['Commencer', 'Jouer sans clavier'],
@@ -59,9 +57,7 @@ void main() {
     }
   });
 
-  testWidgets('REG-02 deux touches donnent l’étendue, et l’app n’en montre pas plus', (
-    tester,
-  ) async {
+  testWidgets('REG-02 two keys give the range, and the app shows no more', (tester) async {
     final bench = Bench(tester);
     await bench.mount();
     await bench.go(const SettingsLocation());
@@ -70,14 +66,14 @@ void main() {
     await bench.play(50);
     expect(find.textContaining('trop près'), findsOneWidget);
     await bench.play(84);
-    // Refait depuis les réglages, on y revient.
+    // Redone from the settings, it goes back there.
     expect(find.text('37, du do grave au do aigu'), findsOneWidget);
     await tester.pumpAndSettle();
     final span = tester.widget<DrawnKeyboard>(find.byType(DrawnKeyboard)).span;
     expect((span.first, span.last), (48, 84));
   });
 
-  testWidgets('REG-03 un passage hors du clavier est annoncé avant de jouer', (tester) async {
+  testWidgets('REG-03 a passage off the keyboard is announced before playing', (tester) async {
     final bench = Bench(
       tester,
       settings: Settings(welcomeSeen: true, range: KeyboardRange(Pitch(65), Pitch(96))),
@@ -88,7 +84,7 @@ void main() {
     expect(find.textContaining('Ton clavier est trop court'), findsNothing);
   });
 
-  testWidgets('REG-04 les réglages du clavier', (tester) async {
+  testWidgets('REG-04 the keyboard settings', (tester) async {
     final bench = Bench(tester);
     await bench.mount();
     bench.take.keyboards = const [MidiKeyboard('a', 'Clavier A'), MidiKeyboard('b', 'Clavier B')];
@@ -108,7 +104,7 @@ void main() {
     expect(find.text('Branche ton piano.'), findsNothing);
   });
 
-  testWidgets('REG-05 les réglages du son', (tester) async {
+  testWidgets('REG-05 the sound settings', (tester) async {
     final bench = Bench(tester);
     await bench.mount();
     await bench.go(const SettingsLocation(SettingsPage.sound));
@@ -124,16 +120,16 @@ void main() {
     expect((bench.sound.volume, bench.sound.output), (0, 'Haut-parleurs'));
     final kept = bench.settingsRepository.kept;
     expect((kept.tokSound, kept.volume, kept.metronome), (false, 0, true));
-    // « Mon piano » : Tok ne joue plus les notes de l'utilisateur.
+    // "Mon piano": Tok no longer plays the user's notes.
     expect(bench.container.read(settingsProvider).tokSound, isFalse);
-    // Le métronome s'entend dès la prochaine écoute.
+    // The metronome is heard from the next listening on.
     await bench.openWithoutRewind();
     await bench.label('Écouter');
     await bench.wait(const Duration(milliseconds: 900));
     expect(bench.sound.clicks, [true, false]);
   });
 
-  testWidgets('REG-05 une panne du son est expliquée', (tester) async {
+  testWidgets('REG-05 a sound breakdown is explained', (tester) async {
     final bench = Bench(tester)..sound.state = SoundState.noOutput;
     await bench.mount();
     await bench.settle();
@@ -142,7 +138,7 @@ void main() {
     expect(find.text(SoundState.noOutput.message), findsOneWidget);
   });
 
-  testWidgets('REG-06 les réglages du jeu', (tester) async {
+  testWidgets('REG-06 the playing settings', (tester) async {
     final bench = Bench(tester, settings: const Settings(welcomeSeen: true));
     await bench.mount();
     await bench.go(const SettingsLocation(SettingsPage.game));
@@ -156,7 +152,7 @@ void main() {
     await bench.openWithoutRewind();
     expect(bench.loaded.speed.percent, 100);
     await bench.label('Prise');
-    // Sans décompte, la première note est là tout de suite.
+    // Without a count-in, the first note is there at once.
     expect(bench.vm.position, 0);
     bench.vm.atBook();
     await tester.pump();
@@ -166,7 +162,7 @@ void main() {
     expect((bench.loaded.phase as Playing).missed, isNotEmpty);
   });
 
-  testWidgets('REG-07 à propos : version, code, données, crédits et licences', (tester) async {
+  testWidgets('REG-07 about: version, code, data, credits and licenses', (tester) async {
     final bench = Bench(tester);
     await bench.mount();
     await bench.go(const SettingsLocation(SettingsPage.about));
@@ -185,7 +181,7 @@ void main() {
     expect(find.text('Tes données'), findsOneWidget);
   });
 
-  test('REG-08 les réglages restent après un redémarrage', () async {
+  test('REG-08 the settings stay after a restart', () async {
     final tmp = Directory.systemTemp.createTempSync('tok');
     addTearDown(() => tmp.deleteSync(recursive: true));
     final path = '${tmp.path}/reglages.json';
@@ -216,7 +212,7 @@ void main() {
     expect(r.checkForUpdates, isFalse);
   });
 
-  testWidgets('REG-09 « moins d’animations » suit le système jusqu’à un choix', (tester) async {
+  testWidgets('REG-09 "reduced motion" follows the system until a choice is made', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
       disableAnimations: true,
     );

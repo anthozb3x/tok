@@ -5,7 +5,7 @@ import 'dart:ui' as ui;
 
 import 'package:tok_domain/tok_domain.dart';
 
-/// Mesure une image avec le décodeur de Flutter, à 1000 pixels de large.
+/// Measures an image with Flutter's decoder, at 1000 pixels wide.
 class UiExaminer implements PhotoExaminer {
   const UiExaminer();
 
@@ -37,9 +37,9 @@ class UiExaminer implements PhotoExaminer {
     ]);
   }
 
-  /// La clarté est celle du papier : neuf pixels sur dix sont plus sombres que lui ou comme lui.
-  /// Pour la netteté, on compare les bords les plus raides au contraste de l'image : l'encre
-  /// d'une photo nette passe du noir au blanc en un ou deux pixels.
+  /// The brightness is the paper's: nine pixels out of ten are as dark or darker. For
+  /// sharpness, the steepest edges are compared to the contrast of the image: the ink of a
+  /// sharp photo goes from black to white in one or two pixels.
   static (double, double) measure(Uint8List gray, int width) {
     final tri = Uint8List.fromList(gray)..sort();
     final paper = tri[tri.length * 9 ~/ 10];

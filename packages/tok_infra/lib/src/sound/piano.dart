@@ -5,7 +5,7 @@ import 'package:tok_domain/tok_domain.dart';
 import 'bank.dart';
 import 'audio_engine.dart';
 
-/// Le piano à queue de Tok. Sans carte son ou sans banque, il se tait.
+/// Tok's grand piano. Without a sound card or a bank, it stays silent.
 class Piano implements SoundOutput {
   Piano({AudioEngine? engine, this.folder = 'assets/sons', AssetBundle? assets})
     : _engine = engine ?? SoloudEngine(),
@@ -38,8 +38,8 @@ class Piano implements SoundOutput {
     }
   }
 
-  /// Une bibliothèque native ou un asset absent lève une erreur, pas une exception :
-  /// les deux sont attrapées, mais la cause reste dans le journal de l'app.
+  /// A native library or a missing asset throws an error, not an exception: both are caught,
+  /// but the cause stays in the app's log.
   Future<bool> _succeeds(String what, Future<void> Function() gesture) async {
     try {
       await gesture();
@@ -91,7 +91,7 @@ class Piano implements SoundOutput {
     try {
       await _engine.chooseOutput(name);
     } on Exception {
-      // La sortie a disparu entre-temps : on garde celle qui marche.
+      // The output is gone in the meantime: keep the one that works.
     }
   }
 

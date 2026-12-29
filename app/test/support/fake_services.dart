@@ -14,7 +14,7 @@ class FakeCalendar implements Calendar {
   DateTime today = DateTime(2026, 12, 29, 18);
 }
 
-/// Le clavier et la souris des tests : on joue en appelant [jouer].
+/// The keyboard and mouse of the tests: call [play] to play.
 class FakeSource implements NoteSource {
   FakeSource(this._clock);
   final Clock _clock;
@@ -134,7 +134,7 @@ class InMemoryProgress implements ProgressRepository {
 
 const odeId = PieceId('ode-a-la-joie');
 
-/// L'Ode à la joie livrée avec l'app.
+/// The Ode to Joy shipped with the app.
 OpenedPiece readOde({bool drawings = true}) {
   const folder = 'assets/morceaux/ode-a-la-joie';
   List<String> read(String kind) => [
@@ -202,7 +202,7 @@ class FakeModule extends FakeDownload implements PhotoModule {
   }
 }
 
-/// Une release prête à l'emploi. Rien ne sort de la mémoire.
+/// A release ready to use. Nothing leaves the memory.
 class FakeUpdater extends FakeDownload implements Updater {
   NewVersion? published;
   bool installerOpens = true;
@@ -229,7 +229,7 @@ class FakeUpdater extends FakeDownload implements Updater {
   }
 }
 
-/// Un téléchargement que le test fait avancer et finir.
+/// A download the test moves forward and finishes.
 class FakeDownload implements Download {
   final _progress = StreamController<double>.broadcast(sync: true);
   Completer<DownloadFailure?> _end = Completer();
@@ -250,7 +250,7 @@ class FakeDownload implements Download {
   void cancel() => finish(DownloadFailure.cancelled);
 }
 
-/// Une photo est bonne, sauf si son nom dit le contraire.
+/// A photo is good, unless its name says otherwise.
 class FakeExaminer implements PhotoExaminer {
   @override
   Future<PhotoExamination?> examine(String path) async => path.contains('abimee')
@@ -295,7 +295,7 @@ class InMemoryPieces implements PieceRepository {
   @override
   Future<PieceCard?> alreadyThere(String file) async => file.contains('ode') ? cards[odeId] : null;
 
-  /// L'import en cours : le test décide de son avancement et de sa fin.
+  /// The import in progress: the test decides how it moves and ends.
   FakeJob? job;
   String? replaced;
 

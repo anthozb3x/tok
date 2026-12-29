@@ -4,12 +4,12 @@ import 'package:tok_domain/tok_domain.dart';
 
 import '../files/saved_names.dart';
 
-/// La version de `morceau.json` que l'app comprend.
+/// The version of `morceau.json` the app understands.
 const pieceVersion = 1;
 
 typedef ParsedPiece = ({Piece piece, bool drawings});
 
-/// Lit le `morceau.json` de l'atelier. Lève une [FormatException] s'il est abîmé.
+/// Reads the atelier's `morceau.json`. Throws a [FormatException] if it is damaged.
 ParsedPiece readPieceJson(String text) {
   if (jsonDecode(text) case {
     'version': pieceVersion,

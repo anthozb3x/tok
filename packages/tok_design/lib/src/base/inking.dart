@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'tones.dart';
 
-/// Le fond et le trait de l'écran : la prise gravée les inverse.
+/// The background and the stroke of the screen: an engraved take inverts them.
 class Inking extends InheritedWidget {
   const Inking({super.key, required this.inverse, required super.child});
 
@@ -18,6 +18,6 @@ class Inking extends InheritedWidget {
   bool updateShouldNotify(Inking old) => old.inverse != inverse;
 }
 
-/// La durée d'un mouvement, nulle avec « moins d'animations ».
+/// The duration of a motion, zero with "reduced motion".
 Duration durationIn(BuildContext context, Duration duration) =>
     MediaQuery.maybeDisableAnimationsOf(context) ?? false ? Duration.zero : duration;

@@ -1,4 +1,4 @@
-/// Vérifie [valeur] contre la partie de JSON Schema que `morceau.schema.json` utilise.
+/// Checks [value] against the part of JSON Schema that `morceau.schema.json` uses.
 List<String> mistakes(Map<String, dynamic> schema, Object? value, [String folder = r'$']) {
   final found = <String>[];
   void require(bool real, String rule) {

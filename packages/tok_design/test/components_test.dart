@@ -16,7 +16,7 @@ DrawnKey pianoKey(WidgetTester tester, int midi) => tester.widget<DrawnKey>(
 );
 
 void main() {
-  testWidgets('DES-03 le piano change de pied à chaque temps', (tester) async {
+  testWidgets('DES-03 the piano changes foot on every beat', (tester) async {
     await tester.pumpWidget(frame(const WalkingPiano(pose: PianoPose.walking, tempo: 120)));
     expect(pose(tester), PianoPose.walking);
     await tester.pump(const Duration(milliseconds: 501));
@@ -29,7 +29,7 @@ void main() {
     }
   });
 
-  testWidgets('DES-04 avec moins d’animations, le piano reste assis', (tester) async {
+  testWidgets('DES-04 with reduced motion, the piano stays seated', (tester) async {
     for (final p in PianoPose.values) {
       await tester.pumpWidget(frame(WalkingPiano(pose: p), still: true));
       await tester.pump(const Duration(seconds: 2));
@@ -37,7 +37,7 @@ void main() {
     }
   });
 
-  testWidgets('DES-05 le clavier montre chaque état, un nom, et se joue à la souris', (
+  testWidgets('DES-05 the keyboard shows every state, a name, and is played with the mouse', (
     tester,
   ) async {
     adjust(tester, const Size(1440, 300));
@@ -66,7 +66,7 @@ void main() {
     expect(pianoKey(tester, 60).state, PianoKeyState.off);
   });
 
-  testWidgets('DES-06 le clavier zoome avec une transition', (tester) async {
+  testWidgets('DES-06 the keyboard zooms with a transition', (tester) async {
     adjust(tester, const Size(1440, 300));
     double width() => tester.getSize(find.byKey(const ValueKey(60))).width;
     await tester.pumpWidget(frame(const DrawnKeyboard()));
@@ -78,9 +78,7 @@ void main() {
     expect(width(), 96);
   });
 
-  testWidgets('DES-07 une étiquette est centrée sur sa touche, et la touche la déclenche', (
-    tester,
-  ) async {
+  testWidgets('DES-07 a label is centered on its key, and the key triggers it', (tester) async {
     adjust(tester, const Size(1440, 900));
     final presses = StreamController<int>.broadcast();
     addTearDown(presses.close);
@@ -109,9 +107,7 @@ void main() {
     expect(actions, ['Apprendre', 'Main droite']);
   });
 
-  testWidgets('DES-08 le disque a un emplacement par passage et une trace par prise', (
-    tester,
-  ) async {
+  testWidgets('DES-08 the disc has one slot per passage and one trace per take', (tester) async {
     await tester.pumpWidget(
       frame(
         const DrawnDisc(
@@ -124,7 +120,7 @@ void main() {
       ),
     );
     final drawing = find.descendant(of: find.byType(DrawnDisc), matching: find.byType(CustomPaint));
-    // Le disque, 4 cercles pour 3 emplacements, une étiquette, et un seul tracé.
+    // The disc, 4 circles for 3 slots, a label, and a single trace.
     final circles = paints;
     for (var i = 0; i < 5; i++) {
       circles.circle();
@@ -138,7 +134,7 @@ void main() {
     expect(find.bySemanticsLabel('Disque, 1 passage gravé sur 3'), findsOneWidget);
   });
 
-  testWidgets('DES-09 les commandes se pilotent au clavier et montrent le focus', (tester) async {
+  testWidgets('DES-09 the controls work with the keyboard and show the focus', (tester) async {
     adjust(tester, const Size(1000, 900));
     var clicks = 0;
     bool active = false;
@@ -199,9 +195,7 @@ void main() {
     expect(find.byType(TokCard), findsOneWidget);
   });
 
-  testWidgets('DES-13 un écran vide tient en quelques lignes et pose tout le cadre', (
-    tester,
-  ) async {
+  testWidgets('DES-13 an empty screen takes a few lines and sets the whole frame', (tester) async {
     adjust(tester, const Size(1440, 900));
     await tester.pumpWidget(frame(const TokScreen(title: 'Vide', piano: WalkingPiano())));
     expect(find.byType(TokHeader), findsOneWidget);
@@ -211,7 +205,7 @@ void main() {
     expect(find.bySemanticsLabel('Vide'), findsOneWidget);
   });
 
-  testWidgets('DES-13 la page du livre tourne, puis se pose', (tester) async {
+  testWidgets('DES-13 the page of the book turns, then settles', (tester) async {
     adjust(tester, const Size(1000, 400));
     Widget book(int n) =>
         frame(OpenBook(number: n, left: TokText('gauche $n'), right: TokText('droite $n')));

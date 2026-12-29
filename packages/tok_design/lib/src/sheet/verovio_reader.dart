@@ -10,8 +10,8 @@ import 'drawing.dart';
 const _noteGroups = {'note', 'chord'};
 const _noDrawing = {'title', 'desc', 'defs', 'style', 'metadata'};
 
-/// Convertit un SVG de Verovio en [Dessin]. À faire une seule fois par passage.
-/// Un élément inconnu est signalé : le reste se dessine quand même.
+/// Turns a Verovio SVG into a [Drawing]. To do only once per passage. An unknown element is
+/// reported: the rest is drawn anyway.
 Drawing readVerovioDrawing(String svg) {
   final drawing = _VerovioReader(XmlDocument.parse(svg).rootElement).read();
   if (drawing.unknown.isNotEmpty) {
@@ -25,7 +25,7 @@ Drawing readVerovioDrawing(String svg) {
   return drawing;
 }
 
-/// Ce qu'un élément hérite de ses parents.
+/// What an element inherits from its parents.
 class _Context {
   const _Context(this.placement, {this.note, this.head = false, this.staff = false});
 
@@ -106,7 +106,7 @@ class _VerovioReader {
     final classes = (e.getAttribute('class') ?? '').split(' ').toSet();
     final id = e.getAttribute('id');
     if (classes.contains('placeholder')) return;
-    // Une liaison porte la note d'où elle part.
+    // A tie bears the note it leaves from.
     final initial = e.getAttribute('data-startid')?.replaceFirst('#', '');
     final note = classes.contains('chord')
         ? e
@@ -123,7 +123,7 @@ class _VerovioReader {
       c.using(
         note: note,
         head: classes.contains('notehead') ? true : null,
-        // Les lignes sont posées à même la portée. La clé et les notes ont leur groupe.
+        // Lines are laid right on the staff. The clef and the notes have their own group.
         staff: classes.contains('staff'),
       ),
     );
@@ -139,7 +139,7 @@ class _VerovioReader {
     }
   }
 
-  /// Un dessin garde ses proportions : la hauteur donne l'échelle des traits.
+  /// A drawing keeps its proportions: the height gives the scale of the strokes.
   double _scale(Matrix4 m) => sqrt(m.entry(0, 1) * m.entry(0, 1) + m.entry(1, 1) * m.entry(1, 1));
 
   Rect? _union(Iterable<Trace> traces) {
@@ -147,7 +147,7 @@ class _VerovioReader {
     return zones.isEmpty ? null : zones.reduce((a, b) => a.expandToInclude(b));
   }
 
-  /// L'agrandissement d'un `viewBox` vers la taille de l'image.
+  /// The scaling of a `viewBox` to the size of the image.
   Matrix4 _framing(XmlElement e) {
     final box = e.getAttribute('viewBox')?.split(RegExp('[ ,]+')).map(double.parse).toList();
     if (box == null) return Matrix4.identity();
@@ -231,7 +231,7 @@ class _VerovioReader {
     );
   }
 
-  /// Un tempo ou un numéro de mesure. Les notes y sont écrites avec la police Leipzig.
+  /// A tempo or a measure number. Notes in them are written with the Leipzig font.
   void _text(XmlElement e, _Context c) {
     final scale = _scale(c.placement);
     final pieces = <TextSpan>[];

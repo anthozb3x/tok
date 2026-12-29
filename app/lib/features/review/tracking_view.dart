@@ -4,7 +4,7 @@ import 'package:tok_design/tok_design.dart';
 import '../simple_screen.dart';
 import 'review_view_model.dart';
 
-/// Tok joue ce qu'il a lu, et montre la page : on entend tout de suite ce qui cloche.
+/// Tok plays what it read, and shows the page: anything off is heard right away.
 TokScreen tracking(PhotoTracking s, ReviewViewModel vm) => simpleScreen(
   name: 'Écouter en suivant la photo',
   top: 92,
