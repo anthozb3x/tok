@@ -41,7 +41,7 @@ class GameView {
       if (loaded.hands.includes(n.hand) && !n.grace) n,
   ];
 
-  double get _tempo => loaded.speed.de(loaded.piece.tempo).perMinute;
+  double get _tempo => loaded.speed.of(loaded.piece.tempo).perMinute;
 
   TokScreen screen({required double position}) =>
       game.mode == Mode.listen ? _listening() : _game(position);

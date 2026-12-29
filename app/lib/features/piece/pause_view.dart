@@ -18,7 +18,7 @@ typedef _Next = (String text, VoidCallback action);
 
 /// The shape all stops share: a big word, a sentence, something to see or adjust, three ways
 /// on.
-TokScreen _haltScreen({
+TokScreen _stopScreen({
   required String title,
   required String word,
   required String phrase,
@@ -53,7 +53,7 @@ TokScreen _haltScreen({
 TokScreen pause(LoadedPiece loaded, Paused phase, PieceViewModel vm) =>
     phase.unplugged ? _unplugged(phase, vm) : _pause(loaded, phase, vm);
 
-TokScreen _pause(LoadedPiece loaded, Paused phase, PieceViewModel vm) => _haltScreen(
+TokScreen _pause(LoadedPiece loaded, Paused phase, PieceViewModel vm) => _stopScreen(
   title: tr('Pause'),
   word: tr('Paused.'),
   phrase: tr('Passage {0}, measure {1}. Pick up wherever you like.', [
@@ -128,7 +128,7 @@ TokScreen summary(
   required VoidCallback verify,
 }) => switch (phase) {
   AtSummary(mode: Mode.take, :final result) =>
-    result.score.low && loaded.doubt != null
+    result.score.engraves && loaded.doubt != null
         ? _held(loaded, phase, vm, loaded.doubt!, verify)
         : _almost(loaded, phase, vm),
   _ => _learned(loaded, phase, vm),
@@ -141,7 +141,7 @@ TokScreen _held(
   PieceViewModel vm,
   Doubt doubt,
   VoidCallback verify,
-) => _haltScreen(
+) => _stopScreen(
   title: tr('Take passed, to check'),
   word: tr('Well played.'),
   phrase: tr('{0}, but I’m not engraving it: I’m not sure I read measure {1} correctly.', [
@@ -169,7 +169,7 @@ TokScreen _almost(LoadedPiece loaded, AtSummary phase, PieceViewModel vm) {
   final need = r.correctToEngrave > r.correct
       ? tr('you need {0}', [r.correctToEngrave])
       : tr('that’s too many');
-  return _haltScreen(
+  return _stopScreen(
     title: tr('Take failed'),
     word: tr('Almost.'),
     phrase: '$correct$mistakes, $need.$stuck',
@@ -197,7 +197,7 @@ TokScreen _learned(LoadedPiece loaded, AtSummary phase, PieceViewModel vm) {
   final mistakes = r.mistakes == 0
       ? tr('No wrong notes.')
       : trn(r.mistakes, '{0} wrong note.', '{0} wrong notes.');
-  return _haltScreen(
+  return _stopScreen(
     title: tr('Passage learned'),
     header: pieceHeader(loaded, vm),
     word: tr('It’s sinking in.'),

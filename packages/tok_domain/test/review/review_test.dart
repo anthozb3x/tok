@@ -37,7 +37,7 @@ void main() {
   });
 
   test('CTL-07 the draft shifts what follows and remembers the edits', () {
-    var b = Draft.de(ode, measure: 6, hand: Hand.right, note: NoteId('n27'));
+    var b = Draft.of(ode, measure: 6, hand: Hand.right, note: NoteId('n27'));
     List<(String, int?, double, double)> notes() => [
       for (final n in b.notes) (n.id.value, n.pitch?.midi, n.start.value, n.duration.value),
     ];
@@ -58,7 +58,7 @@ void main() {
 
   test('CTL-07 a chord changes duration as one block', () {
     final chord = smallPiece([note('a', 60, 0), note('b', 64, 0), note('c', 67, 1)]);
-    var b = Draft.de(chord, measure: 1, hand: Hand.right).changeDuration(Beat.two);
+    var b = Draft.of(chord, measure: 1, hand: Hand.right).changeDuration(Beat.two);
     expect(b.notes.map((n) => (n.start.value, n.duration.value)), [(0, 2), (0, 2), (2, 1)]);
     b = b.delete();
     expect(b.notes.map((n) => n.start.value), [0, 2]);

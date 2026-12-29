@@ -166,7 +166,7 @@ void main() {
           countIn: false,
           piece: smallPiece([note('z', 72, 0), note('a', 60, 2)]),
         );
-        p.clock.now += speed.de(Tempo(60)).duration(Beat(2)) + Duration(milliseconds: offset);
+        p.clock.now += speed.of(Tempo(60)).duration(Beat(2)) + Duration(milliseconds: offset);
         p.play(60);
         expect(p.told<NoteCorrect>(), hasLength(correct), reason: '$offset ms à $speed');
       }
@@ -238,14 +238,14 @@ void main() {
   });
 
   test('JEU-14 engraving takes 80%: 12 notes out of 15, not 11', () {
-    expect(Score(80).low, isTrue);
-    expect(Score(79).low, isFalse);
+    expect(Score(80).engraves, isTrue);
+    expect(Score(79).engraves, isFalse);
     expect(Score.correctToEngrave(mistakes: 0, notes: 15), 12);
-    for (final (correct, low) in [(12, true), (11, false)]) {
+    for (final (correct, engraves) in [(12, true), (11, false)]) {
       final p = run(Mode.take, passage: 2);
       p.replay(p.perfectRun().take(correct).toList(), end: 9000);
       expect(p.result!.correct, correct);
-      expect(p.told<PassageEngraved>(), hasLength(low ? 1 : 0));
+      expect(p.told<PassageEngraved>(), hasLength(engraves ? 1 : 0));
     }
     // A single measure does not engrave the whole passage.
     final p = run(Mode.take, measure: 1);
@@ -376,7 +376,7 @@ void main() {
   });
 
   test('JEU-20 a take waits for the right note and engraves with 12 notes found out of 15', () {
-    for (final (mistakes, low) in [(3, true), (4, false)]) {
+    for (final (mistakes, engraves) in [(3, true), (4, false)]) {
       final p = run(Mode.take, passage: 2, wait: true);
       expect(p.told<MetronomeBeat>(), isEmpty);
       final notes = ode.notesOf(ode.passages[1]).where((n) => n.hand == Hand.right).toList();
@@ -391,8 +391,9 @@ void main() {
       expect((p.result!.correct, p.result!.correctToEngrave), (15 - mistakes, 12));
       expect(p.result!.stuckMeasure, 6);
       final engraved = p.told<PassageEngraved>();
-      expect(engraved, hasLength(low ? 1 : 0));
-      if (low) expect(engraved.single.take.velocities.where((f) => f.value == 0), hasLength(3));
+      expect(engraved, hasLength(engraves ? 1 : 0));
+      if (engraves)
+        expect(engraved.single.take.velocities.where((f) => f.value == 0), hasLength(3));
     }
   });
 

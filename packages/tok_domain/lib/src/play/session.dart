@@ -88,7 +88,7 @@ class Session {
   final _agenda = <(double, GameEvent)>[];
   final _sounding = <Note>{};
   double _limit = double.infinity;
-  double _haltScreen = 0;
+  double _stoppedAt = 0;
 
   SessionState get state => _state;
   Speed get speed => _speed;
@@ -104,7 +104,7 @@ class Session {
   /// learning mode, it stops at the expected step.
   double get position {
     if (_state == SessionState.ready) return _start;
-    if (_state != SessionState.running) return _haltScreen;
+    if (_state != SessionState.running) return _stoppedAt;
     final p = _timeline.position(_clock.now);
     return p > _limit ? _limit : p;
   }
@@ -124,7 +124,7 @@ class Session {
     _state = SessionState.running;
     _agenda.clear();
     _limit = double.infinity;
-    final tempo = _speed.de(_pieceTempo);
+    final tempo = _speed.of(_pieceTempo);
     final now = _clock.now;
     if (request.mode == Mode.listen) {
       _timeline = Timeline(initial: since, time: now, tempo: tempo);
@@ -146,16 +146,16 @@ class Session {
 
   /// Tok plays the other hand from [since] to the next step, then waits.
   void _wait(LearnJudge judge, double since) {
-    _timeline = Timeline(initial: since, time: _clock.now, tempo: _speed.de(_pieceTempo));
+    _timeline = Timeline(initial: since, time: _clock.now, tempo: _speed.of(_pieceTempo));
     _limit = judge.expected?.start.value ?? _end;
     _agenda.removeWhere((a) => a.$2 is TokPlayed || a.$2 is MetronomeBeat);
     _schedule(_otherHand, since, _limit);
   }
 
-  void _schedule(Iterable<Note> notes, double de, double a) {
+  void _schedule(Iterable<Note> notes, double from, double to) {
     for (final n in notes) {
       final start = n.start.value;
-      if (start < de - NoteStep.gap || start >= a - NoteStep.gap) continue;
+      if (start < from - NoteStep.gap || start >= to - NoteStep.gap) continue;
       _agenda
         ..add((start, TokPlayed(n)))
         ..add((start + n.resonance.value, TokReleased(n)));
@@ -163,7 +163,7 @@ class Session {
     for (final m in _measures) {
       for (var t = 0; t * m.oneBeat.value < m.duration.value - Beat.noGap; t++) {
         final when = m.start.value + t * m.oneBeat.value;
-        if (when >= de && when < a) _agenda.add((when, MetronomeBeat(first: t == 0)));
+        if (when >= from && when < to) _agenda.add((when, MetronomeBeat(first: t == 0)));
       }
     }
     _tidy();
@@ -217,18 +217,18 @@ class Session {
   }
 
   List<GameEvent> _finish() {
-    _haltScreen = _end;
+    _stoppedAt = _end;
     _state = SessionState.finished;
     final result = _judge?.result;
-    final low =
+    final engraved =
         request.mode == Mode.take &&
         request.measure == null &&
         request.engravable &&
-        (result?.score.low ?? false);
+        (result?.score.engraves ?? false);
     return [
       ..._silence(),
       SessionFinished(result),
-      if (low)
+      if (engraved)
         PassageEngraved(
           Take(
             passage: request.passage.number,
@@ -261,20 +261,20 @@ class Session {
 
   List<GameEvent> pause() {
     if (_state != SessionState.running) return const [];
-    _haltScreen = position;
+    _stoppedAt = position;
     _state = SessionState.paused;
     return _silence();
   }
 
   /// A take starts over, after a count-in. The rest carries on where it was.
-  List<GameEvent> resume() => _state == SessionState.paused ? _leave(_haltScreen) : const [];
+  List<GameEvent> resume() => _state == SessionState.paused ? _leave(_stoppedAt) : const [];
 
   /// Refused during a take at tempo: it is played in one go.
   bool changeSpeed(Speed speed) {
     if (request.atTempo && _state == SessionState.running) return false;
     _speed = speed;
     if (_state == SessionState.running) {
-      _timeline = _timeline.atTempo(speed.de(_pieceTempo), _clock.now);
+      _timeline = _timeline.atTempo(speed.of(_pieceTempo), _clock.now);
     }
     return true;
   }

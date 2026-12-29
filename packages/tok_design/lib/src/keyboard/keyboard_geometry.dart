@@ -69,7 +69,7 @@ class KeySpan {
 class KeyboardGeometry {
   const KeyboardGeometry(this.start, this.number, this.width);
 
-  KeyboardGeometry.de(KeySpan span, double width)
+  KeyboardGeometry.of(KeySpan span, double width)
     : this(whiteRank(span.first).toDouble(), span.number.toDouble(), width);
 
   final double start;

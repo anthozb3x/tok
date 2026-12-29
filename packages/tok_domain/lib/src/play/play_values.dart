@@ -44,7 +44,7 @@ extension type const Speed._(int percent) {
   /// After the fastest, back to the slowest.
   Speed get next => Speed._(percent >= max ? min : percent + steps);
 
-  Tempo de(Tempo tempo) => tempo.times(percent / 100);
+  Tempo of(Tempo tempo) => tempo.times(percent / 100);
 }
 
 /// The force of a key, from 0 to 1.
@@ -72,12 +72,14 @@ extension type const Score._(int value) {
 
   static const toEngrave = 80;
 
-  bool get low => value >= toEngrave;
+  /// Enough to engrave the passage.
+  bool get engraves => value >= toEngrave;
 
   /// The number of correct notes needed to engrave.
   static int correctToEngrave({required int mistakes, required int notes}) {
     var correct = 0;
-    while (correct < notes && !Score.take(correct: correct, mistakes: mistakes, notes: notes).low) {
+    while (correct < notes &&
+        !Score.take(correct: correct, mistakes: mistakes, notes: notes).engraves) {
       correct++;
     }
     return correct;

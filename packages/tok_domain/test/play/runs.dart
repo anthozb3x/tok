@@ -116,7 +116,7 @@ class Run {
   /// The perfect run of a take: every note on time, count-in included.
   List<PianoKey> perfectRun({int latency = 0}) {
     final d = session.request;
-    final tempo = d.speed.de(piece.tempo);
+    final tempo = d.speed.of(piece.tempo);
     final initial = d.passage.start.value - (d.countIn ? 4 : 0);
     return [
       for (final n in piece.notesOf(d.passage))

@@ -200,7 +200,7 @@ void main() {
       expect((doubt.kind, doubt.measure, doubt.found!.value), (DoubtKind.rhythm, 6, 3.5));
       expect(open.corrected, isFalse);
 
-      final draft = Draft.de(
+      final draft = Draft.of(
         open.piece,
         measure: 6,
         hand: Hand.right,
@@ -211,7 +211,7 @@ void main() {
       // What the editor showed is what the atelier wrote.
       expect(
         [
-          for (final n in Draft.de(after.piece, measure: 6, hand: Hand.right).notes)
+          for (final n in Draft.of(after.piece, measure: 6, hand: Hand.right).notes)
             (n.id, n.pitch, n.start.value, n.duration.value),
         ],
         [for (final n in draft.notes) (n.id, n.pitch, n.start.value, n.duration.value)],

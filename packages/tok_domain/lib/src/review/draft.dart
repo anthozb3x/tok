@@ -22,7 +22,7 @@ class DraftNote {
 class Draft {
   const Draft._(this.measure, this.hand, this.notes, this.chosen, this.gestures, this.previous);
 
-  factory Draft.de(Piece piece, {required int measure, required Hand hand, NoteId? note}) {
+  factory Draft.of(Piece piece, {required int measure, required Hand hand, NoteId? note}) {
     final start = piece.measures[measure - 1].start;
     final notes = [
       for (final n in piece.notes)

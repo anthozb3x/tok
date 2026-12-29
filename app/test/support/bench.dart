@@ -168,7 +168,7 @@ class Bench {
 
   /// Plays a take at tempo of the open passage. [keep] chooses the notes played.
   Future<void> playTake({bool Function(int rank)? keep}) async {
-    final tempo = loaded.speed.de(loaded.piece.tempo);
+    final tempo = loaded.speed.of(loaded.piece.tempo);
     final initial = clock.now;
     final notes = loaded.piece
         .notesOf(loaded.passage)
