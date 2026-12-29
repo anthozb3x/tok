@@ -1,55 +1,55 @@
-import 'package:tok_domaine/tok_domaine.dart';
+import 'package:tok_domain/tok_domain.dart';
 
 /// Prépare une séance avec les réglages de l'utilisateur.
-class PreparerSeance {
-  const PreparerSeance(this._horloge);
-  final Horloge _horloge;
+class PrepareSession {
+  const PrepareSession(this._clock);
+  final Clock _clock;
 
   /// Lève [SeanceImpossible] si la main choisie n'a rien à jouer.
-  Seance call(
-    Morceau morceau, {
+  Session call(
+    Piece piece, {
     required Passage passage,
     required Mode mode,
-    required MainsJouees mains,
-    required Vitesse vitesse,
-    required Reglages reglages,
-    int? mesure,
-    bool gravable = true,
-  }) => Seance(
-    morceau,
-    Demande(
+    required PlayedHands hands,
+    required Speed speed,
+    required Settings settings,
+    int? measure,
+    bool engravable = true,
+  }) => Session(
+    piece,
+    SessionRequest(
       passage: passage,
       mode: mode,
-      mains: mains,
-      vitesse: vitesse,
-      mesure: mesure,
-      decompte: reglages.decompte,
-      attendre: mode == Mode.prise ? !reglages.priseAuTempo : reglages.attendre,
-      gravable: gravable,
+      hands: hands,
+      speed: speed,
+      measure: measure,
+      countIn: settings.countIn,
+      wait: mode == Mode.take ? !settings.takeAtTempo : settings.wait,
+      engravable: engravable,
     ),
-    _horloge,
+    _clock,
   );
 }
 
 /// Fait entendre ce qui se passe dans une séance.
-class FaireSonner {
-  const FaireSonner(this._instrument);
+class PlayNotes {
+  const PlayNotes(this._instrument);
   final Instrument _instrument;
 
   /// [intensites] rejoue une prise avec sa force, note par note.
   void call(
-    List<EvenementJeu> evenements, {
+    List<GameEvent> events, {
     required bool metronome,
-    Map<IdNote, Force> intensites = const {},
+    Map<NoteId, Force> velocities = const {},
   }) {
-    for (final e in evenements) {
+    for (final e in events) {
       switch (e) {
-        case TokJoue(:final note):
-          _instrument.tokJoue(note.hauteur, intensites[note.id] ?? Force.douce);
-        case TokRelache(:final note):
-          _instrument.tokRelache(note.hauteur);
-        case Battement(:final premier, :final decompte) when metronome || decompte != null:
-          _instrument.battre(premier: premier);
+        case TokPlayed(:final note):
+          _instrument.playedTok(note.pitch, velocities[note.id] ?? Force.soft);
+        case TokReleased(:final note):
+          _instrument.releasedTok(note.pitch);
+        case MetronomeBeat(:final first, :final countIn) when metronome || countIn != null:
+          _instrument.beat(first: first);
         case _:
       }
     }
@@ -57,31 +57,31 @@ class FaireSonner {
 }
 
 /// Rend un changement de réglage audible tout de suite.
-class AppliquerReglages {
-  const AppliquerReglages(this._instrument, this._son, this._clavierDuPc);
+class ApplySettings {
+  const ApplySettings(this._instrument, this._sound, this._pcKeyboard);
   final Instrument _instrument;
-  final SortieSon _son;
-  final SourceCoupable _clavierDuPc;
+  final SoundOutput _sound;
+  final MutableSource _pcKeyboard;
 
-  void call(Reglages avant, Reglages apres) {
-    _instrument.sonDuJoueur = apres.sonDeTok;
-    _clavierDuPc.actif = apres.clavierDuPc;
-    if (avant.volume != apres.volume) _son.regler(apres.volume);
-    if (avant.sortie != apres.sortie) _son.choisirSortie(apres.sortie);
+  void call(Settings before, Settings after) {
+    _instrument.playerSound = after.tokSound;
+    _pcKeyboard.active = after.pcKeyboard;
+    if (before.volume != after.volume) _sound.adjust(after.volume);
+    if (before.output != after.output) _sound.chooseOutput(after.output);
   }
 }
 
 /// Fait sonner ce que l'utilisateur joue, d'où que ça vienne. Le son part avant tout le reste.
-class EcouterLeJoueur {
-  EcouterLeJoueur(SourceNotes source, Instrument instrument) {
-    source.gestes.listen((geste) {
-      switch (geste) {
-        case NoteJouee(:final hauteur, :final force, enfoncee: true):
-          instrument.enfoncer(hauteur, force);
-        case NoteJouee(:final hauteur):
-          instrument.relacher(hauteur);
-        case PedaleJouee(:final enfoncee):
-          instrument.pedale(enfoncee: enfoncee);
+class ListenToPlayer {
+  ListenToPlayer(NoteSource source, Instrument instrument) {
+    source.gestures.listen((gesture) {
+      switch (gesture) {
+        case NotePlayed(:final pitch, :final force, pressed: true):
+          instrument.press(pitch, force);
+        case NotePlayed(:final pitch):
+          instrument.release(pitch);
+        case PedalPlayed(:final pressed):
+          instrument.pedal(pressed: pressed);
       }
     });
   }

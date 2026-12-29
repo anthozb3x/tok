@@ -18,14 +18,14 @@ flowchart TD
 
 | Couche | Rôle | Paquet | Peut importer |
 | --- | --- | --- | --- |
-| Domaine | Règles, entités, objets valeur, événements, interfaces des dépôts | `packages/tok_domaine` | Rien, sauf `dart:core`, `dart:math`, `dart:async`, `dart:collection`, `package:meta` |
+| Domaine | Règles, entités, objets valeur, événements, interfaces des dépôts | `packages/tok_domain` | Rien, sauf `dart:core`, `dart:math`, `dart:async`, `dart:collection`, `package:meta` |
 | Application | Cas d'usage, un par intention de l'utilisateur | `packages/tok_application` | Domaine |
 | Infrastructure | MIDI, son, fichiers, lancement de Python | `packages/tok_infra` | Domaine, paquets techniques |
 | Design | Tons, typo, composants, piano qui marche, peinture de la partition | `packages/tok_design` | Flutter. Ni domaine, ni infrastructure |
-| Présentation | Vues et ViewModels | `app/lib/fonctions/*` | Application, domaine, design |
+| Présentation | Vues et ViewModels | `app/lib/features/*` | Application, domaine, design |
 | Composition | Relie les interfaces à leurs implémentations | `app/lib/composition/` | Tout |
 
-`outils/verifier.py` contrôle ces imports et refuse le code en double. Une violation fait échouer la vérification.
+`tools/verify.py` contrôle ces imports et refuse le code en double. Une violation fait échouer la vérification.
 
 ## MVVM
 
@@ -34,8 +34,8 @@ flowchart TD
 - **État** : une classe immuable par écran. Les cas exclusifs sont une `sealed class`.
 
 ```
-app/lib/fonctions/livre/
-├── livre_vue.dart
+app/lib/features/livre/
+├── livre_view.dart
 ├── livre_view_model.dart
 └── livre_etat.dart
 ```
@@ -83,13 +83,13 @@ Ces mots sont ceux du code, des tests et de l'app.
 tok/
 ├── app/                     Flutter : vues, ViewModels, composition
 ├── packages/
-│   ├── tok_domaine/
+│   ├── tok_domain/
 │   ├── tok_application/
 │   ├── tok_infra/
 │   └── tok_design/
 ├── atelier/                 Python : import, contrôle, dessin
 ├── morceaux/                exemples du domaine public
-├── outils/                  vérification
+├── tools/                   vérification
 └── docs/                    specs, état, journal, design
 ```
 

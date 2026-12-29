@@ -20,7 +20,7 @@ claude
 Choisir le mode de permission avec Maj+Tab, puis coller :
 
 ```
-/goal Suis docs/PROMPT.md jusqu'à ce que la commande « python outils/verifier.py --reste » affiche « Reste : rien » et que « python outils/verifier.py » affiche « Tout est bon. ». Les deux sorties doivent être visibles dans la conversation, après le dernier commit. Contraintes : aucune spec.md, ni LICENSE, ni MARQUE.md, ni outils/verifier.py n'est modifié pour contourner un échec, aucun test n'est vide ou ignoré, tout est commité et poussé sur la branche construction, et rien n'est poussé sur main.
+/goal Suis docs/PROMPT.md jusqu'à ce que la commande « python tools/verify.py --reste » affiche « Reste : rien » et que « python tools/verify.py » affiche « Tout est bon. ». Les deux sorties doivent être visibles dans la conversation, après le dernier commit. Contraintes : aucune spec.md, ni LICENSE, ni MARQUE.md, ni tools/verify.py n'est modifié pour contourner un échec, aucun test n'est vide ou ignoré, tout est commité et poussé sur la branche construction, et rien n'est poussé sur main.
 ```
 
 ## Pendant

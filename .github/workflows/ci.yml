@@ -30,7 +30,7 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER }}
           cache: true
-      - run: python outils/verifier.py
+      - run: python tools/verify.py
 
   windows:
     runs-on: windows-latest
@@ -62,7 +62,7 @@ jobs:
             Copy-Item "$env:SystemRoot\System32\$dll" app/build/windows/x64/runner/Release
           }
       - name: Livrer l'atelier et l'essayer sur l'Ode à la joie
-        run: python outils/livrer.py app/build/windows/x64/runner/Release
+        run: python tools/package_app.py app/build/windows/x64/runner/Release
       - name: Construire l'installeur
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
@@ -72,7 +72,7 @@ jobs:
           $taille = (Get-Item "installation/sortie/Tok-$env:VERSION.exe").Length / 1MB
           "Taille de l'installeur : {0:N0} Mo" -f $taille | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
       - name: Installer, ouvrir, mettre à jour et désinstaller
-        run: ./installation/essayer.ps1 "installation/sortie/Tok-$env:VERSION.exe"
+        run: ./installation/try.ps1 "installation/sortie/Tok-$env:VERSION.exe"
       - uses: actions/upload-artifact@v4
         with:
           name: tok-windows

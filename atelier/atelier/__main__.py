@@ -1,4 +1,4 @@
-from atelier.commande import principal
+from atelier.command import main
 
 if __name__ == "__main__":
-    raise SystemExit(principal())
+    raise SystemExit(main())

@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'galerie/preparation.dart';
+import 'gallery/preparation.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() tests) async {
-  await chargerPolices();
+  await loadFonts();
   await tests();
 }
