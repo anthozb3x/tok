@@ -333,6 +333,7 @@ void main() {
     expect(sheet(tester).drawing.measures, hasLength(12));
     expect(sheet(tester).drawing.notes['n20']!.left, place);
     expect(sheet(tester).states['n20'], NoteState.played);
+    await bench.compare('05-ecouter-d-une-traite');
     await bench.wait(const Duration(seconds: 28), image: 100);
     expect((bench.loaded.phase as Playing).finished, isTrue);
     expect(bench.loaded.number, 4);

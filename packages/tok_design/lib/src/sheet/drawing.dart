@@ -48,8 +48,8 @@ class Drawing {
     required this.notes,
     required this.measures,
     this.unknown = const {},
-    List<(Offset, Drawing)>? parts,
-  }) : _parts = parts;
+    this._parts,
+  });
 
   /// Several ribbons end to end, their staves on the same line. Adding one at the end moves
   /// none of the others sideways.
