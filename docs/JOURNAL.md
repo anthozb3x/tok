@@ -1,3 +1,24 @@
 # Journal
 
 Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surpris, la prochaine action.
+
+## 2026-12-28
+
+- **00 Socle, fait.** Espace de travail, polices, CI, vérificateur testé avec des fautes glissées dans une copie. L'ouverture de la fenêtre sous Windows est prouvée par la CI, pas ici.
+- **01 Design, fait.** Tous les widgets du tableau, comparés à l'œil aux maquettes 01, 04, 06 et 10, puis figés en images. Surprise : sans `Navigator`, rien n'a le focus au départ, donc `EcranTok` ouvre son `FocusScope`.
+- **02 Partition, fait.** MusicXML, MXL et MIDI donnent un `Morceau`. Le lecteur MIDI est maison.
+- **03 Atelier, fait.** Import de l’Ode en 0,2 s, dessins identiques d’une fois à l’autre grâce à `xmlIdSeed`.
+- **04 Peinture, fait.** Même dessin que CairoSVG, à l’œil. Un ruban de 20 notes se peint en 2,6 ms ici, image comprise.
+- **06 Moteur de jeu, fait** avant la 05, qui n’en dépend pas : c’est du Dart pur, sans matériel.
+- **05 Matériel et son, fait** côté code. Banque Salamander : 120 sons, 12,9 Mo. Le vrai moteur audio a chargé la banque et joué 32 notes ici, sur une sortie audio fictive. Aucun vrai clavier ni haut-parleur n’a servi.
+  Surprise : ce test sur le vrai moteur a trouvé un réglage du journal qui levait une erreur, avalée en « sans carte son ». L’app aurait été muette. Les pannes du son laissent maintenant leur cause dans le journal.
+- **07 Écrans de jeu, fait.** L’Ode à la joie se joue du livre à « Tout est gravé » dans un test. L’app construite pour Linux a été lancée ici pour de vrai : elle s’ouvre, installe l’Ode et charge le son.
+- **08 Répertoire et import, fait.** Surprise : attendre la fin d’un abonnement (`cancel`) bloque dans les tests de widgets.
+- **09 Progression et 10 Réglages, faits.** Premier lancement, réglages, progrès et licences.
+- **11 Contrôle et correction, fait.** Les doutes et les corrections passent par l’atelier. Le brouillon de l’app et le résultat de l’atelier sont comparés dans un test.
+  Surprise : `.gitignore` cachait tout dossier `progression/`, donc aussi celui du domaine. Les tests passaient ici et la CI échouait depuis la 07. Toujours regarder la CI après un push.
+- **12 Installation Windows, fait.** La CI construit un installeur de **34 Mo** (83 Mo une fois installé), l’installe, ouvre l’app, importe l’Ode sans Python, met à jour et désinstalle. Tout a réussi le 29 décembre 2026.
+- **13 Lecture de photo, fait** côté code. Le vrai module relit deux pages propres de l’Ode avec au moins 95 % des hauteurs. Reste une décision humaine : où l’héberger.
+- **14 Finitions.** 40 écrans et états ouverts à trois tailles et avec un texte à 130 %. Les premiers contrôles passaient tous : les regarder à l'œil a montré un texte sous le disque, un bouton sur la partition et un mot coupé en deux. Les contrôles les voient maintenant. Sous Linux, l'app de release s'ouvre en 0,2 s et prend 361 Mo avec l'Ode ouverte.
+- **14 Finitions, fait.** Sous Windows, l'app installée démarre en 0,7 s et prend 159 Mo avec l'Ode ouverte. Le module photo y pèse 286 Mo. Demande de fusion ouverte, non fusionnée : https://github.com/anthozb3x/tok/pull/1
+- **Prochaine action : humaine.** Faire le parcours de quinze minutes de `docs/A_TESTER.md` avec un vrai clavier, et choisir où héberger le module photo.
