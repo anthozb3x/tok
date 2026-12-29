@@ -81,7 +81,7 @@ void main() {
     ).allMatches(tableau).map((m) => m[1]!).toSet();
     expect(widgets.length, greaterThanOrEqualTo(22));
     final code = sources('lib').map((f) => f.readAsStringSync()).join('\n');
-    for (final w in widgets.difference({'PartitionDessinee'})) {
+    for (final w in widgets) {
       final classe = RegExp('^class $w extends (Stateless|Stateful)Widget', multiLine: true);
       expect(classe.allMatches(code), hasLength(1), reason: w);
     }
@@ -92,7 +92,6 @@ void main() {
         w.replaceAllMapped(RegExp('(?<=.)[A-Z]'), (m) => '_${m[0]}').toLowerCase();
     final tableau = readme.split('## Un composant, un widget')[1].split('## Traduire')[0];
     for (final m in RegExp(r'^\| `[^|]+\| `(\w+)` \|', multiLine: true).allMatches(tableau)) {
-      if (m[1] == 'PartitionDessinee') continue;
       expect(galerie, contains(nomDeFichier(m[1]!)));
     }
     for (final f in [...sources('lib'), ...sources('../../app/lib')]) {

@@ -29,3 +29,6 @@ export 'src/ecran/ecran_tok.dart';
 export 'src/ecran/entete_tok.dart';
 export 'src/ecran/livre_ouvert.dart';
 export 'src/ecran/titre_ecran.dart';
+export 'src/partition/dessin.dart' show Dessin;
+export 'src/partition/lecteur_verovio.dart';
+export 'src/partition/partition_dessinee.dart' hide PeintreDePartition;

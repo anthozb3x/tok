@@ -7,7 +7,8 @@ from atelier.echecs import Echec
 
 PASSAGE = 4
 COMMUN = {"adjustPageHeight": True, "header": "none", "footer": "none", "xmlIdSeed": 1,
-          "pageMarginTop": 20, "pageMarginBottom": 20, "pageMarginLeft": 30, "pageMarginRight": 10}
+          "svgAdditionalAttribute": ["tie@startid"], "pageMarginTop": 20, "pageMarginBottom": 20,
+          "pageMarginLeft": 30, "pageMarginRight": 10}
 GENRES = {
     "ruban": {"breaks": "none", "adjustPageWidth": True},
     "passages": {"breaks": "auto", "pageWidth": 900, "minLastJustification": 0},

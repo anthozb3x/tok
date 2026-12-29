@@ -9,9 +9,9 @@ Prends la première spec `en cours`, sinon la première `à faire` dont les dép
 | 01 | Design | 00 | fait |
 | 02 | Partition | 00 | fait |
 | 03 | Atelier | 00 | fait |
-| 04 | Peinture de la partition | 01, 03 | en cours |
+| 04 | Peinture de la partition | 01, 03 | fait |
 | 05 | Matériel et son | 00 | à faire |
-| 06 | Moteur de jeu | 02 | à faire |
+| 06 | Moteur de jeu | 02 | en cours |
 | 07 | Écrans de jeu | 04, 05, 06 | à faire |
 | 08 | Répertoire et import | 03, 07 | à faire |
 | 09 | Progression | 06, 07 | à faire |
