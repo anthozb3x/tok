@@ -74,6 +74,9 @@ class Piano implements SortieSon {
   }
 
   @override
+  Duration get tampon => _moteur.tampon;
+
+  @override
   List<String> get sorties {
     try {
       return _ouvert ? _moteur.sorties : const [];

@@ -55,6 +55,8 @@ class MoteurFaux implements MoteurAudio {
   @override
   void regler(double volume) {}
   @override
+  Duration get tampon => Duration.zero;
+  @override
   List<String> get sorties => const ['Casque'];
   @override
   Future<void> choisirSortie(String? nom) async => throw Exception('partie');

@@ -40,7 +40,7 @@ Future<List<Override>> composer({String? dossier}) async {
   // L'écran s'ouvre sans attendre les sons ni les claviers.
   pc.ouvrir();
   unawaited(midi.ouvrir(prefere: reglages.clavier));
-  unawaited(_preparerLeSon(son, reglages));
+  final preparation = _preparerLeSon(son, reglages);
 
   return [
     horlogeProvider.overrideWithValue(horloge),
@@ -49,6 +49,8 @@ Future<List<Override>> composer({String? dossier}) async {
     priseMidiProvider.overrideWithValue(midi),
     sortieSonProvider.overrideWithValue(son),
     instrumentProvider.overrideWithValue(instrument),
+    clavierDuPcProvider.overrideWithValue(pc),
+    preparationDuSonProvider.overrideWith((_) => preparation),
     depotReglagesProvider.overrideWithValue(depotReglages),
     reglagesDeDepartProvider.overrideWithValue(reglages),
     depotMorceauxProvider.overrideWithValue(morceaux),
@@ -59,10 +61,11 @@ Future<List<Override>> composer({String? dossier}) async {
   ];
 }
 
-Future<void> _preparerLeSon(SortieSon son, Reglages reglages) async {
-  await son.preparer();
+Future<EtatSon> _preparerLeSon(SortieSon son, Reglages reglages) async {
+  final etat = await son.preparer();
   son.regler(reglages.volume);
   if (reglages.sortie != null) await son.choisirSortie(reglages.sortie);
+  return etat;
 }
 
 /// L'atelier livré à côté de l'app, ou celui du dépôt pendant le développement.

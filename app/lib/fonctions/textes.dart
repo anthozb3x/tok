@@ -15,3 +15,13 @@ String enumerer(Iterable<String> mots) {
 /// Le nom à dire à l'utilisateur, même s'il a choisi de ne pas les écrire sur les touches.
 String nomParle(Hauteur h, NomDesNotes noms) =>
     h.nom(noms == NomDesNotes.aucun ? NomDesNotes.francais : noms);
+
+/// Une minute commencée compte : jouer trente secondes n'est pas « 0 min ».
+int minutes(Duration duree) => (duree.inSeconds / 60).ceil();
+
+/// « 45 min », « 2 h 10 ».
+String duree(Duration duree) {
+  final total = minutes(duree);
+  if (total < 60) return '$total min';
+  return '${total ~/ 60} h ${(total % 60).toString().padLeft(2, '0')}';
+}

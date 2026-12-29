@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_design/tok_design.dart';
 import 'package:tok_domaine/tok_domaine.dart';
 
+import '../fonctions/accueil/accueil_view_model.dart';
 import '../fonctions/clavier/clavier_view_model.dart';
 import '../fonctions/navigation/navigation_view_model.dart';
 import '../fonctions/reglages/reglages_view_model.dart';
@@ -69,6 +70,7 @@ class _AmbianceDuJoueurState extends ConsumerState<AmbianceDuJoueur> {
       onAppui: souris.enfoncer,
       onRelache: souris.relacher,
       onAller: (onglet) => navigation.ouvrirOnglet(onglet.name),
+      onClavier: () => ref.read(accueilProvider.notifier).refaire(Etape.brancher),
       child: widget.enfant,
     );
   }

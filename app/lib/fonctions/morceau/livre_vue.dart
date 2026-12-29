@@ -9,10 +9,17 @@ import 'morceau_view_model.dart';
 import 'partition_du_passage.dart';
 
 /// Le livre : un passage par double page.
-EcranTok livre(MorceauPose pose, MorceauViewModel vm) => EcranTok(
+/// [horsClavier] notes demandent une touche que le clavier du joueur n'a pas.
+EcranTok livre(MorceauPose pose, MorceauViewModel vm, {int horsClavier = 0}) => EcranTok(
   titre: '${pose.morceau.titre}, passage ${pose.numero}',
   entete: enteteDuMorceau(pose, vm),
-  contenu: _Contenu(pose: pose),
+  contenu: _Contenu(
+    pose: pose,
+    message: horsClavier == 0
+        ? null
+        : 'Ton clavier est trop court pour ce passage : il manque la touche '
+              'de ${pluriel(horsClavier, 'note')}.',
+  ),
   piano: const PianoQuiMarche(),
   etiquettes: [
     Etiquette(touche: 40, texte: 'Page d’avant', action: vm.pagePrecedente),
@@ -77,7 +84,7 @@ class _Contenu extends StatelessWidget {
         TitreEcran(
           '${disque.graves} sur ${disque.passages}',
           taille: 92,
-          note: message ?? pose.message ?? 'passages gravés',
+          note: pose.message ?? message ?? 'passages gravés',
         ),
         LivreOuvert(
           numero: pose.numero,

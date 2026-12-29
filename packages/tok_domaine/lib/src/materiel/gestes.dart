@@ -1,6 +1,7 @@
 import 'package:meta/meta.dart';
 
 import '../jeu/valeurs_jeu.dart';
+import '../partition/morceau.dart';
 import '../partition/valeurs.dart';
 
 /// Ce que font les mains et le pied sur un clavier, à une heure donnée.
@@ -30,6 +31,11 @@ final class PedaleJouee extends Geste {
 /// D'où viennent les notes : clavier MIDI, clavier du PC, souris ou partie enregistrée.
 abstract interface class SourceNotes {
   Stream<Geste> get gestes;
+}
+
+/// Une source que l'utilisateur peut couper dans les réglages, comme le clavier du PC.
+abstract interface class SourceCoupable implements SourceNotes {
+  set actif(bool actif);
 }
 
 /// Un clavier branché à l'ordinateur.
@@ -92,6 +98,10 @@ class EtendueClavier {
   final Hauteur aigue;
 
   int get touches => aigue.midi - grave.midi + 1;
+
+  /// Combien de ces notes demandent une touche que ce clavier n'a pas.
+  int manquantes(Iterable<Note> notes) => notes.where((n) => !comprend(n.hauteur)).length;
+
   bool comprend(Hauteur h) => h.midi >= grave.midi && h.midi <= aigue.midi;
 
   @override

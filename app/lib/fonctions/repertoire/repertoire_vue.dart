@@ -2,12 +2,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_design/tok_design.dart';
-import 'package:tok_domaine/tok_domaine.dart' show Rangement;
+import 'package:tok_domaine/tok_domaine.dart' show EtatSon, Rangement;
 
 import '../ecran_simple.dart';
 import '../import/import_view_model.dart';
 import '../morceau/livre_vue.dart';
 import '../navigation/navigation_view_model.dart';
+import '../services.dart';
 import '../textes.dart';
 import 'pochettes.dart';
 import 'repertoire_etat.dart';
@@ -20,22 +21,25 @@ class RepertoireVue extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final navigation = ref.read(navigationProvider.notifier);
     final etat = ref.watch(repertoireProvider);
     final vm = ref.read(repertoireProvider.notifier);
-    void ajouter() => ref.read(navigationProvider.notifier).aller(const LieuImport());
+    void ajouter() => navigation.aller(const LieuImport());
+    // Ce que l'utilisateur doit savoir, et où aller pour en savoir plus.
+    final nouvelle = ref.watch(importProvider.select((i) => i.nouvelle));
+    final sansSon = (ref.watch(preparationDuSonProvider).value ?? EtatSon.pret) != EtatSon.pret;
+    final avis = {
+      ?nouvelle: ajouter,
+      if (etat.abime) 'Un fichier était illisible': () => navigation.aller(const LieuProgres()),
+      if (sansSon)
+        'Pas de son. Pourquoi ?': () => navigation.aller(const LieuReglages(PageDeReglages.son)),
+    };
     final morceaux = etat.morceaux;
     if (morceaux == null) return const EcranTok(titre: 'Répertoire', entete: _entete);
     final actuel = etat.actuel;
     if (actuel == null) return _silence(vm, ajouter);
     return switch (etat.geste) {
-      Geste.feuilleter => _bac(
-        etat,
-        morceaux,
-        actuel,
-        vm,
-        ajouter,
-        ref.watch(importProvider.select((i) => i.nouvelle)),
-      ),
+      Geste.feuilleter => _bac(etat, morceaux, actuel, vm, ajouter, avis),
       Geste.renommer => _renommer(etat, vm),
       Geste.supprimer => _supprimer(actuel, vm),
     };
@@ -48,15 +52,15 @@ EcranTok _bac(
   Rangement actuel,
   RepertoireViewModel vm,
   VoidCallback ajouter,
-  String? nouvelle,
+  Map<String, VoidCallback> avis,
 ) => EcranTok(
   titre: 'Répertoire',
   entete: _entete,
   haut: 104,
   coin: [
     BoutonTok('Ajouter un morceau', style: StyleBouton.plein, action: ajouter),
-    // Un import continue en fond, ou vient de finir.
-    if (nouvelle != null) BoutonTok(nouvelle, style: StyleBouton.clair, action: ajouter),
+    for (final MapEntry(key: texte, value: action) in avis.entries)
+      BoutonTok(texte, style: StyleBouton.clair, action: action),
   ],
   contenu: Column(
     mainAxisSize: MainAxisSize.min,

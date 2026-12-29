@@ -6,7 +6,7 @@ import 'package:tok_domaine/tok_domaine.dart';
 
 /// Les touches de l'ordinateur, à leur place physique : Q à M sur un clavier français
 /// donnent les blanches à partir du do, la rangée au-dessus donne les noires.
-class ClavierDuPc implements SourceNotes {
+class ClavierDuPc implements SourceCoupable {
   ClavierDuPc(this._horloge);
 
   static final _touches = {
@@ -33,6 +33,7 @@ class ClavierDuPc implements SourceNotes {
   final _gestes = StreamController<Geste>.broadcast(sync: true);
   final _enfoncees = <PhysicalKeyboardKey, Hauteur>{};
 
+  @override
   bool actif = true;
   int _octave = 5;
 

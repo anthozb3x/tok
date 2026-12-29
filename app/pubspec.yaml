@@ -23,6 +23,7 @@ dev_dependencies:
 flutter:
   uses-material-design: false
   assets:
+    - assets/licences/
     - assets/sons/
     - assets/morceaux/ode-a-la-joie/
     - assets/morceaux/ode-a-la-joie/ruban/

@@ -12,6 +12,7 @@ class EtatRepertoire {
     this.geste = Geste.feuilleter,
     this.titre = '',
     this.compositeur = '',
+    this.abime = false,
   });
 
   /// `null` pendant la première lecture.
@@ -22,6 +23,9 @@ class EtatRepertoire {
   /// Ce que l'utilisateur écrit pendant qu'il renomme.
   final String titre;
   final String compositeur;
+
+  /// Un fichier de progression illisible a été mis de côté.
+  final bool abime;
 
   Rangement? get actuel => morceaux?.elementAtOrNull(choisi);
 
@@ -37,5 +41,6 @@ class EtatRepertoire {
     geste: geste ?? this.geste,
     titre: titre ?? this.titre,
     compositeur: compositeur ?? this.compositeur,
+    abime: abime,
   );
 }

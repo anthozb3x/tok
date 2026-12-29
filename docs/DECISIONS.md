@@ -18,3 +18,6 @@ Un choix pris sans pouvoir demander. Format : date, choix, raison, comment reven
 - **2026-12-29, titres au masculin.** « Joue-la à quelqu'un » devient « Joue ce morceau à quelqu'un », pour marcher avec n'importe quel titre.
 - **2026-12-29, renommer et supprimer.** Les maquettes ne les montrent pas : deux boutons sous le titre du morceau, et un écran pour confirmer.
 - **2026-12-29, morceau déjà ajouté.** Même nom de fichier ou même contenu : Tok propose de remplacer, de garder les deux ou d'annuler.
+- **2026-12-29, réglages retirés des maquettes.** Pas d'interrupteur Bluetooth (voir plus haut) ni de « version complète » du piano : la télécharger demanderait un appel réseau qu'aucune spec ne prévoit.
+- **2026-12-29, semaine.** « Cette semaine » montre les sept derniers jours et finit par aujourd'hui, comme le dit PRO-07, au lieu d'aller du lundi au dimanche.
+- **2026-12-29, retard.** « Mesurer » donne le temps passé dans Tok, tampon audio compris. Le retard de la carte son ne se mesure pas sans micro.

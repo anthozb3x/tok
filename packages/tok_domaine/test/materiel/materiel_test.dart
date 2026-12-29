@@ -20,6 +20,8 @@ class SonFaux implements SortieSon {
   @override
   void regler(double volume) {}
   @override
+  Duration get tampon => Duration.zero;
+  @override
   List<String> get sorties => const [];
   @override
   Future<void> choisirSortie(String? nom) async {}

@@ -45,15 +45,11 @@ class PochetteAAjouter extends StatelessWidget {
   final VoidCallback? action;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: 'Ajouter un morceau',
-    onTap: action,
-    child: Actionnable(
-      action: action,
-      rayon: 8,
-      enfant: const CustomPaint(size: Size.square(Mesures.pochette), painter: _Plus()),
-    ),
+  Widget build(BuildContext context) => SurfaceBouton(
+    nom: 'Ajouter un morceau',
+    action: action,
+    rayon: 8,
+    enfant: const CustomPaint(size: Size.square(Mesures.pochette), painter: _Plus()),
   );
 }
 

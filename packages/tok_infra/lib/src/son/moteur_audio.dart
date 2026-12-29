@@ -10,19 +10,22 @@ abstract interface class MoteurAudio {
   int jouer(String nom, {double volume = 1, double vitesse = 1});
   void eteindre(int voix, Duration fondu);
   void regler(double volume);
+  Duration get tampon;
   List<String> get sorties;
   Future<void> choisirSortie(String? nom);
   Future<void> fermer();
 }
 
 class MoteurSoloud implements MoteurAudio {
+  static const _frequence = 44100;
+  static const _tampon = 256;
+
   final _soloud = SoLoud.instance;
   final _sons = <String, AudioSource>{};
 
   @override
   Future<void> ouvrir({required int voix}) async {
-    // Un petit tampon : 256 échantillons font 6 ms de retard.
-    await _soloud.init(bufferSize: 256);
+    await _soloud.init(sampleRate: _frequence, bufferSize: _tampon);
     _soloud.setMaxActiveVoiceCount(voix);
   }
 
@@ -46,6 +49,10 @@ class MoteurSoloud implements MoteurAudio {
 
   @override
   void regler(double volume) => _soloud.setGlobalVolume(volume);
+
+  /// Un petit tampon : 256 échantillons font 6 ms.
+  @override
+  Duration get tampon => const Duration(microseconds: _tampon * 1000000 ~/ _frequence);
 
   @override
   List<String> get sorties => [for (final s in _soloud.listPlaybackDevices()) s.name];

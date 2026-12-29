@@ -102,29 +102,23 @@ class _Rangee extends StatelessWidget {
   final VoidCallback action;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    selected: choisie,
-    label: rangee.titre,
-    excludeSemantics: true,
-    onTap: action,
-    child: Actionnable(
-      action: action,
-      rayon: 8,
-      ressort: false,
-      enfant: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          AnimatedPositioned(
-            duration: dureeSelon(context, Mouvements.surbrillance),
-            curve: Mouvements.courbeSurbrillance,
-            left: 5,
-            top: choisie ? -60 : 5,
-            child: DisqueDessine(sillons: rangee.sillons, taille: 180),
-          ),
-          Pochette(forme: rangee.forme),
-        ],
-      ),
+  Widget build(BuildContext context) => SurfaceBouton(
+    nom: rangee.titre,
+    action: action,
+    rayon: 8,
+    choisie: choisie,
+    enfant: Stack(
+      clipBehavior: Clip.none,
+      children: [
+        AnimatedPositioned(
+          duration: dureeSelon(context, Mouvements.surbrillance),
+          curve: Mouvements.courbeSurbrillance,
+          left: 5,
+          top: choisie ? -60 : 5,
+          child: DisqueDessine(sillons: rangee.sillons, taille: 180),
+        ),
+        Pochette(forme: rangee.forme),
+      ],
     ),
   );
 }

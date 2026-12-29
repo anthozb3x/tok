@@ -25,6 +25,7 @@ class RepertoireViewModel extends Notifier<EtatRepertoire> {
     final rang = morceaux.indexWhere((m) => m.fiche.id == voulu);
     state = EtatRepertoire(
       morceaux: morceaux,
+      abime: ref.read(depotProgressionProvider).abimes.isNotEmpty,
       choisi: rang >= 0 ? rang : state.choisi.clamp(0, morceaux.isEmpty ? 0 : morceaux.length - 1),
     );
   }

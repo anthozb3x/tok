@@ -78,6 +78,45 @@ class _IntentionTouche extends Intent {
   final LogicalKeyboardKey touche;
 }
 
+/// Une surface entière qui fait bouton, comme une carte ou une pochette. [nom] est lu à la place
+/// de ce qu'elle contient.
+class SurfaceBouton extends StatelessWidget {
+  const SurfaceBouton({
+    super.key,
+    required this.nom,
+    required this.action,
+    required this.rayon,
+    required this.enfant,
+    this.choisie,
+    this.touches = const {},
+  });
+
+  final String nom;
+  final VoidCallback? action;
+  final double rayon;
+  final Widget enfant;
+
+  /// Dans une liste où l'une est choisie.
+  final bool? choisie;
+  final Map<LogicalKeyboardKey, VoidCallback> touches;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: choisie,
+    label: nom,
+    excludeSemantics: true,
+    onTap: action,
+    child: Actionnable(
+      action: action,
+      rayon: rayon,
+      ressort: false,
+      touches: touches,
+      enfant: enfant,
+    ),
+  );
+}
+
 /// Un trait de 3 px, à 3 px de l'élément.
 class ContourDeFocus extends StatelessWidget {
   const ContourDeFocus({

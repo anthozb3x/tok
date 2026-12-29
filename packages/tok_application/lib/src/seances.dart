@@ -54,6 +54,21 @@ class FaireSonner {
   }
 }
 
+/// Rend un changement de réglage audible tout de suite.
+class AppliquerReglages {
+  const AppliquerReglages(this._instrument, this._son, this._clavierDuPc);
+  final Instrument _instrument;
+  final SortieSon _son;
+  final SourceCoupable _clavierDuPc;
+
+  void call(Reglages avant, Reglages apres) {
+    _instrument.sonDuJoueur = apres.sonDeTok;
+    _clavierDuPc.actif = apres.clavierDuPc;
+    if (avant.volume != apres.volume) _son.regler(apres.volume);
+    if (avant.sortie != apres.sortie) _son.choisirSortie(apres.sortie);
+  }
+}
+
 /// Fait sonner ce que l'utilisateur joue, d'où que ça vienne. Le son part avant tout le reste.
 class EcouterLeJoueur {
   EcouterLeJoueur(SourceNotes source, Instrument instrument) {
