@@ -11,3 +11,5 @@ Un choix pris sans pouvoir demander. Format : date, choix, raison, comment reven
 - **2026-12-29, page du livre.** `pageWidth` vaut 900 au lieu des 1050 conseillés, et le nom « Piano » n'est pas dessiné : les quatre mesures font alors deux lignes de deux, comme la maquette. Retour en arrière : `atelier/dessins.py`.
 - **2026-12-29, notes jouées pendant le décompte.** Plus de 240 ms avant la première note, elles ne comptent pas : on peut se chauffer les doigts.
 - **2026-12-29, note répétée dans un accord.** En mode Apprendre, rejouer une note déjà juste d'un accord incomplet n'est pas une erreur.
+- **2026-12-29, Bluetooth.** Tok n'écoute que les claviers USB. Le Bluetooth demande un paquet de plus et ne peut pas être essayé ici. Retour en arrière : ajouter `flutter_midi_command_ble` et ouvrir le transport dans `prise_midi_usb.dart`.
+- **2026-12-29, clavier du PC.** Les deux premières touches du bas (W et X en français) changent d'octave.

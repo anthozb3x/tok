@@ -9,9 +9,14 @@ dependencies:
   flutter:
     sdk: flutter
   archive: ^4.0.0
+  flutter_midi_command: ^1.4.0
+  flutter_soloud: ^5.6.1
+  logging: ^1.2.0
+  meta: ^1.17.0
   path: ^1.9.0
   tok_domaine: any
   xml: ^7.0.0
 dev_dependencies:
+  flutter_midi_command_platform_interface: ^1.4.0
   flutter_test:
     sdk: flutter
