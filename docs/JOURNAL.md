@@ -27,3 +27,7 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 
 - Le clavier marche. Retour : la prise doit attendre, et un décalage. Cause trouvée : une note était à jouer 98 px au-dessus des touches, environ une seconde avant de les atteindre à 70 %. Elle touche maintenant le clavier à son heure, et un test le mesure.
 - **Prochaine action** : réessayer. S'il reste un décalage, essayer « Mesurer » dans les réglages du clavier.
+- **15 Mise à jour.** Tok cherche une nouvelle version, l'annonce au répertoire et l'installe en un clic. Le téléchargement vérifié est partagé avec le module photo. Aucune version n'est encore publiée : c'est un geste humain.
+- **15 Mise à jour, fait.** Dans la CI Windows, l'installeur lancé avec les options de Tok met l'app à jour, la rouvre et garde les réglages. Le trajet complet depuis une vraie release reste à essayer.
+- **Code en anglais.** 212 fichiers renommés par dictionnaire. Preuve que rien n'a bougé : les images de référence sont identiques, sauf deux qui affichent le nom d'une valeur.
+- **16 Langues, fait.** L'app parle français et anglais, selon le système ou un réglage. Les écrans français sont restés identiques à l'image près, sauf « À propos ». Les contrôles de mise en page passent aussi en anglais.

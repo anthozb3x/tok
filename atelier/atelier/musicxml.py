@@ -1,173 +1,173 @@
-"""Lit un MusicXML et en tire les notes, comme `lecteur_musicxml.dart`."""
+"""Reads a MusicXML file and extracts its notes, like `musicxml_reader.dart`."""
 import io
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter
 
-from atelier.echecs import Echec
-from atelier.partition import Mesure, NoteLue, PartitionLue
+from atelier.failures import Failure
+from atelier.sheet import Measure, ParsedNote, ParsedSheet
 
-DEMI_TONS = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
-EN_NOIRES = {"whole": 4, "half": 2, "quarter": 1, "eighth": 0.5, "16th": 0.25}
-ENTETE = ('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 '
+SEMITONES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+IN_QUARTERS = {"whole": 4, "half": 2, "quarter": 1, "eighth": 0.5, "16th": 0.25}
+HEADER = ('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 '
           'Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">\n')
 
 
-def ouvrir(octets, extension):
-    """La racine de la partition, d'un `.musicxml` ou d'un `.mxl`."""
+def open_score(octets, extension):
+    """The root of the score, from a `.musicxml` or a `.mxl`."""
     try:
-        racine = ET.fromstring(_decompresser(octets) if extension == ".mxl" else octets)
+        root = ET.fromstring(_decompress(octets) if extension == ".mxl" else octets)
     except (ET.ParseError, zipfile.BadZipFile, KeyError, StopIteration, ValueError) as e:
-        raise Echec("illisible", str(e)) from e
-    if racine.tag != "score-partwise":
-        raise Echec("illisible", f"racine {racine.tag}")
-    return racine
+        raise Failure("illisible", str(e)) from e
+    if root.tag != "score-partwise":
+        raise Failure("illisible", f"racine {root.tag}")
+    return root
 
 
-def _decompresser(octets):
+def _decompress(octets):
     with zipfile.ZipFile(io.BytesIO(octets)) as archive:
-        noms = archive.namelist()
-        if "META-INF/container.xml" in noms:
+        names = archive.namelist()
+        if "META-INF/container.xml" in names:
             index = ET.fromstring(archive.read("META-INF/container.xml"))
-            chemin = next(e.get("full-path") for e in index.iter() if e.tag.endswith("rootfile"))
+            path = next(e.get("full-path") for e in index.iter() if e.tag.endswith("rootfile"))
         else:
-            chemin = next(n for n in noms if "xml" in n and not n.startswith("META-INF"))
-        return archive.read(chemin)
+            path = next(n for n in names if "xml" in n and not n.startswith("META-INF"))
+        return archive.read(path)
 
 
-def ecrire(racine):
-    return ENTETE + ET.tostring(racine, encoding="unicode") + "\n"
+def write(root):
+    return HEADER + ET.tostring(root, encoding="unicode") + "\n"
 
 
-def identifier(racine):
-    """Donne un `id` unique à chaque note, sans toucher à ceux qui existent.
+def identifier(root):
+    """Gives every note a unique `id`, without touching the existing ones.
 
-    La règle est la même dans `lecteur_musicxml.dart`.
+    The rule is the same in `musicxml_reader.dart`.
     """
-    reserves = Counter(n.get("id") for n in racine.iter("note") if n.get("id"))
-    donnes = set()
-    for p, partie in enumerate(racine.findall("part"), 1):
-        for m, mesure in enumerate(partie.findall("measure"), 1):
-            for rang, note in enumerate(mesure.findall("note"), 1):
+    reserves = Counter(n.get("id") for n in root.iter("note") if n.get("id"))
+    given = set()
+    for p, part in enumerate(root.findall("part"), 1):
+        for m, measure in enumerate(part.findall("measure"), 1):
+            for rank, note in enumerate(measure.findall("note"), 1):
                 ident = note.get("id")
-                if not ident or ident in donnes:
-                    ident = f"t{p}-{m}-{rang}"
-                    while ident in reserves or ident in donnes:
+                if not ident or ident in given:
+                    ident = f"t{p}-{m}-{rank}"
+                    while ident in reserves or ident in given:
                         ident += "x"
                     note.set("id", ident)
-                donnes.add(ident)
+                given.add(ident)
 
 
-def lire(racine, titre):
-    """`identifier` doit être passé avant."""
-    parties = [_Partie(rang) for rang, _ in enumerate(racine.findall("part"))]
+def read(root, title):
+    """`identifier` must have run before."""
+    parts = [_Part(rank) for rank, _ in enumerate(root.findall("part"))]
     try:
-        for lecture, partie in zip(parties, racine.findall("part")):
-            lecture.lire(partie)
+        for reading, part in zip(parts, root.findall("part")):
+            reading.read(part)
     except (KeyError, ValueError, TypeError, ZeroDivisionError) as e:
-        raise Echec("illisible", repr(e)) from e
-    if not parties:
-        raise Echec("sansNote")
-    compositeur = next((c.text for c in racine.iter("creator") if c.get("type") == "composer"), "")
-    return PartitionLue(
-        titre=_texte(racine, "work/work-title") or _texte(racine, "movement-title") or titre,
-        compositeur=(compositeur or "").strip(),
-        tempo=_tempo(racine) or 100,
-        mesures=max((p.mesures for p in parties), key=len),
-        notes=[n for p in parties for n in p.notes],
-        pedales=[x for p in parties for x in p.pedales],
+        raise Failure("illisible", repr(e)) from e
+    if not parts:
+        raise Failure("sansNote")
+    composer = next((c.text for c in root.iter("creator") if c.get("type") == "composer"), "")
+    return ParsedSheet(
+        title=_text(root, "work/work-title") or _text(root, "movement-title") or title,
+        composer=(composer or "").strip(),
+        tempo=_tempo(root) or 100,
+        measures=max((p.measures for p in parts), key=len),
+        notes=[n for p in parts for n in p.notes],
+        pedals=[x for p in parts for x in p.pedals],
     )
 
 
-def _texte(element, chemin):
-    return (element.findtext(chemin) or "").strip()
+def _text(element, path):
+    return (element.findtext(path) or "").strip()
 
 
-def _reel(texte):
+def _real(text):
     try:
-        return float(texte)
+        return float(text)
     except (TypeError, ValueError):
         return None
 
 
-def _tempo(racine):
-    for e in racine.iter():
-        if e.tag == "sound" and (_reel(e.get("tempo")) or 0) > 0:
-            return _reel(e.get("tempo"))
+def _tempo(root):
+    for e in root.iter():
+        if e.tag == "sound" and (_real(e.get("tempo")) or 0) > 0:
+            return _real(e.get("tempo"))
         if e.tag == "metronome":
-            vitesse, unite = _reel(e.findtext("per-minute")), EN_NOIRES.get(_texte(e, "beat-unit"))
-            if vitesse and vitesse > 0 and unite:
-                return vitesse * unite * (1.5 if e.find("beat-unit-dot") is not None else 1)
+            speed, unit = _real(e.findtext("per-minute")), IN_QUARTERS.get(_text(e, "beat-unit"))
+            if speed and speed > 0 and unit:
+                return speed * unit * (1.5 if e.find("beat-unit-dot") is not None else 1)
     return None
 
 
-class _Partie:
-    def __init__(self, rang):
-        self.rang = rang
-        self.notes, self.mesures, self.pedales = [], [], []
-        self.divisions, self.temps, self.unite = 1.0, 4, 4
-        self.debut_mesure = self.ici = self.loin = self.debut_note = 0.0
-        self.pedale = None
+class _Part:
+    def __init__(self, rank):
+        self.rank = rank
+        self.notes, self.measures, self.pedals = [], [], []
+        self.divisions, self.beats, self.unit = 1.0, 4, 4
+        self.measure_start = self.here = self.far = self.note_start = 0.0
+        self.pedal = None
 
-    def lire(self, partie):
-        actions = {"attributes": self._attributs, "direction": self._direction, "note": self._note,
-                   "forward": lambda e: self._avancer(self._duree(e)), "backup": self._reculer}
-        for mesure in partie.findall("measure"):
-            self.ici = self.loin = self.debut_mesure
-            for e in mesure:
+    def read(self, part):
+        actions = {"attributes": self._attributes, "direction": self._direction, "note": self._note,
+                   "forward": lambda e: self._advance(self._duration(e)), "backup": self._step_back}
+        for measure in part.findall("measure"):
+            self.here = self.far = self.measure_start
+            for e in measure:
                 if e.tag in actions:
                     actions[e.tag](e)
-            duree = self.loin - self.debut_mesure or self.temps * 4 / self.unite
-            self.mesures.append(Mesure(len(self.mesures) + 1, self.debut_mesure, duree, self.temps, self.unite))
-            self.debut_mesure += duree
-        if self.pedale is not None:
-            self.pedales.append((self.pedale, self.debut_mesure))
+            duration = self.far - self.measure_start or self.beats * 4 / self.unit
+            self.measures.append(Measure(len(self.measures) + 1, self.measure_start, duration, self.beats, self.unit))
+            self.measure_start += duration
+        if self.pedal is not None:
+            self.pedals.append((self.pedal, self.measure_start))
 
-    def _duree(self, e):
-        return float(_texte(e, "duration") or 0) / self.divisions
+    def _duration(self, e):
+        return float(_text(e, "duration") or 0) / self.divisions
 
-    def _avancer(self, duree):
-        self.ici += duree
-        self.loin = max(self.loin, self.ici)
+    def _advance(self, duration):
+        self.here += duration
+        self.far = max(self.far, self.here)
 
-    def _reculer(self, e):
-        self.ici = max(self.debut_mesure, self.ici - self._duree(e))
+    def _step_back(self, e):
+        self.here = max(self.measure_start, self.here - self._duration(e))
 
-    def _attributs(self, e):
-        self.divisions = _reel(e.findtext("divisions")) or self.divisions
-        temps, unite = _texte(e, "time/beats"), _texte(e, "time/beat-type")
-        if temps and unite:
-            self.temps, self.unite = sum(int(t) for t in temps.split("+")), int(unite)
+    def _attributes(self, e):
+        self.divisions = _real(e.findtext("divisions")) or self.divisions
+        beats, unit = _text(e, "time/beats"), _text(e, "time/beat-type")
+        if beats and unit:
+            self.beats, self.unit = sum(int(t) for t in beats.split("+")), int(unit)
 
     def _direction(self, e):
-        pedale = next(e.iter("pedal"), None)
-        if pedale is None:
+        pedal = next(e.iter("pedal"), None)
+        if pedal is None:
             return
-        heure = max(0.0, self.ici + (_reel(e.findtext("offset")) or 0) / self.divisions)
-        if pedale.get("type") in ("stop", "change") and self.pedale is not None:
-            self.pedales.append((self.pedale, heure))
-            self.pedale = None
-        if pedale.get("type") in ("start", "change"):
-            self.pedale = heure
+        time = max(0.0, self.here + (_real(e.findtext("offset")) or 0) / self.divisions)
+        if pedal.get("type") in ("stop", "change") and self.pedal is not None:
+            self.pedals.append((self.pedal, time))
+            self.pedal = None
+        if pedal.get("type") in ("start", "change"):
+            self.pedal = time
 
     def _note(self, e):
-        petite = e.find("grace") is not None
-        duree = 0.0 if petite else self._duree(e)
-        accord = e.find("chord") is not None
-        if not accord:
-            self.debut_note = self.ici
-        hauteur = e.find("pitch")
-        if hauteur is not None and (petite or duree > 0):
-            liaisons = {t.get("type") for t in e.findall("tie")}
-            droite = self.rang == 0 and (_texte(e, "staff") or "1") == "1"
-            self.notes.append(NoteLue(
-                id=e.get("id"), midi=_midi(hauteur), main="droite" if droite else "gauche",
-                mesure=len(self.mesures) + 1, debut=self.debut_note, duree=duree, petite=petite,
-                commence="start" in liaisons, finit="stop" in liaisons))
-        if not accord:
-            self._avancer(duree)
+        grace = e.find("grace") is not None
+        duration = 0.0 if grace else self._duration(e)
+        chord = e.find("chord") is not None
+        if not chord:
+            self.note_start = self.here
+        pitch = e.find("pitch")
+        if pitch is not None and (grace or duration > 0):
+            ties = {t.get("type") for t in e.findall("tie")}
+            right = self.rank == 0 and (_text(e, "staff") or "1") == "1"
+            self.notes.append(ParsedNote(
+                id=e.get("id"), midi=_midi(pitch), hand="droite" if right else "gauche",
+                measure=len(self.measures) + 1, start=self.note_start, duration=duration, grace=grace,
+                starts="start" in ties, ends="stop" in ties))
+        if not chord:
+            self._advance(duration)
 
 
-def _midi(hauteur):
-    altere = round(_reel(hauteur.findtext("alter")) or 0)
-    return (int(_texte(hauteur, "octave")) + 1) * 12 + DEMI_TONS[_texte(hauteur, "step")] + altere
+def _midi(pitch):
+    altered = round(_real(pitch.findtext("alter")) or 0)
+    return (int(_text(pitch, "octave")) + 1) * 12 + SEMITONES[_text(pitch, "step")] + altered

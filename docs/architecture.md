@@ -18,26 +18,26 @@ flowchart TD
 
 | Couche | Rôle | Paquet | Peut importer |
 | --- | --- | --- | --- |
-| Domaine | Règles, entités, objets valeur, événements, interfaces des dépôts | `packages/tok_domaine` | Rien, sauf `dart:core`, `dart:math`, `dart:async`, `dart:collection`, `package:meta` |
+| Domaine | Règles, entités, objets valeur, événements, interfaces des dépôts | `packages/tok_domain` | Rien, sauf `dart:core`, `dart:math`, `dart:async`, `dart:collection`, `package:meta` |
 | Application | Cas d'usage, un par intention de l'utilisateur | `packages/tok_application` | Domaine |
 | Infrastructure | MIDI, son, fichiers, lancement de Python | `packages/tok_infra` | Domaine, paquets techniques |
 | Design | Tons, typo, composants, piano qui marche, peinture de la partition | `packages/tok_design` | Flutter. Ni domaine, ni infrastructure |
-| Présentation | Vues et ViewModels | `app/lib/fonctions/*` | Application, domaine, design |
+| Présentation | Vues et ViewModels | `app/lib/features/*` | Application, domaine, design |
 | Composition | Relie les interfaces à leurs implémentations | `app/lib/composition/` | Tout |
 
-`outils/verifier.py` contrôle ces imports et refuse le code en double. Une violation fait échouer la vérification.
+`tools/verify.py` contrôle ces imports et refuse le code en double. Une violation fait échouer la vérification.
 
 ## MVVM
 
 - **Vue** : un widget sans logique. Elle affiche un état et transmet des intentions.
-- **ViewModel** : un `Notifier` Riverpod. Il expose un état immuable et des méthodes nommées par intention (`jouer()`, `tournerPage()`). Il ne contient aucune règle de jeu et n'importe pas `package:flutter`.
+- **ViewModel** : un `Notifier` Riverpod. Il expose un état immuable et des méthodes nommées par intention (`play()`, `turnPage()`). Il ne contient aucune règle de jeu et n'importe pas `package:flutter`.
 - **État** : une classe immuable par écran. Les cas exclusifs sont une `sealed class`.
 
 ```
-app/lib/fonctions/livre/
-├── livre_vue.dart
-├── livre_view_model.dart
-└── livre_etat.dart
+app/lib/features/piece/
+├── piece_view.dart
+├── piece_view_model.dart
+└── piece_state.dart
 ```
 
 Pour l'animation à chaque image (notes qui descendent), la Vue lit une horloge et des données immuables. L'état du ViewModel ne change que sur un événement : note juste, note fausse, passage fini.
@@ -46,36 +46,44 @@ Pour l'animation à chaque image (notes qui descendent), la Vue lit une horloge 
 
 | Contexte | Agrégat racine | Ce qu'il décide |
 | --- | --- | --- |
-| Partition | `Morceau` | Mesures, notes, découpage en passages |
-| Jeu | `Seance` | Note attendue, note juste ou fausse, score, gravure |
-| Progression | `Disque` | Prises gravées, meilleure prise, morceau fini |
-| Contrôle | `Relecture` | Doutes, corrections, validation |
-| Matériel | `ClavierBranche` | Étendue du clavier, branché ou non |
-| Réglages | `Reglages` | Préférences de l'utilisateur |
+| Partition | `Piece` | Mesures, notes, découpage en passages |
+| Jeu | `Session` | Note attendue, note juste ou fausse, score, gravure |
+| Progression | `Disc` | Prises gravées, meilleure prise, morceau fini |
+| Contrôle | `Checkup` | Doutes, corrections, validation |
+| Matériel | `KeyboardPlugged` | Étendue du clavier, branché ou non |
+| Réglages | `Settings` | Préférences de l'utilisateur |
 
-Les contextes se parlent par **événements du domaine** (`PassageGrave`, `NoteRatee`, `ClavierDebranche`) ou par identifiants, jamais en modifiant l'agrégat d'un autre.
+Les contextes se parlent par **événements du domaine** (`PassageEngraved`, `NoteMissed`, `KeyboardUnplugged`) ou par identifiants, jamais en modifiant l'agrégat d'un autre.
 
-- **Objets valeur** : `Hauteur`, `Beat`, `Tempo`, `Score`, `IdNote`, `Main`. Ils refusent une valeur invalide à la construction.
-- **Dépôts** (interfaces dans le domaine) : `DepotMorceaux`, `DepotProgression`, `DepotReglages`.
-- **Ports** (interfaces dans le domaine) : `SourceNotes`, `SortieSon`, `Atelier`, `Horloge`.
-- **Erreurs** : les échecs prévus sont des types (`EchecImport`), pas des exceptions qui remontent à l'écran.
+- **Objets valeur** : `Pitch`, `Beat`, `Tempo`, `Score`, `NoteId`, `Hand`. Ils refusent une valeur invalide à la construction.
+- **Dépôts** (interfaces dans le domaine) : `PieceRepository`, `ProgressRepository`, `SettingsRepository`.
+- **Ports** (interfaces dans le domaine) : `NoteSource`, `SoundOutput`, `Atelier`, `Clock`.
+- **Erreurs** : les échecs prévus sont des types (`ImportFailure`), pas des exceptions qui remontent à l'écran.
 
 ## Glossaire
 
-Ces mots sont ceux du code, des tests et de l'app.
+Le code et les tests parlent **anglais**, l'app et la documentation parlent français. Un mot a une seule traduction.
 
-| Mot | Sens |
-| --- | --- |
-| Morceau | Une partition importée |
-| Passage | Quatre mesures, l'unité de travail |
-| Pas | Les notes à jouer en même temps |
-| Apprendre | Le morceau attend la bonne note |
-| Prise | Jouer le passage au tempo |
-| Graver | Réussir une prise, à 80 % ou plus |
-| Sillon | La trace d'un passage gravé sur le disque |
-| Disque | La progression d'un morceau |
-| Doute | Une mesure que l'import n'est pas sûr d'avoir bien lue |
-| Atelier | L'outil Python |
+| Mot de l'app | Dans le code | Sens |
+| --- | --- | --- |
+| Morceau | `Piece` | Une partition importée |
+| Partition | `sheet` | Ce qui se lit à l'écran |
+| Passage | `Passage` | Quatre mesures, l'unité de travail |
+| Pas | `NoteStep` | Les notes à jouer en même temps |
+| Séance | `Session` | Une partie jouée sur un passage |
+| Écouter, apprendre, prise | `Mode.listen`, `learn`, `take` | Les trois façons de jouer |
+| Apprendre | `learn` | Le morceau attend la bonne note |
+| Prise | `Take` | Jouer le passage pour le graver |
+| Graver | `engrave` | Réussir une prise, à 80 % ou plus |
+| Sillon | `Groove` | La trace d'un passage gravé sur le disque |
+| Disque | `Disc` | La progression d'un morceau |
+| Pochette | `Sleeve` | L'image d'un morceau au répertoire |
+| Doute | `Doubt` | Une mesure que l'import n'est pas sûr d'avoir bien lue |
+| Contrôle | `Checkup`, `review` | Les doutes d'un morceau, et l'écran qui les traite |
+| Étiquette | `KeyLabel` | Une action posée sur une touche |
+| Atelier | `Atelier` | L'outil Python |
+
+Les fichiers de l'utilisateur et le JSON de l'atelier gardent leurs clés d'origine, en français. `saved_names.dart` fait le lien : renommer du code ne doit jamais rendre un fichier illisible.
 
 ## Le dépôt
 
@@ -83,13 +91,13 @@ Ces mots sont ceux du code, des tests et de l'app.
 tok/
 ├── app/                     Flutter : vues, ViewModels, composition
 ├── packages/
-│   ├── tok_domaine/
+│   ├── tok_domain/
 │   ├── tok_application/
 │   ├── tok_infra/
 │   └── tok_design/
 ├── atelier/                 Python : import, contrôle, dessin
 ├── morceaux/                exemples du domaine public
-├── outils/                  vérification
+├── tools/                   vérification
 └── docs/                    specs, état, journal, design
 ```
 

@@ -1,4 +1,4 @@
-/// La version de Tok, celle de `pubspec.yaml`.
-const versionDeTok = '0.1';
+/// The version of Tok, the one in `pubspec.yaml`.
+const tokVersion = '0.2.0';
 
-const adresseDuCode = 'https://github.com/anthozb3x/tok';
+const sourceCodeUrl = 'https://github.com/anthozb3x/tok';

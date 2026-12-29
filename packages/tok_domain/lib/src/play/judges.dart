@@ -1,0 +1,200 @@
+import '../sheet/piece.dart';
+import '../sheet/values.dart';
+import 'events.dart';
+import 'timeline.dart';
+import 'play_values.dart';
+
+/// Tells whether what the user plays is correct.
+abstract interface class Judge {
+  List<GameEvent> play(Pitch pitch, Force force, Duration now);
+
+  /// What passing time decides.
+  List<GameEvent> advance(Duration now);
+  bool get finished;
+  Result get result;
+  List<Force> get velocities;
+}
+
+/// Learning: the piece waits for the right note.
+class LearnJudge implements Judge {
+  LearnJudge(List<Note> notes, {this.asTake = false})
+    : steps = NoteStep.group(notes),
+      _graceNotes = [
+        for (final n in notes)
+          if (n.grace) n,
+      ];
+
+  /// Playing the previous step again right after passing it is not a mistake.
+  static const tolerance = Duration(milliseconds: 120);
+
+  /// A take that waits: a note is only correct if found without a mistake.
+  final bool asTake;
+
+  final List<NoteStep> steps;
+  final List<Note> _graceNotes;
+  final _played = <NoteId, Force>{};
+  final _searched = <NoteId>{};
+  int _rank = 0;
+  int _mistakes = 0;
+  Duration? _lastStep;
+
+  int get rank => _rank;
+  NoteStep? get expected => finished ? null : steps[_rank];
+
+  @override
+  bool get finished => _rank >= steps.length;
+
+  @override
+  List<GameEvent> advance(Duration now) => const [];
+
+  @override
+  List<GameEvent> play(Pitch pitch, Force force, Duration now) {
+    final expected = this.expected;
+    if (expected == null) return const [];
+    final note = expected.notes.where((n) => n.pitch == pitch).firstOrNull;
+    if (note == null) return _offStep(pitch, expected, now);
+    if (_played.containsKey(note.id)) return const [];
+    _played[note.id] = force;
+    if (!expected.notes.every((n) => _played.containsKey(n.id))) return [NoteCorrect(note)];
+    _rank++;
+    _lastStep = now;
+    return [NoteCorrect(note), StepDone(expected)];
+  }
+
+  List<GameEvent> _offStep(Pitch pitch, NoteStep expected, Duration now) {
+    if (_replayed(pitch, now) || _graceNote(pitch)) return const [];
+    _mistakes++;
+    final remaining = [
+      for (final n in expected.notes)
+        if (!_played.containsKey(n.id)) n,
+    ];
+    _searched.addAll(remaining.map((n) => n.id));
+    return [
+      NoteWrong(pitch, [for (final n in remaining) n.pitch]),
+    ];
+  }
+
+  bool _replayed(Pitch pitch, Duration now) {
+    final since = _lastStep;
+    return since != null &&
+        now - since < tolerance &&
+        steps[_rank - 1].notes.any((n) => n.pitch == pitch);
+  }
+
+  /// Between the previous step and the next, a grace note is in its place.
+  bool _graceNote(Pitch pitch) {
+    final before = _rank == 0 ? Beat.zero : steps[_rank - 1].start;
+    final after = _rank + 1 < steps.length ? steps[_rank + 1].start : null;
+    return _graceNotes.any(
+      (n) => n.pitch == pitch && n.start >= before && (after == null || n.start <= after),
+    );
+  }
+
+  List<Note> get _notes => [for (final p in steps) ...p.notes];
+
+  @override
+  Result get result {
+    final notes = _notes;
+    if (asTake) {
+      final missed = notes.where((n) => _searched.contains(n.id)).toList();
+      return Result(
+        score: Score.take(correct: notes.length - missed.length, mistakes: 0, notes: notes.length),
+        notes: notes,
+        missed: missed,
+        mistakes: 0,
+      );
+    }
+    return Result(
+      score: Score.learn(notes: notes.length, mistakes: _mistakes),
+      notes: notes,
+      missed: const [],
+      mistakes: _mistakes,
+    );
+  }
+
+  @override
+  List<Force> get velocities => [
+    for (final n in _notes)
+      asTake && _searched.contains(n.id) ? Force(0) : _played[n.id] ?? Force(0),
+  ];
+}
+
+/// A take at tempo: every note is played on time.
+class TakeJudge implements Judge {
+  TakeJudge(List<Note> notes, this._timeline)
+    : _notes = [
+        for (final n in notes)
+          if (!n.grace) n,
+      ],
+      _graceNotes = [
+        for (final n in notes)
+          if (n.grace) n,
+      ];
+
+  /// On either side of the exact time, whatever the tempo.
+  static const window = Duration(milliseconds: 240);
+
+  final Timeline _timeline;
+  final List<Note> _notes;
+  final List<Note> _graceNotes;
+  final _correct = <NoteId, Force>{};
+  final _missed = <NoteId>{};
+  int _mistakes = 0;
+
+  Duration _gap(Note n, Duration now) => (now - _timeline.timeOf(n.start.value)).abs();
+
+  bool _open(Note n) => !_correct.containsKey(n.id) && !_missed.contains(n.id);
+
+  @override
+  List<GameEvent> play(Pitch pitch, Force force, Duration now) {
+    // Before the start, fingers may warm up.
+    if (now + window < _timeline.timeOf(_notes.first.start.value)) return const [];
+    Note? near;
+    for (final n in _notes) {
+      if (n.pitch != pitch || !_open(n) || _gap(n, now) >= window) continue;
+      if (near == null || _gap(n, now) < _gap(near, now)) near = n;
+    }
+    if (near != null) {
+      _correct[near.id] = force;
+      return [NoteCorrect(near)];
+    }
+    if (_graceNotes.any((n) => n.pitch == pitch && _gap(n, now) < window)) {
+      return const [];
+    }
+    _mistakes++;
+    return [
+      NoteWrong(pitch, [
+        for (final n in _notes)
+          if (_open(n) && _gap(n, now) < window) n.pitch,
+      ]),
+    ];
+  }
+
+  @override
+  List<GameEvent> advance(Duration now) => [
+    for (final n in _notes)
+      if (_open(n) && now >= _timeline.timeOf(n.start.value) + window) _miss(n),
+  ];
+
+  NoteMissed _miss(Note n) {
+    _missed.add(n.id);
+    return NoteMissed(n);
+  }
+
+  @override
+  bool get finished => !_notes.any(_open);
+
+  @override
+  Result get result => Result(
+    score: Score.take(correct: _correct.length, mistakes: _mistakes, notes: _notes.length),
+    notes: _notes,
+    missed: [
+      for (final n in _notes)
+        if (!_correct.containsKey(n.id)) n,
+    ],
+    mistakes: _mistakes,
+  );
+
+  @override
+  List<Force> get velocities => [for (final n in _notes) _correct[n.id] ?? Force(0)];
+}

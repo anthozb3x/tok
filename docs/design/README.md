@@ -8,7 +8,7 @@
 | `ecrans/NN-nom.png` | Les mêmes écrans en image | Vérifier le résultat |
 | `formes.json` | Les chemins du piano (7 poses), du mot, des pochettes et de la clé | Dessiner sans rien redessiner à la main |
 
-`html/formes.js` est généré par `python outils/formes.py`.
+`html/formes.js` est généré par `python tools/shapes.py`.
 
 ## Un composant, un widget
 
@@ -16,43 +16,43 @@ Chaque composant des maquettes devient **un seul** widget public de `tok_design`
 
 | Maquette | Widget | Paramètres |
 | --- | --- | --- |
-| `body`, `main` | `EcranTok` | entête, contenu, piano, étiquettes, clavier, inversé |
-| `tok-entete` | `EnteteTok` | onglet, état du clavier, tempo, navigation visible |
-| `tok-logo` | `LogoTok` | taille |
-| `tok-clavier` | `ClavierDessine` | première touche, nombre, états, noms, éteint |
-| `tok-etiquette` | `Etiquette` | touche, texte, principale, action |
-| `tok-note` | `NoteQuiDescend` | touche, position, à jouer |
-| `tok-piano` | `PianoQuiMarche` | pose, tempo, taille |
-| `tok-disque` | `DisqueDessine` | sillons, nombre d'emplacements |
-| `tok-livre` | `LivreOuvert` | page de gauche, page de droite |
-| `tok-partition` | `PartitionDessinee` | dessin de Verovio, états des notes (spec 04) |
-| `tok-pochette` | `Pochette` | forme |
-| `tok-feuille` | `PageDePhoto` | image, avertissement |
-| `tok-prise` | `PriseDessinee` | sens, débranchée |
-| `tok-sillons` | `FondDeSillons` | |
-| `tok-reglage` | `LigneDeReglage` | titre, aide, contrôle |
-| `tok-segment` | `ChoixSegmente` | choix, actif |
-| `tok-interrupteur` | `Interrupteur` | actif |
-| `.bouton` | `BoutonTok` | plein, clair, simple, rond |
-| `.carte` | `CarteTok` | contenu, marges |
-| `.champ` | `ChampTexte` | libellé, valeur |
-| `.curseur` | `CurseurTok` | valeur |
-| `.entete-ecran` | `TitreEcran` | titre, phrase, taille |
-| `h2`, `.chiffre`, `.petit`, `.fort` | `TexteTok` | texte, écriture, taille |
-| écran 13, rangée de pochettes | `BacDeDisques` | nombre, pochette, choisi |
-| écran 14, `a.carte` | `CarteDeFormat` | format, titre, aide, action |
-| écrans 12 et 14, `dashed` | `CadreEnPointilles` | contenu, rayon, ton |
-| écran 18, les quatre carrés | `BoitesDeTemps` | trouvés, attendus |
-| écran 19, la portée | `MesureAModifier` | notes, choisie, temps, grave |
-| écran 19, les durées | `BoutonDeFigure` | durée, nom, choisie |
-| écran 22, « Cette semaine » | `SemaineAuPiano` | jours |
-| écran 22, « Tes morceaux » | `LigneDeMorceau` | titre, détail, sillons, action |
-| `.menu-reglages` | `MenuDeReglages` | titre, pages, ouverte |
-| aucun, les licences | `ListeDeTextes` | textes, hauteur |
-| écran 15, les deux disques | `Lunettes` | avancée |
-| écran 16, la rangée | `RangeeDePages` | pages, déplacer, retirer |
-| écran 21, les vagues | `PhotoFloue` | |
-| écran 17, partition et piano | `PartitionQuiSeLit` | avancée |
+| `body`, `main` | `TokScreen` | entête, contenu, piano, étiquettes, clavier, inversé |
+| `tok-entete` | `TokHeader` | onglet, état du clavier, tempo, navigation visible |
+| `tok-logo` | `TokLogo` | taille |
+| `tok-clavier` | `DrawnKeyboard` | première touche, nombre, états, noms, éteint |
+| `tok-etiquette` | `KeyLabel` | touche, texte, principale, action |
+| `tok-note` | `FallingNote` | touche, position, à jouer |
+| `tok-piano` | `WalkingPiano` | pose, tempo, taille |
+| `tok-disque` | `DrawnDisc` | sillons, nombre d'emplacements |
+| `tok-livre` | `OpenBook` | page de gauche, page de droite |
+| `tok-partition` | `DrawnSheet` | dessin de Verovio, états des notes (spec 04) |
+| `tok-pochette` | `Sleeve` | forme |
+| `tok-feuille` | `PhotoPage` | image, avertissement |
+| `tok-prise` | `DrawnTake` | sens, débranchée |
+| `tok-sillons` | `GrooveBackground` | |
+| `tok-reglage` | `SettingLine` | titre, aide, contrôle |
+| `tok-segment` | `SegmentedChoice` | choix, actif |
+| `tok-interrupteur` | `Toggle` | actif |
+| `.bouton` | `TokButton` | plein, clair, simple, rond |
+| `.carte` | `TokCard` | contenu, marges |
+| `.champ` | `TokTextField` | libellé, valeur |
+| `.curseur` | `TokCursor` | valeur |
+| `.entete-ecran` | `ScreenTitle` | titre, phrase, taille |
+| `h2`, `.chiffre`, `.petit`, `.fort` | `TokText` | texte, écriture, taille |
+| écran 13, rangée de pochettes | `DiscCrate` | nombre, pochette, choisi |
+| écran 14, `a.carte` | `FormatCard` | format, titre, aide, action |
+| écrans 12 et 14, `dashed` | `DashedFrame` | contenu, rayon, ton |
+| écran 18, les quatre carrés | `BeatBoxes` | trouvés, attendus |
+| écran 19, la portée | `EditableMeasure` | notes, choisie, temps, grave |
+| écran 19, les durées | `FigureButton` | durée, nom, choisie |
+| écran 22, « Cette semaine » | `PianoWeek` | jours |
+| écran 22, « Tes morceaux » | `PieceLine` | titre, détail, sillons, action |
+| `.menu-reglages` | `SettingsMenu` | titre, pages, ouverte |
+| aucun, les licences | `TextList` | textes, hauteur |
+| écran 15, les deux disques | `Glasses` | avancée |
+| écran 16, la rangée | `PageRow` | pages, déplacer, retirer |
+| écran 21, les vagues | `BlurryPhoto` | |
+| écran 17, partition et piano | `SheetBeingRead` | avancée |
 
 ## Traduire un écran
 

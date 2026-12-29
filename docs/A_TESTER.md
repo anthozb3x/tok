@@ -14,6 +14,7 @@ Ce que personne ne peut vérifier automatiquement. Le parcours de quinze minutes
 | PHO-01 | **Décision à prendre : où héberger le module photo ?** Tant que `adresse` est vide dans `app/assets/module_photo.json`, l’app dit que le module n’est pas publié | Prendre l’archive `module-photo-windows` de la CI, la déposer (une release GitHub convient), puis recopier son `module_photo.json` avec l’adresse | |
 | PHO-04, PHO-05 | Une vraie photo de partition se lit bien | Photographier une page au téléphone, bien éclairée, puis une floue et une sombre | |
 | FIN-09 | Relire la demande de fusion vers `main`, puis décider | L’ouvrir sur GitHub. Elle n’est pas fusionnée | |
+| MAJ-05 | Se mettre à jour depuis l’app installée | Publier deux versions, installer la première, l’ouvrir, puis « Mettre à jour ». Regarder si Windows affiche une alerte | |
 
 ## Parcours de quinze minutes
 

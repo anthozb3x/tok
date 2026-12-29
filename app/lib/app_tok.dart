@@ -1,41 +1,50 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_design/tok_design.dart';
+import 'package:tok_domain/tok_domain.dart' show Language;
 
-import 'cadre/ambiance_du_joueur.dart';
-import 'cadre/zone_de_depot.dart';
-import 'fonctions/accueil/accueil_vue.dart';
-import 'fonctions/controle/controle_vue.dart';
-import 'fonctions/import/import_vue.dart';
-import 'fonctions/morceau/morceau_vue.dart';
-import 'fonctions/navigation/navigation_view_model.dart';
-import 'fonctions/photo/photo_vue.dart';
-import 'fonctions/progres/progres_vue.dart';
-import 'fonctions/reglages/licences_vue.dart';
-import 'fonctions/reglages/reglages_view_model.dart';
-import 'fonctions/reglages/reglages_vue.dart';
-import 'fonctions/repertoire/repertoire_vue.dart';
+import 'shell/player_ambience.dart';
+import 'shell/drop_zone.dart';
+import 'features/welcome/welcome_view.dart';
+import 'features/review/review_view.dart';
+import 'features/import/import_view.dart';
+import 'features/piece/piece_view.dart';
+import 'features/language.dart';
+import 'features/navigation/navigation_view_model.dart';
+import 'features/photo/photo_view.dart';
+import 'features/progress/progress_view.dart';
+import 'features/settings/licenses_view.dart';
+import 'features/settings/settings_view_model.dart';
+import 'features/settings/settings_view.dart';
+import 'features/repertoire/repertoire_view.dart';
 
-/// L'app : un seul écran à la fois, choisi par la navigation.
+/// The app: one screen at a time, chosen by the navigation.
 class AppTok extends ConsumerWidget {
   const AppTok({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final immobile = ref.watch(reglagesProvider.select((r) => r.moinsDAnimations));
+    final still = ref.watch(settingsProvider.select((r) => r.reducedMotion));
+    final language = ref.watch(settingsProvider.select(spokenLanguage));
+    Translation.use(switch (language) {
+      Language.french => ref.watch(frenchProvider),
+      Language.english => null,
+    });
     return WidgetsApp(
+      // Another language rebuilds every text, even the constant ones.
+      key: ValueKey(language),
       title: 'Tok',
-      color: Tons.papier,
+      color: Tones.paper,
       debugShowCheckedModeBanner: false,
-      locale: const Locale('fr'),
-      supportedLocales: const [Locale('fr')],
+      locale: Locale(language == Language.french ? 'fr' : 'en'),
+      supportedLocales: const [Locale('fr'), Locale('en')],
       builder: (context, _) {
         final media = MediaQuery.of(context);
         return MediaQuery(
-          // Sans choix de l'utilisateur, on suit le système.
-          data: media.copyWith(disableAnimations: immobile ?? media.disableAnimations),
+          // Until the user chooses, we follow the system.
+          data: media.copyWith(disableAnimations: still ?? media.disableAnimations),
           child: Overlay.wrap(
-            child: const ZoneDeDepot(enfant: AmbianceDuJoueur(enfant: _LieuActuel())),
+            child: const DropZone(child: PlayerAmbience(child: _CurrentLocation())),
           ),
         );
       },
@@ -43,19 +52,19 @@ class AppTok extends ConsumerWidget {
   }
 }
 
-class _LieuActuel extends ConsumerWidget {
-  const _LieuActuel();
+class _CurrentLocation extends ConsumerWidget {
+  const _CurrentLocation();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => switch (ref.watch(navigationProvider)) {
-    LieuMorceau() => const MorceauVue(),
-    LieuRepertoire() => const RepertoireVue(),
-    LieuImport() => const ImportVue(),
-    LieuPhoto() => const PhotoVue(),
-    LieuControle() => const ControleVue(),
-    LieuProgres() => const ProgresVue(),
-    LieuAccueil() => const AccueilVue(),
-    LieuReglages(:final page) => ReglagesVue(page: page),
-    LieuLicences() => const LicencesVue(),
+    PieceLocation() => const PieceView(),
+    RepertoireLocation() => const RepertoireView(),
+    ImportLocation() => const ImportView(),
+    PhotoLocation() => const PhotoView(),
+    ReviewLocation() => const ReviewView(),
+    ProgressLocation() => const ProgressView(),
+    WelcomeLocation() => const WelcomeView(),
+    SettingsLocation(:final page) => SettingsView(page: page),
+    LicensesLocation() => const LicensesView(),
   };
 }

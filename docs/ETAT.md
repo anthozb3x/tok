@@ -20,3 +20,5 @@ Prends la première spec `en cours`, sinon la première `à faire` dont les dép
 | 12 | Installation Windows | 08 | fait |
 | 13 | Lecture de photo | 11 | fait |
 | 14 | Finitions | 09, 10, 11 | fait |
+| 15 | Mise à jour | 12 | fait |
+| 16 | Langues | 10 | fait |

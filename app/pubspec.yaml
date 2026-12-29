@@ -1,7 +1,7 @@
 name: tok_app
 description: Tok, pour apprendre le piano morceau par morceau.
 publish_to: none
-version: 0.1.0+1
+version: 0.2.0+1
 environment:
   sdk: ^3.14.0
 resolution: workspace
@@ -15,7 +15,7 @@ dependencies:
   path_provider: ^2.1.7
   tok_application: any
   tok_design: any
-  tok_domaine: any
+  tok_domain: any
   tok_infra: any
 dev_dependencies:
   flutter_test:
@@ -24,6 +24,7 @@ flutter:
   uses-material-design: false
   assets:
     - assets/module_photo.json
+    - assets/translations/
     - assets/licences/
     - assets/sons/
     - assets/morceaux/ode-a-la-joie/

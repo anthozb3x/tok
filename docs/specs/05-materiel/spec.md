@@ -23,6 +23,6 @@ Recevoir les notes d'un vrai clavier et jouer le son sans retard.
 ## Indications
 
 - Paquets prévus : `flutter_midi_command` (événements typés, `NoteOnMessage`) et `flutter_soloud`.
-- Banque prévue : Salamander Grand Piano, Yamaha C5, CC-BY 3.0, auteur Alexander Holm. Notes enregistrées toutes les tierces mineures, 16 niveaux de force. Écris un outil `outils/sons.py` qui produit une version allégée : 4 niveaux de force, OGG, moins de 60 Mo en tout. Transpose les notes manquantes par la vitesse de lecture.
+- Banque prévue : Salamander Grand Piano, Yamaha C5, CC-BY 3.0, auteur Alexander Holm. Notes enregistrées toutes les tierces mineures, 16 niveaux de force. Écris un outil `tools/sounds.py` qui produit une version allégée : 4 niveaux de force, OGG, moins de 60 Mo en tout. Transpose les notes manquantes par la vitesse de lecture.
 - Si le téléchargement est impossible, prends le piano FreePats (CC0, 2 niveaux de force, 32 Mo). Si c'est impossible aussi, écris une synthèse simple derrière le même port et note-le dans `docs/BLOCAGES.md`.
 - Ajoute les crédits et la licence dans `app/assets/sons/`.

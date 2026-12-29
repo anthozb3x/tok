@@ -18,6 +18,8 @@ Tu branches ton clavier MIDI, tu choisis un morceau et tu joues. Tok te montre l
 
 <p align="center"><img src="docs/images/poses.svg" alt="Le piano de Tok dans ses différentes poses" width="720"></p>
 
+Tok parle français et anglais.
+
 ## Les écrans
 
 | Le livre | En jeu |
@@ -36,6 +38,8 @@ Il n'y a pas encore de version publiée. L'installeur Windows est fabriqué à c
 
 Tok s'installe pour toi seul, sans droits d'administrateur. Tes morceaux et tes prises restent sur ton PC, même si tu le désinstalles.
 
+À partir de la version 0.2, Tok demande à GitHub au lancement s'il existe une nouvelle version, et l'installe si tu cliques. Rien d'autre n'est envoyé, et un réglage coupe cette vérification.
+
 ## Construire
 
 Il faut [Flutter](https://docs.flutter.dev/get-started/install) et Python, dans les versions de [versions.env](versions.env). Sous Windows, il faut aussi Visual Studio avec « Développement Desktop en C++ ». Sous Linux, il faut `clang`, `cmake`, `ninja`, `libgtk-3-dev` et `libasound2-dev`.
@@ -49,7 +53,7 @@ cd app && flutter run
 Tout vérifier, comme la CI :
 
 ```bash
-python outils/verifier.py
+python tools/verify.py
 ```
 
 ## Technique
@@ -67,7 +71,7 @@ Le projet suit une méthode « la spec d'abord » : chaque fonction est décrite
 
 Les idées et les retours sont les bienvenus dans les issues. Le plus utile aujourd'hui : faire le [parcours de quinze minutes](docs/A_TESTER.md#parcours-de-quinze-minutes) avec un vrai clavier.
 
-Pour coder, lis [CLAUDE.md](CLAUDE.md) : les règles sont les mêmes pour les humains. Une exigence d'abord, un test qui porte son nom, puis le code. `python outils/verifier.py` doit réussir.
+Pour coder, lis [CLAUDE.md](CLAUDE.md) : les règles sont les mêmes pour les humains. Une exigence d'abord, un test qui porte son nom, puis le code. `python tools/verify.py` doit réussir.
 
 Merci de ne pas envoyer de partition protégée par le droit d'auteur : les exemples du dépôt doivent être du domaine public.
 

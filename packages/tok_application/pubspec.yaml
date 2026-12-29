@@ -7,6 +7,6 @@ environment:
 resolution: workspace
 dependencies:
   meta: ^1.17.0
-  tok_domaine: any
+  tok_domain: any
 dev_dependencies:
   test: ^1.26.0

@@ -7,163 +7,163 @@ import 'package:flutter_midi_command/flutter_midi_command.dart';
 import 'package:flutter_midi_command_platform_interface/flutter_midi_command_platform_interface.dart'
     show MidiCommandPlatform;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tok_domaine/tok_domaine.dart';
+import 'package:tok_domain/tok_domain.dart';
 import 'package:tok_infra/tok_infra.dart';
 
-/// Un ordinateur où l'on branche des claviers à la main.
-class SystemeFaux extends MidiCommandPlatform {
-  final appareils = <MidiDevice>[];
-  final paquets = StreamController<MidiPacket>.broadcast(sync: true);
-  final changements = StreamController<MidiSetupChange>.broadcast();
-  final connectes = <String>[];
+/// A computer where keyboards are plugged in by hand.
+class FakeSystem extends MidiCommandPlatform {
+  final plugged = <MidiDevice>[];
+  final packages = StreamController<MidiPacket>.broadcast(sync: true);
+  final changes = StreamController<MidiSetupChange>.broadcast();
+  final connected = <String>[];
 
   @override
-  Future<List<MidiDevice>?> get devices async => [...appareils];
+  Future<List<MidiDevice>?> get devices async => [...plugged];
   @override
-  Stream<MidiPacket>? get onMidiDataReceived => paquets.stream;
+  Stream<MidiPacket>? get onMidiDataReceived => packages.stream;
   @override
-  Stream<MidiSetupChange>? get onMidiSetupChanged => changements.stream;
+  Stream<MidiSetupChange>? get onMidiSetupChanged => changes.stream;
   @override
   Future<void> connectToDevice(MidiDevice device, {List<MidiPort>? ports}) async {
-    connectes.add(device.id);
+    connected.add(device.id);
     device.connected = true;
   }
 
   @override
-  void disconnectDevice(MidiDevice device) => connectes.remove(device.id);
+  void disconnectDevice(MidiDevice device) => connected.remove(device.id);
   @override
   void teardown() {}
 
-  Future<void> brancher(String id, [String? nom]) {
-    appareils.add(MidiDevice(id, nom ?? 'Clavier $id', MidiDeviceType.serial, false));
-    return _signaler(MidiSetupChange.deviceAppeared);
+  Future<void> plugIn(String id, [String? name]) {
+    plugged.add(MidiDevice(id, name ?? 'Clavier $id', MidiDeviceType.serial, false));
+    return _report(MidiSetupChange.deviceAppeared);
   }
 
-  Future<void> debrancher(String id) {
-    appareils.removeWhere((a) => a.id == id);
-    return _signaler(MidiSetupChange.deviceDisappeared);
+  Future<void> unplug(String id) {
+    plugged.removeWhere((a) => a.id == id);
+    return _report(MidiSetupChange.deviceDisappeared);
   }
 
-  Future<void> _signaler(MidiSetupChange c) async {
-    changements.add(c);
+  Future<void> _report(MidiSetupChange c) async {
+    changes.add(c);
     await Future<void>.delayed(const Duration(milliseconds: 5));
   }
 
-  void envoyer(String id, List<int> octets) => paquets.add(
-    MidiPacket(Uint8List.fromList(octets), 0, appareils.firstWhere((a) => a.id == id)),
+  void send(String id, List<int> octets) => packages.add(
+    MidiPacket(Uint8List.fromList(octets), 0, plugged.firstWhere((a) => a.id == id)),
   );
 }
 
-class HorlogeFixe implements Horloge {
+class FixedClock implements Clock {
   @override
-  Duration maintenant = const Duration(seconds: 7);
+  Duration now = const Duration(seconds: 7);
 }
 
 void main() {
-  late SystemeFaux systeme;
-  late PriseMidiUsb prise;
-  late List<Geste> gestes;
-  late List<EvenementMateriel> evenements;
+  late FakeSystem system;
+  late UsbMidiInput take;
+  late List<Gesture> gestures;
+  late List<HardwareEvent> events;
 
   setUp(() {
     MidiCommand.resetForTest();
-    MidiCommand.setPlatformOverride(systeme = SystemeFaux());
-    prise = PriseMidiUsb(HorlogeFixe());
-    prise.gestes.listen((gestes = []).add);
-    prise.evenements.listen((evenements = []).add);
+    MidiCommand.setPlatformOverride(system = FakeSystem());
+    take = UsbMidiInput(FixedClock());
+    take.gestures.listen((gestures = []).add);
+    take.events.listen((events = []).add);
   });
-  tearDown(() => prise.fermer());
+  tearDown(() => take.close());
 
-  test('MAT-01 les claviers sont listés, un seul est écouté, le préféré d’abord', () async {
-    await systeme.brancher('w', 'Microsoft GS Wavetable Synth');
-    await systeme.brancher('a');
-    await systeme.brancher('b');
-    await prise.ouvrir(prefere: 'b');
-    expect(prise.claviers.map((c) => c.id), ['a', 'b']);
-    expect(prise.actif!.nom, 'Clavier b');
-    await prise.choisir(prise.claviers.first);
-    expect(systeme.connectes, ['a']);
-    systeme.envoyer('b', [0x90, 60, 90]);
-    expect(gestes, isEmpty);
+  test('MAT-01 keyboards are listed, only one is listened to, the preferred one first', () async {
+    await system.plugIn('w', 'Microsoft GS Wavetable Synth');
+    await system.plugIn('a');
+    await system.plugIn('b');
+    await take.open(preferred: 'b');
+    expect(take.keyboards.map((c) => c.id), ['a', 'b']);
+    expect(take.active!.name, 'Clavier b');
+    await take.choose(take.keyboards.first);
+    expect(system.connected, ['a']);
+    system.send('b', [0x90, 60, 90]);
+    expect(gestures, isEmpty);
   });
 
-  test('MAT-01 le clavier choisi est mémorisé', () async {
+  test('MAT-01 the chosen keyboard is remembered', () async {
     final tmp = Directory.systemTemp.createTempSync('tok');
     addTearDown(() => tmp.deleteSync(recursive: true));
-    final chemin = '${tmp.path}/reglages.json';
-    await DepotReglagesFichier(chemin).garder(const Reglages(clavier: 'b'));
-    expect((await DepotReglagesFichier(chemin).lire()).clavier, 'b');
+    final path = '${tmp.path}/reglages.json';
+    await FileSettingsRepository(path).keep(const Settings(keyboard: 'b'));
+    expect((await FileSettingsRepository(path).read()).keyboard, 'b');
   });
 
-  test('MAT-02 brancher et débrancher se voient sans relancer', () async {
-    await prise.ouvrir();
-    expect(prise.actif, isNull);
-    await systeme.brancher('a');
-    expect(evenements.single, isA<ClavierBranche>());
-    await systeme.debrancher('a');
-    expect(evenements.last, isA<ClavierDebranche>());
-    expect(evenements.last.clavier.id, 'a');
-    await systeme.brancher('a');
-    expect(evenements, hasLength(3));
-    // Un autre clavier qui part ne change rien.
-    await systeme.brancher('b');
-    await systeme.debrancher('b');
-    expect(evenements, hasLength(3));
+  test('MAT-02 plugging and unplugging show without relaunching', () async {
+    await take.open();
+    expect(take.active, isNull);
+    await system.plugIn('a');
+    expect(events.single, isA<KeyboardPlugged>());
+    await system.unplug('a');
+    expect(events.last, isA<KeyboardUnplugged>());
+    expect(events.last.keyboard.id, 'a');
+    await system.plugIn('a');
+    expect(events, hasLength(3));
+    // Another keyboard leaving changes nothing.
+    await system.plugIn('b');
+    await system.unplug('b');
+    expect(events, hasLength(3));
   });
 
-  test('MAT-03 une touche devient une note avec hauteur, force et heure', () async {
-    await systeme.brancher('a');
-    await prise.ouvrir();
-    systeme
-      ..envoyer('a', [0x93, 60, 127])
-      ..envoyer('a', [0x90, 60, 0])
-      ..envoyer('a', [0x80, 62, 40])
-      ..envoyer('a', [0xF8])
-      ..envoyer('a', [0xE0, 0, 64]);
-    final notes = gestes.cast<NoteJouee>();
-    expect(notes.map((n) => (n.hauteur.midi, n.enfoncee)), [(60, true), (60, false), (62, false)]);
-    expect(notes.first.force.valeur, 1);
-    expect(notes.first.heure, const Duration(seconds: 7));
+  test('MAT-03 a key becomes a note with pitch, force and time', () async {
+    await system.plugIn('a');
+    await take.open();
+    system
+      ..send('a', [0x93, 60, 127])
+      ..send('a', [0x90, 60, 0])
+      ..send('a', [0x80, 62, 40])
+      ..send('a', [0xF8])
+      ..send('a', [0xE0, 0, 64]);
+    final notes = gestures.cast<NotePlayed>();
+    expect(notes.map((n) => (n.pitch.midi, n.pressed)), [(60, true), (60, false), (62, false)]);
+    expect(notes.first.force.value, 1);
+    expect(notes.first.time, const Duration(seconds: 7));
   });
 
-  test('MAT-04 le contrôleur 64 est la pédale', () async {
-    await systeme.brancher('a');
-    await prise.ouvrir();
-    for (final valeur in [127, 64, 63, 0]) {
-      systeme.envoyer('a', [0xB0, 64, valeur]);
+  test('MAT-04 controller 64 is the pedal', () async {
+    await system.plugIn('a');
+    await take.open();
+    for (final value in [127, 64, 63, 0]) {
+      system.send('a', [0xB0, 64, value]);
     }
-    systeme.envoyer('a', [0xB0, 1, 127]);
-    expect(gestes.map((g) => (g as PedaleJouee).enfoncee), [true, true, false, false]);
+    system.send('a', [0xB0, 1, 127]);
+    expect(gestures.map((g) => (g as PedalPlayed).pressed), [true, true, false, false]);
   });
 
-  test('MAT-13 sans système MIDI, l’app reste debout', () async {
+  test('MAT-13 without a MIDI system, the app stands', () async {
     MidiCommand.resetForTest();
     TestWidgetsFlutterBinding.ensureInitialized();
-    final muette = PriseMidiUsb(HorlogeFixe());
-    await muette.ouvrir();
-    expect(muette.claviers, isEmpty);
-    expect(muette.actif, isNull);
+    final mute = UsbMidiInput(FixedClock());
+    await mute.open();
+    expect(mute.keyboards, isEmpty);
+    expect(mute.active, isNull);
   });
 
-  testWidgets('MAT-05 le clavier du PC et la souris sont des sources de notes', (tester) async {
-    final pc = ClavierDuPc(HorlogeFixe())..ouvrir();
-    addTearDown(pc.fermer);
-    final ecran = ClavierDeLEcran(HorlogeFixe());
+  testWidgets('MAT-05 the PC keyboard and the mouse are note sources', (tester) async {
+    final pc = PcKeyboard(FixedClock())..open();
+    addTearDown(pc.close);
+    final screen = ScreenKeyboard(FixedClock());
     final notes = <(int, bool)>[];
-    final reunies = SourcesReunies([pc, ecran]);
-    reunies.gestes.listen((g) {
-      if (g is NoteJouee) notes.add((g.hauteur.midi, g.enfoncee));
+    final merged = MergedSources([pc, screen]);
+    merged.gestures.listen((g) {
+      if (g is NotePlayed) notes.add((g.pitch.midi, g.pressed));
     });
     await tester.sendKeyDownEvent(LogicalKeyboardKey.keyA, physicalKey: PhysicalKeyboardKey.keyA);
     await tester.sendKeyRepeatEvent(LogicalKeyboardKey.keyA, physicalKey: PhysicalKeyboardKey.keyA);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.keyA, physicalKey: PhysicalKeyboardKey.keyA);
     await tester.sendKeyEvent(LogicalKeyboardKey.keyW, physicalKey: PhysicalKeyboardKey.keyW);
-    // Une octave plus bas.
+    // One octave lower.
     await tester.sendKeyEvent(LogicalKeyboardKey.keyZ, physicalKey: PhysicalKeyboardKey.keyZ);
     await tester.sendKeyEvent(LogicalKeyboardKey.keyA, physicalKey: PhysicalKeyboardKey.keyA);
-    ecran
-      ..enfoncer(72)
-      ..relacher(72);
+    screen
+      ..press(72)
+      ..release(72);
     expect(notes, [
       (60, true),
       (60, false),
@@ -175,25 +175,25 @@ void main() {
       (72, false),
     ]);
     notes.clear();
-    pc.actif = false;
+    pc.active = false;
     await tester.sendKeyEvent(LogicalKeyboardKey.keyA, physicalKey: PhysicalKeyboardKey.keyA);
     expect(notes, isEmpty);
   });
 
-  testWidgets('MAT-05 écrire un titre ne joue pas de notes', (tester) async {
-    final pc = ClavierDuPc(HorlogeFixe())..ouvrir();
-    addTearDown(pc.fermer);
+  testWidgets('MAT-05 typing a title plays no notes', (tester) async {
+    final pc = PcKeyboard(FixedClock())..open();
+    addTearDown(pc.close);
     var notes = 0;
-    pc.gestes.listen((_) => notes++);
+    pc.gestures.listen((_) => notes++);
     final focus = FocusNode();
-    final texte = TextEditingController();
+    final text = TextEditingController();
     addTearDown(focus.dispose);
-    addTearDown(texte.dispose);
+    addTearDown(text.dispose);
     await tester.pumpWidget(
       Directionality(
         textDirection: TextDirection.ltr,
         child: EditableText(
-          controller: texte,
+          controller: text,
           focusNode: focus,
           style: const TextStyle(),
           cursorColor: const Color(0xFF000000),
