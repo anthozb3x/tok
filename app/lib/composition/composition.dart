@@ -11,6 +11,7 @@ import 'package:tok_infra/tok_infra.dart';
 
 import '../cadre/ambiance_du_joueur.dart';
 import '../fonctions/services.dart';
+import '../version.dart';
 
 /// Relie chaque interface à sa vraie implémentation. C'est le seul endroit qui les connaît toutes.
 Future<List<Override>> composer({String? dossier}) async {
@@ -63,6 +64,9 @@ Future<List<Override>> composer({String? dossier}) async {
         // Pour essayer un module avant de le publier.
         adresse: Platform.environment['TOK_MODULE_PHOTO'],
       ),
+    ),
+    miseAJourProvider.overrideWithValue(
+      Platform.isWindows ? MiseAJourGithub(donnees, Version.lire(versionDeTok)!) : null,
     ),
     ouvreurProvider.overrideWithValue(const OuvreurDuSysteme()),
     depotProgressionProvider.overrideWithValue(DepotProgressionFichier(donnees)),

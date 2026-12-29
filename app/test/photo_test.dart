@@ -37,12 +37,12 @@ void main() {
     expect(banc.module.demandes, 0);
     await banc.comparer('15-telecharger-le-module-photo');
     await banc.etiquette('Télécharger, 355 Mo');
-    banc.module.avancee.add(0.4);
+    banc.module.avancer(0.4);
     await tester.pump();
     expect(find.textContaining('40 % de 355 Mo'), findsOneWidget);
-    banc.module.finir(EchecModule.reseau);
+    banc.module.finir(EchecTelechargement.reseau);
     await banc.souffler();
-    expect(find.text(EchecModule.reseau.message), findsOneWidget);
+    expect(find.text(EchecTelechargement.reseau.message), findsOneWidget);
     await banc.etiquette('Télécharger, 355 Mo');
     await banc.etiquette('Annuler');
     await banc.souffler();

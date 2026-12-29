@@ -36,6 +36,7 @@ class Banc {
   final selecteur = SelecteurFaux();
   final clavierDuPc = ClavierDuPcFaux();
   final module = ModuleFaux();
+  final miseAJour = MiseAJourFausse();
   final ouvreur = OuvreurFaux();
   late final source = SourceFausse(horloge);
   late ProviderContainer conteneur;
@@ -57,6 +58,7 @@ class Banc {
     ...depots,
     selecteurProvider.overrideWithValue(selecteur),
     clavierDuPcProvider.overrideWithValue(clavierDuPc),
+    miseAJourProvider.overrideWithValue(miseAJour),
     modulePhotoProvider.overrideWithValue(module),
     examinateurProvider.overrideWithValue(ExaminateurFaux()),
     preparationDuSonProvider.overrideWith((_) => son.preparer()),
@@ -181,3 +183,5 @@ class Banc {
     }
   }
 }
+
+Finder interrupteur(String nom) => find.byWidgetPredicate((w) => w is Interrupteur && w.nom == nom);

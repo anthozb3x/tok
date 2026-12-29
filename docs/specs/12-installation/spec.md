@@ -21,4 +21,4 @@ Une app qu'on installe et qui marche sans rien d'autre.
 
 ## Hors sujet
 
-Signature du code, magasin d'applications, mise à jour automatique, publication d'une release.
+Signature du code, magasin d'applications. La mise à jour automatique et la publication sont dans la spec 15.

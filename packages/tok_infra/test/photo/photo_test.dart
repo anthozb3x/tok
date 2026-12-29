@@ -64,7 +64,7 @@ void main() {
       expect(apres.installe, isTrue);
       expect(File(apres.commande.single).readAsStringSync(), 'programme');
       expect(Directory('${tmp.path}/module-photo').listSync(), hasLength(1));
-      expect((await apres.telecharger().fin), EchecModule.reseau);
+      expect((await apres.telecharger().fin), EchecTelechargement.reseau);
       expect(apres.installe, isTrue);
     });
   });
@@ -83,15 +83,15 @@ void main() {
         await r.response.close();
       });
       final base = 'http://localhost:${serveur.port}';
-      Future<EchecModule?> essayer(String f, {bool annuler = false}) {
+      Future<EchecTelechargement?> essayer(String f, {bool annuler = false}) {
         final t = ModulePhotoTelecharge(tmp.path, f).telecharger();
         if (annuler) t.annuler();
         return t.fin;
       }
 
-      expect(await essayer(fiche('$base/m', empreinte: 'faux')), EchecModule.abime);
-      expect(await essayer(fiche('$base/absent')), EchecModule.reseau);
-      expect(await essayer(fiche('$base/lent'), annuler: true), EchecModule.annule);
+      expect(await essayer(fiche('$base/m', empreinte: 'faux')), EchecTelechargement.abime);
+      expect(await essayer(fiche('$base/absent')), EchecTelechargement.reseau);
+      expect(await essayer(fiche('$base/lent'), annuler: true), EchecTelechargement.annule);
       expect(Directory('${tmp.path}/module-photo').listSync(), isEmpty);
       await serveur.close(force: true);
     });

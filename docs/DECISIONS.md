@@ -27,3 +27,5 @@ Un choix pris sans pouvoir demander. Format : date, choix, raison, comment reven
 - **2026-12-29, photo.** Le titre deviné par `homr` est ignoré : sur l'Ode, il lisait le tempo. Le morceau s'appelle « Sans titre » et « C'est prêt. » laisse l'écrire.
 - **2026-12-29, module photo.** La fiche du module est livrée avec l'app, pour annoncer sa taille sans appel réseau.
 - **2026-12-29, la prise attend.** Demandé par le propriétaire après son premier essai : se caler sur le tempo était trop dur. La spec 06 reçoit JEU-20 et la 07 ECR-15, à sa demande. Le tempo reste possible avec le réglage « Prise au tempo ».
+- **2026-12-29, mise à jour automatique.** Demandée par le propriétaire : la spec 15 est ajoutée, FIN-05 autorise cet appel réseau et la 12 y renvoie. Tok demande la dernière version au lancement, mais ne télécharge rien sans un clic. Pour revenir en arrière : éteindre le réglage par défaut dans `Reglages`.
+- **2026-12-29, publication à la main.** Le job `publier` ne part que si un humain le lance sur `main`. Changer `version` dans `app/pubspec.yaml` et `app/lib/version.dart` avant.

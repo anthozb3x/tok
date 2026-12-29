@@ -7,6 +7,7 @@ export 'src/horloge_systeme.dart';
 export 'src/lecture/lecteur_fichiers.dart' show LecteurFichiers;
 export 'src/midi/claviers_du_pc.dart';
 export 'src/midi/prise_midi_usb.dart';
+export 'src/mise_a_jour/mise_a_jour_github.dart';
 export 'src/morceaux/depot_morceaux_dossier.dart';
 export 'src/morceaux/morceau_json.dart';
 export 'src/photo/examinateur_ui.dart';

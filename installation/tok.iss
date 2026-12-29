@@ -51,3 +51,11 @@ Name: "{autodesktop}\Tok"; Filename: "{app}\tok.exe"; Tasks: bureau
 
 [Run]
 Filename: "{app}\tok.exe"; Description: "{cm:LaunchProgram,Tok}"; Flags: nowait postinstall skipifsilent
+; Une mise à jour lancée par Tok le rouvre.
+Filename: "{app}\tok.exe"; Flags: nowait; Check: Relancer
+
+[Code]
+function Relancer: Boolean;
+begin
+  Result := ExpandConstant('{param:relancer|0}') = '1';
+end;

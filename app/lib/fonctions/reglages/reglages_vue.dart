@@ -9,6 +9,7 @@ import '../clavier/clavier_view_model.dart';
 import '../navigation/navigation_view_model.dart';
 import '../services.dart';
 import '../textes.dart';
+import 'mise_a_jour_view_model.dart';
 import 'reglages_view_model.dart';
 import 'retard_view_model.dart';
 
@@ -205,9 +206,37 @@ List<Widget> _jeu(WidgetRef ref, {required bool immobile}) {
   ];
 }
 
+List<Widget> _miseAJour(WidgetRef ref) {
+  final etat = ref.watch(miseAJourVmProvider);
+  final vm = ref.read(miseAJourVmProvider.notifier);
+  final nouvelle = etat.nouvelle;
+  final avancee = etat.avancee;
+  return [
+    if (nouvelle != null)
+      LigneDeReglage(
+        titre: 'Version ${nouvelle.version}',
+        aide: avancee != null
+            ? '${(avancee * 100).round()} %. Tok se fermera, puis se rouvrira tout seul'
+            : etat.message ?? 'Tes morceaux, tes prises et tes réglages restent',
+        controle: avancee != null
+            ? BoutonTok('Annuler', action: vm.annuler)
+            : _bouton('Mettre à jour', vm.mettreAJour),
+      ),
+    if (vm.possible)
+      _bascule(
+        'Mises à jour',
+        'Au lancement, demander à GitHub s’il y a une nouvelle version',
+        actif: ref.watch(reglagesProvider).chercherMisesAJour,
+        onChange: (v) =>
+            ref.read(reglagesProvider.notifier).changer((r) => r.copie(chercherMisesAJour: v)),
+      ),
+  ];
+}
+
 List<Widget> _aPropos(WidgetRef ref) {
   final ouvreur = ref.read(ouvreurProvider);
   return [
+    ..._miseAJour(ref),
     LigneDeReglage(
       titre: 'Tok',
       aide: 'Version $versionDeTok. Open source, sans compte et sans serveur',

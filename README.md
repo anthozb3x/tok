@@ -36,6 +36,8 @@ Il n'y a pas encore de version publiée. L'installeur Windows est fabriqué à c
 
 Tok s'installe pour toi seul, sans droits d'administrateur. Tes morceaux et tes prises restent sur ton PC, même si tu le désinstalles.
 
+À partir de la version 0.2, Tok demande à GitHub au lancement s'il existe une nouvelle version, et l'installe si tu cliques. Rien d'autre n'est envoyé, et un réglage coupe cette vérification.
+
 ## Construire
 
 Il faut [Flutter](https://docs.flutter.dev/get-started/install) et Python, dans les versions de [versions.env](versions.env). Sous Windows, il faut aussi Visual Studio avec « Développement Desktop en C++ ». Sous Linux, il faut `clang`, `cmake`, `ninja`, `libgtk-3-dev` et `libasound2-dev`.

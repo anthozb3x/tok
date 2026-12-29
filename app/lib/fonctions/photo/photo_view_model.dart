@@ -27,7 +27,7 @@ class EtatPhoto {
 
   /// Le téléchargement du module, de 0 à 1, ou `null` s'il n'a pas commencé.
   final double? avancee;
-  final EchecModule? echec;
+  final EchecTelechargement? echec;
 
   /// Le rang de la première page à refaire.
   int? get aRefaire {
@@ -71,7 +71,7 @@ class PhotoViewModel extends Notifier<EtatPhoto> {
     state = EtatPhoto(
       pages: state.pages,
       installe: echec == null,
-      echec: echec == EchecModule.annule ? null : echec,
+      echec: echec == EchecTelechargement.annule ? null : echec,
     );
   }
 
