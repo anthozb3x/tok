@@ -2,7 +2,7 @@
 
 | Dossier | Contenu | Pour quoi |
 | --- | --- | --- |
-| `html/NN-nom.html` | Les 26 écrans, à ouvrir dans un navigateur | **À traduire en Flutter** : composition, textes, navigation |
+| `html/NN-nom.html` | Les 45 écrans, à ouvrir dans un navigateur | **À traduire en Flutter** : composition, textes, navigation |
 | `html/composants.js` | Les composants partagés par les écrans | À traduire une seule fois, dans `tok_design` |
 | `html/tok.css` | Les tons, la typo et les mesures | À traduire une seule fois, dans `tok_design` |
 | `ecrans/NN-nom.png` | Les mêmes écrans en image | Vérifier le résultat |
@@ -45,7 +45,7 @@ Chaque composant des maquettes devient **un seul** widget public de `tok_design`
 | écran 18, les quatre carrés | `BeatBoxes` | trouvés, attendus |
 | écran 19, la portée | `EditableMeasure` | notes, choisie, temps, grave |
 | écran 19, les durées | `FigureButton` | durée, nom, choisie |
-| écran 22, « Cette semaine » | `PianoWeek` | jours |
+| `tok-semaine` | `PianoWeek` | jours |
 | écran 22, « Tes morceaux » | `PieceLine` | titre, détail, sillons, action |
 | `.menu-reglages` | `SettingsMenu` | titre, pages, ouverte |
 | aucun, les licences | `TextList` | textes, hauteur |
@@ -122,3 +122,42 @@ Avec « Moins d'animations », ou si le système le demande, il reste sur `atten
 | Vague du clavier après une prise gravée | 1 200 ms, décalée de 34 ms par touche | `ease-in-out` |
 
 Avec « moins d'animations », chaque changement est immédiat.
+
+## Les écrans des jeux
+
+Les écrans 27 à 34 sont ceux de la spec 17, pas encore codée. Les maquettes ajoutent ces paramètres aux widgets existants :
+
+| Maquette | Paramètre | Sens |
+| --- | --- | --- |
+| `tok-partition` | `cachees` | Les notes à trouver de mémoire : leur place reste vide |
+| `tok-disque`, `tok-livre` | `palis` | Les sillons à raviver, en pointillé |
+| `tok-livre` | `mention` | « Par cœur » ou « Joué il y a 9 jours », sous la main |
+
+Ce qui n'a pas d'image reprend une forme qui existe déjà :
+
+- Manche ratée : l'écran 09, avec « Refaire la manche 2 » en action principale et « Réécouter » à côté.
+- Jeu impossible (écran 27) : la ligne en gras de sa carte dit pourquoi, par exemple « Grave d'abord ce passage ». Son étiquette n'est plus pleine.
+- Deuxième erreur sur une note cachée (écran 28) : la note apparaît sur la portée et sur sa touche, et la phrase la nomme.
+- Couper l'usure, les éclats ou la flamme : une ligne de plus pour chacun dans l'écran 25.
+
+La troisième carte de l'écran 27, « La pluie », arrive avec la spec 18.
+
+## Les écrans du chemin
+
+Les écrans 35 à 37 sont ceux de la spec 18, 38 à 43 et 45 ceux de la 19, 44 celui de la 20. Rien n'est codé. L'onglet « Chemin » et la flamme de l'entête iront sur tous les écrans, même si les maquettes plus anciennes ne les montrent pas.
+
+| Maquette | Widget à créer | Paramètres |
+| --- | --- | --- |
+| `tok-eclat` | `InkBurst` | touche, force, graine, reste |
+| `tok-piste` | `TrackLine` | nom, niveau, étape, détail |
+| `tok-flamme` | `Flame` | taille, vide |
+| `tok-note` avec `portee` | `FallingNote`, à compléter | degré sur la portée |
+| `tok-entete` avec `chemin` et `flamme` | `TokHeader`, à compléter | jours, jour compté |
+
+Ce qui n'a pas d'image reprend une forme qui existe déjà :
+
+- Averse ratée ou étape à refaire : l'écran 37 ou 43, avec « Presque. » et « Refaire » en action principale.
+- Mauvaise réponse dans une étape : la bonne touche devient pleine, et l'explication remplace la phrase sous le titre.
+- Test d'un niveau : les écrans 39 à 42, avec « Question 4 sur 10 ».
+- Braise : la flamme en contour, avec « Rejoue aujourd'hui pour la rallumer ».
+- Note dessinée sans son nom : la carte de l'écran 36, sans le texte.

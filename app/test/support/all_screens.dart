@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tok_app/features/welcome/welcome_view_model.dart';
 import 'package:tok_app/features/import/import_view_model.dart';
 import 'package:tok_app/features/navigation/navigation_view_model.dart';
+import 'package:tok_app/features/piece/guide_view_model.dart';
 import 'package:tok_app/features/photo/photo_view_model.dart';
 import 'package:tok_app/features/settings/update_view_model.dart';
 import 'package:tok_app/features/repertoire/repertoire_view_model.dart';
@@ -78,6 +79,11 @@ final Map<String, Future<void> Function(Bench)> allScreens = {
     b.vm.listen();
     await b.wait(const Duration(seconds: 2), image: 100);
   },
+  '05 écouter d’une traite': (b) async {
+    await b.openWithoutRewind();
+    b.vm.listenStraight();
+    await b.wait(const Duration(seconds: 15), image: 100);
+  },
   '06 apprendre': (b) async {
     await b.openWithoutRewind(passage: 2);
     b.vm.learn();
@@ -122,6 +128,18 @@ final Map<String, Future<void> Function(Bench)> allScreens = {
     await b.openWithoutRewind(passage: 2);
     b.vm.take();
     await b.playTake(keep: (rank) => rank > 1);
+  },
+  '10 prise gravée, guidée': (b) async {
+    await b.openWithoutRewind();
+    b.container.read(guideProvider.notifier).begin();
+    b.vm.take();
+    await b.playTake();
+  },
+  '09 prise ratée, guidée': (b) async {
+    await b.openWithoutRewind();
+    b.container.read(guideProvider.notifier).begin();
+    b.vm.take();
+    await b.playTake(keep: (rank) => rank > 7);
   },
   '11 tout est gravé': (b) async {
     await b.openWithoutRewind(passage: 4);

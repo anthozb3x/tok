@@ -10,7 +10,7 @@ import 'saved_names.dart';
 class FileProgressRepository implements ProgressRepository {
   FileProgressRepository(this.folder);
 
-  static const version = 2;
+  static const version = 3;
 
   final String folder;
   final _files = <String, JsonFile>{};
@@ -42,14 +42,20 @@ class FileProgressRepository implements ProgressRepository {
       _open(_disc(id), Disc(passages), (content) {
         final takes = switch (content) {
           {'version': version, 'prises': final Map<String, dynamic> takes} => takes,
-          {'version': 1, 'passages': final List<dynamic> old} => _fromV1(old),
+          {'version': 2, 'prises': final Map<String, dynamic> old} => _fromV2(old),
+          {'version': 1, 'passages': final List<dynamic> old} => _fromV2(_fromV1(old)),
           _ => throw const FormatException('version inconnue'),
         };
-        return Disc(passages, {
+        return Disc(passages, [
           for (final MapEntry(:key, :value) in takes.entries)
-            int.parse(key): _groove(int.parse(key), value),
-        });
+            for (final take in value as List<dynamic>) _groove(int.parse(key), take),
+        ]);
       });
+
+  /// Version 2 kept a single take per passage.
+  Map<String, dynamic> _fromV2(Map<String, dynamic> old) => {
+    for (final MapEntry(:key, :value) in old.entries) key: [value],
+  };
 
   /// Version 1 kept a list, without the hand or the tempo.
   Map<String, dynamic> _fromV1(List<dynamic> old) => {
@@ -90,14 +96,20 @@ class FileProgressRepository implements ProgressRepository {
   Future<void> keep(PieceId id, Disc disc) => _disc(id).write({
     'version': version,
     'prises': {
-      for (final MapEntry(:key, value: Groove(:take, :date)) in disc.grooves.entries)
-        '$key': {
-          'score': take.score.value,
-          'mains': savedPlayedHands[take.hands],
-          'vitesse': take.speed.percent,
-          'intensites': [for (final i in take.velocities) double.parse(i.value.toStringAsFixed(3))],
-          'date': date.toIso8601String(),
-        },
+      for (final p in disc.grooves.keys)
+        '$p': [
+          for (final Groove(:take, :date) in disc.takes)
+            if (take.passage == p)
+              {
+                'score': take.score.value,
+                'mains': savedPlayedHands[take.hands],
+                'vitesse': take.speed.percent,
+                'intensites': [
+                  for (final i in take.velocities) double.parse(i.value.toStringAsFixed(3)),
+                ],
+                'date': date.toIso8601String(),
+              },
+        ],
     },
   });
 

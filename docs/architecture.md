@@ -71,6 +71,9 @@ Le code et les tests parlent **anglais**, l'app et la documentation parlent fran
 | Passage | `Passage` | Quatre mesures, l'unité de travail |
 | Pas | `NoteStep` | Les notes à jouer en même temps |
 | Séance | `Session` | Une partie jouée sur un passage |
+| Guide-moi | `Guide` | Main droite, main gauche, les deux, puis le passage suivant |
+| Étape | `PassageStep` | Un passage à graver avec les mains données |
+| D'une traite | `straight` | Du passage ouvert à la fin du morceau, sans arrêt |
 | Écouter, apprendre, prise | `Mode.listen`, `learn`, `take` | Les trois façons de jouer |
 | Apprendre | `learn` | Le morceau attend la bonne note |
 | Prise | `Take` | Jouer le passage pour le graver |

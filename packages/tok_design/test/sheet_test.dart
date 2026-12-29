@@ -229,6 +229,47 @@ void main() {
     });
   });
 
+  test('TRA-04 ribbons go end to end, staves aligned, and adding one moves nothing', () {
+    final ribbons = [for (var i = 1; i <= 3; i++) read('ruban/0$i.svg')];
+    final two = Drawing.row(ribbons.take(2).toList());
+    final three = Drawing.row(ribbons);
+    expect(two.measures, hasLength(8));
+    expect(two.size.width, ribbons[0].size.width + ribbons[1].size.width);
+    expect(two.measures.map((m) => m.top.toStringAsFixed(3)).toSet(), hasLength(1));
+    expect(two.notes['n20']!.left, ribbons[0].size.width + ribbons[1].notes['n20']!.left);
+    for (final id in two.notes.keys) {
+      expect(three.notes[id]!.left, two.notes[id]!.left);
+    }
+  });
+
+  testWidgets('TRA-15 painting 50 ribbons end to end takes less than 8 ms', (tester) async {
+    final ribbons = [for (var i = 1; i <= 4; i++) read('ruban/0$i.svg')];
+    final row = Drawing.row([for (var i = 0; i < 50; i++) ribbons[i % 4]]);
+    expect(row.measures, hasLength(200));
+    await tester.runAsync(() async {
+      Future<void> paint(int i) async {
+        final recorder = ui.PictureRecorder();
+        SheetPainter(
+          drawing: row,
+          states: {for (final id in row.notes.keys) id: NoteState.played},
+          strip: row.measures[(i * 7) % 200],
+          ribbon: true,
+        ).paint(Canvas(recorder), const Size(892, 156));
+        final image = await recorder.endRecording().toImage(892, 156);
+        image.dispose();
+      }
+
+      for (var i = 0; i < 10; i++) {
+        await paint(i);
+      }
+      final stopwatch = Stopwatch()..start();
+      for (var i = 0; i < 60; i++) {
+        await paint(i);
+      }
+      expect(stopwatch.elapsedMicroseconds / 60 / 1000, lessThan(8));
+    });
+  });
+
   testWidgets('PEI-08 the sheet has a description', (tester) async {
     await tester.pumpWidget(
       frame(DrawnSheet(drawing: readVerovioDrawing(tied), description: 'Passage 2, mesures 5 à 8')),

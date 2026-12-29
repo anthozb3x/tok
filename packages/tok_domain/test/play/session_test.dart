@@ -14,6 +14,7 @@ void main() {
     int? measure,
     bool countIn = true,
     bool? wait,
+    bool straight = false,
     Piece? piece,
   }) {
     final m = piece ?? ode;
@@ -26,6 +27,7 @@ void main() {
         speed: speed,
         measure: measure,
         countIn: countIn,
+        straight: straight,
         // Unless asked otherwise, the takes of these tests are at tempo.
         wait: wait ?? mode != Mode.take,
       ),
@@ -79,6 +81,49 @@ void main() {
     expect(pedal.told<TokReleased>(), isEmpty);
     pedal.wait(150);
     expect(pedal.told<TokReleased>(), hasLength(1));
+  });
+
+  test('TRA-02 TRA-06 straight through, listening goes from the open passage to the end', () {
+    final all = run(Mode.listen, speed: Speed(100), straight: true);
+    all.wait(39000);
+    // 64 quarter notes at 100 per minute: 38.4 seconds.
+    expect(all.told<TokPlayed>().map((e) => e.note.id), ode.notes.map((n) => n.id));
+    expect(all.told<TokReleased>(), hasLength(81));
+    expect(all.told<SessionFinished>(), hasLength(1));
+
+    final end = run(Mode.listen, passage: 3, straight: true);
+    expect(end.session.position, 32);
+    end.wait(28000);
+    expect(end.told<TokPlayed>().map((e) => e.note.measure).toSet(), {
+      for (var m = 9; m <= 16; m++) m,
+    });
+  });
+
+  test('TRA-03 a note held across two passages keeps sounding', () {
+    final piece = smallPiece([
+      note('a', 60, 15, duration: 2),
+      note('b', 64, 16),
+      note('c', 48, 14, resonance: 5),
+    ], measures: 5);
+    final p = run(Mode.listen, speed: Speed(100), piece: piece, straight: true);
+    p.wait(16500);
+    expect(pitches(p.told<TokPlayed>().map((e) => e.note)), [48, 60, 64]);
+    expect(p.told<TokReleased>(), isEmpty);
+    p.wait(600);
+    expect(pitches(p.told<TokReleased>().map((e) => e.note)), [60, 64]);
+    p.wait(3000);
+    expect(p.told<TokReleased>(), hasLength(3));
+  });
+
+  test('TRA-04 a position tells its passage', () {
+    expect([-4.0, 0.0, 15.9, 16.0, 63.0, 64.0].map((p) => ode.passageAt(p).number), [
+      1,
+      1,
+      1,
+      2,
+      4,
+      4,
+    ]);
   });
 
   test('JEU-04 learning waits, and a step is played in any order', () {

@@ -435,6 +435,105 @@ tok-partition svg {
   overflow: visible;
 }
 
+/* <tok-semaine> */
+tok-semaine {
+  display: flex;
+  gap: 5px;
+  margin-top: 16px;
+}
+tok-semaine > div {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  text-align: center;
+}
+tok-semaine .fond {
+  height: 178px;
+  margin-bottom: 8px;
+  border-radius: 0 0 12px 12px;
+  background: var(--papier);
+}
+tok-semaine .touche {
+  display: block;
+  width: 58%;
+  margin: 0 auto;
+  border-radius: 0 0 999px 999px;
+  background: var(--encre);
+}
+
+/* <tok-note portee>, <tok-eclat>, <tok-piste>, <tok-flamme> */
+tok-note[portee] {
+  left: calc((var(--touche) + 0.5) * 100% / var(--touches));
+  align-content: center;
+  width: 132px;
+  height: 116px;
+  transform: translateX(-50%);
+}
+tok-note[portee] svg {
+  display: block;
+  width: 116px;
+}
+tok-eclat {
+  --reste: var(--papier-sombre);
+  position: absolute;
+  z-index: 0;
+}
+body.inverse tok-eclat {
+  --reste: var(--sillon);
+}
+tok-eclat svg {
+  display: block;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+}
+tok-piste {
+  display: grid;
+  grid-template-columns: 200px 1fr 330px;
+  gap: 40px;
+  align-items: center;
+  min-height: 80px;
+}
+tok-piste + tok-piste {
+  border-top: 2px solid var(--papier);
+}
+tok-piste .pas {
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(var(--papier-sombre), var(--papier-sombre)) center / 100% 4px no-repeat;
+}
+tok-piste .pas span {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  border: 4px solid var(--papier-sombre);
+  border-radius: 50%;
+  background: var(--papier-clair);
+  color: var(--texte-doux);
+  font: var(--action);
+}
+tok-piste .pas .en-cours {
+  border-color: var(--encre);
+  color: var(--encre);
+}
+tok-piste .pas .acquis {
+  border-color: var(--encre);
+  background: var(--encre);
+  color: var(--papier);
+}
+.flamme {
+  display: block;
+  width: 18px;
+  margin-right: 8px;
+  overflow: visible;
+}
+tok-flamme .flamme {
+  width: var(--taille, 96px);
+  margin: 0;
+}
+
 /* <tok-reglage>, <tok-segment>, <tok-interrupteur>, curseur */
 tok-reglage {
   display: flex;

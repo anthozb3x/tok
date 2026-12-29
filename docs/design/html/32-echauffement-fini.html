@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>L’échauffement est fini</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Morceau"></tok-entete>
+    <main style="--haut: 104px">
+      <div class="entete-ecran">
+        <h1 style="--taille: 120px">Mains chaudes.</h1>
+        <p>Trois mesures, trois minutes. Voilà jusqu’où tu es monté.</p>
+      </div>
+      <div class="carte etroite" style="width: 760px">
+        <tok-reglage titre="Mesure 6, main droite" aide="Elle ne coince plus."><p class="chiffre">70 %</p></tok-reglage>
+        <tok-reglage titre="Mesure 12, main gauche" aide="Elle ne coince plus."><p class="chiffre">80 %</p></tok-reglage>
+        <tok-reglage titre="Mesure 8, main droite" aide="À revoir la prochaine fois."><p class="chiffre">60 %</p></tok-reglage>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 240px"></tok-piano>
+    <tok-etiquette touche="6" vers="33-a-raviver">Au livre</tok-etiquette>
+    <tok-etiquette touche="12" vers="06-en-jeu">Apprendre</tok-etiquette>
+    <tok-etiquette touche="19" vers="06-en-jeu" principale>Faire une prise</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

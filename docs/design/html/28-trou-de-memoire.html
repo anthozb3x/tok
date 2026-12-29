@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Trou de mémoire</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Morceau"></tok-entete>
+    <main style="--haut: 92px; gap: 12px">
+      <div class="carte partition"><tok-partition notes="2 2 3 4 4 3 2 1 0 0 1 2 2:1.5 1:0.5 1:2" jouees="5" courante="5" cachees="5 6 9 10 12 14"></tok-partition></div>
+      <p class="fort">Manche 2 sur 4. 2 notes retrouvées sur 8.</p>
+    </main>
+    <div class="coin"><a class="bouton plein" href="33-a-raviver.html">Au livre</a><a class="bouton clair" href="07-pause.html">Pause</a></div>
+    <div class="couloir" style="top: 284px">
+      <tok-note touche="5" bas="183">ré</tok-note>
+      <tok-note touche="4" bas="264">do</tok-note>
+    </div>
+    <tok-piano pose="marche" style="--taille: 320px"></tok-piano>
+    <tok-clavier de="10" touches="15" noms="tous"></tok-clavier>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Une étape de théorie</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Chemin" chemin flamme="12"></tok-entete>
+    <div class="coin"><a class="bouton plein" href="38-chemin.html">Au chemin</a><a class="bouton clair" href="07-pause.html">Pause</a></div>
+    <main style="--haut: 112px">
+      <div class="entete-ecran">
+        <h1 style="--taille: 84px">Cette ligne, c’est sol.</h1>
+        <p>La clé de sol s’enroule autour d’elle. Joue la note.</p>
+      </div>
+      <div class="carte" style="width: 620px; padding: 34px 60px">
+        <tok-partition mesures="1" largeur="260" notes="4:4" titre="Un sol sur la deuxième ligne"></tok-partition>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 240px"></tok-piano>
+    <tok-clavier de="10" touches="15" a-jouer="18" noms="tous"></tok-clavier>
+  </body>
+</html>

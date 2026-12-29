@@ -316,6 +316,67 @@ void main() {
     expect(bench.sound.played, hasLength(81));
   });
 
+  testWidgets('TRA-02 TRA-04 listening straight through turns the pages with the music', (
+    tester,
+  ) async {
+    final bench = Bench(tester);
+    await bench.openOde(passage: 2);
+    await bench.button('Écouter d’une traite');
+    // The next passage already shows.
+    expect(sheet(tester).drawing.measures, hasLength(8));
+    expect(sheet(tester).steps, ['n20']);
+    final place = sheet(tester).drawing.notes['n20']!.left;
+    // A passage lasts 13.7 seconds at 70%.
+    await bench.wait(const Duration(seconds: 14), image: 100);
+    expect(bench.loaded.number, 3);
+    expect(find.byType(TokScreen), findsOneWidget);
+    expect(sheet(tester).drawing.measures, hasLength(12));
+    expect(sheet(tester).drawing.notes['n20']!.left, place);
+    expect(sheet(tester).states['n20'], NoteState.played);
+    await bench.compare('05-ecouter-d-une-traite');
+    await bench.wait(const Duration(seconds: 28), image: 100);
+    expect((bench.loaded.phase as Playing).finished, isTrue);
+    expect(bench.loaded.number, 4);
+    expect(bench.sound.played, hasLength(81 - 19));
+
+    // At the end, we listen again or work from where it left.
+    await bench.label('Réécouter');
+    expect(bench.loaded.number, 2);
+    await bench.wait(const Duration(seconds: 43), image: 100);
+    await bench.label('À toi de jouer');
+    expect((bench.loaded.number, (bench.loaded.phase as Playing).mode), (2, Mode.learn));
+  });
+
+  testWidgets('TRA-11 TRA-12 straight through, a pause holds and the book opens where we stopped', (
+    tester,
+  ) async {
+    final bench = Bench(tester);
+    await bench.openOde();
+    await bench.button('Écouter d’une traite');
+    await bench.wait(const Duration(seconds: 15), image: 100);
+    final position = bench.vm.position;
+    await bench.button('Progrès');
+    await bench.button('Morceau');
+    await bench.label('Reprendre');
+    expect(bench.vm.position, closeTo(position, 0.1));
+    await bench.wait(second, image: 100);
+    expect(bench.loaded.number, 2);
+    await bench.label('Au livre');
+    await tester.pumpAndSettle();
+    expect(find.text('Passage 2'), findsOneWidget);
+  });
+
+  testWidgets('TRA-14 a MIDI piece is listened to straight through, without a sheet', (
+    tester,
+  ) async {
+    final bench = Bench(tester, pieces: [readOde(drawings: false)]);
+    await bench.openOde();
+    await bench.button('Écouter d’une traite');
+    expect(find.textContaining('fichier MIDI'), findsOneWidget);
+    await bench.wait(const Duration(seconds: 56), image: 100);
+    expect(bench.sound.played, hasLength(81));
+  });
+
   testWidgets('ECR-07 changing tabs while playing pauses', (tester) async {
     final bench = Bench(tester);
     await bench.openOde();

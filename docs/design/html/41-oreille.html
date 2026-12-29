@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Une étape d’oreille</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Chemin" chemin flamme="12"></tok-entete>
+    <div class="coin"><a class="bouton plein" href="38-chemin.html">Au chemin</a><a class="bouton clair" href="07-pause.html">Pause</a></div>
+    <main style="--haut: 112px">
+      <div class="entete-ecran">
+        <h1>Et la deuxième ?</h1>
+        <p>Plus haute ou plus basse que la première.</p>
+      </div>
+      <svg width="520" height="190" viewBox="0 0 520 190" role="img" aria-label="Une note, puis une note cachée">
+        <rect x="70" y="54" width="130" height="84" rx="22" fill="var(--encre)" />
+        <path d="M232 96H288M272 78L290 96L272 114" stroke="var(--encre)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <rect x="320" y="4" width="130" height="84" rx="22" fill="none" stroke="var(--encre)" stroke-width="4" stroke-dasharray="10 9" />
+        <rect x="320" y="102" width="130" height="84" rx="22" fill="none" stroke="var(--encre)" stroke-width="4" stroke-dasharray="10 9" />
+      </svg>
+      <p class="fort">Question 5 sur 8</p>
+    </main>
+    <tok-piano pose="attend" style="--taille: 270px"></tok-piano>
+    <tok-etiquette touche="8" vers="43-etape-finie" principale>Plus basse</tok-etiquette>
+    <tok-etiquette touche="14" vers="41-oreille">Réécouter</tok-etiquette>
+    <tok-etiquette touche="20" vers="43-etape-finie" principale>Plus haute</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

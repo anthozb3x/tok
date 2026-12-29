@@ -4,6 +4,9 @@ import 'package:tok_domain/tok_domain.dart';
 import 'piece_state.dart';
 import 'play_tracking.dart';
 
+/// What was asked for, to start it over. [from] is the passage a run straight through left from.
+typedef GameOrder = ({Mode mode, int? measure, int? from, bool asEngraved});
+
 /// A session being played: what is heard of it, and what the screen shows of it.
 class GameRun {
   GameRun(this._session, Piece piece, this._clock, this._playNotes, {this.velocities = const {}})
@@ -20,6 +23,7 @@ class GameRun {
   Duration _since = Duration.zero;
 
   Mode get mode => _session.request.mode;
+  bool get straight => _session.request.straight;
 
   /// Where the music is, in quarter notes.
   double get position => _session.position;

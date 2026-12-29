@@ -27,6 +27,7 @@ class PlayTracking {
   Playing get initial => Playing(
     mode: _request.mode,
     current: _listening ? const [] : _step.firstOrNull?.notes ?? const [],
+    from: _request.straight ? _request.passage.number : null,
   );
 
   Playing follow(Playing game, List<GameEvent> events, Duration now) {
@@ -70,6 +71,7 @@ class PlayTracking {
       index: index,
       countIn: countIn,
       finished: events.any((e) => e is SessionFinished),
+      from: game.from,
     );
   }
 

@@ -15,6 +15,7 @@ class PrepareSession {
     required Settings settings,
     int? measure,
     bool engravable = true,
+    bool straight = false,
   }) => Session(
     piece,
     SessionRequest(
@@ -26,6 +27,7 @@ class PrepareSession {
       countIn: settings.countIn,
       wait: mode == Mode.take ? !settings.takeAtTempo : settings.wait,
       engravable: engravable,
+      straight: straight,
     ),
     _clock,
   );

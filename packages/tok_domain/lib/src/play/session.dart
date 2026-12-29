@@ -18,7 +18,8 @@ class SessionRequest {
     this.countIn = true,
     this.wait = true,
     this.engravable = true,
-  });
+    this.straight = false,
+  }) : assert(!straight || mode == Mode.listen, 'only listening goes straight through');
 
   final Passage passage;
   final Mode mode;
@@ -37,6 +38,13 @@ class SessionRequest {
   /// False if a measure of the passage needs checking: the take can be played, but not
   /// engraved.
   final bool engravable;
+
+  /// Straight through: from [passage] to the end of the piece, without a stop.
+  final bool straight;
+
+  bool _includes(int measure) => straight
+      ? measure >= passage.first
+      : measure >= passage.first && measure <= passage.last && measure == (this.measure ?? measure);
 
   bool get atTempo => mode != Mode.listen && !wait;
 }
@@ -61,13 +69,13 @@ class Session {
     : _pieceTempo = piece.tempo,
       _speed = request.speed,
       _measures = [
-        for (final m in request.passage.measures)
-          if (request.measure == null || m.number == request.measure) m,
+        for (final m in piece.measures)
+          if (request._includes(m.number)) m,
       ] {
     if (_measures.isEmpty) throw ArgumentError.value(request.measure, 'measure');
     _notes = [
-      for (final n in piece.notesOf(request.passage))
-        if (request.measure == null || n.measure == request.measure) n,
+      for (final n in piece.notes)
+        if (request._includes(n.measure)) n,
     ];
     final toPlay = _notes.where((n) => !n.grace && request.hands.includes(n.hand));
     if (request.mode != Mode.listen && toPlay.isEmpty) throw SessionImpossible(request.hands);

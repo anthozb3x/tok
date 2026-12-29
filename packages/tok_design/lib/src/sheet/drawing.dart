@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/widgets.dart';
 
 /// What a stroke stands for, to know which tone to paint it with.
@@ -46,7 +48,40 @@ class Drawing {
     required this.notes,
     required this.measures,
     this.unknown = const {},
+    this._parts,
   });
+
+  /// Several ribbons end to end, their staves on the same line. Adding one at the end moves
+  /// none of the others sideways.
+  factory Drawing.row(List<Drawing> ribbons) {
+    double staves(Drawing d) => d.measures.isEmpty ? 0 : d.measures.first.top;
+    final above = ribbons.map(staves).fold(0.0, max);
+    final below = ribbons.map((d) => d.size.height - staves(d)).fold(0.0, max);
+    final parts = <(Offset, Drawing)>[];
+    var width = 0.0;
+    for (final d in ribbons) {
+      parts.add((Offset(width, above - staves(d)), d));
+      width += d.size.width;
+    }
+    return Drawing(
+      size: Size(width, above + below),
+      traces: const [],
+      notes: {
+        for (final (offset, d) in parts)
+          for (final MapEntry(:key, :value) in d.notes.entries) key: value.shift(offset),
+      },
+      measures: [
+        for (final (offset, d) in parts)
+          for (final m in d.measures) m.shift(offset),
+      ],
+      parts: parts,
+    );
+  }
+
+  final List<(Offset, Drawing)>? _parts;
+
+  /// What to paint, and where. A drawing on its own is its only part.
+  List<(Offset, Drawing)> get parts => _parts ?? [(Offset.zero, this)];
 
   final Size size;
   final List<Trace> traces;

@@ -21,6 +21,7 @@ final class LoadedPiece extends PieceState {
     required this.speed,
     this.phase = const AtBook(),
     this.message,
+    this.guided = false,
   });
 
   final Desk desk;
@@ -33,6 +34,9 @@ final class LoadedPiece extends PieceState {
 
   /// Why the last request did not work.
   final String? message;
+
+  /// "Guide me" chooses what comes next.
+  final bool guided;
 
   Piece get piece => desk.piece;
   Passage get passage => piece.passages[number - 1];
@@ -47,6 +51,7 @@ final class LoadedPiece extends PieceState {
     Speed? speed,
     Phase? phase,
     String? message,
+    bool? guided,
   }) => LoadedPiece(
     desk: desk ?? this.desk,
     number: number ?? this.number,
@@ -54,7 +59,28 @@ final class LoadedPiece extends PieceState {
     speed: speed ?? this.speed,
     phase: phase ?? this.phase,
     message: message,
+    guided: guided ?? this.guided,
   );
+
+  /// The page next door, or this one at either end of the book.
+  LoadedPiece turned(int direction) =>
+      copy(number: (number + direction).clamp(1, piece.passages.length));
+
+  /// After an engraved take, the book at the next passage to work on.
+  LoadedPiece get atNextPassage => copy(
+    phase: const AtBook(),
+    number: number == piece.passages.length ? desk.disc.next : number + 1,
+  );
+
+  /// [measure] needs checking, for the hand being played.
+  LoadedPiece reported(int measure) {
+    final hand = switch (phase) {
+      Playing(current: [final note, ...]) => note.hand,
+      _ => Hand.right,
+    };
+    final open = desk.open;
+    return copy(desk: Desk(open.withCheckup(open.checkup.report(measure, hand)), desk.disc));
+  }
 }
 
 sealed class Phase {
@@ -81,6 +107,7 @@ final class Playing extends Phase {
     this.index,
     this.countIn,
     this.finished = false,
+    this.from,
   });
 
   @override
@@ -104,6 +131,9 @@ final class Playing extends Phase {
   /// A finished listening stays on screen.
   final bool finished;
 
+  /// Straight through: the number of the passage the music left from. Otherwise `null`.
+  final int? from;
+
   Playing copy({
     Set<NoteId>? played,
     Set<NoteId>? missed,
@@ -123,6 +153,7 @@ final class Playing extends Phase {
     index: index == null ? this.index : index(),
     countIn: countIn == null ? this.countIn : countIn(),
     finished: finished ?? this.finished,
+    from: from,
   );
 }
 

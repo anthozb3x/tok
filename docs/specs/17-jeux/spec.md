@@ -12,7 +12,9 @@ Chaque jeu part du morceau ouvert. Aucun ne retire ce qui est déjà gravé.
 
 ## Référence
 
-Aucune maquette n'existe encore. Les écrans à dessiner sont dans les indications.
+Écrans `27` à `34`.
+
+Chaque écran existe en code (`docs/design/html/`) et en image (`docs/design/ecrans/`). Les cas sans image sont décrits dans `docs/design/README.md`.
 
 ## Exigences
 
@@ -71,7 +73,6 @@ Aucune maquette n'existe encore. Les écrans à dessiner sont dans les indicatio
 
 ## Indications
 
-- **Maquettes d'abord.** Dessine-les en HTML dans `docs/design/html/`, avec leur image dans `ecrans/`, avant de coder : `27-jeux`, `28-trou-de-memoire`, `29-manche-finie`, `30-par-coeur`, `31-echauffement`, `32-echauffement-fini`, `33-a-raviver`. Reprends les composants existants.
 - L'étiquette « Jeux » peut aller sur la touche 81. Vérifie sa place sur un petit clavier et à côté du piano.
 - Le clavier de jeu ne nomme aujourd'hui que les touches noires utiles. Dans Trou de mémoire, cela trahirait une note cachée (MEM-04).
 - `Session` sait déjà travailler une seule mesure, et `LearnJudge` sait déjà quelles notes ont demandé plusieurs essais. Pars de là, sans écrire un second moteur.

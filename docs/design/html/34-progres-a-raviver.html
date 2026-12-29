@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tes sillons à raviver</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Progrès"></tok-entete>
+    <main style="--haut: 98px">
+      <div class="entete-ecran"><h1 style="--taille: 92px">5 passages gravés</h1></div>
+      <div class="rangee" style="align-items: stretch; gap: 20px">
+        <section class="carte" style="width: 600px">
+          <h2>Cette semaine</h2>
+          <p class="petit doux">2 h 10 au piano</p>
+          <tok-semaine jours="lun.:20:78 mar.:0:0 mer.:35:123 jeu.:15:63 ven.:0:0 sam.:50:168 dim.:10:48"></tok-semaine>
+        </section>
+        <section class="carte" style="width: 470px">
+          <h2>Tes morceaux</h2>
+          <a class="rangee" href="04-le-livre.html" style="gap: 20px; padding: 10px 0; text-decoration: none"
+            ><tok-disque graves="4" palis="0 2" style="--taille: 72px"></tok-disque
+            ><span
+              ><h2 style="--taille: 25px">Prélude en do majeur</h2>
+              <p class="petit doux">4 passages sur 4, 2 à raviver</p></span
+            ></a
+          >
+          <a class="rangee" href="04-le-livre.html" style="gap: 20px; padding: 10px 0; text-decoration: none"
+            ><tok-disque graves="1" style="--taille: 72px"></tok-disque
+            ><span
+              ><h2 style="--taille: 25px">Ode à la joie</h2>
+              <p class="petit doux">1 passage sur 4, meilleure prise 96 %</p></span
+            ></a
+          >
+          <a class="rangee" href="04-le-livre.html" style="gap: 20px; padding: 10px 0; text-decoration: none"
+            ><tok-disque graves="0" style="--taille: 72px"></tok-disque
+            ><span
+              ><h2 style="--taille: 25px">Clair de lune</h2>
+              <p class="petit doux">Pas commencé</p></span
+            ></a
+          >
+        </section>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 206px"></tok-piano>
+    <tok-etiquette touche="9" vers="33-a-raviver">Raviver un passage</tok-etiquette>
+    <tok-etiquette touche="17" vers="04-le-livre" principale>Reprendre l’Ode à la joie</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>L’étape est acquise</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Chemin" chemin flamme="12"></tok-entete>
+    <main style="--haut: 104px">
+      <div class="entete-ecran">
+        <h1 style="--taille: 120px">Acquis.</h1>
+        <p>7 bonnes réponses sur 8. Tu sais trouver sol sur la portée.</p>
+      </div>
+      <div class="carte etroite" style="width: 1000px">
+        <tok-piste nom="Théorie" niveau="2" etape="La clé de sol" detail="Ensuite : étape 3 sur 3"></tok-piste>
+      </div>
+    </main>
+    <tok-piano pose="saut" style="--taille: 270px"></tok-piano>
+    <tok-etiquette touche="6" vers="38-chemin">Au chemin</tok-etiquette>
+    <tok-etiquette touche="12" vers="39-theorie">Refaire</tok-etiquette>
+    <tok-etiquette touche="19" vers="39-theorie" principale>Étape suivante</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

@@ -42,4 +42,21 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 ## Des jeux
 
 - **17 Jeux, spec écrite.** Trou de mémoire, L'échauffement et L'usure, après une comparaison avec d'autres apps de piano. Aucun code.
-- **Prochaine action** : le propriétaire relit la spec. Ensuite, les maquettes `27` à `33`, puis `plan.md`.
+- **Maquettes 27 à 34.** Un écran de plus que prévu : l'usure se voit dans le livre et dans Progrès. Les 26 anciennes sont identiques au pixel près.
+- **Prochaine action** : le propriétaire relit la spec et les maquettes. Ensuite, `plan.md`, en commençant par Trou de mémoire.
+- **18 Éclats et pluie, 19 Chemin, 20 Missions et flamme : specs et maquettes 35 à 45.** Aucun code. Le programme du chemin a vingt niveaux et demande la relecture d'un professeur de piano.
+- **Prochaine action** : le propriétaire relit les quatre specs et choisit par laquelle commencer.
+
+## Essai de la version 1.0.0
+
+- Le propriétaire a essayé la 1.0.0 avec son vrai clavier : elle fonctionne bien. Le détail, point par point, de `docs/A_TESTER.md` n’a pas été relevé.
+
+## D'une traite
+
+- **21 D'une traite, spec écrite.** Écouter, apprendre et prendre tout le morceau sans s'arrêter entre les passages, comme demandé par le propriétaire. Aucun code ni maquette.
+- **Prochaine action** : le propriétaire relit la spec, surtout le nom et la prise qui grave chaque passage en passant (TRA-08), puis dit si elle passe avant les specs 17 à 20.
+- **21 D'une traite, lot 1 fait.** L'écoute va du passage ouvert à la fin du morceau, depuis le livre ou « C'est prêt. ». Une seule séance : une note tenue ne se coupe plus entre deux passages, y compris dans « Réécouter mes prises ».
+- **22 Guide-moi, spec écrite.** Main droite, main gauche, puis les deux, passage après passage, sans cliquer. Aucun code.
+- **22 Guide-moi, codé** avec un seuil à 80 %. Le disque garde une prise par main, et les fichiers de progression passent en version 3 : une version plus ancienne de Tok ne les relira pas.
+- **Prochaine action** : lot 2 de la spec 21, Apprendre et Prise d'une traite. Il permet aussi de finir la 22 (GUI-12).
+- **Version 1.1.0**, demandée par le propriétaire : l’écoute d’une traite et « Guide-moi », à essayer avec un vrai clavier.

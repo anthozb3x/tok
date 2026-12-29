@@ -1,6 +1,6 @@
 // Les composants des maquettes. Chacun correspond à un widget de `tok_design` (voir ../README.md).
 const NOTES = ["do", "ré", "mi", "fa", "sol", "la", "si"];
-const PAGES = { Morceau: "04-le-livre", Répertoire: "13-repertoire", Progrès: "22-progres", Réglages: "23-reglages-clavier" };
+const PAGES = { Morceau: "04-le-livre", Répertoire: "13-repertoire", Progrès: "22-progres", Chemin: "38-chemin", Réglages: "23-reglages-clavier" };
 const CLAVIER = { connecte: "Clavier connecté", trouve: "Clavier trouvé", aucun: "Aucun clavier" };
 
 /** Déclare un composant : `dessine` reçoit l'élément et une fonction qui lit ses attributs. */
@@ -27,20 +27,29 @@ composant("tok-logo", (el) => {
   el.firstChild.style.cssText = "display: block; width: 100px";
 });
 
-/** onglet, clavier (connecte, trouve, aucun), tempo, sans-nav */
+/** Une flamme pleine, ou en contour avec « vide » */
+const flamme = (vide) =>
+  `<svg class="flamme" viewBox="0 0 48 60" aria-hidden="true"><path d="M25 4C29 17 43 23 43 38A19 19 0 0 1 5 38C5 29 11 25 13 17C18 20 20 23 20 27C25 21 27 13 25 4Z" fill="${
+    vide ? "none" : "currentColor"
+  }" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`;
+
+/** onglet, clavier (connecte, trouve, aucun), tempo, sans-nav, chemin (montre l'onglet Chemin), flamme (jours) */
 composant("tok-entete", (el, lire) => {
   const onglet = lire("onglet");
   const clavier = lire("clavier", "connecte");
   const nav = !el.hasAttribute("sans-nav");
-  const onglets = ["Morceau", "Répertoire", "Progrès"].map((t) => bouton(t, PAGES[t], t === onglet ? "plein" : ""));
+  const noms = ["Morceau", "Répertoire", ...(el.hasAttribute("chemin") ? ["Chemin"] : []), "Progrès"];
+  const onglets = noms.map((t) => bouton(t, PAGES[t], t === onglet ? "plein" : ""));
   const reglages = `<a class="bouton rond ${onglet === "Réglages" ? "plein" : ""}" href="${PAGES.Réglages}.html" aria-label="Réglages">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
       <path d="M3 7H11M19 7H21M3 17H5M13 17H21"/><circle cx="15" cy="7" r="3.4"/><circle cx="9" cy="17" r="3.4"/>
     </svg></a>`;
   const tempo = lire("tempo") && `<button class="bouton">Tempo ${lire("tempo")} %<span class="molette"></span></button>`;
+  const jours = lire("flamme");
+  const feu = jours && `<a class="bouton" href="44-missions.html" aria-label="Flamme : ${jours} jours">${flamme()}${jours}</a>`;
   el.innerHTML = `<tok-logo></tok-logo>
     <nav aria-label="Navigation">${nav ? onglets.join("") : ""}</nav>
-    <div class="outils">${tempo}${nav ? reglages : ""}
+    <div class="outils">${feu}${tempo}${nav ? reglages : ""}
       <a class="bouton clair" href="02-brancher-le-clavier.html"><span class="voyant ${clavier === "aucun" ? "" : "allume"}"></span>${CLAVIER[clavier]}</a>
     </div>`;
 });
@@ -70,11 +79,22 @@ composant("tok-etiquette", (el, lire) => {
   el.innerHTML = bouton(el.textContent, lire("vers"), el.hasAttribute("principale") ? "plein" : "");
 });
 
-/** Une note qui descend : touche (rang dans le clavier affiché), touches, bas (px), a-jouer */
+/** Une note qui descend : touche (rang dans le clavier affiché), touches, bas (px), a-jouer, portee (degré depuis do, dessiné) */
 composant("tok-note", (el, lire) => {
   el.style.setProperty("--touche", lire("touche"));
   el.style.setProperty("--touches", lire("touches", "15"));
   el.style.setProperty("--bas", `${lire("bas", "0")}px`);
+  if (!lire("portee")) return;
+  const y = 52 - ((Number(lire("portee")) - 2) * 9) / 2;
+  const lignes = [16, 25, 34, 43, 52].map((l) => `M4 ${l}H112`).join("");
+  el.insertAdjacentHTML(
+    "afterbegin",
+    svg(
+      "0 0 116 74",
+      `<path d="${lignes}" stroke="var(--portee)" stroke-width="1.4"/><path d="${FORMES.cle}" transform="translate(6 5) scale(0.61)" fill="var(--encre)"/>
+       <path d="M83 ${y}V${y - 30}${y > 58 ? `M66 61H88` : ""}" stroke="var(--encre)" stroke-width="2.4"/><ellipse cx="77" cy="${y}" rx="6.6" ry="4.8" transform="rotate(-22 77 ${y})"/>`,
+    ),
+  );
 });
 
 /** pose : attend, marche, court, saut, dodo, rate */
@@ -84,9 +104,10 @@ composant("tok-piano", (el, lire) => {
   el.innerHTML = svg("-80 -34 400 304", pose === "marche" ? trace("marche", "pas-a") + trace("pas", "pas-b") : trace(pose));
 });
 
-/** graves : nombre de sillons gravés sur 4 */
+/** graves : nombre de sillons gravés sur 4. palis : rangs des sillons à raviver, en pointillé */
 composant("tok-disque", (el, lire) => {
   const graves = Number(lire("graves", "0"));
+  const palis = nombres(lire("palis"));
   const sillon = (rang) => {
     const points = Array.from({ length: 300 }, (_, i) => {
       const a = (i / 300) * Math.PI * 2 - Math.PI / 2;
@@ -95,7 +116,10 @@ composant("tok-disque", (el, lire) => {
       return `${(110 + r * Math.cos(a)).toFixed(1)},${(110 + r * Math.sin(a)).toFixed(1)}`;
     });
     const dernier = rang === graves - 1;
-    return `<polygon points="${points.join(" ")}" stroke="${dernier ? "var(--papier)" : "#8e897b"}" stroke-width="${dernier ? 2.2 : 1.3}"/>`;
+    const trait = `stroke="${dernier ? "var(--papier)" : "#8e897b"}" stroke-width="${dernier ? 2.2 : 1.3}"`;
+    if (!palis.includes(rang)) return `<polygon points="${points.join(" ")}" ${trait}/>`;
+    const bouts = Array.from({ length: 25 }, (_, i) => `M${points.slice(i * 12, i * 12 + 5).join("L")}`);
+    return `<path d="${bouts.join("")}" ${trait}/>`;
   };
   const vides = [103, 87, 71, 55, 39].map((r) => `<circle cx="110" cy="110" r="${r}" stroke="#3f3f44"/>`);
   const traces = Array.from({ length: graves }, (_, i) => sillon(i));
@@ -103,7 +127,7 @@ composant("tok-disque", (el, lire) => {
     "0 0 220 220",
     `<circle cx="110" cy="110" r="108" fill="var(--encre)"/><g fill="none">${vides.join("")}${traces.join("")}</g>
      <circle cx="110" cy="110" r="33" fill="var(--papier)"/><ellipse cx="110" cy="110" rx="6" ry="14" transform="rotate(38 110 110)" fill="var(--encre)"/>`,
-    `Disque, ${graves} passages gravés sur 4`,
+    `Disque, ${graves} passages gravés sur 4${palis.length ? `, ${palis.length} à raviver` : ""}`,
   );
 });
 
@@ -116,7 +140,8 @@ composant("tok-pochette", (el, lire) => {
 /**
  * Dessin simplifié d'une portée. Dans l'app, la partition vient de Verovio.
  * notes : degrés depuis do, avec la durée après « : » si ce n'est pas une noire. Exemple : « 2 2 3 1:1.5 0:0.5 0:2 ».
- * mesures (par ligne), largeur, jouees et a-venir (nombre de notes), courante, ratees, surligner (mesure)
+ * mesures (par ligne), largeur, jouees et a-venir (nombre de notes), courante, ratees, surligner (mesure),
+ * cachees (rangs des notes à trouver de mémoire : leur place reste vide)
  */
 composant("tok-partition", (el, lire) => {
   const mesures = Number(lire("mesures", "4"));
@@ -125,6 +150,7 @@ composant("tok-partition", (el, lire) => {
   const lues = Number(lire("lues", "999"));
   const courante = Number(lire("courante", "-1"));
   const ratees = nombres(lire("ratees"));
+  const cachees = nombres(lire("cachees"));
   const [haut, pas, cle] = [34, 12, 62];
   const mesure = (largeur - cle) / mesures;
   const bas = haut + 4 * pas;
@@ -143,11 +169,12 @@ composant("tok-partition", (el, lire) => {
       const sens = degre < 6 ? 1 : -1;
       const [qx, qy] = [x + 7 * sens, y - 38 * sens];
       if (i === courante) dessous += fond(x - 17, 34, 88);
+      temps += duree;
+      if (cachees.includes(i)) return;
       dessus += `<g stroke="${encre}" stroke-width="2" stroke-linecap="round" fill="none">
       <path d="M${qx} ${y}V${qy}${duree === 0.5 ? "q1 8 6 12q3 5 0 11" : ""}${degre <= 0 ? `M${x - 13} ${bas + pas}H${x + 13}` : ""}"/>
       <ellipse cx="${x}" cy="${y}" rx="${ratee ? 9.5 : 7.6}" ry="${ratee ? 6.8 : 5.4}" transform="rotate(-22 ${x} ${y})" fill="${ratee ? "url(#hachures)" : duree >= 2 ? "none" : encre}"/>
       ${duree === 1.5 ? `<circle cx="${x + 14}" cy="${y - 3}" r="1.6" fill="${encre}"/>` : ""}</g>`;
-      temps += duree;
     });
   const lignes = [0, 1, 2, 3, 4].map((i) => `M0 ${haut + i * pas}H${largeur}`).join("");
   const barres = Array.from({ length: mesures + 1 }, (_, i) => `M${i ? cle + i * mesure : 0} ${haut}V${bas}`).join("");
@@ -161,15 +188,58 @@ composant("tok-partition", (el, lire) => {
   );
 });
 
-/** passage, mesures, resultat, detail, graves */
+/** passage, mesures, resultat, detail, graves, palis, mention (une ligne de plus sous la main), notes (deux lignes séparées par |) */
 composant("tok-livre", (el, lire) => {
   const ligne = (notes) => `<tok-partition mesures="2" largeur="440" notes="${notes}"></tok-partition>`;
+  const mention = lire("mention") && `<p class="petit fort">${lire("mention")}</p>`;
   el.innerHTML = `<div class="page">
-      <h2>Passage ${lire("passage")}</h2><p class="petit doux">Mesures ${lire("mesures")}<br>Main droite</p>
+      <h2>Passage ${lire("passage")}</h2><p class="petit doux">Mesures ${lire("mesures")}<br>Main droite</p>${mention}
       <div class="resultat"><p class="chiffre">${lire("resultat")}</p><p class="petit doux">${lire("detail")}</p></div>
-      <tok-disque graves="${lire("graves")}"></tok-disque>
+      <tok-disque graves="${lire("graves")}" palis="${lire("palis")}"></tok-disque>
     </div>
-    <div class="page">${ligne("2 2 3 4 4 3 2 1")}${ligne("0 0 1 2 1:1.5 0:0.5 0:2")}</div>`;
+    <div class="page">${lire("notes", "2 2 3 4 4 3 2 1|0 0 1 2 1:1.5 0:0.5 0:2").split("|").map(ligne).join("")}</div>`;
+});
+
+/** jours : « nom:minutes:hauteur », la hauteur de la touche en px */
+composant("tok-semaine", (el, lire) => {
+  el.innerHTML = lire("jours")
+    .split(" ")
+    .map((jour) => {
+      const [nom, minutes, hauteur] = jour.split(":");
+      return `<div><span class="fond"><span class="touche" style="height: ${hauteur}px"></span></span>
+        <p class="petit fort">${nom}</p><p class="petit doux">${minutes} min</p></div>`;
+    })
+    .join("");
+});
+
+/** Les taches d'encre d'une note juste : x et y (px), force (0 à 1), graine, reste (taches pâles) */
+composant("tok-eclat", (el, lire) => {
+  let graine = Number(lire("graine", "1")) * 7919;
+  const hasard = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
+  const force = Number(lire("force", "0.6"));
+  const reste = el.hasAttribute("reste");
+  const taches = Array.from({ length: Math.round(12 + 16 * force) }, () => {
+    const angle = Math.PI * (1 + hasard());
+    const loin = (30 + 190 * hasard()) * force;
+    const [x, y] = [Math.cos(angle) * loin * 1.2 + (hasard() - 0.5) * 60, Math.sin(angle) * loin];
+    const r = 2.5 + 8 * hasard() * force;
+    return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(r * 1.6).toFixed(1)}" ry="${r.toFixed(1)}" transform="rotate(${((angle * 180) / Math.PI).toFixed()} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+  });
+  el.style.cssText = `left: ${lire("x")}px; top: ${lire("y")}px; color: var(${reste ? "--reste" : "--trait"})`;
+  el.innerHTML = svg("0 0 1 1", `<g fill="currentColor">${taches.join("")}</g>`);
+});
+
+/** Une piste du chemin : nom, niveau (en cours, de 1 à 5), etape */
+composant("tok-piste", (el, lire) => {
+  const niveau = Number(lire("niveau"));
+  const pas = [1, 2, 3, 4, 5].map((n) => `<span class="${n < niveau ? "acquis" : n === niveau ? "en-cours" : ""}">${n}</span>`);
+  el.innerHTML = `<h2>${lire("nom")}</h2><div class="pas">${pas.join("")}</div>
+    <div><p class="fort">${lire("etape")}</p><p class="petit doux">${lire("detail")}</p></div>`;
+});
+
+/** Une grande flamme. vide : le jour ne compte pas encore */
+composant("tok-flamme", (el) => {
+  el.innerHTML = flamme(el.hasAttribute("vide"));
 });
 
 /** titre, aide. Le contrôle est l'enfant. */
