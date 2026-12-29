@@ -85,7 +85,7 @@ EcranTok _progres(
                 SemaineAuPiano(
                   jours: [
                     for (final (jour, temps) in etat.semaine)
-                      (nom: _jours[jour.weekday - 1], minutes: minutes(temps)),
+                      (nom: _jours[jour.weekday - 1], minutes: minutes(temps), temps: duree(temps)),
                   ],
                 ),
               ],
@@ -115,12 +115,16 @@ EcranTok _progres(
   etiquettes: [
     Etiquette(
       touche: 65,
-      texte: suite == null ? 'Choisir un morceau' : 'Reprendre « ${suite.fiche.titre} »',
+      texte: suite == null ? 'Choisir un morceau' : _reprendre(suite.fiche.titre),
       principale: true,
       action: continuer,
     ),
   ],
 );
+
+/// Un titre trop long pour une étiquette n'y entre pas : il est déjà en tête de la liste.
+String _reprendre(String titre) =>
+    titre.length > 28 ? 'Reprendre ce morceau' : 'Reprendre « $titre »';
 
 String _detail(Disque disque) {
   if (disque.graves == 0) return 'Pas commencé';

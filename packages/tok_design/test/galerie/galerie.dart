@@ -210,10 +210,10 @@ final galerie = <String, Vitrine>{
       largeur: 600,
       contenu: SemaineAuPiano(
         jours: [
-          (nom: 'lun.', minutes: 20),
-          (nom: 'mar.', minutes: 0),
-          (nom: 'mer.', minutes: 1),
-          (nom: 'jeu.', minutes: 60),
+          (nom: 'lun.', minutes: 20, temps: '20 min'),
+          (nom: 'mar.', minutes: 0, temps: '0 min'),
+          (nom: 'mer.', minutes: 1, temps: '1 min'),
+          (nom: 'jeu.', minutes: 60, temps: '60 min'),
         ],
       ),
     ),

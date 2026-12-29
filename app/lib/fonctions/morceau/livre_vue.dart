@@ -129,11 +129,27 @@ class _PageDuPassage extends StatelessWidget {
             TexteTok('Passage ${pose.numero}', ecriture: Ecriture.titre, taille: 50),
             TexteTok('$mesures\n${(prise?.mains ?? pose.mains).texte}', ecriture: Ecriture.note),
             const Spacer(),
-            TexteTok(
-              prise == null ? 'À graver' : pourcent(prise.score.valeur),
-              ecriture: Ecriture.chiffre,
+            // Le disque prend l'autre moitié de la page.
+            SizedBox(
+              width: 172,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.bottomLeft,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TexteTok(
+                      prise == null ? 'À graver' : pourcent(prise.score.valeur),
+                      ecriture: Ecriture.chiffre,
+                    ),
+                    TexteTok(
+                      prise == null ? 'aucune prise' : 'de notes justes',
+                      ecriture: Ecriture.note,
+                    ),
+                  ],
+                ),
+              ),
             ),
-            TexteTok(prise == null ? 'aucune prise' : 'de notes justes', ecriture: Ecriture.note),
           ],
         ),
         Align(

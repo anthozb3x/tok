@@ -5,8 +5,8 @@ import 'package:flutter/widgets.dart';
 import '../base/tons.dart';
 import '../ecran/titre_ecran.dart';
 
-/// Un jour de la semaine : son nom court et les minutes jouées.
-typedef JourAuPiano = ({String nom, int minutes});
+/// Un jour de la semaine : son nom court, les minutes jouées et comment les écrire.
+typedef JourAuPiano = ({String nom, int minutes, String temps});
 
 /// Sept touches blanches. Plus on a joué, plus la noire descend.
 class SemaineAuPiano extends StatelessWidget {
@@ -34,8 +34,14 @@ class SemaineAuPiano extends StatelessWidget {
                     painter: _Jour(jour.minutes / sommet),
                   ),
                   const SizedBox(height: 4),
-                  TexteTok(jour.nom, ecriture: Ecriture.fort),
-                  TexteTok('${jour.minutes} min', ecriture: Ecriture.note),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: TexteTok(jour.nom, ecriture: Ecriture.fort),
+                  ),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: TexteTok(jour.temps, ecriture: Ecriture.note),
+                  ),
                 ],
               ),
             ),

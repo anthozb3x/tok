@@ -29,7 +29,10 @@ class MenuDeReglages extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 12,
       children: [
-        TitreEcran(titre, taille: 50, alignement: TextAlign.start),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: TitreEcran(titre, taille: 50, alignement: TextAlign.start),
+        ),
         for (final (i, page) in pages.indexed)
           SurfaceBouton(
             nom: page,

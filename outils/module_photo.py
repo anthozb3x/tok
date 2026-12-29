@@ -9,6 +9,7 @@ personne n'a choisi où l'héberger : voir docs/A_TESTER.md.
 """
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -52,14 +53,16 @@ def construire(vers):
 
 
 def essayer(lecteur):
-    import cairosvg
+    page = RACINE / "packages/tok_infra/test/photo/images/nette.jpg"
     with tempfile.TemporaryDirectory() as tmp:
-        page = Path(tmp) / "page.png"
-        cairosvg.svg2png(url=str(RACINE / "app/assets/morceaux/ode-a-la-joie/passages/01.svg"), write_to=str(page),
-                         output_width=1600, background_color="white")
-        subprocess.run([lecteur, "--vers", tmp, page], check=True, env={}, stderr=subprocess.DEVNULL)
+        subprocess.run([lecteur, "--vers", tmp, page], check=True, env=_sans_python(), stderr=subprocess.DEVNULL)
         if "<step>" not in (Path(tmp) / "1.musicxml").read_text(encoding="utf-8"):
             raise SystemExit("Le module livré ne lit pas la page d'essai.")
+
+
+def _sans_python():
+    # Windows a besoin de SystemRoot et de TEMP. Le Python installé, lui, ne doit pas servir.
+    return {k: v for k, v in os.environ.items() if not k.startswith("PYTHON") and k != "PATH"}
 
 
 def noter(archive):

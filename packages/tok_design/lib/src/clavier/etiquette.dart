@@ -58,6 +58,7 @@ class _Placement extends MultiChildLayoutDelegate {
   _Placement(this.touches, this.plage);
 
   static const _bord = 8.0;
+  static const _espace = 6.0;
   static const _trait = Size(4, 24);
 
   final List<int> touches;
@@ -73,13 +74,13 @@ class _Placement extends MultiChildLayoutDelegate {
       final boite = layoutChild(i, BoxConstraints.loose(taille));
       largeurs.add(boite.width);
       gauches.add(max(fin, geometrie.centre(touches[i]) - boite.width / 2));
-      fin = gauches[i] + boite.width;
+      fin = gauches[i] + boite.width + _espace;
     }
     // Ce qui dépasse à droite repousse les étiquettes vers la gauche.
     var limite = taille.width - _bord;
     for (var i = touches.length - 1; i >= 0; i--) {
       gauches[i] = min(gauches[i], limite - largeurs[i]);
-      limite = gauches[i];
+      limite = gauches[i] - _espace;
     }
     final hautTrait = taille.height - _trait.height - 4;
     for (var i = 0; i < touches.length; i++) {

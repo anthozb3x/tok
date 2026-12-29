@@ -15,12 +15,28 @@ function Installer {
   Verifier ($p.ExitCode -eq 0) "l'installeur finit bien"
 }
 
-function Ouvrir {
+function Ouvrir([switch] $AvecLOde) {
+  $chrono = [Diagnostics.Stopwatch]::StartNew()
   $p = Start-Process "$app\tok.exe" -PassThru
-  Start-Sleep 12
+  while ($p.MainWindowTitle -ne "Tok" -and $chrono.Elapsed.TotalSeconds -lt 30) {
+    Start-Sleep -Milliseconds 50
+    $p.Refresh()
+  }
+  $script:demarrage = $chrono.Elapsed.TotalSeconds
+  Start-Sleep 10
   $p.Refresh()
   Verifier (-not $p.HasExited) "l'app reste ouverte"
   Verifier ($p.MainWindowTitle -eq "Tok") "la fenêtre s'appelle Tok"
+  if ($AvecLOde) {
+    # Au répertoire, la touche « a » du clavier du PC joue le do 60 : l'étiquette « Ouvrir ».
+    $shell = New-Object -ComObject WScript.Shell
+    [void] $shell.AppActivate($p.Id)
+    Start-Sleep 1
+    $shell.SendKeys("a")
+    Start-Sleep 5
+    $p.Refresh()
+    $script:memoire = $p.WorkingSet64 / 1MB
+  }
   Stop-Process $p
   Start-Sleep 2
 }
@@ -41,7 +57,11 @@ $env:PATH = $chemin
 # Mettre à jour garde les données.
 Set-Content "$donnees\reglages.json" '{"version": 1, "volume": 0.42, "accueilVu": true}'
 Installer
-Ouvrir
+Ouvrir -AvecLOde
+"Démarrage : {0:N1} s, mémoire : {1:N0} Mo" -f $demarrage, $memoire | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
+Verifier ((Get-Content "$donnees\temps.json" -Raw) -match "ode-a-la-joie") "l'Ode à la joie est ouverte"
+Verifier ($demarrage -lt 3) "l'app démarre en moins de 3 secondes"
+Verifier ($memoire -lt 400) "l'app prend moins de 400 Mo"
 Verifier ((Get-Content "$donnees\reglages.json" -Raw) -match "0.42") "une mise à jour garde les réglages"
 
 $p = Start-Process "$app\unins000.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES" -Wait -PassThru

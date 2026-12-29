@@ -288,6 +288,19 @@ void main() {
     expect(banc.son.joues, hasLength(81));
   });
 
+  testWidgets('ECR-07 changer d’onglet en plein jeu met en pause', (tester) async {
+    final banc = Banc(tester);
+    await banc.ouvrirOde();
+    await banc.etiquette('Apprendre');
+    await banc.jouer(64);
+    await banc.attendre(seconde);
+    await banc.jouer(64);
+    await banc.bouton('Progrès');
+    await banc.bouton('Morceau');
+    expect(find.text('Pause.'), findsOneWidget);
+    expect(banc.progression.tempsDeJeu.jours.values.single, greaterThan(Duration.zero));
+  });
+
   testWidgets('ECR-03 un morceau MIDI se joue sans partition', (tester) async {
     final banc = Banc(tester, morceaux: [lireOde(dessins: false)]);
     await banc.ouvrirOde();

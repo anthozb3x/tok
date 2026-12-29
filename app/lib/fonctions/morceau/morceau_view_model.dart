@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_application/tok_application.dart';
 import 'package:tok_domaine/tok_domaine.dart';
 
+import '../navigation/navigation_view_model.dart';
 import '../reglages/reglages_view_model.dart';
 import '../services.dart';
 import 'morceau_etat.dart';
@@ -28,6 +29,10 @@ class MorceauViewModel extends Notifier<EtatMorceau> {
     final materiel = ref.read(priseMidiProvider).evenements.listen(_brancher);
     ref.onDispose(gestes.cancel);
     ref.onDispose(materiel.cancel);
+    // Changer d'onglet en plein jeu met en pause.
+    ref.listen(navigationProvider, (_, lieu) {
+      if (lieu is! LieuMorceau) pause();
+    });
     return const AucunMorceau();
   }
 
@@ -43,13 +48,10 @@ class MorceauViewModel extends Notifier<EtatMorceau> {
       state = const AucunMorceau(introuvable: true);
       return;
     }
-    final mains = pupitre.morceau.mains.contains(Main.droite)
-        ? MainsJouees.droite
-        : MainsJouees.gauche;
     state = MorceauPose(
       pupitre: pupitre,
       numero: passage ?? pupitre.disque.prochain,
-      mains: mains,
+      mains: MainsJouees.pourCommencer(pupitre.morceau.mains),
       vitesse: ref.read(reglagesProvider).tempoDeDepart,
     );
   }
@@ -266,11 +268,7 @@ class MorceauViewModel extends Notifier<EtatMorceau> {
   }
 
   void recommencer() {
-    final mode = switch (_pose?.phase) {
-      EnPause(:final jeu) => jeu.mode,
-      EnJeu(:final mode) || AuBilan(:final mode) => mode,
-      _ => null,
-    };
+    final mode = _pose?.phase.mode;
     if (mode != null) _lancer(mode, mesure: _mesure);
   }
 

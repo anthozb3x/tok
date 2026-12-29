@@ -35,29 +35,32 @@ EcranTok _depose(ImportViewModel vm) => ecranSimple(
     CadreEnPointilles(
       rayon: 30,
       marge: 18,
-      enfant: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 14,
-        children: [
-          CarteDeFormat(
-            format: FormatDeFichier.partition,
-            titre: 'Partition',
-            aide: 'Le plus sûr. Tout est déjà écrit.\n.musicxml, .mxl\n',
-            action: () => vm.choisir(ImportViewModel.partitions),
-          ),
-          CarteDeFormat(
-            format: FormatDeFichier.midi,
-            titre: 'Fichier MIDI',
-            aide: 'Les notes sont bonnes, mais il n’y a pas de partition à afficher.\n.mid',
-            action: () => vm.choisir(ImportViewModel.midi),
-          ),
-          CarteDeFormat(
-            format: FormatDeFichier.photo,
-            titre: 'Photo',
-            aide: 'Je lis la feuille, puis tu vérifies avec moi.\n.jpg, .png\n',
-            action: vm.reprendreLaPhoto,
-          ),
-        ],
+      enfant: IntrinsicHeight(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 14,
+          children: [
+            CarteDeFormat(
+              format: FormatDeFichier.partition,
+              titre: 'Partition',
+              aide: 'Le plus sûr. Tout est déjà écrit.\n.musicxml, .mxl',
+              action: () => vm.choisir(ImportViewModel.partitions),
+            ),
+            CarteDeFormat(
+              format: FormatDeFichier.midi,
+              titre: 'Fichier MIDI',
+              aide: 'Les notes sont bonnes, mais il n’y a pas de partition à afficher.\n.mid',
+              action: () => vm.choisir(ImportViewModel.midi),
+            ),
+            CarteDeFormat(
+              format: FormatDeFichier.photo,
+              titre: 'Photo',
+              aide: 'Je lis la feuille, puis tu vérifies avec moi.\n.jpg, .png',
+              action: vm.reprendreLaPhoto,
+            ),
+          ],
+        ),
       ),
     ),
   ],
