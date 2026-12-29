@@ -30,6 +30,8 @@ extension type const Hauteur._(int midi) {
       midi < 0 || midi > 127 ? throw RangeError.range(midi, 0, 127, 'hauteur') : Hauteur._(midi);
 
   static const doCentral = Hauteur._(60);
+  static const doGrave = Hauteur._(36);
+  static const doAigu = Hauteur._(96);
 
   static const _francais = 'do do♯ ré ré♯ mi fa fa♯ sol sol♯ la la♯ si';
   static const _anglais = 'C C♯ D D♯ E F F♯ G G♯ A A♯ B';
