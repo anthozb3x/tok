@@ -9,6 +9,9 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_riverpod: ^3.5.0
+  meta: ^1.17.0
+  path: ^1.9.0
+  path_provider: ^2.1.7
   tok_application: any
   tok_design: any
   tok_domaine: any
@@ -18,3 +21,8 @@ dev_dependencies:
     sdk: flutter
 flutter:
   uses-material-design: false
+  assets:
+    - assets/sons/
+    - assets/morceaux/ode-a-la-joie/
+    - assets/morceaux/ode-a-la-joie/ruban/
+    - assets/morceaux/ode-a-la-joie/passages/

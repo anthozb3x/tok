@@ -12,4 +12,6 @@ export 'src/partition/atelier.dart';
 export 'src/partition/import.dart';
 export 'src/partition/morceau.dart';
 export 'src/partition/valeurs.dart';
+export 'src/progression/disque.dart';
 export 'src/reglages/reglages.dart';
+export 'src/repertoire/repertoire.dart';

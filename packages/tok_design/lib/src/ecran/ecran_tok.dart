@@ -35,6 +35,7 @@ class EcranTok extends StatefulWidget {
     this.etiquettes = const [],
     this.clavier,
     this.inverse = false,
+    this.raccourcis = const {},
   });
 
   /// Le nom de l'écran, pour les lecteurs d'écran.
@@ -55,6 +56,9 @@ class EcranTok extends StatefulWidget {
   /// Par défaut, le clavier du joueur au repos.
   final Widget? clavier;
   final bool inverse;
+
+  /// Des touches du PC, en plus de la tabulation : Échap, les flèches.
+  final Map<ShortcutActivator, VoidCallback> raccourcis;
 
   static const modele = Size(1440, 900);
 
@@ -100,9 +104,12 @@ class _EcranTokState extends State<EcranTok> {
       label: widget.titre,
       child: DefaultTextStyle(
         style: Typo.corps(widget.inverse ? Tons.papier : Tons.encre),
-        child: FocusScope(
-          autofocus: true,
-          child: LayoutBuilder(builder: (context, c) => _composer(context, c.biggest)),
+        child: CallbackShortcuts(
+          bindings: widget.raccourcis,
+          child: FocusScope(
+            autofocus: true,
+            child: LayoutBuilder(builder: (context, c) => _composer(context, c.biggest)),
+          ),
         ),
       ),
     ),

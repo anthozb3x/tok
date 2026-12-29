@@ -3,7 +3,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tok_app/app_tok.dart';
+
+import 'soutien/banc.dart';
 
 final racine = Directory.current.parent;
 final python = Platform.isWindows ? 'python' : 'python3';
@@ -58,7 +59,7 @@ void main() {
   });
 
   testWidgets("SOC-02 l'app démarre et s'appelle Tok", (tester) async {
-    await tester.pumpWidget(const AppTok());
+    await Banc(tester).monter();
     expect(tester.widget<WidgetsApp>(find.byType(WidgetsApp)).title, 'Tok');
     final principal = lire('app/windows/runner/main.cpp');
     expect(principal, contains('size(1440, 900)'));
