@@ -27,3 +27,4 @@ Prends la première spec `en cours`, sinon la première `à faire` dont les dép
 | 19 | Chemin | 07, 09, 10, 16, 18 | à faire |
 | 20 | Missions et flamme | 09, 17, 18, 19 | à faire |
 | 21 | D'une traite | 06, 07, 08, 09, 11 | en cours |
+| 22 | Guide-moi | 07, 09, 11, 21 | à faire |
