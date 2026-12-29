@@ -25,6 +25,7 @@ Les règles du jeu, en Dart pur, testées avec des parties enregistrées.
 - **JEU-17** Une pause, puis une reprise, gardent la position. En prise, la reprise passe par un nouveau décompte et repart du début du passage.
 - **JEU-18** Si la main choisie ne joue pas dans le passage, la séance ne démarre pas et dit pourquoi.
 - **JEU-19** Le moteur ne lit jamais l'heure du système : il reçoit une `Horloge`. Rejouer la même partie donne toujours le même résultat.
+- **JEU-20** **Prise** : par défaut, elle attend la bonne note, sans décompte. Une note est juste si elle est trouvée sans se tromper. Avec « Prise au tempo », JEU-08 à JEU-10 et JEU-13 s'appliquent.
 
 ## Indications
 
