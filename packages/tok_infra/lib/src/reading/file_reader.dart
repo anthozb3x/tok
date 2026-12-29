@@ -8,7 +8,8 @@ import 'package:xml/xml.dart';
 import 'midi_reader.dart';
 import 'musicxml_reader.dart';
 
-/// Reads a `.musicxml`, a `.mxl` or a `.mid`, by its extension.
+/// Reads a `.musicxml`, a `.mxl` or a `.mid`, by its extension. The app reads files with the
+/// Python atelier: this second reader checks it in the tests.
 class FileReader implements SheetReader {
   const FileReader();
 

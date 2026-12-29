@@ -36,4 +36,4 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 
 - **Trois bugs corrigés**, chacun avec son test : une mesure signalée pendant une prise n'empêchait pas de graver (CTL-05), des notes restaient en français dans l'app anglaise (LAN-05), et annuler une correction gardait la prise jouée sur les notes corrigées (CTL-09).
 - **Rangement.** Renommer un morceau, graver et nommer une main ne s'écrivent plus qu'une fois. Les réglages passent par leurs ViewModels. `GameRun` sort la séance en cours de `PieceViewModel`. `Score.engraves` remplace `Score.low`, un nom mal traduit.
-- **Reste à décider** : les lecteurs MusicXML et MIDI en Dart ne servent qu'aux tests, l'app lit les fichiers avec l'atelier Python.
+- **Lecteurs MusicXML et MIDI en Dart gardés.** Ils ne servent qu'aux tests, comme contrôle de l'atelier Python qui lit les fichiers pour l'app. Voir `docs/DECISIONS.md`.
