@@ -6,6 +6,10 @@ extension type const Beat._(double valeur) {
   }
 
   static const zero = Beat._(0);
+  static const demi = Beat._(0.5);
+  static const un = Beat._(1);
+  static const deux = Beat._(2);
+  static const quatre = Beat._(4);
 
   /// Deux moments plus proches que ça sont le même.
   static const ecartNul = 0.001;

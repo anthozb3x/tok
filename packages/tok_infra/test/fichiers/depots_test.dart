@@ -190,4 +190,59 @@ void main() {
     expect(await apres.dernierMorceau(), isNull);
     expect((await apres.temps()).jours, hasLength(1));
   });
+
+  test('CTL-08 CTL-09 une correction passe par l’atelier, se relit et s’annule', () async {
+    final fichier = copier(
+      'fausse.musicxml',
+      retoucher: (t) => t.replaceFirst(
+        '<note id="n27"><pitch><step>E</step><octave>4</octave></pitch><duration>2',
+        '<note id="n27"><pitch><step>E</step><octave>4</octave></pitch><duration>1',
+      ),
+    );
+    final fiche = ((await depot.ajouter(fichier.path).resultat) as MorceauAjoute).fiche;
+    await progression.garder(
+      fiche.id,
+      Disque(4).graver(prise(1, 90), hier).disque.graver(prise(2, 90), hier).disque,
+    );
+    final ouvert = (await depot.ouvrir(fiche.id))!;
+    final doute = ouvert.relecture.aVerifier.single;
+    expect((doute.genre, doute.mesure, doute.trouve!.valeur), (GenreDeDoute.rythme, 6, 3.5));
+    expect(ouvert.corrige, isFalse);
+
+    final brouillon = Brouillon.de(
+      ouvert.morceau,
+      mesure: 6,
+      main: Main.droite,
+    ).choisir(2).changerDuree(Beat.un).changerHauteur(Hauteur(61)).ajouter().supprimer();
+    final corriger = CorrigerMesure(depot, progression);
+    expect(await corriger(ouvert, brouillon), isNull);
+    final apres = (await depot.ouvrir(fiche.id))!;
+    // Ce que l'éditeur montrait est ce que l'atelier a écrit.
+    expect(
+      [
+        for (final n in Brouillon.de(apres.morceau, mesure: 6, main: Main.droite).notes)
+          (n.id, n.hauteur, n.debut.valeur, n.duree.valeur),
+      ],
+      [for (final n in brouillon.notes) (n.id, n.hauteur, n.debut.valeur, n.duree.valeur)],
+    );
+    expect(apres.relecture.aVerifier, isEmpty);
+    expect(apres.corrige, isTrue);
+    expect((await progression.lire(fiche.id, passages: 4)).sillons.keys, [1]);
+
+    expect(await corriger.annuler(apres), isNull);
+    final revenu = (await depot.ouvrir(fiche.id))!;
+    expect(revenu.relecture.aVerifier, hasLength(1));
+    expect(revenu.morceau.notes.firstWhere((n) => n.id.valeur == 'n27').duree.valeur, 0.5);
+  });
+
+  test('CTL-04 le statut d’un doute se garde, et un contrôle abîmé ne bloque rien', () async {
+    await depot.installerExemples();
+    final relecture = const Relecture().signaler(6, Main.gauche);
+    await depot.garderRelecture(idOde, relecture.valider(relecture.doutes.single));
+    final doute = (await depot.ouvrir(idOde))!.relecture.doutes.single;
+    expect((doute.genre, doute.main), (GenreDeDoute.signale, Main.gauche));
+    expect(doute.statut, StatutDeDoute.validee);
+    File('${tmp.path}/morceaux/ode-a-la-joie/controle.json').writeAsStringSync('{');
+    expect((await depot.ouvrir(idOde))!.relecture.doutes, isEmpty);
+  });
 }

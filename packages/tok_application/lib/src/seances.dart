@@ -14,6 +14,7 @@ class PreparerSeance {
     required Vitesse vitesse,
     required Reglages reglages,
     int? mesure,
+    bool gravable = true,
   }) => Seance(
     morceau,
     Demande(
@@ -24,6 +25,7 @@ class PreparerSeance {
       mesure: mesure,
       decompte: reglages.decompte,
       attendre: reglages.attendre,
+      gravable: gravable,
     ),
     _horloge,
   );

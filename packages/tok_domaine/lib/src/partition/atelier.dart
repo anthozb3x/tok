@@ -1,3 +1,4 @@
+import '../controle/relecture.dart';
 import 'import.dart';
 
 /// Où en est l'atelier : `dessin`, 3 sur 8.
@@ -18,4 +19,8 @@ abstract interface class Travail {
 abstract interface class Atelier {
   Travail importer(String fichier, {required String vers, bool remplacer = false});
   Travail redessiner(String dossier);
+  Travail corriger(String dossier, {required int mesure, required List<Correction> gestes});
+
+  /// Annule la dernière correction.
+  Travail annuler(String dossier);
 }

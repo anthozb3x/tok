@@ -1,5 +1,7 @@
 library;
 
+export 'src/controle/brouillon.dart';
+export 'src/controle/relecture.dart';
 export 'src/jeu/evenements.dart';
 export 'src/jeu/juges.dart' show JugeApprendre, JugePrise;
 export 'src/jeu/seance.dart';

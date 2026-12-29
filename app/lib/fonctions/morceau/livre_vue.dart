@@ -10,16 +10,27 @@ import 'partition_du_passage.dart';
 
 /// Le livre : un passage par double page.
 /// [horsClavier] notes demandent une touche que le clavier du joueur n'a pas.
-EcranTok livre(MorceauPose pose, MorceauViewModel vm, {int horsClavier = 0}) => EcranTok(
+EcranTok livre(
+  MorceauPose pose,
+  MorceauViewModel vm, {
+  required VoidCallback verifier,
+  int horsClavier = 0,
+}) => EcranTok(
   titre: '${pose.morceau.titre}, passage ${pose.numero}',
   entete: enteteDuMorceau(pose, vm),
   contenu: _Contenu(
     pose: pose,
-    message: horsClavier == 0
+    message: pose.doute != null
+        ? 'Une mesure est à vérifier avant de graver ce passage.'
+        : horsClavier == 0
         ? null
         : 'Ton clavier est trop court pour ce passage : il manque la touche '
               'de ${pluriel(horsClavier, 'note')}.',
   ),
+  coin: [
+    if (pose.doute case final doute?)
+      BoutonTok('Vérifier la mesure ${doute.mesure}', style: StyleBouton.clair, action: verifier),
+  ],
   piano: const PianoQuiMarche(),
   etiquettes: [
     Etiquette(touche: 40, texte: 'Page d’avant', action: vm.pagePrecedente),

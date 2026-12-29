@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:tok_domaine/tok_domaine.dart';
 
 import '../fichiers/fichier_json.dart';
+import 'controle_json.dart';
 import 'morceau_json.dart';
 
 /// Les fichiers d'un morceau livré avec l'app, par chemin dans son dossier.
@@ -21,11 +22,13 @@ class DepotMorceauxDossier implements DepotMorceaux {
 
   /// Ce que Tok sait de l'origine d'un morceau, à côté des fichiers de l'atelier.
   static const _origine = 'origine.json';
+  static const _controle = 'controle.json';
 
   @override
   String get dossier => _donnees;
   String get _racine => p.join(_donnees, 'morceaux');
-  String _chemin(IdMorceau id, [String fichier = '']) => p.join(_racine, id.valeur, fichier);
+  String _chemin(IdMorceau id, [String fichier = '']) =>
+      p.normalize(p.join(_racine, id.valeur, fichier));
 
   @override
   Future<List<FicheMorceau>> lister() async {
@@ -77,19 +80,54 @@ class DepotMorceauxDossier implements DepotMorceaux {
         File(_chemin(id, p.join(genre, '${passage.numero.toString().padLeft(2, '0')}.svg')))
             .readAsString(),
     ]);
+    var dessine = const DessinsDuMorceau();
     try {
-      return MorceauOuvert(
-        id: id,
-        morceau: lu.morceau,
-        dessins: lu.dessins
-            ? DessinsDuMorceau(rubans: await dessins('ruban'), pages: await dessins('passages'))
-            : const DessinsDuMorceau(),
-      );
+      if (lu.dessins) {
+        dessine = DessinsDuMorceau(
+          rubans: await dessins('ruban'),
+          pages: await dessins('passages'),
+        );
+      }
     } on IOException {
       // Un dessin manque : on peut jouer quand même.
-      return MorceauOuvert(id: id, morceau: lu.morceau, dessins: const DessinsDuMorceau());
+    }
+    return MorceauOuvert(
+      id: id,
+      morceau: lu.morceau,
+      dessins: dessine,
+      relecture: await _relecture(id),
+      photos: _fichiers(id, 'photos'),
+      corrige: _fichiers(id, 'avant').isNotEmpty,
+    );
+  }
+
+  List<String> _fichiers(IdMorceau id, String sousDossier) {
+    final d = Directory(_chemin(id, sousDossier));
+    if (!d.existsSync()) return const [];
+    return [for (final f in d.listSync().whereType<File>()) f.path]..sort();
+  }
+
+  Future<Relecture> _relecture(IdMorceau id) async {
+    try {
+      return lireControleJson(await FichierJson(_chemin(id, _controle)).lire());
+    } on FormatException {
+      return const Relecture();
     }
   }
+
+  @override
+  Future<void> garderRelecture(IdMorceau id, Relecture relecture) =>
+      FichierJson(_chemin(id, _controle)).ecrire(ecrireControleJson(relecture));
+
+  @override
+  Future<EchecImport?> corriger(
+    IdMorceau id, {
+    required int mesure,
+    required List<Correction> gestes,
+  }) => _atelier.corriger(_chemin(id), mesure: mesure, gestes: gestes).fin;
+
+  @override
+  Future<EchecImport?> annulerCorrection(IdMorceau id) => _atelier.annuler(_chemin(id)).fin;
 
   @override
   Future<FicheMorceau?> dejaLa(String fichier) async {

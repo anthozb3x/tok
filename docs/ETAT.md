@@ -16,7 +16,7 @@ Prends la première spec `en cours`, sinon la première `à faire` dont les dép
 | 08 | Répertoire et import | 03, 07 | fait |
 | 09 | Progression | 06, 07 | fait |
 | 10 | Démarrage et réglages | 05, 07 | fait |
-| 11 | Contrôle et correction | 08 | en cours |
-| 12 | Installation Windows | 08 | à faire |
+| 11 | Contrôle et correction | 08 | fait |
+| 12 | Installation Windows | 08 | en cours |
 | 13 | Lecture de photo | 11 | à faire |
 | 14 | Finitions | 09, 10, 11 | à faire |

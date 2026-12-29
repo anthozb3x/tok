@@ -5,6 +5,7 @@ import 'package:tok_design/tok_design.dart';
 import 'cadre/ambiance_du_joueur.dart';
 import 'cadre/zone_de_depot.dart';
 import 'fonctions/accueil/accueil_vue.dart';
+import 'fonctions/controle/controle_vue.dart';
 import 'fonctions/import/import_vue.dart';
 import 'fonctions/morceau/morceau_vue.dart';
 import 'fonctions/navigation/navigation_view_model.dart';
@@ -49,6 +50,7 @@ class _LieuActuel extends ConsumerWidget {
     LieuMorceau() => const MorceauVue(),
     LieuRepertoire() => const RepertoireVue(),
     LieuImport() => const ImportVue(),
+    LieuControle() => const ControleVue(),
     LieuProgres() => const ProgresVue(),
     LieuAccueil() => const AccueilVue(),
     LieuReglages(:final page) => ReglagesVue(page: page),

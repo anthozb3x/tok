@@ -25,3 +25,7 @@ String duree(Duration duree) {
   if (total < 60) return '$total min';
   return '${total ~/ 60} h ${(total % 60).toString().padLeft(2, '0')}';
 }
+
+/// « 3,5 », « 4 », « 0,33 ».
+String decimal(double nombre) =>
+    nombre.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '').replaceFirst('.', ',');

@@ -20,6 +20,11 @@ final class LieuImport extends Lieu {
   const LieuImport();
 }
 
+/// Vérifier et corriger les mesures douteuses du morceau ouvert.
+final class LieuControle extends Lieu {
+  const LieuControle();
+}
+
 final class LieuProgres extends Lieu {
   const LieuProgres();
 }

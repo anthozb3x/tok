@@ -20,6 +20,38 @@ class AtelierProcessus implements Atelier {
   @override
   Travail redessiner(String dossier) => _lancer(['redessiner', dossier], dossier);
 
+  @override
+  Travail corriger(String dossier, {required int mesure, required List<Correction> gestes}) =>
+      _lancer([
+        'corriger',
+        dossier,
+        '--mesure',
+        '$mesure',
+        '--gestes',
+        jsonEncode([for (final g in gestes) _decrire(g)]),
+      ], dossier);
+
+  @override
+  Travail annuler(String dossier) => _lancer(['annuler', dossier], dossier);
+
+  static Map<String, Object?> _decrire(Correction c) => switch (c) {
+    ChangerNote(:final hauteur, :final duree) => {
+      'geste': 'changer',
+      'id': c.id.valeur,
+      'midi': ?hauteur?.midi,
+      'duree': ?duree?.valeur,
+    },
+    MettreUnSilence() => {'geste': 'silence', 'id': c.id.valeur},
+    SupprimerNote() => {'geste': 'supprimer', 'id': c.id.valeur},
+    AjouterNote(:final apres, :final hauteur, :final duree) => {
+      'geste': 'ajouter',
+      'id': c.id.valeur,
+      'apres': apres.valeur,
+      'midi': hauteur.midi,
+      'duree': duree.valeur,
+    },
+  };
+
   Travail _lancer(List<String> arguments, String dossier) =>
       _TravailProcessus(this, arguments, dossier);
 }
