@@ -5,7 +5,15 @@ import '../hardware/gestures.dart';
 import '../sheet/values.dart';
 
 /// A language Tok speaks.
-enum Language { french, english }
+enum Language {
+  french(NoteNames.french),
+  english(NoteNames.english);
+
+  const Language(this.noteNames);
+
+  /// How its speakers usually name notes.
+  final NoteNames noteNames;
+}
 
 /// The user's preferences.
 @immutable
@@ -67,12 +75,7 @@ class Settings {
 
   /// Another language, and its usual note names unless none are written.
   Settings speaking(Language language) =>
-      copy(language: language, names: names == NoteNames.none ? null : _namesOf(language));
-
-  static NoteNames _namesOf(Language language) => switch (language) {
-    Language.french => NoteNames.french,
-    Language.english => NoteNames.english,
-  };
+      copy(language: language, names: names == NoteNames.none ? null : language.noteNames);
 
   Settings copy({
     String? keyboard,

@@ -108,10 +108,10 @@ class PhotoViewModel extends Notifier<PhotoState> {
     state = state.copy(pages: [...state.pages]..[rank] = page);
   }
 
-  void move(int de, int to) {
+  void move(int from, int to) {
     final pages = [...state.pages];
-    if (de < 0 || de >= pages.length || to < 0 || to >= pages.length) return;
-    pages.insert(to, pages.removeAt(de));
+    if (from < 0 || from >= pages.length || to < 0 || to >= pages.length) return;
+    pages.insert(to, pages.removeAt(from));
     state = state.copy(pages: pages);
   }
 

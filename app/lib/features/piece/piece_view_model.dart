@@ -9,16 +9,14 @@ import '../navigation/navigation_view_model.dart';
 import '../settings/settings_view_model.dart';
 import '../services.dart';
 import 'piece_state.dart';
-import 'play_tracking.dart';
+import 'game_run.dart';
 
 final pieceProvider = NotifierProvider<PieceViewModel, PieceState>(PieceViewModel.new);
 
 /// The open piece: the book, the game, the pause and the summary.
 class PieceViewModel extends Notifier<PieceState> {
-  Session? _session;
-  PlayTracking? _tracking;
+  GameRun? _run;
   int? _measure;
-  Duration _initial = Duration.zero;
 
   /// Replay every take, one after the other.
   bool _chain = false;
@@ -81,7 +79,7 @@ class PieceViewModel extends Notifier<PieceState> {
     final loaded = _loaded;
     if (loaded == null || loaded.phase is Playing) return;
     // Another hand is another game: the paused session is lost.
-    _session = null;
+    _run = null;
     state = loaded.copy(hands: hands ?? loaded.hands.next);
   }
 
@@ -89,8 +87,8 @@ class PieceViewModel extends Notifier<PieceState> {
     final loaded = _loaded;
     if (loaded == null) return;
     final newVersion = speed ?? loaded.speed.next;
-    if (loaded.phase is Playing && !(_session?.changeSpeed(newVersion) ?? true)) return;
-    if (loaded.phase is Paused) _session?.changeSpeed(newVersion);
+    if (loaded.phase is Playing && !(_run?.changeSpeed(newVersion) ?? true)) return;
+    if (loaded.phase is Paused) _run?.changeSpeed(newVersion);
     state = loaded.copy(speed: newVersion);
   }
 
@@ -129,10 +127,11 @@ class PieceViewModel extends Notifier<PieceState> {
     _leavePlay();
     final loaded = _loaded;
     if (loaded == null) return;
+    _measure = measure;
+    _chain = chain;
+    final Session session;
     try {
-      _measure = measure;
-      _chain = chain;
-      _session = ref.read(prepareSessionProvider)(
+      session = ref.read(prepareSessionProvider)(
         loaded.piece,
         passage: loaded.passage,
         mode: mode,
@@ -146,50 +145,49 @@ class PieceViewModel extends Notifier<PieceState> {
       state = loaded.copy(phase: const AtBook(), message: tr(e.message));
       return;
     }
-    final tracking = _tracking = PlayTracking(loaded.piece, _session!.request);
-    _initial = ref.read(clockProvider).now;
-    state = loaded.copy(phase: tracking.initial);
-    _handle(_session!.start());
+    final run = _run = GameRun(
+      session,
+      loaded.piece,
+      ref.read(clockProvider),
+      ref.read(playNotesProvider),
+      velocities: chain ? loaded.desk.disc.forces(loaded.piece, loaded.number) : const {},
+    );
+    state = loaded.copy(phase: run.initial);
+    _handle(run.start());
   }
 
   /// Where the music is, in quarter notes. Read by the view on every frame.
-  double get position => _session?.position ?? 0;
+  double get position => _run?.position ?? 0;
 
   /// Called by the view on every frame.
   void advance() {
-    final session = _session;
-    final tracking = _tracking;
-    if (session == null || tracking == null || _loaded?.phase is! Playing) return;
-    _handle(session.advance());
+    final run = _run;
+    if (run == null || _loaded?.phase is! Playing) return;
+    _handle(run.advance());
     if (_loaded?.phase case final Playing game) {
-      final calm = tracking.soothe(game, ref.read(clockProvider).now);
+      final calm = run.soothe(game);
       if (!identical(calm, game)) state = _loaded!.copy(phase: calm);
     }
   }
 
   void _receive(Gesture gesture) {
-    // The key that started the session is not part of it.
-    if (gesture is! NotePlayed || !gesture.pressed || gesture.time <= _initial) return;
-    if (_loaded?.phase is Playing) _handle(_session!.play(gesture.pitch, gesture.force));
+    if (_loaded?.phase is Playing) _handle(_run!.receive(gesture));
   }
 
   void _handle(List<GameEvent> events) {
     final loaded = _loaded;
-    if (events.isEmpty || loaded == null) return;
+    final run = _run;
+    if (events.isEmpty || loaded == null || run == null) return;
     _counter.sign();
-    ref.read(playNotesProvider)(
-      events,
-      metronome: ref.read(settingsProvider).metronome,
-      velocities: _chain ? loaded.desk.disc.forces(loaded.piece, loaded.number) : const {},
-    );
+    run.sound(events, metronome: ref.read(settingsProvider).metronome);
     if (loaded.phase case final Playing game) {
-      final now = ref.read(clockProvider).now;
-      state = loaded.copy(phase: _tracking!.follow(game, events, now));
+      state = loaded.copy(phase: run.follow(game, events));
     }
     final end = events.whereType<SessionFinished>().firstOrNull;
-    final low = events.whereType<PassageEngraved>().firstOrNull;
-    if (low != null) {
-      _engrave(low.take);
+    final engraved = events.whereType<PassageEngraved>().firstOrNull;
+    // A measure reported during the take holds the passage back.
+    if (engraved != null && loaded.doubt == null) {
+      _engrave(engraved.take);
     } else if (end != null) {
       _finish(end.result);
     }
@@ -199,9 +197,8 @@ class PieceViewModel extends Notifier<PieceState> {
     _storeTime();
     final loaded = _loaded!;
     if (result != null) {
-      final mode = _session!.request.mode;
       state = loaded.copy(
-        phase: AtSummary(mode: mode, result: result),
+        phase: AtSummary(mode: _run!.mode, result: result),
       );
     } else if (_chain && loaded.number < loaded.piece.passages.length) {
       state = loaded.copy(number: loaded.number + 1);
@@ -213,9 +210,7 @@ class PieceViewModel extends Notifier<PieceState> {
     _storeTime();
     final loaded = _loaded!;
     final complete = loaded.desk.disc.complete;
-    // The screen does not wait for the disk: the computation is immediate, the write follows.
-    final engraving = loaded.desk.disc.engrave(take, ref.read(calendarProvider).today);
-    unawaited(ref.read(engraveTakeProvider)(loaded.desk, take));
+    final engraving = ref.read(engraveTakeProvider)(loaded.desk, take);
     state = loaded.copy(
       desk: loaded.desk.withDisc(engraving.disc),
       phase: engraving.disc.complete && !complete
@@ -245,7 +240,7 @@ class PieceViewModel extends Notifier<PieceState> {
     final loaded = _loaded;
     if (loaded?.phase case final Playing game when !game.finished) {
       final measure = loaded!.passage.measureAt(position).number;
-      _handle(_session!.pause());
+      _handle(_run!.pause());
       _storeTime();
       state = loaded.copy(
         phase: Paused(game: game, measure: measure, unplugged: unplugged),
@@ -256,15 +251,11 @@ class PieceViewModel extends Notifier<PieceState> {
   void resume() {
     final loaded = _loaded;
     if (loaded?.phase case final Paused pause) {
-      final session = _session;
+      final run = _run;
       // A hand or mode changed while paused: start over from the beginning.
-      if (session == null) return _launch(pause.game.mode, measure: _measure);
-      final tracking = _tracking!;
-      _initial = ref.read(clockProvider).now;
-      state = loaded!.copy(
-        phase: session.request.atTempo ? tracking.initial : pause.game.copy(tok: const {}),
-      );
-      _handle(session.resume());
+      if (run == null) return _launch(pause.game.mode, measure: _measure);
+      state = loaded!.copy(phase: run.resumed(pause.game));
+      _handle(run.resume());
     }
   }
 
@@ -285,12 +276,9 @@ class PieceViewModel extends Notifier<PieceState> {
   }
 
   void _leavePlay() {
-    final session = _session;
-    if (session != null) {
-      ref.read(playNotesProvider)(session.pause(), metronome: false);
-    }
-    _session = null;
-    _tracking = null;
+    final run = _run;
+    if (run != null) run.sound(run.pause(), metronome: false);
+    _run = null;
     _storeTime();
   }
 

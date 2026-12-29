@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:meta/meta.dart';
 import 'package:tok_domain/tok_domain.dart';
 
@@ -32,9 +34,10 @@ class EngraveTake {
   final ProgressRepository _progress;
   final Calendar _calendar;
 
-  Future<Engraving> call(Desk desk, Take take) async {
+  /// The screen does not wait for the disk: the answer is immediate, the write follows.
+  Engraving call(Desk desk, Take take) {
     final engraving = desk.disc.engrave(take, _calendar.today);
-    if (engraving.best == null) await _progress.keep(desk.open.id, engraving.disc);
+    if (engraving.best == null) unawaited(_progress.keep(desk.open.id, engraving.disc));
     return engraving;
   }
 }
@@ -89,6 +92,21 @@ class ListRepertoire {
     for (final card in await _pieces.list())
       _progress.read(card.id, passages: card.passages).then((disc) => Shelving(card, disc)),
   ]);
+}
+
+/// Gives a piece another title and composer. An empty title keeps the former one.
+class RenamePiece {
+  const RenamePiece(this._pieces);
+  final PieceRepository _pieces;
+
+  Future<void> call(PieceCard card, {required String title, required String composer}) {
+    final written = title.trim();
+    return _pieces.rename(
+      card.id,
+      title: written.isEmpty ? card.title : written,
+      composer: composer.trim(),
+    );
+  }
 }
 
 /// Removes a piece and everything engraved on it.

@@ -55,7 +55,7 @@ class NotesLane extends StatelessWidget {
   Widget build(BuildContext context) => ClipRect(
     child: LayoutBuilder(
       builder: (context, constraints) {
-        final geometry = KeyboardGeometry.de(span, constraints.maxWidth);
+        final geometry = KeyboardGeometry.of(span, constraints.maxWidth);
         return Stack(
           children: [
             for (final note in notes)

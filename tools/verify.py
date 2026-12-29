@@ -74,7 +74,7 @@ def architecture():
                 mistakes.append(f"{f.relative_to(ROOT)} importe {target} : un ViewModel ne connaît pas la Vue")
     for f in files(ROOT / "app/lib/features", "*_view.dart"):
         for target in IMPORT.findall(f.read_text(encoding="utf-8")):
-            if package(target) == "tok_application":
+            if package(target) == "tok_application" or target == "../services.dart":
                 mistakes.append(f"{f.relative_to(ROOT)} importe {target} : une Vue passe par son ViewModel")
     for f in files(ROOT / "app/lib", "*.dart"):
         if COLOR.search(f.read_text(encoding="utf-8")):

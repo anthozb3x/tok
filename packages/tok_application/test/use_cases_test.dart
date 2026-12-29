@@ -37,10 +37,24 @@ class FakeProgress implements ProgressRepository {
 }
 
 class FakePieces implements PieceRepository {
-  FakePieces(this.piece);
-  final OpenedPiece piece;
+  FakePieces(this.piece, {this.before});
+  OpenedPiece piece;
+
+  /// What undoing the correction brings back.
+  final OpenedPiece? before;
+  @override
+  Future<ImportFailure?> undoCorrection(PieceId id) async {
+    if (before == null) return const ImportFailure(FailureReason.unreadable);
+    piece = before!;
+    return null;
+  }
+
   @override
   Future<OpenedPiece?> open(PieceId id) async => id == piece.id ? piece : null;
+  @override
+  Future<void> rename(PieceId id, {required String title, required String composer}) async =>
+      names = (title, composer);
+  (String, String)? names;
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
@@ -91,11 +105,80 @@ void main() {
     expect(await open(const PieceId('absent')), isNull);
     for (final (score, kept, best) in [(90, 1, null), (90, 2, null), (85, 2, 90)]) {
       final desk = (await open(ode.id))!;
-      final engraving = await engrave(desk, take(score));
+      final engraving = engrave(desk, take(score));
       expect(repository.kept, hasLength(kept));
       expect(engraving.best?.score.value, best);
     }
     expect(repository.last, ode.id);
+  });
+
+  test('CTL-09 undoing a correction erases the take of its passage, and only that one', () async {
+    OpenedPiece piece({required int pitch, required double length}) => OpenedPiece(
+      id: const PieceId('valse'),
+      piece: Piece(
+        title: 'Valse',
+        composer: '',
+        tempo: Tempo(100),
+        measures: [
+          Measure(number: 1, start: Beat.zero, duration: Beat(length)),
+          for (var m = 2; m <= 5; m++)
+            Measure(number: m, start: Beat(length + 4 * (m - 2)), duration: Beat(4)),
+        ],
+        notes: [
+          note.copy(),
+          Note(
+            id: NoteId('b'),
+            pitch: Pitch(pitch),
+            hand: Hand.right,
+            measure: 1,
+            start: Beat(1),
+            duration: Beat(1),
+          ),
+          // The second passage: only its place in the piece changes.
+          Note(
+            id: NoteId('c'),
+            pitch: Pitch(67),
+            hand: Hand.right,
+            measure: 5,
+            start: Beat(length + 12),
+            duration: Beat(1),
+          ),
+        ],
+      ),
+      drawings: const PieceDrawings(),
+    );
+    final corrected = piece(pitch: 64, length: 4);
+    final date = DateTime(2026, 12, 29);
+    final disc = Disc(2, {1: Groove(take(90), date), 2: Groove(take(85), date)});
+
+    final repository = FakeProgress()..kept.add(disc);
+    final before = piece(pitch: 62, length: 3);
+    expect(
+      await CorrectMeasure(FakePieces(corrected, before: before), repository).cancel(corrected),
+      isNull,
+    );
+    expect(repository.kept.last.grooves.keys, [2]);
+
+    // Nothing is erased when undoing fails.
+    final untouched = FakeProgress()..kept.add(disc);
+    expect(await CorrectMeasure(FakePieces(corrected), untouched).cancel(corrected), isNotNull);
+    expect(untouched.kept, [disc]);
+  });
+
+  test('REP-09 a new name is tidied, and an empty title keeps the former one', () async {
+    const card = PieceCard(
+      id: PieceId('valse'),
+      title: 'Valse',
+      composer: '',
+      measures: 1,
+      passages: 1,
+      hands: 1,
+    );
+    final pieces = FakePieces(ode);
+    await RenamePiece(pieces)(card, title: ' Grande valse ', composer: ' Chopin ');
+    expect(pieces.names, ('Grande valse', 'Chopin'));
+    await RenamePiece(pieces)(card, title: '  ', composer: '');
+    expect(pieces.names, ('Valse', ''));
   });
 
   test('PRO-06 a zero time is not written', () async {

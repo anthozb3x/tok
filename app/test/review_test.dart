@@ -43,6 +43,18 @@ void main() {
     expect(bench.progress.discs[odeId]!.engraved, 1);
   });
 
+  testWidgets('CTL-05 a measure reported during the take keeps it from being engraved', (
+    tester,
+  ) async {
+    final bench = Bench(tester);
+    await bench.openOde(passage: 1);
+    await bench.label('Prise');
+    await bench.button('Cette note est fausse');
+    await bench.playTake();
+    expect(find.textContaining('je ne la grave pas'), findsOneWidget);
+    expect(bench.progress.discs, isEmpty);
+  });
+
   testWidgets('CTL-06 checking shows, plays and lets one confirm', (tester) async {
     final bench = benchWith(tester, [
       missing,

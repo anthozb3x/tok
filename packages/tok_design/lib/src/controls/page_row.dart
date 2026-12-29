@@ -11,7 +11,7 @@ class PageRow extends StatelessWidget {
   const PageRow({super.key, required this.pages, required this.onMove, required this.onRemove});
 
   final List<PhotoPage> pages;
-  final void Function(int de, int to) onMove;
+  final void Function(int from, int to) onMove;
   final ValueChanged<int> onRemove;
 
   /// Beyond that, the row scrolls.

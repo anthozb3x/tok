@@ -14,9 +14,7 @@ String enumerate(Iterable<String> words) {
   return tr('{0} and {1}', [list.take(list.length - 1).join(', '), list.last]);
 }
 
-/// The name to tell the user, even if they chose not to write names on the keys.
-String spokenName(Pitch h, NoteNames names) =>
-    h.name(names == NoteNames.none ? NoteNames.french : names);
+String handName(Hand hand) => hand == Hand.right ? tr('right hand') : tr('left hand');
 
 /// A started minute counts: playing thirty seconds is not "0 min".
 int minutes(Duration duration) => (duration.inSeconds / 60).ceil();

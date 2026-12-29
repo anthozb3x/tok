@@ -31,3 +31,15 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **15 Mise à jour, fait.** Dans la CI Windows, l'installeur lancé avec les options de Tok met l'app à jour, la rouvre et garde les réglages. Le trajet complet depuis une vraie release reste à essayer.
 - **Code en anglais.** 212 fichiers renommés par dictionnaire. Preuve que rien n'a bougé : les images de référence sont identiques, sauf deux qui affichent le nom d'une valeur.
 - **16 Langues, fait.** L'app parle français et anglais, selon le système ou un réglage. Les écrans français sont restés identiques à l'image près, sauf « À propos ». Les contrôles de mise en page passent aussi en anglais.
+
+## Audit du code
+
+- **Trois bugs corrigés**, chacun avec son test : une mesure signalée pendant une prise n'empêchait pas de graver (CTL-05), des notes restaient en français dans l'app anglaise (LAN-05), et annuler une correction gardait la prise jouée sur les notes corrigées (CTL-09).
+- **Rangement.** Renommer un morceau, graver et nommer une main ne s'écrivent plus qu'une fois. Les réglages passent par leurs ViewModels. `GameRun` sort la séance en cours de `PieceViewModel`. `Score.engraves` remplace `Score.low`, un nom mal traduit.
+- **Lecteurs MusicXML et MIDI en Dart gardés.** Ils ne servent qu'aux tests, comme contrôle de l'atelier Python qui lit les fichiers pour l'app. Voir `docs/DECISIONS.md`.
+- **Version 1.0.0**, demandée par le propriétaire : `develop` est fusionnée dans `main`, puis la CI publie l’installeur. Le module photo n’est pas encore hébergé, et le parcours de `docs/A_TESTER.md` reste à faire.
+
+## Des jeux
+
+- **17 Jeux, spec écrite.** Trou de mémoire, L'échauffement et L'usure, après une comparaison avec d'autres apps de piano. Aucun code.
+- **Prochaine action** : le propriétaire relit la spec. Ensuite, les maquettes `27` à `33`, puis `plan.md`.

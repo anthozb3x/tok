@@ -62,7 +62,7 @@ Le détail est dans `docs/architecture.md`. L'essentiel :
 
 ## Git
 
-- Travaille sur la branche `construction`, jamais sur `main`. Pas de push forcé, pas de réécriture de l'historique.
+- Travaille sur la branche `develop`, jamais sur `main`. `main` ne reçoit que des fusions de `develop`. Pas de push forcé, pas de réécriture de l'historique.
 - Petits commits, en français, avec l'identifiant de la spec : `06 moteur : JEU-04 la prise au tempo`.
 - Push après chaque tâche terminée. Vérifie la CI quand elle existe.
 

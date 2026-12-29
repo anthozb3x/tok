@@ -40,7 +40,7 @@ extension type const Pitch._(int midi) {
   static const _french = 'do do♯ ré ré♯ mi fa fa♯ sol sol♯ la la♯ si';
   static const _english = 'C C♯ D D♯ E F F♯ G G♯ A A♯ B';
 
-  String name([NoteNames names = NoteNames.french]) => switch (names) {
+  String name(NoteNames names) => switch (names) {
     NoteNames.french => _french.split(' ')[midi % 12],
     NoteNames.english => _english.split(' ')[midi % 12],
     NoteNames.none => '',

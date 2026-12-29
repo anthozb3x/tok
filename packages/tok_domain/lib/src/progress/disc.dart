@@ -62,7 +62,7 @@ class Disc {
 
   /// Keeps [take] if it equals or beats the former one.
   Engraving engrave(Take take, DateTime date) {
-    if (!take.score.low) throw ArgumentError.value(take.score, 'score');
+    if (!take.score.engraves) throw ArgumentError.value(take.score, 'score');
     final former = this.take(take.passage);
     if (former != null && former.score.value > take.score.value) {
       return Engraving(this, best: former);

@@ -66,7 +66,7 @@ class _Placement extends MultiChildLayoutDelegate {
 
   @override
   void performLayout(Size size) {
-    final geometry = KeyboardGeometry.de(span, size.width);
+    final geometry = KeyboardGeometry.of(span, size.width);
     final widths = <double>[];
     final lefts = <double>[];
     var end = _edge;

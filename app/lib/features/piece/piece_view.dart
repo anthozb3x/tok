@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_design/tok_design.dart';
 
 import '../review/review_view_model.dart';
+import '../language.dart';
 import '../navigation/navigation_view_model.dart';
 import '../settings/settings_view_model.dart';
 import 'pause_view.dart';
@@ -71,6 +72,7 @@ class _PieceViewState extends ConsumerState<PieceView> with SingleTickerProvider
       game,
       _vm,
       names: ref.watch(settingsProvider.select((r) => r.names)),
+      spoken: ref.watch(settingsProvider.select(spokenNames)),
       span: Ambience.of(context).span,
     );
     final still = MediaQuery.disableAnimationsOf(context);

@@ -189,7 +189,7 @@ class ReviewViewModel extends Notifier<ReviewState> {
     _since = ref.read(clockProvider).now;
     state = v.copy(
       draft: () =>
-          Draft.de(v.open.piece, measure: v.doubt.measure, hand: v.doubt.hand, note: v.doubt.note),
+          Draft.of(v.open.piece, measure: v.doubt.measure, hand: v.doubt.hand, note: v.doubt.note),
     );
   }
 

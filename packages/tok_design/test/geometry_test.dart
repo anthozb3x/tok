@@ -4,7 +4,7 @@ import 'package:tok_design/tok_design.dart';
 
 void main() {
   test('DES-05 keys fall in the right place, black ones included', () {
-    final g = KeyboardGeometry.de(KeySpan.complete, 1440);
+    final g = KeyboardGeometry.of(KeySpan.complete, 1440);
     expect(g.whiteWidth, 40);
     expect(g.center(36), 20);
     expect(g.center(37), 40);
@@ -14,7 +14,7 @@ void main() {
   });
 
   test('DES-05 the key under the mouse is the right one', () {
-    final g = KeyboardGeometry.de(KeySpan.complete, 1440);
+    final g = KeyboardGeometry.of(KeySpan.complete, 1440);
     for (final midi in [36, 40, 60, 61, 70, 96]) {
       final top = isBlackKey(midi) ? 60.0 : 170.0;
       expect(g.keyUnder(Offset(g.center(midi), top), 122), midi);

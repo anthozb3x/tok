@@ -13,12 +13,24 @@ import 'passage_sheet.dart';
 
 /// Listening, learning and taking: the same view, only the state changes.
 class GameView {
-  GameView(this.loaded, this.game, this.vm, {required this.names, required this.span});
+  GameView(
+    this.loaded,
+    this.game,
+    this.vm, {
+    required this.names,
+    required this.spoken,
+    required this.span,
+  });
 
   final LoadedPiece loaded;
   final Playing game;
   final PieceViewModel vm;
+
+  /// Written on the keys.
   final NoteNames names;
+
+  /// Said in sentences.
+  final NoteNames spoken;
 
   /// The keys of the real keyboard.
   final KeySpan span;
@@ -29,7 +41,7 @@ class GameView {
       if (loaded.hands.includes(n.hand) && !n.grace) n,
   ];
 
-  double get _tempo => loaded.speed.de(loaded.piece.tempo).perMinute;
+  double get _tempo => loaded.speed.of(loaded.piece.tempo).perMinute;
 
   TokScreen screen({required double position}) =>
       game.mode == Mode.listen ? _listening() : _game(position);
@@ -121,7 +133,7 @@ class GameView {
     if (countIn != null) return '$countIn';
     if (index == null) return loaded.message ?? '';
     if (index.isEmpty) return tr('Nothing to play here.');
-    return tr('Look for {0}.', [enumerate(index.map((h) => spokenName(h, names)).toSet())]);
+    return tr('Look for {0}.', [enumerate(index.map((h) => h.name(spoken)).toSet())]);
   }
 
   PianoPose get _loaded => game.wrong.isNotEmpty
