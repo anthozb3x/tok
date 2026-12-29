@@ -65,9 +65,12 @@ void main() {
     await bench.openOde();
     await bench.label('Guide-moi');
     await bench.playTake();
+    // The left hand ends on a whole note.
+    await bench.wait(second, image: 100);
     await bench.label('Continuer');
     expect(here(bench), (1, PlayedHands.both, Mode.take));
     await bench.playTake();
+    await bench.wait(second, image: 100);
     await bench.label('Rester ici');
     await bench.wait(const Duration(seconds: 5), image: 100);
     expect(bench.loaded.phase, isA<EngravedTake>());
@@ -80,6 +83,7 @@ void main() {
     await bench.openOde();
     await bench.label('Guide-moi');
     await bench.playTake();
+    await bench.wait(second, image: 100);
     await bench.go(const ProgressLocation());
     await bench.wait(const Duration(seconds: 10), image: 100);
     expect(bench.loaded.phase, isA<EngravedTake>());

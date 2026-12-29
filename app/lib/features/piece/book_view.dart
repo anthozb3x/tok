@@ -45,7 +45,8 @@ TokScreen book(
         action: verify,
       ),
   ],
-  piano: const WalkingPiano(),
+  // Seven labels: the piano makes room for them, even in a small window with large text.
+  piano: const WalkingPiano(size: 190),
   labels: [
     KeyLabel(pianoKey: 40, text: tr('Previous page'), action: vm.previousPage),
     KeyLabel(pianoKey: 47, text: tr('Next page'), action: vm.nextPage),

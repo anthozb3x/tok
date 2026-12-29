@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:tok_application/tok_application.dart';
 import 'package:tok_design/translation.dart';
 import 'package:tok_domain/tok_domain.dart';
 
