@@ -103,6 +103,43 @@ final galerie = <String, Vitrine>{
       pas: const ['n26'],
     ),
   ),
+  'texte_tok': _vitrine(
+    500,
+    300,
+    _pile([for (final e in Ecriture.values) TexteTok('Écriture ${e.name}', ecriture: e)]),
+  ),
+  'bac_de_disques': _vitrine(
+    1200,
+    320,
+    BacDeDisques(
+      nombre: 40,
+      choisi: 1,
+      pochette: (i) =>
+          (titre: 'Morceau $i', forme: FormePochette.values[i % 6], sillons: [_sillon(i), null]),
+      onChoix: (_) {},
+    ),
+  ),
+  'carte_de_format': _vitrine(
+    1100,
+    340,
+    _rangee([
+      for (final f in FormatDeFichier.values)
+        CarteDeFormat(format: f, titre: 'Format', aide: 'Une aide\n.${f.name}', action: _rien),
+    ]),
+  ),
+  'cadre_en_pointilles': _vitrine(
+    600,
+    240,
+    _rangee(const [
+      CadreEnPointilles.vide(),
+      CadreEnPointilles(rayon: 30, enfant: TexteTok('Une place')),
+    ]),
+  ),
+  'partition_qui_se_lit': _vitrine(
+    1300,
+    340,
+    const PartitionQuiSeLit(avancee: 0.6, description: 'Lecture en cours'),
+  ),
   'pochette': _vitrine(
     1320,
     230,

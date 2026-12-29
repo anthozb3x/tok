@@ -38,6 +38,11 @@ Chaque composant des maquettes devient **un seul** widget public de `tok_design`
 | `.champ` | `ChampTexte` | libellé, valeur |
 | `.curseur` | `CurseurTok` | valeur |
 | `.entete-ecran` | `TitreEcran` | titre, phrase, taille |
+| `h2`, `.chiffre`, `.petit`, `.fort` | `TexteTok` | texte, écriture, taille |
+| écran 13, rangée de pochettes | `BacDeDisques` | nombre, pochette, choisi |
+| écran 14, `a.carte` | `CarteDeFormat` | format, titre, aide, action |
+| écrans 12 et 14, `dashed` | `CadreEnPointilles` | contenu, rayon, ton |
+| écran 17, partition et piano | `PartitionQuiSeLit` | avancée |
 
 ## Traduire un écran
 

@@ -28,3 +28,16 @@ final graverPriseProvider = Provider(
 final compterLeJeuProvider = Provider(
   (ref) => CompterLeJeu(ref.watch(depotProgressionProvider), ref.watch(calendrierProvider)),
 );
+
+final selecteurProvider = Provider<SelecteurDeFichiers>(_aFournir);
+final ouvreurProvider = Provider<Ouvreur>(_aFournir);
+
+final ajouterMorceauProvider = Provider(
+  (ref) => AjouterMorceau(ref.watch(depotMorceauxProvider), ref.watch(depotProgressionProvider)),
+);
+final listerRepertoireProvider = Provider(
+  (ref) => ListerRepertoire(ref.watch(depotMorceauxProvider), ref.watch(depotProgressionProvider)),
+);
+final supprimerMorceauProvider = Provider(
+  (ref) => SupprimerMorceau(ref.watch(depotMorceauxProvider), ref.watch(depotProgressionProvider)),
+);

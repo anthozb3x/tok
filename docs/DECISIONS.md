@@ -16,3 +16,5 @@ Un choix pris sans pouvoir demander. Format : date, choix, raison, comment reven
 - **2026-12-29, fin d'un « apprendre ».** Aucune maquette ne la montre. Elle reprend la forme de « Presque. » avec « Ça rentre. », le score et « Faire une prise ».
 - **2026-12-29, « Réécouter mes prises ».** Le disque garde la force des notes, pas l'enregistrement : Tok rejoue tout le morceau avec cette force.
 - **2026-12-29, titres au masculin.** « Joue-la à quelqu'un » devient « Joue ce morceau à quelqu'un », pour marcher avec n'importe quel titre.
+- **2026-12-29, renommer et supprimer.** Les maquettes ne les montrent pas : deux boutons sous le titre du morceau, et un écran pour confirmer.
+- **2026-12-29, morceau déjà ajouté.** Même nom de fichier ou même contenu : Tok propose de remplacer, de garder les deux ou d'annuler.

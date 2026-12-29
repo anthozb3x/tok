@@ -13,6 +13,11 @@ final class LieuRepertoire extends Lieu {
   const LieuRepertoire();
 }
 
+/// Choisir un fichier, suivre l'import, puis « C'est prêt. »
+final class LieuImport extends Lieu {
+  const LieuImport();
+}
+
 final navigationProvider = NotifierProvider<NavigationViewModel, Lieu>(NavigationViewModel.new);
 
 class NavigationViewModel extends Notifier<Lieu> {

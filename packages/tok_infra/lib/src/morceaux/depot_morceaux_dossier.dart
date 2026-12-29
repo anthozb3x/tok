@@ -174,9 +174,9 @@ class DepotMorceauxDossier implements DepotMorceaux {
   }
 
   @override
-  Future<void> installerExemples() async {
+  Future<void> installerExemples({bool encore = false}) async {
     final marque = File(p.join(_racine, '.exemples'));
-    if (marque.existsSync()) return;
+    if (marque.existsSync() && !encore) return;
     for (final MapEntry(key: nom, value: exemple) in exemples.entries) {
       for (final MapEntry(key: chemin, value: octets) in (await exemple()).entries) {
         final fichier = File(_chemin(IdMorceau(nom), chemin));

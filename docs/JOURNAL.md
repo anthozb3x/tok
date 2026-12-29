@@ -13,3 +13,4 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **05 Matériel et son, fait** côté code. Banque Salamander : 120 sons, 12,9 Mo. Le vrai moteur audio a chargé la banque et joué 32 notes ici, sur une sortie audio fictive. Aucun vrai clavier ni haut-parleur n’a servi.
   Surprise : ce test sur le vrai moteur a trouvé un réglage du journal qui levait une erreur, avalée en « sans carte son ». L’app aurait été muette. Les pannes du son laissent maintenant leur cause dans le journal.
 - **07 Écrans de jeu, fait.** L’Ode à la joie se joue du livre à « Tout est gravé » dans un test. L’app construite pour Linux a été lancée ici pour de vrai : elle s’ouvre, installe l’Ode et charge le son.
+- **08 Répertoire et import, fait.** Surprise : attendre la fin d’un abonnement (`cancel`) bloque dans les tests de widgets.

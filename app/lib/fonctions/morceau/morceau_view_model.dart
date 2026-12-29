@@ -53,7 +53,9 @@ class MorceauViewModel extends Notifier<EtatMorceau> {
     );
   }
 
-  void fermer() {
+  /// Le morceau est supprimé : s'il était ouvert, on le range.
+  void oublier(IdMorceau id) {
+    if (_pose?.pupitre.ouvert.id != id) return;
     _quitterLeJeu();
     state = const AucunMorceau();
   }
@@ -173,7 +175,7 @@ class MorceauViewModel extends Notifier<EtatMorceau> {
     ref.read(faireSonnerProvider)(
       evenements,
       metronome: ref.read(reglagesProvider).metronome,
-      intensites: _enchainer ? _forcesDeLaPrise(pose) : const {},
+      intensites: _enchainer ? pose.pupitre.disque.forces(pose.morceau, pose.numero) : const {},
     );
     if (pose.phase case final EnJeu jeu) {
       final maintenant = ref.read(horlogeProvider).maintenant;
@@ -186,20 +188,6 @@ class MorceauViewModel extends Notifier<EtatMorceau> {
     } else if (fin != null) {
       _finir(fin.resultat);
     }
-  }
-
-  Map<IdNote, Force> _forcesDeLaPrise(MorceauPose pose) {
-    final prise = pose.pupitre.disque.prise(pose.numero);
-    if (prise == null) return const {};
-    final notes = pose.morceau
-        .notesDe(pose.passage)
-        .where((n) => !n.petite && prise.mains.comprend(n.main))
-        .toList();
-    if (notes.length != prise.intensites.length) return const {};
-    return {
-      for (final (i, n) in notes.indexed)
-        if (prise.intensites[i].valeur > 0) n.id: prise.intensites[i],
-    };
   }
 
   void _finir(Resultat? resultat) {
