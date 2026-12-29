@@ -19,6 +19,7 @@ class Reglages {
     this.tempoDeDepart = Vitesse.depart,
     this.decompte = true,
     this.attendre = true,
+    this.priseAuTempo = false,
     this.moinsDAnimations,
     this.accueilVu = false,
   });
@@ -39,6 +40,9 @@ class Reglages {
   final Vitesse tempoDeDepart;
   final bool decompte;
   final bool attendre;
+
+  /// Une prise n'attend pas : chaque note se joue à son heure.
+  final bool priseAuTempo;
 
   /// `null` tant que l'utilisateur n'a rien choisi : on suit le système.
   final bool? moinsDAnimations;
@@ -62,6 +66,7 @@ class Reglages {
     Vitesse? tempoDeDepart,
     bool? decompte,
     bool? attendre,
+    bool? priseAuTempo,
     bool? moinsDAnimations,
     bool? accueilVu,
   }) => Reglages(
@@ -76,6 +81,7 @@ class Reglages {
     tempoDeDepart: tempoDeDepart ?? this.tempoDeDepart,
     decompte: decompte ?? this.decompte,
     attendre: attendre ?? this.attendre,
+    priseAuTempo: priseAuTempo ?? this.priseAuTempo,
     moinsDAnimations: moinsDAnimations ?? this.moinsDAnimations,
     accueilVu: accueilVu ?? this.accueilVu,
   );

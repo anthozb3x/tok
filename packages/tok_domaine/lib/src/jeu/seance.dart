@@ -31,13 +31,13 @@ class Demande {
   /// Une mesure pour rien avant de partir.
   final bool decompte;
 
-  /// Sans attendre, « apprendre » avance au tempo comme une prise, mais ne grave rien.
+  /// Le morceau attend la bonne note. Sinon, il avance au tempo.
   final bool attendre;
 
   /// Faux si une mesure du passage est à vérifier : la prise se joue, mais ne se grave pas.
   final bool gravable;
 
-  bool get auTempo => mode == Mode.prise || (mode == Mode.apprendre && !attendre);
+  bool get auTempo => mode != Mode.ecouter && !attendre;
 }
 
 /// Pourquoi une séance ne peut pas démarrer.
@@ -135,7 +135,7 @@ class Seance {
       if (demande.decompte) _decompter();
       _planifier(_autreMain, _debut, _fin);
     } else {
-      final juge = _juge ??= JugeApprendre(_miennes);
+      final juge = _juge ??= JugeApprendre(_miennes, enPrise: demande.mode == Mode.prise);
       _attendre(juge as JugeApprendre, depuis);
     }
     return avancer();
@@ -272,7 +272,7 @@ class Seance {
   /// Une prise repart du début, après un décompte. Le reste continue où il en était.
   List<EvenementJeu> reprendre() => _etat == EtatSeance.enPause ? _partir(_arret) : const [];
 
-  /// Refusé pendant une prise : une prise se joue d'une traite.
+  /// Refusé pendant une prise au tempo : elle se joue d'une traite.
   bool changerVitesse(Vitesse vitesse) {
     if (demande.auTempo && _etat == EtatSeance.enCours) return false;
     _vitesse = vitesse;

@@ -21,7 +21,7 @@ class Banc {
   Banc(
     this.tester, {
     List<MorceauOuvert>? morceaux,
-    this.reglages = const Reglages(accueilVu: true),
+    this.reglages = const Reglages(accueilVu: true, priseAuTempo: true),
   }) : morceaux = MorceauxEnMemoire(morceaux ?? [lireOde()]);
 
   final WidgetTester tester;
@@ -139,7 +139,21 @@ class Banc {
     await tester.pump();
   }
 
-  /// Joue une prise du passage ouvert. [garder] choisit les notes jouées.
+  /// Joue une prise qui attend. [fautes] : les notes cherchées à côté avant d'être trouvées.
+  Future<void> jouerEnPrenantSonTemps({Set<int> fautes = const {}}) async {
+    final notes = pose.morceau
+        .notesDe(pose.passage)
+        .where((n) => pose.mains.comprend(n.main))
+        .toList();
+    for (final (rang, note) in notes.indexed) {
+      await attendre(const Duration(milliseconds: 1500), image: 100);
+      if (fautes.contains(rang)) await jouer(note.hauteur.midi + 1);
+      await jouer(note.hauteur.midi);
+    }
+    await attendre(const Duration(seconds: 6), image: 100);
+  }
+
+  /// Joue une prise au tempo du passage ouvert. [garder] choisit les notes jouées.
   Future<void> jouerUnePrise({bool Function(int rang)? garder}) async {
     final tempo = pose.vitesse.de(pose.morceau.tempo);
     final depart = horloge.maintenant;

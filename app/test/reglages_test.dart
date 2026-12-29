@@ -145,7 +145,7 @@ void main() {
   });
 
   testWidgets('REG-06 les réglages du jeu', (tester) async {
-    final banc = Banc(tester);
+    final banc = Banc(tester, reglages: const Reglages(accueilVu: true));
     await banc.monter();
     await banc.aller(const LieuReglages(PageDeReglages.jeu));
     await banc.comparer('25-reglages-jeu');
@@ -153,6 +153,7 @@ void main() {
     await tester.tap(find.text('100 %'));
     await tester.tap(interrupteur('Décompte'));
     await tester.tap(interrupteur('M’attendre'));
+    await tester.tap(interrupteur('Prise au tempo'));
     await tester.pump();
     await banc.ouvrirSansRemonter();
     expect(banc.pose.vitesse.pourcent, 100);
@@ -203,6 +204,7 @@ void main() {
         tempoDeDepart: Vitesse(100),
         decompte: false,
         attendre: false,
+        priseAuTempo: true,
         moinsDAnimations: false,
         accueilVu: true,
       ),
@@ -211,7 +213,7 @@ void main() {
     expect((r.clavier, r.etendue.touches, r.clavierDuPc, r.sonDeTok), ('b', 88, false, false));
     expect((r.volume, r.metronome, r.sortie, r.noms), (0.3, true, 'Casque', NomDesNotes.aucun));
     expect((r.tempoDeDepart.pourcent, r.decompte, r.attendre), (100, false, false));
-    expect((r.moinsDAnimations, r.accueilVu), (false, true));
+    expect((r.moinsDAnimations, r.accueilVu, r.priseAuTempo), (false, true, true));
   });
 
   testWidgets('REG-09 « moins d’animations » suit le système jusqu’à un choix', (tester) async {
