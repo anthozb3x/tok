@@ -4,6 +4,9 @@ import '../play/play_values.dart';
 import '../hardware/gestures.dart';
 import '../sheet/values.dart';
 
+/// A language Tok speaks.
+enum Language { french, english }
+
 /// The user's preferences.
 @immutable
 class Settings {
@@ -23,6 +26,7 @@ class Settings {
     this.reducedMotion,
     this.welcomeSeen = false,
     this.checkForUpdates = true,
+    this.language,
   });
 
   /// The `id` of the chosen MIDI keyboard.
@@ -52,11 +56,23 @@ class Settings {
   /// Ask GitHub, at launch, whether there is a newer version.
   final bool checkForUpdates;
 
+  /// `null` until the user chooses: we follow the system.
+  final Language? language;
+
   /// The next audio output, then the system's.
   Settings nextOutput(List<String> outputs) {
     final rank = output == null ? 0 : outputs.indexOf(output!) + 1;
     return copy(output: () => outputs.elementAtOrNull(rank));
   }
+
+  /// Another language, and its usual note names unless none are written.
+  Settings speaking(Language language) =>
+      copy(language: language, names: names == NoteNames.none ? null : _namesOf(language));
+
+  static NoteNames _namesOf(Language language) => switch (language) {
+    Language.french => NoteNames.french,
+    Language.english => NoteNames.english,
+  };
 
   Settings copy({
     String? keyboard,
@@ -74,6 +90,7 @@ class Settings {
     bool? reducedMotion,
     bool? welcomeSeen,
     bool? checkForUpdates,
+    Language? language,
   }) => Settings(
     keyboard: keyboard ?? this.keyboard,
     range: range ?? this.range,
@@ -90,6 +107,7 @@ class Settings {
     reducedMotion: reducedMotion ?? this.reducedMotion,
     welcomeSeen: welcomeSeen ?? this.welcomeSeen,
     checkForUpdates: checkForUpdates ?? this.checkForUpdates,
+    language: language ?? this.language,
   );
 }
 

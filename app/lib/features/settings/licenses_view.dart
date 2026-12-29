@@ -19,7 +19,10 @@ final licensesProvider = FutureProvider.autoDispose<List<LongText>>((ref) async 
   int rank(String name) => name.startsWith('Tok, ') ? 0 : 1;
   final names = byPackage.keys.toList()
     ..sort((a, b) => rank(a) != rank(b) ? rank(a) - rank(b) : a.compareTo(b));
-  return [for (final name in names) (title: name, text: byPackage[name]!.join('\n\n'))];
+  return [
+    for (final name in names)
+      (title: rank(name) == 0 ? tr(name) : name, text: byPackage[name]!.join('\n\n')),
+  ];
 });
 
 class LicensesView extends ConsumerWidget {
@@ -30,14 +33,14 @@ class LicensesView extends ConsumerWidget {
     void back() =>
         ref.read(navigationProvider.notifier).go(const SettingsLocation(SettingsPage.about));
     return simpleScreen(
-      name: 'Licences',
+      name: tr('Licenses'),
       header: const TokHeader(tab: Tab.settings),
       top: 92,
       space: 16,
-      title: const ScreenTitle('Merci à eux.', size: 72),
+      title: ScreenTitle(tr('Thanks to them.'), size: 72),
       details: [TextList(texts: ref.watch(licensesProvider).value ?? const [])],
       piano: null,
-      labels: [KeyLabel(pianoKey: 47, text: 'Aux réglages', main: true, action: back)],
+      labels: [KeyLabel(pianoKey: 47, text: tr('To the settings'), main: true, action: back)],
       back: back,
     );
   }

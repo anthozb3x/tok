@@ -135,7 +135,7 @@ void main() {
     await bench.settle();
     await bench.button('Pas de son. Pourquoi ?');
     await bench.settle();
-    expect(find.text(SoundState.noOutput.message), findsOneWidget);
+    expect(find.text(tr(SoundState.noOutput.message)), findsOneWidget);
   });
 
   testWidgets('REG-06 the playing settings', (tester) async {
@@ -202,6 +202,7 @@ void main() {
         reducedMotion: false,
         welcomeSeen: true,
         checkForUpdates: false,
+        language: Language.english,
       ),
     );
     final r = await FileSettingsRepository(path).read();
@@ -209,7 +210,7 @@ void main() {
     expect((r.volume, r.metronome, r.output, r.names), (0.3, true, 'Casque', NoteNames.none));
     expect((r.startTempo.percent, r.countIn, r.wait), (100, false, false));
     expect((r.reducedMotion, r.welcomeSeen, r.takeAtTempo), (false, true, true));
-    expect(r.checkForUpdates, isFalse);
+    expect((r.checkForUpdates, r.language), (false, Language.english));
   });
 
   testWidgets('REG-09 "reduced motion" follows the system until a choice is made', (tester) async {

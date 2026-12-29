@@ -56,8 +56,11 @@ class _PassageSheetState extends State<PassageSheet> {
     final highlighted = widget.highlightedMeasure;
     return DrawnSheet(
       drawing: drawing,
-      description:
-          'Partition du passage ${passage.number}, mesures ${passage.first} à ${passage.last}',
+      description: tr('Sheet music of passage {0}, measures {1} to {2}', [
+        passage.number,
+        passage.first,
+        passage.last,
+      ]),
       ribbon: widget.ribbon,
       ties: {
         for (final n in widget.loaded.piece.notesOf(passage))
@@ -78,9 +81,9 @@ class _NoDrawing extends StatelessWidget {
   const _NoDrawing();
 
   @override
-  Widget build(BuildContext context) => const Center(
+  Widget build(BuildContext context) => Center(
     child: TokText(
-      'Ce morceau vient d’un fichier MIDI.\nIl n’a pas de partition, mais tu peux le jouer.',
+      tr('This piece comes from a MIDI file.\nIt has no sheet music, but you can play it.'),
       role: TextRole.note,
       alignment: TextAlign.center,
     ),

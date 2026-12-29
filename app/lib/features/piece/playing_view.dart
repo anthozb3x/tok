@@ -35,7 +35,7 @@ class GameView {
       game.mode == Mode.listen ? _listening() : _game(position);
 
   TokScreen _listening() => TokScreen(
-    title: 'Écoute du passage ${loaded.number}',
+    title: tr('Listening to passage {0}', [loaded.number]),
     header: pieceHeader(loaded, vm),
     content: Column(
       mainAxisSize: MainAxisSize.min,
@@ -43,10 +43,11 @@ class GameView {
       children: [
         RibbonCard(loaded: loaded, game: game),
         ScreenTitle(
-          'Écoute d’abord.',
-          phrase:
-              'Passage ${loaded.number}, ${loaded.hands.text.toLowerCase()}. '
-              'Je joue, tu regardes les touches.',
+          tr('Listen first.'),
+          phrase: tr('Passage {0}, {1}. I play, you watch the keys.', [
+            loaded.number,
+            tr(loaded.hands.text).toLowerCase(),
+          ]),
         ),
       ],
     ),
@@ -56,9 +57,9 @@ class GameView {
       size: 300,
     ),
     labels: [
-      KeyLabel(pianoKey: 47, text: 'Au livre', action: vm.atBook),
-      KeyLabel(pianoKey: 57, text: 'Réécouter', action: vm.listen),
-      KeyLabel(pianoKey: 71, text: 'À toi de jouer', main: true, action: vm.learn),
+      KeyLabel(pianoKey: 47, text: tr('To the book'), action: vm.atBook),
+      KeyLabel(pianoKey: 57, text: tr('Listen again'), action: vm.listen),
+      KeyLabel(pianoKey: 71, text: tr('Your turn'), main: true, action: vm.learn),
     ],
     keyboard: PlayerKeyboard(
       states: {
@@ -75,7 +76,10 @@ class GameView {
   TokScreen _game(double position) {
     final zoom = KeySpan.around(_notes.map((n) => n.pitch.midi), within: span);
     return TokScreen(
-      title: '${game.mode == Mode.take ? 'Prise' : 'Apprendre'}, passage ${loaded.number}',
+      title: tr('{0}, passage {1}', [
+        game.mode == Mode.take ? tr('Take') : tr('Learn'),
+        loaded.number,
+      ]),
       header: pieceHeader(loaded, vm),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -86,8 +90,8 @@ class GameView {
         ],
       ),
       corner: [
-        TokButton('Au livre', style: TokButtonStyle.full, action: vm.atBook),
-        TokButton('Pause', style: TokButtonStyle.light, action: vm.pause),
+        TokButton(tr('To the book'), style: TokButtonStyle.full, action: vm.atBook),
+        TokButton(tr('Pause'), style: TokButtonStyle.light, action: vm.pause),
         ?_report,
       ],
       lane: NotesLane(span: zoom, notes: _lane(position).toList()),
@@ -107,7 +111,7 @@ class GameView {
 
   /// The sheet is sometimes more wrong than the player. A MIDI file cannot be corrected.
   Widget? get _report => loaded.desk.open.correctable && !game.finished
-      ? TokButton('Cette note est fausse', action: vm.report)
+      ? TokButton(tr('This note is wrong'), action: vm.report)
       : null;
 
   /// A line under the sheet: the count-in, then what to look for.
@@ -116,8 +120,8 @@ class GameView {
     final index = game.index;
     if (countIn != null) return '$countIn';
     if (index == null) return loaded.message ?? '';
-    if (index.isEmpty) return 'Rien à jouer là.';
-    return 'Cherche ${enumerate(index.map((h) => spokenName(h, names)).toSet())}.';
+    if (index.isEmpty) return tr('Nothing to play here.');
+    return tr('Look for {0}.', [enumerate(index.map((h) => spokenName(h, names)).toSet())]);
   }
 
   PianoPose get _loaded => game.wrong.isNotEmpty

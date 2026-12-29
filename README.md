@@ -18,6 +18,8 @@ Tu branches ton clavier MIDI, tu choisis un morceau et tu joues. Tok te montre l
 
 <p align="center"><img src="docs/images/poses.svg" alt="Le piano de Tok dans ses différentes poses" width="720"></p>
 
+Tok parle français et anglais.
+
 ## Les écrans
 
 | Le livre | En jeu |

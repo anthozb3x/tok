@@ -4,10 +4,10 @@ import 'package:meta/meta.dart';
 
 /// What is wrong with a photo, seen before reading it.
 enum PhotoFlaw {
-  damaged('illisible', 'Le fichier est abîmé'),
-  tooSmall('trop petite', 'L’image est trop petite'),
-  tooDark('trop sombre', 'Il n’y a pas assez de lumière'),
-  blurry('floue', 'L’image est floue');
+  damaged('unreadable', 'The file is damaged'),
+  tooSmall('too small', 'The image is too small'),
+  tooDark('too dark', 'There is not enough light'),
+  blurry('blurry', 'The image is blurry');
 
   const PhotoFlaw(this.short, this.reason);
 

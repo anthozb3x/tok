@@ -13,14 +13,7 @@ void main() {
         expect(l.paragraphs.map((p) => p.text).join(), contains('LESSER GENERAL PUBLIC'));
       }
     }
-    for (final expected in [
-      'sons du piano',
-      'Bricolage',
-      'Onest',
-      'Leipzig',
-      'Verovio',
-      'Python',
-    ]) {
+    for (final expected in ['piano sounds', 'Bricolage', 'Onest', 'Leipzig', 'Verovio', 'Python']) {
       expect(packages.any((p) => p.contains(expected)), isTrue, reason: expected);
     }
   });

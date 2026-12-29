@@ -31,7 +31,7 @@ enum NoteNames { french, english, none }
 /// A pitch, as a MIDI number: middle C is 60.
 extension type const Pitch._(int midi) {
   factory Pitch(int midi) =>
-      midi < 0 || midi > 127 ? throw RangeError.range(midi, 0, 127, 'hauteur') : Pitch._(midi);
+      midi < 0 || midi > 127 ? throw RangeError.range(midi, 0, 127, 'pitch') : Pitch._(midi);
 
   static const middleC = Pitch._(60);
   static const lowC = Pitch._(36);
@@ -69,7 +69,7 @@ extension type const Tempo._(double perMinute) {
 /// The identifier of a note, the same in the score, the piece and the drawings.
 extension type const NoteId._(String value) {
   factory NoteId(String value) =>
-      value.isEmpty ? throw ArgumentError('id de note vide') : NoteId._(value);
+      value.isEmpty ? throw ArgumentError('empty note id') : NoteId._(value);
 }
 
 enum Hand { right, left }

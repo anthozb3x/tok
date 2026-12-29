@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tok_design/tok_design.dart';
+import 'package:tok_domain/tok_domain.dart' show Language;
 
 import 'shell/player_ambience.dart';
 import 'shell/drop_zone.dart';
@@ -8,6 +9,7 @@ import 'features/welcome/welcome_view.dart';
 import 'features/review/review_view.dart';
 import 'features/import/import_view.dart';
 import 'features/piece/piece_view.dart';
+import 'features/language.dart';
 import 'features/navigation/navigation_view_model.dart';
 import 'features/photo/photo_view.dart';
 import 'features/progress/progress_view.dart';
@@ -23,12 +25,19 @@ class AppTok extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final still = ref.watch(settingsProvider.select((r) => r.reducedMotion));
+    final language = ref.watch(settingsProvider.select(spokenLanguage));
+    Translation.use(switch (language) {
+      Language.french => ref.watch(frenchProvider),
+      Language.english => null,
+    });
     return WidgetsApp(
+      // Another language rebuilds every text, even the constant ones.
+      key: ValueKey(language),
       title: 'Tok',
       color: Tones.paper,
       debugShowCheckedModeBanner: false,
-      locale: const Locale('fr'),
-      supportedLocales: const [Locale('fr')],
+      locale: Locale(language == Language.french ? 'fr' : 'en'),
+      supportedLocales: const [Locale('fr'), Locale('en')],
       builder: (context, _) {
         final media = MediaQuery.of(context);
         return MediaQuery(

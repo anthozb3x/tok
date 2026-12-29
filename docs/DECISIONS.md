@@ -31,3 +31,4 @@ Un choix pris sans pouvoir demander. Format : date, choix, raison, comment reven
 - **2026-12-29, publication à la main.** Le job `publier` ne part que si un humain le lance sur `main`. Changer `version` dans `app/pubspec.yaml` et `app/lib/version.dart` avant.
 - **2026-12-29, code en anglais.** Demandé par le propriétaire, pour ouvrir le projet à plus de contributeurs. Identifiants, fichiers, commentaires et tests sont renommés. Les textes, la documentation et les commits restent en français. `outils/verifier.py` devient `tools/verify.py` : seuls ses noms et ses chemins ont changé, pas ses règles.
 - **2026-12-29, fichiers inchangés.** Les morceaux, prises et réglages déjà enregistrés gardent leurs clés françaises. `saved_names.dart` relie les deux, avec un test.
+- **2026-12-29, deux langues.** Demandées par le propriétaire : spec 16. L'anglais est le texte source, le français un catalogue. Un système ni français ni anglais reçoit l'anglais.

@@ -1,5 +1,7 @@
 library;
 
+export 'translation.dart';
+
 export 'src/base/svg_path.dart';
 export 'src/base/inking.dart';
 export 'src/base/dimensions.dart';

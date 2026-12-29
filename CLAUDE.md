@@ -52,7 +52,7 @@ Le détail est dans `docs/architecture.md`. L'essentiel :
 
 - Référence : `docs/design/README.md`. Pars du HTML de l'écran, assemble les widgets de `tok_design`, puis compare ton rendu à son image dans `ecrans/` avant de dire qu'il est fini.
 - Papier et encre seulement. Aucune autre couleur, aucun dégradé, aucune ombre.
-- Les textes de l'app sont en français, tutoiement, phrases courtes. Reprends ceux des écrans.
+- L'app parle français et anglais. Écris le texte anglais dans le code avec `tr('…')`, et sa traduction dans `app/assets/translations/fr.json`. En français : tutoiement, phrases courtes, comme dans les écrans.
 
 ## Quand tu es bloqué
 

@@ -6,7 +6,7 @@ import '../simple_screen.dart';
 import '../texts.dart';
 import 'review_view_model.dart';
 
-const _names = ['Ronde', 'Blanche', 'Noire', 'Croche'];
+List<String> get _names => [tr('Whole'), tr('Half'), tr('Quarter'), tr('Eighth')];
 
 /// Screen 19: choose a note, play the right one, choose its duration.
 TokScreen correction(Verification v, ReviewViewModel vm, {required NoteNames names}) {
@@ -17,11 +17,14 @@ TokScreen correction(Verification v, ReviewViewModel vm, {required NoteNames nam
   final simple = dotted ? duration / 1.5 : duration;
   final expected = v.measure.expectedDuration;
   return simpleScreen(
-    name: 'Corriger la mesure ${b.measure}',
+    name: tr('Correct measure {0}', [b.measure]),
     top: 92,
     title: ScreenTitle(
-      note?.pitch == null ? 'Joue une note.' : 'Joue la bonne note.',
-      above: 'Mesure ${b.measure}, ${b.hand == Hand.right ? 'main droite' : 'main gauche'}',
+      note?.pitch == null ? tr('Play a note.') : tr('Play the right note.'),
+      above: tr('Measure {0}, {1}', [
+        b.measure,
+        b.hand == Hand.right ? tr('right hand') : tr('left hand'),
+      ]),
       size: 96,
     ),
     details: [
@@ -37,7 +40,7 @@ TokScreen correction(Verification v, ReviewViewModel vm, {required NoteNames nam
                     midi: n.pitch?.midi,
                     start: n.start.value,
                     duration: n.duration.value,
-                    name: n.pitch == null ? 'silence' : spokenName(n.pitch!, names),
+                    name: n.pitch == null ? tr('rest') : spokenName(n.pitch!, names),
                   ),
               ],
               chosen: b.chosen,
@@ -65,17 +68,17 @@ TokScreen correction(Verification v, ReviewViewModel vm, {required NoteNames nam
         spacing: 8,
         children: [
           TokButton(
-            dotted ? 'Enlever le point' : 'Pointer',
+            dotted ? tr('Remove the dot') : tr('Dot it'),
             style: TokButtonStyle.light,
             action: () => vm.changeDuration(Beat(dotted ? simple : duration * 1.5)),
           ),
           TokButton(
-            'Ajouter une note',
+            tr('Add a note'),
             style: TokButtonStyle.light,
             action: () => vm.edit((b) => b.add()),
           ),
           TokButton(
-            'Supprimer la note',
+            tr('Delete the note'),
             style: TokButtonStyle.light,
             action: () => vm.edit((b) => b.delete()),
           ),
@@ -83,10 +86,12 @@ TokScreen correction(Verification v, ReviewViewModel vm, {required NoteNames nam
       ),
       TokText(
         v.busy
-            ? 'J’écris et je redessine.'
+            ? tr('I’m writing and redrawing.')
             : v.message ??
-                  'Appuie sur ton clavier pour changer la note, puis choisis sa durée. '
-                      '${_filling(b, v.measure)}',
+                  tr(
+                    'Press a key on your keyboard to change the note, then choose its duration. {0}',
+                    [_filling(b, v.measure)],
+                  ),
         role: TextRole.loud,
       ),
     ],
@@ -97,9 +102,14 @@ TokScreen correction(Verification v, ReviewViewModel vm, {required NoteNames nam
       names: {if (note?.pitch case final h?) h.midi: h.name(names)},
     ),
     labels: [
-      KeyLabel(pianoKey: 47, text: b.previous == null ? 'Retour' : 'Annuler', action: vm.cancel),
-      KeyLabel(pianoKey: 55, text: 'Mettre un silence', action: () => vm.edit((b) => b.putRest())),
-      KeyLabel(pianoKey: 72, text: 'Valider la mesure', main: true, action: vm.confirmMeasure),
+      KeyLabel(pianoKey: 47, text: b.previous == null ? tr('Back') : tr('Undo'), action: vm.cancel),
+      KeyLabel(pianoKey: 55, text: tr('Put a rest'), action: () => vm.edit((b) => b.putRest())),
+      KeyLabel(
+        pianoKey: 72,
+        text: tr('Confirm the measure'),
+        main: true,
+        action: vm.confirmMeasure,
+      ),
     ],
     back: vm.cancel,
   );
@@ -107,5 +117,5 @@ TokScreen correction(Verification v, ReviewViewModel vm, {required NoteNames nam
 
 String _filling(Draft b, Measure measure) {
   final beats = b.filled.value / measure.oneBeat.value;
-  return '${decimal(beats)} temps sur ${measure.beats}.';
+  return tr('{0} beats of {1}.', [decimal(beats), measure.beats]);
 }

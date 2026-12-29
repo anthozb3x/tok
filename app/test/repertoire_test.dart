@@ -180,7 +180,7 @@ void main() {
       await bench.settle();
       if (reason == FailureReason.noNote) bench.pieces.job!.finish(reason);
       await bench.settle();
-      expect(find.textContaining(reason.message), findsOneWidget);
+      expect(find.textContaining(tr(reason.message)), findsOneWidget);
       expect(find.textContaining('Rien n’a été ajouté'), findsOneWidget);
       expect(bench.pieces.cards, hasLength(1));
       await bench.label('Choisir un autre fichier');

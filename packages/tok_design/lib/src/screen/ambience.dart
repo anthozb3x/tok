@@ -6,9 +6,9 @@ import '../keyboard/keyboard_geometry.dart';
 enum Tab { piece, repertoire, progress, settings }
 
 enum KeyboardStatus {
-  connected('Clavier connecté'),
-  found('Clavier trouvé'),
-  none('Aucun clavier');
+  connected('Keyboard connected'),
+  found('Keyboard found'),
+  none('No keyboard');
 
   const KeyboardStatus(this.text);
   final String text;
@@ -45,7 +45,7 @@ class Ambience extends InheritedWidget {
 
   static const _byDefault = Ambience(child: SizedBox());
 
-  static Ambience de(BuildContext context) =>
+  static Ambience of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<Ambience>() ?? _byDefault;
 
   @override

@@ -16,6 +16,8 @@ const savedNoteNames = {
   NoteNames.none: 'aucun',
 };
 
+const savedLanguage = {Language.french: 'fr', Language.english: 'en'};
+
 const savedDoubtKind = {
   DoubtKind.rhythm: 'rythme',
   DoubtKind.accidental: 'alteration',

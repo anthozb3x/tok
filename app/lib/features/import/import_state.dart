@@ -1,4 +1,5 @@
 import 'package:meta/meta.dart';
+import 'package:tok_design/translation.dart';
 import 'package:tok_domain/tok_domain.dart';
 
 /// Where adding a piece stands.
@@ -34,7 +35,7 @@ final class ReadingInProgress extends ImportState {
   };
 
   @override
-  String get news => 'Je lis ton morceau, ${(progress * 100).round()} %';
+  String get news => tr('Reading your piece, {0}%', [(progress * 100).round()]);
 }
 
 final class PieceReady extends ImportState {
@@ -47,7 +48,7 @@ final class PieceReady extends ImportState {
       PieceReady(card, title: title ?? this.title, composer: composer ?? this.composer);
 
   @override
-  String get news => 'Ton morceau est prêt';
+  String get news => tr('Your piece is ready');
 }
 
 final class ImportFailed extends ImportState {
@@ -55,5 +56,5 @@ final class ImportFailed extends ImportState {
   final ImportFailure failure;
 
   @override
-  String get news => 'L’import a raté';
+  String get news => tr('The import failed');
 }

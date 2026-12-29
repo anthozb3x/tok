@@ -114,7 +114,7 @@ class Piece {
   }) : measures = List.unmodifiable(measures),
        notes = List.unmodifiable(notes),
        passages = _split(measures) {
-    if (notes.isEmpty || measures.isEmpty) throw ArgumentError('Un morceau a au moins une note');
+    if (notes.isEmpty || measures.isEmpty) throw ArgumentError('A piece has at least one note');
   }
 
   final String title;

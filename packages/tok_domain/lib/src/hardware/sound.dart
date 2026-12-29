@@ -6,8 +6,8 @@ extension type const Voice(int id) {}
 
 enum SoundState {
   ready(''),
-  noOutput('Je ne trouve pas de sortie audio. Tu peux jouer, mais sans son.'),
-  withoutBank('Les sons du piano sont introuvables. Réinstalle l’app pour les retrouver.');
+  noOutput('I can’t find an audio output. You can play, but without sound.'),
+  withoutBank('The piano sounds are missing. Reinstall the app to get them back.');
 
   const SoundState(this.message);
 

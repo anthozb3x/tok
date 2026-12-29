@@ -17,7 +17,7 @@ Drawing readVerovioDrawing(String svg) {
   if (drawing.unknown.isNotEmpty) {
     FlutterError.reportError(
       FlutterErrorDetails(
-        exception: UnsupportedError('Éléments SVG inconnus : ${drawing.unknown.join(', ')}'),
+        exception: UnsupportedError('Unknown SVG elements: ${drawing.unknown.join(', ')}'),
         library: 'tok_design',
       ),
     );
@@ -85,7 +85,7 @@ class _VerovioReader {
       case 'use':
         final symbol = _symbols[e.getAttribute('href', namespaceUri: '*')];
         if (symbol == null) {
-          _unknown.add('use sans symbole');
+          _unknown.add('use without a symbol');
         } else {
           final offset = Matrix4.translationValues(e._number('x'), e._number('y'), 0);
           _element(symbol, c.using(placement: c.placement.multiplied(offset)));

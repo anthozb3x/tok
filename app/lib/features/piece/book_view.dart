@@ -16,29 +16,36 @@ TokScreen book(
   required VoidCallback verify,
   int offKeyboard = 0,
 }) => TokScreen(
-  title: '${loaded.piece.title}, passage ${loaded.number}',
+  title: tr('{0}, passage {1}', [loaded.piece.title, loaded.number]),
   header: pieceHeader(loaded, vm),
   content: _Content(
     loaded: loaded,
     message: loaded.doubt != null
-        ? 'Une mesure est à vérifier avant de graver ce passage.'
+        ? tr('One measure needs checking before you can engrave this passage.')
         : offKeyboard == 0
         ? null
-        : 'Ton clavier est trop court pour ce passage : il manque la touche '
-              'de ${plural(offKeyboard, 'note')}.',
+        : trn(
+            offKeyboard,
+            'Your keyboard is too short for this passage: {0} note has no key.',
+            'Your keyboard is too short for this passage: {0} notes have no key.',
+          ),
   ),
   corner: [
     if (loaded.doubt case final doubt?)
-      TokButton('Vérifier la mesure ${doubt.measure}', style: TokButtonStyle.light, action: verify),
+      TokButton(
+        tr('Check measure {0}', [doubt.measure]),
+        style: TokButtonStyle.light,
+        action: verify,
+      ),
   ],
   piano: const WalkingPiano(),
   labels: [
-    KeyLabel(pianoKey: 40, text: 'Page d’avant', action: vm.previousPage),
-    KeyLabel(pianoKey: 47, text: 'Page d’après', action: vm.nextPage),
-    KeyLabel(pianoKey: 53, text: 'Écouter', action: vm.listen),
-    KeyLabel(pianoKey: 60, text: 'Apprendre', main: true, action: vm.learn),
-    KeyLabel(pianoKey: 67, text: 'Prise', main: true, action: vm.take),
-    KeyLabel(pianoKey: 74, text: loaded.hands.text, action: vm.changeHands),
+    KeyLabel(pianoKey: 40, text: tr('Previous page'), action: vm.previousPage),
+    KeyLabel(pianoKey: 47, text: tr('Next page'), action: vm.nextPage),
+    KeyLabel(pianoKey: 53, text: tr('Listen'), action: vm.listen),
+    KeyLabel(pianoKey: 60, text: tr('Learn'), main: true, action: vm.learn),
+    KeyLabel(pianoKey: 67, text: tr('Take'), main: true, action: vm.take),
+    KeyLabel(pianoKey: 74, text: tr(loaded.hands.text), action: vm.changeHands),
   ],
   shortcuts: {
     const SingleActivator(LogicalKeyboardKey.arrowLeft): vm.previousPage,
@@ -50,7 +57,7 @@ TokScreen book(
 TokScreen engraved(LoadedPiece loaded, EngravedTake phase, PieceViewModel vm) {
   final best = phase.best;
   return TokScreen(
-    title: 'Passage ${loaded.number} gravé',
+    title: tr('Passage {0} engraved', [loaded.number]),
     header: pieceHeader(loaded, vm),
     inverse: true,
     content: _Content(
@@ -58,12 +65,14 @@ TokScreen engraved(LoadedPiece loaded, EngravedTake phase, PieceViewModel vm) {
       trace: true,
       message: best == null
           ? null
-          : '${percent(phase.take.score.value)} cette fois. Ta meilleure prise reste : '
-                '${percent(best.score.value)}.',
+          : tr('{0} this time. Your best take stays: {1}.', [
+              percent(phase.take.score.value),
+              percent(best.score.value),
+            ]),
     ),
     piano: const WalkingPiano(pose: PianoPose.jump),
     keyboard: const PlayerKeyboard(wave: true),
-    labels: [KeyLabel(pianoKey: 60, text: 'Passage suivant', main: true, action: vm.nextPassage)],
+    labels: [KeyLabel(pianoKey: 60, text: tr('Next passage'), main: true, action: vm.nextPassage)],
   );
 }
 
@@ -91,9 +100,9 @@ class _Content extends StatelessWidget {
       spacing: 28,
       children: [
         ScreenTitle(
-          '${disc.engraved} sur ${disc.passages}',
+          tr('{0} of {1}', [disc.engraved, disc.passages]),
           size: 92,
-          note: loaded.message ?? message ?? 'passages gravés',
+          note: loaded.message ?? message ?? tr('passages engraved'),
         ),
         OpenBook(
           number: loaded.number,
@@ -116,16 +125,16 @@ class _PassagePage extends StatelessWidget {
     final passage = loaded.passage;
     final take = loaded.desk.disc.take(loaded.number);
     final measures = passage.first == passage.last
-        ? 'Mesure ${passage.first}'
-        : 'Mesures ${passage.first} à ${passage.last}';
+        ? tr('Measure {0}', [passage.first])
+        : tr('Measures {0} to {1}', [passage.first, passage.last]);
     return Stack(
       fit: StackFit.expand,
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TokText('Passage ${loaded.number}', role: TextRole.title, size: 50),
-            TokText('$measures\n${(take?.hands ?? loaded.hands).text}', role: TextRole.note),
+            TokText(tr('Passage {0}', [loaded.number]), role: TextRole.title, size: 50),
+            TokText('$measures\n${tr((take?.hands ?? loaded.hands).text)}', role: TextRole.note),
             const Spacer(),
             // The disc takes the other half of the page.
             SizedBox(
@@ -137,10 +146,13 @@ class _PassagePage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     TokText(
-                      take == null ? 'À graver' : percent(take.score.value),
+                      take == null ? tr('To engrave') : percent(take.score.value),
                       role: TextRole.figure,
                     ),
-                    TokText(take == null ? 'aucune prise' : 'de notes justes', role: TextRole.note),
+                    TokText(
+                      take == null ? tr('no take yet') : tr('of notes correct'),
+                      role: TextRole.note,
+                    ),
                   ],
                 ),
               ),

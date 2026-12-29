@@ -275,11 +275,11 @@ final gallery = <String, Showcase>{
           SettingLine(
             title: 'Métronome',
             hint: 'Un clic à chaque temps',
-            review: Toggle(name: 'Métronome', active: true),
+            control: Toggle(name: 'Métronome', active: true),
           ),
           SettingLine(
             title: 'Volume',
-            review: TokCursor(name: 'Volume', value: 0.7),
+            control: TokCursor(name: 'Volume', value: 0.7),
           ),
         ],
       ),

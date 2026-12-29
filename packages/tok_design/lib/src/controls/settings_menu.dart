@@ -49,7 +49,10 @@ class SettingsMenu extends StatelessWidget {
                     ? Border(bottom: BorderSide(color: Inking.stroke(context), width: 6))
                     : null,
               ),
-              child: Text(page, style: Typo.title(40, i == open ? Tones.ink : Tones.softText)),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(page, style: Typo.title(40, i == open ? Tones.ink : Tones.softText)),
+              ),
             ),
           ),
       ],

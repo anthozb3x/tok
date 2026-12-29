@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../translation.dart';
 import '../base/svg_path.dart';
 import '../base/shapes.g.dart';
 import '../base/dimensions.dart';
@@ -43,7 +44,7 @@ class AddSleeve extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ButtonSurface(
-    name: 'Ajouter un morceau',
+    name: tr('Add a piece'),
     action: action,
     radius: 8,
     child: const CustomPaint(size: Size.square(Dimensions.sleeve), painter: _Plus()),

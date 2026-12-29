@@ -42,8 +42,8 @@ class _ReviewViewState extends ConsumerState<ReviewView> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) => switch (ref.watch(reviewProvider)) {
-    ClosedReview() => const TokScreen(
-      title: 'Vérification',
+    ClosedReview() => TokScreen(
+      title: tr('Checking'),
       header: TokHeader(tab: Tab.repertoire),
     ),
     final Verification v when v.draft != null => correction(
@@ -57,12 +57,17 @@ class _ReviewViewState extends ConsumerState<ReviewView> with SingleTickerProvid
   };
 
   TokScreen _verification(Verification v) => simpleScreen(
-    name: 'Vérifier la mesure ${v.doubt.measure}',
+    name: tr('Check measure {0}', [v.doubt.measure]),
     top: 92,
     space: 24,
     title: ScreenTitle(
       _question(v),
-      above: 'Doute ${v.rank} sur ${v.total}, mesure ${v.doubt.measure}, ${_hand(v.doubt)}',
+      above: tr('Doubt {0} of {1}, measure {2}, {3}', [
+        v.rank,
+        v.total,
+        v.doubt.measure,
+        _hand(v.doubt),
+      ]),
       size: 88,
       phrase: v.message,
     ),
@@ -82,38 +87,38 @@ class _ReviewViewState extends ConsumerState<ReviewView> with SingleTickerProvid
     piano: const WalkingPiano(size: 206),
     keyboard: PlayerKeyboard(states: {for (final h in v.tok) h.midi: PianoKeyState.toPlay}),
     labels: [
-      KeyLabel(pianoKey: 40, text: 'Au livre', action: _vm.quit),
-      KeyLabel(pianoKey: 47, text: 'Écouter la mesure', action: _listen),
-      KeyLabel(pianoKey: 57, text: 'C’est bon comme ça', action: _vm.confirm),
-      KeyLabel(pianoKey: 69, text: 'Corriger', main: true, action: _vm.correct),
+      KeyLabel(pianoKey: 40, text: tr('To the book'), action: _vm.quit),
+      KeyLabel(pianoKey: 47, text: tr('Listen to the measure'), action: _listen),
+      KeyLabel(pianoKey: 57, text: tr('It’s fine as it is'), action: _vm.confirm),
+      KeyLabel(pianoKey: 69, text: tr('Correct it'), main: true, action: _vm.correct),
     ],
     back: _vm.quit,
   );
 }
 
-String _hand(Doubt d) => d.hand == Hand.right ? 'main droite' : 'main gauche';
+String _hand(Doubt d) => d.hand == Hand.right ? tr('right hand') : tr('left hand');
 
 /// The reason for the doubt, in one sentence.
 String _question(Verification v) {
   final doubt = v.doubt;
   switch (doubt.kind) {
     case DoubtKind.reported:
-      return 'Une note sonne faux ?';
+      return tr('Does a note sound wrong?');
     case DoubtKind.accidental:
-      return 'Cette altération m’étonne.';
+      return tr('This accidental surprises me.');
     case DoubtKind.rhythm:
       final (found, expected) = (doubt.found, doubt.expected);
-      if (found == null || expected == null) return 'Le rythme ne tombe pas juste.';
+      if (found == null || expected == null) return tr('The rhythm doesn’t add up.');
       final gap = (expected.value - found.value) / v.measure.oneBeat.value;
-      return gap > 0 ? 'Il manque ${_time(gap)}.' : 'Il y a ${_time(-gap)} en trop.';
+      return gap > 0 ? tr('{0} missing.', [_time(gap)]) : tr('{0} too many.', [_time(-gap)]);
   }
 }
 
 String _time(double beats) => switch (beats) {
-  0.25 => 'un quart de temps',
-  0.5 => 'un demi-temps',
-  1 => 'un temps',
-  _ => '${decimal(beats)} temps',
+  0.25 => tr('A quarter of a beat'),
+  0.5 => tr('Half a beat'),
+  1 => tr('One beat'),
+  _ => tr('{0} beats', [decimal(beats)]),
 };
 
 Widget _photo(String photo) => TokCard(
@@ -122,11 +127,11 @@ Widget _photo(String photo) => TokCard(
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: 14,
     children: [
-      const TokText('Ta photo', role: TextRole.title),
+      TokText(tr('Your photo'), role: TextRole.title),
       SizedBox(
         height: 240,
         width: 460,
-        child: PickedImage(photo, description: 'La page que tu as prise en photo'),
+        child: PickedImage(photo, description: tr('The page you took a photo of')),
       ),
     ],
   ),
@@ -144,14 +149,14 @@ Widget _reading(Verification v) {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 14,
       children: [
-        const TokText('Ce que j’ai lu', role: TextRole.title),
+        TokText(tr('What I read'), role: TextRole.title),
         if (page != null)
           SizedBox(
             height: 170,
             width: 460,
             child: DrawnSheet(
               drawing: readVerovioDrawing(page),
-              description: 'Mesure ${doubt.measure} telle que lue',
+              description: tr('Measure {0} as I read it', [doubt.measure]),
               singleMeasure: doubt.measure - v.passage.first,
               states: {if (doubt.note != null) doubt.note!.value: NoteState.doubtful},
               steps: [
@@ -167,8 +172,10 @@ Widget _reading(Verification v) {
               BeatBoxes(found: found.value / oneBeat, expected: expected.value / oneBeat),
               Flexible(
                 child: TokText(
-                  '${decimal(found.value / oneBeat)} temps '
-                  'sur ${decimal(expected.value / oneBeat)}',
+                  tr('{0} beats of {1}', [
+                    decimal(found.value / oneBeat),
+                    decimal(expected.value / oneBeat),
+                  ]),
                   role: TextRole.loud,
                 ),
               ),
@@ -181,19 +188,24 @@ Widget _reading(Verification v) {
 
 TokScreen _finished(FinishedReview f, ReviewViewModel vm, {required VoidCallback follow}) =>
     simpleScreen(
-      name: 'Tout est vérifié',
+      name: tr('All checked'),
       title: ScreenTitle(
-        'Tout est vérifié.',
-        phrase: f.message ?? '« ${f.open.piece.title} » est prêt à être gravé.',
+        tr('All checked.'),
+        phrase: f.message ?? tr('“{0}” is ready to be engraved.', [f.open.piece.title]),
       ),
       labels: [
         if (f.open.corrected)
-          KeyLabel(pianoKey: 50, text: 'Annuler la dernière correction', action: vm.undoCorrection),
+          KeyLabel(pianoKey: 50, text: tr('Undo the last correction'), action: vm.undoCorrection),
         if (f.open.photos.isEmpty)
-          KeyLabel(pianoKey: 69, text: 'Au livre', main: true, action: vm.quit)
+          KeyLabel(pianoKey: 69, text: tr('To the book'), main: true, action: vm.quit)
         else ...[
-          KeyLabel(pianoKey: 62, text: 'Au livre', action: vm.quit),
-          KeyLabel(pianoKey: 74, text: 'Écouter en suivant la photo', main: true, action: follow),
+          KeyLabel(pianoKey: 62, text: tr('To the book'), action: vm.quit),
+          KeyLabel(
+            pianoKey: 74,
+            text: tr('Listen along with the photo'),
+            main: true,
+            action: follow,
+          ),
         ],
       ],
       back: vm.quit,

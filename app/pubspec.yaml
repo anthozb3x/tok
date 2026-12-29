@@ -24,6 +24,7 @@ flutter:
   uses-material-design: false
   assets:
     - assets/module_photo.json
+    - assets/translations/
     - assets/licences/
     - assets/sons/
     - assets/morceaux/ode-a-la-joie/

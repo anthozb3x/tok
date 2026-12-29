@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../translation.dart';
 import '../base/inking.dart';
 import '../base/dimensions.dart';
 import '../base/tones.dart';
@@ -28,15 +29,15 @@ class TokHeader extends StatelessWidget {
   final VoidCallback? onTempo;
   final bool navigation;
 
-  static const _names = {
-    Tab.piece: 'Morceau',
-    Tab.repertoire: 'Répertoire',
-    Tab.progress: 'Progrès',
+  static Map<Tab, String> get _names => {
+    Tab.piece: tr('Piece'),
+    Tab.repertoire: tr('Repertoire'),
+    Tab.progress: tr('Progress'),
   };
 
   @override
   Widget build(BuildContext context) {
-    final ambience = Ambience.de(context);
+    final ambience = Ambience.of(context);
     final keyboard = keyboardStatus ?? ambience.keyboardStatus;
     VoidCallback? go(Tab o) => ambience.onGo == null ? null : () => ambience.onGo!(o);
     TokButtonStyle style(Tab o) => o == tab ? TokButtonStyle.full : TokButtonStyle.simple;
@@ -62,16 +63,16 @@ class TokHeader extends StatelessWidget {
                 spacing: 6,
                 children: [
                   if (tempo != null)
-                    TokButton('Tempo $tempo %', after: const _Wheel(), action: onTempo),
+                    TokButton(tr('Tempo {0}%', [tempo]), after: const _Wheel(), action: onTempo),
                   if (navigation)
                     TokButton.round(
-                      'Réglages',
+                      tr('Settings'),
                       icon: const _SettingsIcon(),
                       style: style(Tab.settings),
                       action: go(Tab.settings),
                     ),
                   TokButton(
-                    keyboard.text,
+                    tr(keyboard.text),
                     style: TokButtonStyle.light,
                     before: _Indicator(on: keyboard != KeyboardStatus.none),
                     action: ambience.onKeyboard,

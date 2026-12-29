@@ -115,6 +115,6 @@ void main() {
       ),
     );
     expect(result, isA<ImportFailure>());
-    expect((result as ImportFailure).message, contains('aucune note'));
+    expect((result as ImportFailure).message, contains('no notes'));
   });
 }

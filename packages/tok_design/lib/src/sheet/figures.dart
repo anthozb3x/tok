@@ -1,17 +1,26 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../translation.dart';
 import '../base/tones.dart';
 import '../base/typo.dart';
 import '../controls/actionable.dart';
 
-final _names = {4.0: 'ronde', 2.0: 'blanche', 1.0: 'noire', 0.5: 'croche', 0.25: 'double croche'};
+Map<double, String> get _names => {
+  4.0: tr('whole note'),
+  2.0: tr('half note'),
+  1.0: tr('quarter note'),
+  0.5: tr('eighth note'),
+  0.25: tr('sixteenth note'),
+};
 
 /// "noire", "blanche pointée"… or the duration if no figure fits.
 String figureName(double duration) {
   final simple = _names[duration];
   if (simple != null) return simple;
   final dotted = _names[duration / 1.5];
-  return dotted == null ? '${duration.toStringAsFixed(2)} temps' : '$dotted pointée';
+  return dotted == null
+      ? tr('{0} beats', [duration.toStringAsFixed(2)])
+      : tr('dotted {0}', [dotted]);
 }
 
 /// The symbols of the Leipzig font, Verovio's own.

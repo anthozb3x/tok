@@ -1,15 +1,17 @@
+import 'package:tok_design/translation.dart';
 import 'package:tok_domain/tok_domain.dart';
 
 /// The bits of sentences several screens share.
-String plural(int number, String word) => '$number $word${number > 1 ? 's' : ''}';
+String passagesEngraved(int engraved, int total) =>
+    trn(engraved, '{0} passage of {1}', '{0} passages of {1}', [total]);
 
-String percent(int value) => '$value %';
+String percent(int value) => tr('{0}%', [value]);
 
-/// "fa", "do et mi", "do, mi et sol".
+/// "fa", "do and mi", "do, mi and sol".
 String enumerate(Iterable<String> words) {
   final list = words.toList();
   if (list.length < 2) return list.join();
-  return '${list.take(list.length - 1).join(', ')} et ${list.last}';
+  return tr('{0} and {1}', [list.take(list.length - 1).join(', '), list.last]);
 }
 
 /// The name to tell the user, even if they chose not to write names on the keys.
@@ -22,13 +24,13 @@ int minutes(Duration duration) => (duration.inSeconds / 60).ceil();
 /// "45 min", "2 h 10".
 String duration(Duration duration) {
   final total = minutes(duration);
-  if (total < 60) return '$total min';
+  if (total < 60) return tr('{0} min', [total]);
   return '${total ~/ 60} h ${(total % 60).toString().padLeft(2, '0')}';
 }
 
-/// "3,5", "4", "0,33".
+/// "3.5", "4", "0.33".
 String decimal(double number) =>
-    number.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '').replaceFirst('.', ',');
+    number.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '').replaceFirst('.', tr('.'));
 
 /// A sentence reused in the middle of another.
-String tiny(String phrase) => phrase[0].toLowerCase() + phrase.substring(1);
+String inSentence(String phrase) => phrase[0].toLowerCase() + phrase.substring(1);

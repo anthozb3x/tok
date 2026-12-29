@@ -47,9 +47,9 @@ class SessionImpossible implements Exception {
   final PlayedHands hands;
 
   String get message => switch (hands) {
-    PlayedHands.right => 'La main droite ne joue pas ici.',
-    PlayedHands.left => 'La main gauche ne joue pas ici.',
-    PlayedHands.both => 'Il n’y a rien à jouer ici.',
+    PlayedHands.right => 'The right hand does not play here.',
+    PlayedHands.left => 'The left hand does not play here.',
+    PlayedHands.both => 'There is nothing to play here.',
   };
 }
 
@@ -64,7 +64,7 @@ class Session {
         for (final m in request.passage.measures)
           if (request.measure == null || m.number == request.measure) m,
       ] {
-    if (_measures.isEmpty) throw ArgumentError.value(request.measure, 'mesure');
+    if (_measures.isEmpty) throw ArgumentError.value(request.measure, 'measure');
     _notes = [
       for (final n in piece.notesOf(request.passage))
         if (request.measure == null || n.measure == request.measure) n,

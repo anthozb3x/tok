@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tok_app/features/navigation/navigation_view_model.dart';
+import 'package:tok_design/translation.dart';
 import 'package:tok_domain/tok_domain.dart';
 
 import 'support/bench.dart';
@@ -48,7 +49,7 @@ void main() {
     await bench.button('Mettre à jour');
     bench.updater.finish(DownloadFailure.network);
     await bench.settle();
-    expect(find.text(DownloadFailure.network.message), findsOneWidget);
+    expect(find.text(tr(DownloadFailure.network.message)), findsOneWidget);
     expect(bench.updater.installed, isEmpty);
 
     await bench.button('Mettre à jour');
