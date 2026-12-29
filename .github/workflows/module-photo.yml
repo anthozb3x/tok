@@ -3,7 +3,7 @@ name: module photo
 on:
   push:
     branches: [construction, main, "claude/**"]
-    paths: [atelier/photo/**, outils/module_photo.py, .github/workflows/module-photo.yml]
+    paths: [atelier/photo/**, tools/photo_module.py, .github/workflows/module-photo.yml]
 permissions:
   contents: read
 
@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON }}
       - run: pip install -r atelier/requirements-dev.txt
-      - run: python outils/module_photo.py construire module
+      - run: python tools/photo_module.py construire module
       - run: Get-Content module/module_photo.json
       - uses: actions/upload-artifact@v4
         with:

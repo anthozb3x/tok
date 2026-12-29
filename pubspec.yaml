@@ -4,7 +4,7 @@ environment:
   sdk: ^3.14.0
 workspace:
   - app
-  - packages/tok_domaine
+  - packages/tok_domain
   - packages/tok_application
   - packages/tok_infra
   - packages/tok_design

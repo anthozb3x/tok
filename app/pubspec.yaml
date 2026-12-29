@@ -15,7 +15,7 @@ dependencies:
   path_provider: ^2.1.7
   tok_application: any
   tok_design: any
-  tok_domaine: any
+  tok_domain: any
   tok_infra: any
 dev_dependencies:
   flutter_test:

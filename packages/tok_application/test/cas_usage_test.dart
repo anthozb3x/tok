@@ -2,133 +2,132 @@ import 'dart:async';
 
 import 'package:test/test.dart';
 import 'package:tok_application/tok_application.dart';
-import 'package:tok_domaine/tok_domaine.dart';
+import 'package:tok_domain/tok_domain.dart';
 
-class SonFaux implements SortieSon {
-  final gestes = <String>[];
+class FakeSound implements SoundOutput {
+  final gestures = <String>[];
   @override
-  Voix? jouer(Hauteur h, Force f) {
-    gestes.add('${h.midi} à ${f.valeur}');
-    return Voix(gestes.length);
+  Voice? play(Pitch h, Force f) {
+    gestures.add('${h.midi} à ${f.value}');
+    return Voice(gestures.length);
   }
 
   @override
-  void relacher(Voix voix) => gestes.add('fin');
+  void release(Voice voice) => gestures.add('fin');
   @override
-  void battre({required bool premier}) => gestes.add('clic');
-  @override
-  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
-}
-
-class ProgressionFausse implements DepotProgression {
-  final gardes = <Disque>[];
-  Duration temps_ = Duration.zero;
-  IdMorceau? dernier;
-  @override
-  Future<Disque> lire(IdMorceau id, {required int passages}) async =>
-      gardes.lastOrNull ?? Disque(passages);
-  @override
-  Future<void> garder(IdMorceau id, Disque disque) async => gardes.add(disque);
-  @override
-  Future<void> retenirDernier(IdMorceau id) async => dernier = id;
-  @override
-  Future<void> ajouterTemps(DateTime date, Duration duree) async => temps_ += duree;
+  void beat({required bool first}) => gestures.add('clic');
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
 
-class MorceauxFaux implements DepotMorceaux {
-  MorceauxFaux(this.ouvert);
-  final MorceauOuvert ouvert;
+class FakeProgress implements ProgressRepository {
+  final kept = <Disc>[];
+  Duration time_ = Duration.zero;
+  PieceId? last;
   @override
-  Future<MorceauOuvert?> ouvrir(IdMorceau id) async => id == ouvert.id ? ouvert : null;
+  Future<Disc> read(PieceId id, {required int passages}) async => kept.lastOrNull ?? Disc(passages);
+  @override
+  Future<void> keep(PieceId id, Disc disc) async => kept.add(disc);
+  @override
+  Future<void> holdLast(PieceId id) async => last = id;
+  @override
+  Future<void> addTime(DateTime date, Duration duration) async => time_ += duration;
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
 
-class CalendrierFixe implements Calendrier {
+class FakePieces implements PieceRepository {
+  FakePieces(this.piece);
+  final OpenedPiece piece;
   @override
-  DateTime get aujourdhui => DateTime(2026, 12, 29);
+  Future<OpenedPiece?> open(PieceId id) async => id == piece.id ? piece : null;
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
 
-class SourceFausse implements SourceNotes {
-  final controle = StreamController<Geste>.broadcast(sync: true);
+class FixedCalendar implements Calendar {
   @override
-  Stream<Geste> get gestes => controle.stream;
+  DateTime get today => DateTime(2026, 12, 29);
+}
+
+class FakeSource implements NoteSource {
+  final review = StreamController<Gesture>.broadcast(sync: true);
+  @override
+  Stream<Gesture> get gestures => review.stream;
 }
 
 void main() {
   final note = Note(
-    id: IdNote('a'),
-    hauteur: Hauteur(60),
-    main: Main.droite,
-    mesure: 1,
-    debut: Beat.zero,
-    duree: Beat(1),
+    id: NoteId('a'),
+    pitch: Pitch(60),
+    hand: Hand.right,
+    measure: 1,
+    start: Beat.zero,
+    duration: Beat(1),
   );
-  final ouvert = MorceauOuvert(
-    id: const IdMorceau('valse'),
-    morceau: Morceau(
-      titre: 'Valse',
-      compositeur: '',
+  final ode = OpenedPiece(
+    id: const PieceId('valse'),
+    piece: Piece(
+      title: 'Valse',
+      composer: '',
       tempo: Tempo(100),
-      mesures: [Mesure(numero: 1, debut: Beat.zero, duree: Beat(4))],
+      measures: [Measure(number: 1, start: Beat.zero, duration: Beat(4))],
       notes: [note],
     ),
-    dessins: const DessinsDuMorceau(),
+    drawings: const PieceDrawings(),
   );
-  Prise prise(int score) => Prise(
+  Take take(int score) => Take(
     passage: 1,
     score: Score(score),
-    mains: MainsJouees.droite,
-    vitesse: Vitesse.depart,
-    intensites: [Force.moyenne],
+    hands: PlayedHands.right,
+    speed: Speed.initial,
+    velocities: [Force.average],
   );
 
   test('PRO-02 une prise égale ou meilleure est gardée, une moins bonne non', () async {
-    final depot = ProgressionFausse();
-    final ouvrir = OuvrirMorceau(MorceauxFaux(ouvert), depot);
-    final graver = GraverPrise(depot, CalendrierFixe());
-    expect(await ouvrir(const IdMorceau('absent')), isNull);
-    for (final (score, gardes, meilleure) in [(90, 1, null), (90, 2, null), (85, 2, 90)]) {
-      final pupitre = (await ouvrir(ouvert.id))!;
-      final gravure = await graver(pupitre, prise(score));
-      expect(depot.gardes, hasLength(gardes));
-      expect(gravure.meilleure?.score.valeur, meilleure);
+    final repository = FakeProgress();
+    final open = OpenPiece(FakePieces(ode), repository);
+    final engrave = EngraveTake(repository, FixedCalendar());
+    expect(await open(const PieceId('absent')), isNull);
+    for (final (score, kept, best) in [(90, 1, null), (90, 2, null), (85, 2, 90)]) {
+      final desk = (await open(ode.id))!;
+      final engraving = await engrave(desk, take(score));
+      expect(repository.kept, hasLength(kept));
+      expect(engraving.best?.score.value, best);
     }
-    expect(depot.dernier, ouvert.id);
+    expect(repository.last, ode.id);
   });
 
   test('PRO-06 un temps nul ne s’écrit pas', () async {
-    final depot = ProgressionFausse();
-    final compter = CompterLeJeu(depot, CalendrierFixe());
-    await compter(Duration.zero);
-    await compter(const Duration(seconds: 3));
-    expect(depot.temps_.inSeconds, 3);
+    final repository = FakeProgress();
+    final count = CountPlayTime(repository, FixedCalendar());
+    await count(Duration.zero);
+    await count(const Duration(seconds: 3));
+    expect(repository.time_.inSeconds, 3);
   });
 
   test('MAT-09 Tok fait sonner sa part, et le métronome seulement si on le veut', () {
-    final son = SonFaux();
-    final sonner = FaireSonner(Instrument(son));
-    const temps = Battement(premier: true);
-    const decompte = Battement(premier: false, decompte: 2);
-    sonner([TokJoue(note), temps, decompte, TokRelache(note)], metronome: false);
-    expect(son.gestes, ['60 à 0.45', 'clic', 'fin']);
-    son.gestes.clear();
-    sonner([TokJoue(note), temps], metronome: true, intensites: {note.id: Force(1)});
-    expect(son.gestes, ['60 à 1.0', 'clic']);
+    final sound = FakeSound();
+    final ring = PlayNotes(Instrument(sound));
+    const beats = MetronomeBeat(first: true);
+    const countIn = MetronomeBeat(first: false, countIn: 2);
+    ring([TokPlayed(note), beats, countIn, TokReleased(note)], metronome: false);
+    expect(sound.gestures, ['60 à 0.45', 'clic', 'fin']);
+    sound.gestures.clear();
+    ring([TokPlayed(note), beats], metronome: true, velocities: {note.id: Force(1)});
+    expect(sound.gestures, ['60 à 1.0', 'clic']);
   });
 
   test('MAT-04 ce que joue l’utilisateur sonne aussitôt, pédale comprise', () {
-    final son = SonFaux();
-    final source = SourceFausse();
-    EcouterLeJoueur(source, Instrument(son));
-    source.controle
-      ..add(const PedaleJouee(Duration.zero, enfoncee: true))
-      ..add(NoteJouee(Duration.zero, Hauteur(60), Force(1), enfoncee: true))
-      ..add(NoteJouee.relachee(Duration.zero, Hauteur(60)));
-    expect(son.gestes, ['60 à 1.0']);
-    source.controle.add(const PedaleJouee(Duration.zero, enfoncee: false));
-    expect(son.gestes, ['60 à 1.0', 'fin']);
+    final sound = FakeSound();
+    final source = FakeSource();
+    ListenToPlayer(source, Instrument(sound));
+    source.review
+      ..add(const PedalPlayed(Duration.zero, pressed: true))
+      ..add(NotePlayed(Duration.zero, Pitch(60), Force(1), pressed: true))
+      ..add(NotePlayed.released(Duration.zero, Pitch(60)));
+    expect(sound.gestures, ['60 à 1.0']);
+    source.review.add(const PedalPlayed(Duration.zero, pressed: false));
+    expect(sound.gestures, ['60 à 1.0', 'fin']);
   });
 }

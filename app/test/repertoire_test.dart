@@ -2,100 +2,99 @@ import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tok_app/fonctions/morceau/morceau_etat.dart';
-import 'package:tok_app/fonctions/navigation/navigation_view_model.dart';
-import 'package:tok_app/fonctions/repertoire/pochettes.dart';
+import 'package:tok_app/features/piece/piece_state.dart';
+import 'package:tok_app/features/navigation/navigation_view_model.dart';
+import 'package:tok_app/features/repertoire/sleeves.dart';
 import 'package:tok_design/tok_design.dart';
-import 'package:tok_domaine/tok_domaine.dart' hide Sillon;
+import 'package:tok_domain/tok_domain.dart' hide Groove;
 
-import 'ecrans_test.dart' show disque;
-import 'soutien/banc.dart';
-import 'soutien/services_faux.dart';
+import 'screens_test.dart' show disc;
+import 'support/bench.dart';
+import 'support/fake_services.dart';
 
-MorceauOuvert copieDeLOde(String id, String titre) {
-  final ode = lireOde();
-  final m = ode.morceau;
-  return MorceauOuvert(
-    id: IdMorceau(id),
-    dessins: ode.dessins,
-    morceau: Morceau(
-      titre: titre,
-      compositeur: 'Anonyme',
+OpenedPiece odeCopy(String id, String title) {
+  final ode = readOde();
+  final m = ode.piece;
+  return OpenedPiece(
+    id: PieceId(id),
+    drawings: ode.drawings,
+    piece: Piece(
+      title: title,
+      composer: 'Anonyme',
       tempo: m.tempo,
-      mesures: m.mesures,
+      measures: m.measures,
       notes: m.notes,
     ),
   );
 }
 
-Finder pochettes = find.byType(Pochette);
+Finder sleeves = find.byType(Sleeve);
 
 void main() {
   testWidgets('REP-01 les pochettes, le titre, le compositeur et la progression', (tester) async {
-    final banc = Banc(
+    final bench = Bench(
       tester,
-      morceaux: [
-        lireOde(),
-        for (final t in ['Prélude', 'Lune', 'Valse', 'Étude']) copieDeLOde(t.toLowerCase(), t),
+      pieces: [
+        readOde(),
+        for (final t in ['Prélude', 'Lune', 'Valse', 'Étude']) odeCopy(t.toLowerCase(), t),
       ],
-    )..progression.disques[idOde] = disque({1: 96});
-    await banc.monter();
+    )..progress.discs[odeId] = disc({1: 96});
+    await bench.mount();
     await tester.pumpAndSettle();
-    expect(pochettes, findsNWidgets(5));
+    expect(sleeves, findsNWidgets(5));
     expect(find.text('Ode à la joie'), findsOneWidget);
     expect(find.text('Ludwig van Beethoven. 1 passage sur 4'), findsOneWidget);
     // Seul le disque du morceau choisi dépasse de sa pochette.
-    double depasse(int i) =>
-        tester.getTopLeft(pochettes.at(i)).dy -
-        tester.getTopLeft(find.byType(DisqueDessine).at(i)).dy;
-    expect(depasse(0), 60);
-    expect(depasse(1), lessThan(0));
-    await banc.comparer('13-repertoire');
-    await banc.etiquette('Suivant');
+    double exceeds(int i) =>
+        tester.getTopLeft(sleeves.at(i)).dy - tester.getTopLeft(find.byType(DrawnDisc).at(i)).dy;
+    expect(exceeds(0), 60);
+    expect(exceeds(1), lessThan(0));
+    await bench.compare('13-repertoire');
+    await bench.label('Suivant');
     await tester.pumpAndSettle();
-    expect(depasse(1), 60);
+    expect(exceeds(1), 60);
     expect(find.text('Anonyme. Pas commencé'), findsOneWidget);
-    await banc.touche(LogicalKeyboardKey.arrowLeft);
-    await banc.etiquette('Ouvrir');
-    await banc.souffler();
-    expect(banc.pose.morceau.titre, 'Ode à la joie');
+    await bench.pianoKey(LogicalKeyboardKey.arrowLeft);
+    await bench.label('Ouvrir');
+    await bench.settle();
+    expect(bench.loaded.piece.title, 'Ode à la joie');
   });
 
   testWidgets('REP-03 un répertoire vide propose d’ajouter ou d’essayer l’Ode', (tester) async {
-    final banc = Banc(tester, morceaux: const []);
-    await banc.monter();
-    await banc.souffler();
+    final bench = Bench(tester, pieces: const []);
+    await bench.mount();
+    await bench.settle();
     expect(find.text('Silence radio.'), findsOneWidget);
-    await banc.comparer('12-repertoire-vide');
-    await tester.tap(find.byType(PochetteAAjouter));
-    await banc.souffler();
+    await bench.compare('12-repertoire-vide');
+    await tester.tap(find.byType(AddSleeve));
+    await bench.settle();
     expect(find.text('Dépose ton morceau.'), findsOneWidget);
-    await banc.etiquette('Au répertoire');
-    await banc.etiquette('Essayer l’Ode à la joie');
-    await banc.souffler();
-    expect(banc.pose.morceau.titre, 'Ode à la joie');
+    await bench.label('Au répertoire');
+    await bench.label('Essayer l’Ode à la joie');
+    await bench.settle();
+    expect(bench.loaded.piece.title, 'Ode à la joie');
   });
 
   testWidgets('REP-04 on choisit un fichier, ou on le dépose n’importe où', (tester) async {
-    final banc = Banc(tester);
-    await banc.monter();
-    await banc.aller(const LieuImport());
-    await banc.comparer('14-ajouter-un-morceau');
-    await tester.tap(find.byType(CarteDeFormat).at(1));
-    await banc.souffler();
+    final bench = Bench(tester);
+    await bench.mount();
+    await bench.go(const ImportLocation());
+    await bench.compare('14-ajouter-un-morceau');
+    await tester.tap(find.byType(FormatCard).at(1));
+    await bench.settle();
     // L'utilisateur a changé d'avis : rien ne bouge.
     expect(find.text('Dépose ton morceau.'), findsOneWidget);
-    banc.selecteur.reponse = '/tmp/valse.mxl';
-    await banc.etiquette('Choisir un fichier');
-    await banc.souffler();
-    expect(banc.selecteur.extensions, containsAll(['musicxml', 'mxl', 'mid']));
+    bench.picker.response = '/tmp/valse.mxl';
+    await bench.label('Choisir un fichier');
+    await bench.settle();
+    expect(bench.picker.extensions, containsAll(['musicxml', 'mxl', 'mid']));
     expect(find.text('Je lis.'), findsOneWidget);
-    banc.morceaux.travail!.annuler();
-    await banc.souffler();
+    bench.pieces.job!.cancel();
+    await bench.settle();
 
     // Le dépôt marche depuis tous les écrans, même le livre.
-    await banc.vm.ouvrir(idOde);
-    await banc.aller(const LieuMorceau());
+    await bench.vm.open(odeId);
+    await bench.go(const PieceLocation());
     final zone = tester.widget<DropTarget>(find.byType(DropTarget));
     zone.onDragDone!(
       DropDoneDetails(
@@ -104,158 +103,158 @@ void main() {
         globalPosition: Offset.zero,
       ),
     );
-    await banc.souffler();
+    await bench.settle();
     expect(find.text('Je lis.'), findsOneWidget);
-    banc.morceaux.travail!.finir();
-    await banc.souffler();
+    bench.pieces.job!.finish();
+    await bench.settle();
   });
 
   testWidgets('REP-05 l’avancement est réel, on annule ou on continue en fond', (tester) async {
-    final banc = Banc(tester);
-    await banc.monter();
-    await banc.aller(const LieuImport());
-    banc.selecteur.reponse = '/tmp/valse.mxl';
-    await banc.etiquette('Choisir un fichier');
-    await banc.souffler();
-    banc.morceaux.travail!.avancer(5, 8);
-    await banc.souffler();
+    final bench = Bench(tester);
+    await bench.mount();
+    await bench.go(const ImportLocation());
+    bench.picker.response = '/tmp/valse.mxl';
+    await bench.label('Choisir un fichier');
+    await bench.settle();
+    bench.pieces.job!.advance(5, 8);
+    await bench.settle();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.textContaining('5 sur 8'), findsOneWidget);
-    expect(tester.widget<PartitionQuiSeLit>(find.byType(PartitionQuiSeLit)).avancee, 0.6625);
-    await banc.comparer('17-lecture-en-cours');
-    await banc.etiquette('Annuler');
-    await banc.souffler();
+    expect(tester.widget<SheetBeingRead>(find.byType(SheetBeingRead)).progress, 0.6625);
+    await bench.compare('17-lecture-en-cours');
+    await bench.label('Annuler');
+    await bench.settle();
     expect(find.text('Dépose ton morceau.'), findsOneWidget);
 
-    await banc.etiquette('Choisir un fichier');
-    await banc.souffler();
-    await banc.etiquette('Continuer en fond');
+    await bench.label('Choisir un fichier');
+    await bench.settle();
+    await bench.label('Continuer en fond');
     expect(find.text('Répertoire'), findsWidgets);
-    banc.morceaux.travail!.avancer(4, 8);
-    await banc.souffler();
+    bench.pieces.job!.advance(4, 8);
+    await bench.settle();
     expect(find.text('Je lis ton morceau, 55 %'), findsOneWidget);
-    banc.morceaux.travail!.finir();
-    await banc.souffler();
-    await banc.souffler();
-    await banc.bouton('Ton morceau est prêt');
+    bench.pieces.job!.finish();
+    await bench.settle();
+    await bench.settle();
+    await bench.button('Ton morceau est prêt');
     expect(find.text('C’est prêt.'), findsOneWidget);
   });
 
   testWidgets('REP-06 « C’est prêt. » montre et laisse changer le titre', (tester) async {
-    final banc = Banc(tester);
-    await banc.monter();
-    await banc.aller(const LieuImport());
-    banc.selecteur.reponse = '/tmp/valse.mxl';
-    await banc.etiquette('Choisir un fichier');
-    await banc.souffler();
-    banc.morceaux.travail!.finir();
-    await banc.souffler();
-    await banc.souffler();
-    for (final (nombre, mot) in [('16', 'mesures'), ('4', 'passages'), ('2', 'mains')]) {
-      expect(find.text(nombre), findsOneWidget);
-      expect(find.text(mot), findsOneWidget);
+    final bench = Bench(tester);
+    await bench.mount();
+    await bench.go(const ImportLocation());
+    bench.picker.response = '/tmp/valse.mxl';
+    await bench.label('Choisir un fichier');
+    await bench.settle();
+    bench.pieces.job!.finish();
+    await bench.settle();
+    await bench.settle();
+    for (final (number, word) in [('16', 'mesures'), ('4', 'passages'), ('2', 'mains')]) {
+      expect(find.text(number), findsOneWidget);
+      expect(find.text(word), findsOneWidget);
     }
-    await banc.comparer('20-morceau-pret');
+    await bench.compare('20-morceau-pret');
     await tester.enterText(find.byType(EditableText).first, 'Valse du dimanche');
     await tester.enterText(find.byType(EditableText).last, 'Moi');
-    await banc.etiquette('Jouer le passage 1');
-    await banc.souffler();
-    final fiche = banc.morceaux.fiches[const IdMorceau('valse')]!;
-    expect((fiche.titre, fiche.compositeur), ('Valse du dimanche', 'Moi'));
-    expect(banc.pose.numero, 1);
-    expect(banc.pose.phase, isA<AuLivre>());
+    await bench.label('Jouer le passage 1');
+    await bench.settle();
+    final card = bench.pieces.cards[const PieceId('valse')]!;
+    expect((card.title, card.composer), ('Valse du dimanche', 'Moi'));
+    expect(bench.loaded.number, 1);
+    expect(bench.loaded.phase, isA<AtBook>());
   });
 
   testWidgets('REP-07 un import raté dit pourquoi et n’ajoute rien', (tester) async {
-    final banc = Banc(tester);
-    await banc.monter();
-    await banc.aller(const LieuImport());
-    for (final (fichier, raison) in [
-      ('/tmp/a.pdf', RaisonEchec.formatInconnu),
-      ('/tmp/a.mid', RaisonEchec.sansNote),
+    final bench = Bench(tester);
+    await bench.mount();
+    await bench.go(const ImportLocation());
+    for (final (file, reason) in [
+      ('/tmp/a.pdf', FailureReason.unknownFormat),
+      ('/tmp/a.mid', FailureReason.noNote),
     ]) {
-      banc.selecteur.reponse = fichier;
-      await banc.etiquette('Choisir un fichier');
-      await banc.souffler();
-      if (raison == RaisonEchec.sansNote) banc.morceaux.travail!.finir(raison);
-      await banc.souffler();
-      expect(find.textContaining(raison.message), findsOneWidget);
+      bench.picker.response = file;
+      await bench.label('Choisir un fichier');
+      await bench.settle();
+      if (reason == FailureReason.noNote) bench.pieces.job!.finish(reason);
+      await bench.settle();
+      expect(find.textContaining(reason.message), findsOneWidget);
       expect(find.textContaining('Rien n’a été ajouté'), findsOneWidget);
-      expect(banc.morceaux.fiches, hasLength(1));
-      await banc.etiquette('Choisir un autre fichier');
+      expect(bench.pieces.cards, hasLength(1));
+      await bench.label('Choisir un autre fichier');
     }
   });
 
   testWidgets('REP-08 le même fichier propose de remplacer', (tester) async {
-    final banc = Banc(tester)..progression.disques[idOde] = disque({1: 96});
-    await banc.monter();
-    await banc.aller(const LieuImport());
-    banc.selecteur.reponse = '/tmp/ode.musicxml';
-    await banc.etiquette('Choisir un fichier');
-    await banc.souffler();
+    final bench = Bench(tester)..progress.discs[odeId] = disc({1: 96});
+    await bench.mount();
+    await bench.go(const ImportLocation());
+    bench.picker.response = '/tmp/ode.musicxml';
+    await bench.label('Choisir un fichier');
+    await bench.settle();
     expect(find.text('Tu l’as déjà.'), findsOneWidget);
-    await banc.etiquette('Remplacer');
-    await banc.souffler();
-    expect(banc.morceaux.remplace, idOde.valeur);
-    banc.morceaux.travail!.finir();
-    await banc.souffler();
-    await banc.souffler();
+    await bench.label('Remplacer');
+    await bench.settle();
+    expect(bench.pieces.replaced, odeId.value);
+    bench.pieces.job!.finish();
+    await bench.settle();
+    await bench.settle();
     // Les notes ont les mêmes id : la prise est toujours là.
-    expect(banc.progression.disques[idOde]!.graves, 1);
+    expect(bench.progress.discs[odeId]!.engraved, 1);
   });
 
   testWidgets('REP-09 renommer, puis supprimer après confirmation', (tester) async {
-    final banc = Banc(tester)..progression.disques[idOde] = disque({1: 96});
-    await banc.ouvrirOde();
-    await banc.aller(const LieuRepertoire());
-    await banc.bouton('Renommer');
+    final bench = Bench(tester)..progress.discs[odeId] = disc({1: 96});
+    await bench.openOde();
+    await bench.go(const RepertoireLocation());
+    await bench.button('Renommer');
     await tester.enterText(find.byType(EditableText).first, 'Hymne');
-    await banc.etiquette('Garder ce nom');
-    await banc.souffler();
+    await bench.label('Garder ce nom');
+    await bench.settle();
     expect(find.text('Hymne'), findsOneWidget);
-    await banc.bouton('Supprimer');
+    await bench.button('Supprimer');
     expect(find.textContaining('« Hymne »'), findsOneWidget);
-    await banc.etiquette('Le garder');
-    expect(banc.morceaux.fiches, hasLength(1));
-    await banc.bouton('Supprimer');
-    await banc.etiquette('Le supprimer');
-    await banc.souffler();
+    await bench.label('Le garder');
+    expect(bench.pieces.cards, hasLength(1));
+    await bench.button('Supprimer');
+    await bench.label('Le supprimer');
+    await bench.settle();
     expect(find.text('Silence radio.'), findsOneWidget);
-    expect(banc.progression.disques, isEmpty);
+    expect(bench.progress.discs, isEmpty);
     // Il était ouvert : l'onglet Morceau ne le montre plus.
-    await banc.aller(const LieuMorceau());
+    await bench.go(const PieceLocation());
     expect(find.text('Rien sur le pupitre.'), findsOneWidget);
   });
 
   test('REP-10 une pochette ne change jamais, et toutes les formes servent', () {
-    expect(pochetteDe(idOde), FormePochette.soleil);
+    expect(sleeveOf(odeId), SleeveShape.sun);
     // Des valeurs écrites ici : si le calcul change, les pochettes des utilisateurs aussi.
-    expect(pochetteDe(const IdMorceau('valse')), FormePochette.rondes);
-    expect(pochetteDe(const IdMorceau('lune')), FormePochette.oeil);
-    expect({for (var i = 0; i < 60; i++) pochetteDe(IdMorceau('morceau-$i'))}, hasLength(6));
+    expect(sleeveOf(const PieceId('valse')), SleeveShape.round);
+    expect(sleeveOf(const PieceId('lune')), SleeveShape.eye);
+    expect({for (var i = 0; i < 60; i++) sleeveOf(PieceId('morceau-$i'))}, hasLength(6));
   });
 
   testWidgets('REP-12 avec 200 morceaux, seules les pochettes visibles existent', (tester) async {
-    final ode = lireOde();
-    final banc = Banc(
+    final ode = readOde();
+    final bench = Bench(
       tester,
-      morceaux: [
+      pieces: [
         for (var i = 0; i < 200; i++)
-          MorceauOuvert(id: IdMorceau('m$i'), morceau: ode.morceau, dessins: ode.dessins),
+          OpenedPiece(id: PieceId('m$i'), piece: ode.piece, drawings: ode.drawings),
       ],
     );
-    await banc.monter();
+    await bench.mount();
     await tester.pumpAndSettle();
-    expect(pochettes.evaluate().length, lessThan(12));
-    final chrono = Stopwatch()..start();
+    expect(sleeves.evaluate().length, lessThan(12));
+    final stopwatch = Stopwatch()..start();
     for (var i = 0; i < 40; i++) {
-      await banc.touche(LogicalKeyboardKey.arrowRight);
+      await bench.pianoKey(LogicalKeyboardKey.arrowRight);
       await tester.pump(const Duration(milliseconds: 16));
     }
     // Deux images par touche, sur une machine de test sans carte graphique.
-    expect(chrono.elapsedMilliseconds / 80, lessThan(16));
+    expect(stopwatch.elapsedMilliseconds / 80, lessThan(16));
     await tester.pumpAndSettle();
-    expect(pochettes.evaluate().length, lessThan(12));
-    await banc.touche(LogicalKeyboardKey.arrowRight);
+    expect(sleeves.evaluate().length, lessThan(12));
+    await bench.pianoKey(LogicalKeyboardKey.arrowRight);
   });
 }

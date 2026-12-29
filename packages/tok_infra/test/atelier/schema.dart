@@ -1,56 +1,56 @@
 /// Vérifie [valeur] contre la partie de JSON Schema que `morceau.schema.json` utilise.
-List<String> fautes(Map<String, dynamic> schema, Object? valeur, [String ou = r'$']) {
-  final trouvees = <String>[];
-  void exiger(bool vrai, String regle) {
-    if (!vrai) trouvees.add('$ou : $regle');
+List<String> mistakes(Map<String, dynamic> schema, Object? value, [String folder = r'$']) {
+  final found = <String>[];
+  void require(bool real, String rule) {
+    if (!real) found.add('$folder : $rule');
   }
 
-  for (final MapEntry(key: regle, value: attendu) in schema.entries) {
-    switch (regle) {
+  for (final MapEntry(key: rule, value: expected) in schema.entries) {
+    switch (rule) {
       case 'type':
-        exiger(switch (attendu) {
-          'object' => valeur is Map,
-          'array' => valeur is List,
-          'string' => valeur is String,
-          'boolean' => valeur is bool,
-          'integer' => valeur is int,
-          'number' => valeur is num,
+        require(switch (expected) {
+          'object' => value is Map,
+          'array' => value is List,
+          'string' => value is String,
+          'boolean' => value is bool,
+          'integer' => value is int,
+          'number' => value is num,
           _ => false,
-        }, regle);
+        }, rule);
       case 'const':
-        exiger(valeur == attendu, regle);
+        require(value == expected, rule);
       case 'enum':
-        exiger((attendu as List).contains(valeur), regle);
+        require((expected as List).contains(value), rule);
       case 'minimum':
-        exiger((valeur as num) >= (attendu as num), regle);
+        require((value as num) >= (expected as num), rule);
       case 'maximum':
-        exiger((valeur as num) <= (attendu as num), regle);
+        require((value as num) <= (expected as num), rule);
       case 'exclusiveMinimum':
-        exiger((valeur as num) > (attendu as num), regle);
+        require((value as num) > (expected as num), rule);
       case 'minLength':
-        exiger((valeur as String).length >= (attendu as int), regle);
+        require((value as String).length >= (expected as int), rule);
       case 'minItems':
-        exiger((valeur as List).length >= (attendu as int), regle);
+        require((value as List).length >= (expected as int), rule);
       case 'required':
-        for (final cle in attendu as List) {
-          exiger((valeur as Map).containsKey(cle), 'sans $cle');
+        for (final clef in expected as List) {
+          require((value as Map).containsKey(clef), 'sans $clef');
         }
       case 'properties':
-        final proprietes = attendu as Map<String, dynamic>;
-        for (final MapEntry(:key, :value) in (valeur as Map<String, dynamic>).entries) {
-          final sous = proprietes[key] as Map<String, dynamic>?;
-          exiger(sous != null, '$key est de trop');
-          if (sous != null) trouvees.addAll(fautes(sous, value, '$ou.$key'));
+        final properties = expected as Map<String, dynamic>;
+        for (final MapEntry(:key, :value) in (value as Map<String, dynamic>).entries) {
+          final under = properties[key] as Map<String, dynamic>?;
+          require(under != null, '$key est de trop');
+          if (under != null) found.addAll(mistakes(under, value, '$folder.$key'));
         }
       case 'items':
-        for (final (i, element) in (valeur as List).indexed) {
-          trouvees.addAll(fautes(attendu as Map<String, dynamic>, element, '$ou[$i]'));
+        for (final (i, element) in (value as List).indexed) {
+          found.addAll(mistakes(expected as Map<String, dynamic>, element, '$folder[$i]'));
         }
       case r'$schema' || 'title' || 'additionalProperties':
         break;
       default:
-        exiger(false, 'règle inconnue $regle');
+        require(false, 'règle inconnue $rule');
     }
   }
-  return trouvees;
+  return found;
 }

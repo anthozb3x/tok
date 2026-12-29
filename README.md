@@ -51,7 +51,7 @@ cd app && flutter run
 Tout vérifier, comme la CI :
 
 ```bash
-python outils/verifier.py
+python tools/verify.py
 ```
 
 ## Technique
@@ -69,7 +69,7 @@ Le projet suit une méthode « la spec d'abord » : chaque fonction est décrite
 
 Les idées et les retours sont les bienvenus dans les issues. Le plus utile aujourd'hui : faire le [parcours de quinze minutes](docs/A_TESTER.md#parcours-de-quinze-minutes) avec un vrai clavier.
 
-Pour coder, lis [CLAUDE.md](CLAUDE.md) : les règles sont les mêmes pour les humains. Une exigence d'abord, un test qui porte son nom, puis le code. `python outils/verifier.py` doit réussir.
+Pour coder, lis [CLAUDE.md](CLAUDE.md) : les règles sont les mêmes pour les humains. Une exigence d'abord, un test qui porte son nom, puis le code. `python tools/verify.py` doit réussir.
 
 Merci de ne pas envoyer de partition protégée par le droit d'auteur : les exemples du dépôt doivent être du domaine public.
 
