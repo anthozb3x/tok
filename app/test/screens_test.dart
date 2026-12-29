@@ -5,9 +5,9 @@ import 'support/bench.dart';
 import 'support/fake_services.dart';
 
 /// A disc where the given passages are engraved.
-Disc disc(Map<int, int> scores) => Disc(4, {
+Disc disc(Map<int, int> scores) => Disc(4, [
   for (final MapEntry(key: p, value: score) in scores.entries)
-    p: Groove(
+    Groove(
       Take(
         passage: p,
         score: Score(score),
@@ -17,7 +17,7 @@ Disc disc(Map<int, int> scores) => Disc(4, {
       ),
       DateTime(2026, 12, 28),
     ),
-});
+]);
 
 void main() {
   const second = Duration(seconds: 1);

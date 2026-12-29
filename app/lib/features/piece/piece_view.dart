@@ -10,6 +10,7 @@ import '../settings/settings_view_model.dart';
 import 'pause_view.dart';
 import 'playing_view.dart';
 import 'book_view.dart';
+import 'guide_view_model.dart';
 import 'piece_state.dart';
 import 'piece_view_model.dart';
 
@@ -23,9 +24,15 @@ class PieceView extends ConsumerStatefulWidget {
 }
 
 class _PieceViewState extends ConsumerState<PieceView> with SingleTickerProviderStateMixin {
-  late final Ticker _images = createTicker((_) => setState(_vm.advance));
+  late final Ticker _images = createTicker(
+    (_) => setState(() {
+      _vm.advance();
+      _guide.advance();
+    }),
+  );
 
   PieceViewModel get _vm => ref.read(pieceProvider.notifier);
+  GuideViewModel get _guide => ref.read(guideProvider.notifier);
 
   @override
   void dispose() {
@@ -44,6 +51,8 @@ class _PieceViewState extends ConsumerState<PieceView> with SingleTickerProvider
     _animate(
       playing: switch (state) {
         LoadedPiece(phase: Playing(finished: false)) => true,
+        // The next step starts on its own.
+        LoadedPiece(guided: true, phase: Playing() || EngravedTake()) => true,
         _ => false,
       },
     );
@@ -54,11 +63,23 @@ class _PieceViewState extends ConsumerState<PieceView> with SingleTickerProvider
   }
 
   TokScreen _phase(LoadedPiece loaded) => switch (loaded.phase) {
-    AtBook() => book(loaded, _vm, verify: () => _verify(loaded), offKeyboard: _offKeyboard(loaded)),
+    AtBook() => book(
+      loaded,
+      _vm,
+      guide: _guide.begin,
+      verify: () => _verify(loaded),
+      offKeyboard: _offKeyboard(loaded),
+    ),
     final Playing game => _game(loaded, game),
     final Paused p => pause(loaded, p, _vm),
-    final AtSummary b => summary(loaded, b, _vm, verify: () => _verify(loaded)),
-    final EngravedTake g => engraved(loaded, g, _vm),
+    final AtSummary b => summary(
+      loaded,
+      b,
+      _vm,
+      verify: () => _verify(loaded),
+      skip: loaded.guided ? _guide.carryOn : null,
+    ),
+    final EngravedTake g => engraved(loaded, g, _vm, _guide, next: ref.watch(guideProvider)),
     AllEngraved() => allEngraved(loaded, _vm, otherPiece: _atRepertoire),
   };
 

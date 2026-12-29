@@ -164,7 +164,25 @@ void main() {
     expect(disc.take(3)!.score.value, 88);
     expect(disc.take(3)!.hands, PlayedHands.right);
     await progress.keep(odeId, disc);
-    expect((jsonDecode(file.readAsStringSync()) as Map)['version'], 2);
+    expect((jsonDecode(file.readAsStringSync()) as Map)['version'], 3);
+    expect(progress.damaged, isEmpty);
+  });
+
+  test('GUI-07 GUI-09 PRO-05 every hand is kept, and version 2 opens without loss', () async {
+    File('${tmp.path}/progression/ode-a-la-joie.json')
+      ..createSync(recursive: true)
+      ..writeAsStringSync(
+        '{"version": 2, "prises": {"1": {"score": 88, "mains": "gauche", "vitesse": 70, '
+        '"intensites": [0.5], "date": "2026-12-01T10:00:00"}}}',
+      );
+    final old = await progress.read(odeId, passages: 4);
+    expect(old.takeWith(1, PlayedHands.left)!.score.value, 88);
+    final both = old.engrave(take(1, 81), yesterday).disc;
+    await progress.keep(odeId, both);
+    final after = await FileProgressRepository(tmp.path).read(odeId, passages: 4);
+    expect(after.takeWith(1, PlayedHands.left)!.score.value, 88);
+    expect(after.takeWith(1, PlayedHands.both)!.score.value, 81);
+    expect(after.take(1)!.hands, PlayedHands.left);
     expect(progress.damaged, isEmpty);
   });
 

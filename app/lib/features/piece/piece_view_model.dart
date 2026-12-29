@@ -67,9 +67,7 @@ class PieceViewModel extends Notifier<PieceState> {
   void _turn(int direction) {
     final loaded = _loaded;
     if (loaded == null || loaded.phase is! AtBook) return;
-    final number = loaded.number + direction;
-    if (number < 1 || number > loaded.piece.passages.length) return;
-    state = loaded.copy(number: number);
+    state = loaded.turned(direction);
   }
 
   void changeHands([PlayedHands? hands]) {
@@ -91,19 +89,12 @@ class PieceViewModel extends Notifier<PieceState> {
 
   void atBook() {
     _leavePlay();
-    final loaded = _loaded;
-    if (loaded != null) state = loaded.copy(phase: const AtBook());
+    endGuide(const AtBook());
   }
 
   /// After an engraved take, the next passage to work on.
   void nextPassage() {
-    final loaded = _loaded;
-    if (loaded == null) return;
-    final last = loaded.number == loaded.piece.passages.length;
-    state = loaded.copy(
-      phase: const AtBook(),
-      number: last ? loaded.desk.disc.next : loaded.number + 1,
-    );
+    if (_loaded case final loaded?) state = loaded.atNextPassage;
   }
 
   // The game.
@@ -123,6 +114,18 @@ class PieceViewModel extends Notifier<PieceState> {
 
   void learn({int? measure}) => _launch(Mode.learn, measure: measure);
   void take() => _launch(Mode.take);
+
+  /// Guided: plays [step] with a take, or listens to its passage first.
+  void startStep(PassageStep step, {required bool listenFirst}) {
+    final loaded = _loaded;
+    if (loaded == null) return;
+    state = loaded.copy(number: step.passage, hands: step.hands, guided: true);
+    listenFirst ? listen() : take();
+  }
+
+  void endGuide([Phase? phase]) {
+    if (_loaded case final loaded?) state = loaded.copy(phase: phase, guided: false);
+  }
 
   /// Plays the whole piece, with the force of the engraved takes.
   void replayTakes() {
@@ -224,7 +227,7 @@ class PieceViewModel extends Notifier<PieceState> {
     final engraving = ref.read(engraveTakeProvider)(loaded.desk, take);
     state = loaded.copy(
       desk: loaded.desk.withDisc(engraving.disc),
-      phase: engraving.disc.complete && !complete
+      phase: engraving.disc.complete && !complete && !loaded.guided
           ? const AllEngraved()
           : EngravedTake(take: take, best: engraving.best),
     );
@@ -234,15 +237,11 @@ class PieceViewModel extends Notifier<PieceState> {
   void report() {
     final loaded = _loaded;
     if (loaded?.phase is! Playing) return;
-    final open = loaded!.desk.open;
-    final measure = loaded.passage.measureAt(position).number;
-    final hand = (loaded.phase as Playing).current.firstOrNull?.hand ?? Hand.right;
-    final checkup = open.checkup.report(measure, hand);
-    unawaited(ref.read(pieceRepositoryProvider).keepCheckup(open.id, checkup));
-    state = loaded.copy(
-      desk: Desk(open.withCheckup(checkup), loaded.desk.disc),
-      message: tr('Noted, measure {0}. We’ll check it together.', [measure]),
-    );
+    final measure = loaded!.passage.measureAt(position).number;
+    final reported = loaded.reported(measure);
+    final open = reported.desk.open;
+    unawaited(ref.read(pieceRepositoryProvider).keepCheckup(open.id, open.checkup));
+    state = reported.copy(message: tr('Noted, measure {0}. We’ll check it together.', [measure]));
   }
 
   // The pause.

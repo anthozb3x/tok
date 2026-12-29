@@ -17,6 +17,7 @@ export 'src/sheet/piece.dart';
 export 'src/sheet/values.dart';
 export 'src/photo/photo.dart';
 export 'src/progress/disc.dart';
+export 'src/progress/guide.dart';
 export 'src/settings/settings.dart';
 export 'src/repertoire/repertoire.dart';
 export 'src/download/download.dart';

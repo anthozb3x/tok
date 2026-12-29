@@ -3,10 +3,10 @@ import 'package:tok_domain/tok_domain.dart';
 
 import '../play/runs.dart';
 
-Take take(int passage, int score, {int notes = 15}) => Take(
+Take take(int passage, int score, {int notes = 15, PlayedHands hands = PlayedHands.right}) => Take(
   passage: passage,
   score: Score(score),
-  hands: PlayedHands.right,
+  hands: hands,
   speed: Speed.initial,
   velocities: [for (var i = 0; i < notes; i++) Force(i / 15)],
 );
@@ -24,6 +24,66 @@ void main() {
     expect(identical(less.disc, initial), isTrue);
     expect(() => initial.engrave(take(1, 79), date), throwsArgumentError);
   });
+
+  test('GUI-07 the best take of each hand is kept, and the passage shows the best of all', () {
+    final right = Disc(4).engrave(take(1, 90), date).disc;
+    final left = right.engrave(take(1, 85, hands: PlayedHands.left), date);
+    expect(left.best!.score.value, 90);
+    final disc = left.disc;
+    expect(disc.takeWith(1, PlayedHands.left)!.score.value, 85);
+    expect(disc.takeWith(1, PlayedHands.right)!.score.value, 90);
+    expect((disc.take(1)!.hands, disc.engraved), (PlayedHands.right, 1));
+    expect(disc.handsOf(1), [PlayedHands.right, PlayedHands.left]);
+    // A tie shows the latest, and replaces only its own hand.
+    final again = disc.engrave(take(1, 90, hands: PlayedHands.left), date).disc;
+    expect((again.take(1)!.hands, again.takes.length), (PlayedHands.left, 2));
+    final both = again.engrave(take(1, 80, hands: PlayedHands.both), date).disc;
+    expect(both.handsOf(1), [PlayedHands.both]);
+    expect(both.withPassages(4, erased: {1}).takes, isEmpty);
+  });
+
+  test('GUI-01 GUI-02 the way goes hand by hand, then passage by passage', () {
+    final ode = readOde();
+    PassageStep step(int passage, PlayedHands hands) => (passage: passage, hands: hands);
+    final fresh = Guide(ode, Disc(4));
+    expect(fresh.steps, hasLength(12));
+    expect(fresh.steps.take(4), [
+      step(1, PlayedHands.right),
+      step(1, PlayedHands.left),
+      step(1, PlayedHands.both),
+      step(2, PlayedHands.right),
+    ]);
+    expect(fresh.first, step(1, PlayedHands.right));
+
+    // A passage for one hand has one step, an empty one has none.
+    final small = smallPiece([note('a', 60, 0), note('b', 40, 33, hand: Hand.left)], measures: 12);
+    expect(Guide(small, Disc(3)).steps, [step(1, PlayedHands.right), step(3, PlayedHands.left)]);
+  });
+
+  test(
+    'GUI-07 GUI-10 GUI-11 the next step comes from the disc, and what was skipped comes back',
+    () {
+      final ode = readOde();
+      var disc = Disc(4)
+          .engrave(take(1, 90), date)
+          .disc
+          .engrave(take(2, 90, hands: PlayedHands.both), date)
+          .disc;
+      PassageStep step(int passage, PlayedHands hands) => (passage: passage, hands: hands);
+      expect(Guide(ode, disc).first, step(1, PlayedHands.left));
+      // Both hands validate the whole passage 2.
+      expect(Guide(ode, disc).after(step(1, PlayedHands.both)), step(3, PlayedHands.right));
+      for (final p in [3, 4]) {
+        disc = disc.engrave(take(p, 90, hands: PlayedHands.both), date).disc;
+      }
+      expect(Guide(ode, disc).after(step(4, PlayedHands.both)), step(1, PlayedHands.left));
+      disc = disc.engrave(take(1, 90, hands: PlayedHands.left), date).disc;
+      // The only step left is not offered after itself.
+      expect(Guide(ode, disc).after(step(1, PlayedHands.both)), isNull);
+      disc = disc.engrave(take(1, 90, hands: PlayedHands.both), date).disc;
+      expect(Guide(ode, disc).first, isNull);
+    },
+  );
 
   test('PRO-08 the next passage is the first one not engraved', () {
     var disc = Disc(3);

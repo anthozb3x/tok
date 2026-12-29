@@ -17,20 +17,42 @@ class Groove {
 /// The progress of a piece: one slot per passage.
 @immutable
 class Disc {
-  Disc(this.passages, [Map<int, Groove> grooves = const {}])
-    : grooves = Map.unmodifiable({
-        for (final MapEntry(:key, :value) in grooves.entries)
-          if (key >= 1 && key <= passages) key: value,
-      });
+  Disc(this.passages, [Iterable<Groove> takes = const []])
+    : takes = List.unmodifiable([
+        for (final t in takes)
+          if (t.take.passage >= 1 && t.take.passage <= passages) t,
+      ]);
 
   final int passages;
 
-  /// By passage number.
-  final Map<int, Groove> grooves;
+  /// The best take of every passage with every choice of hands, the oldest first.
+  final List<Groove> takes;
+
+  /// The take each passage shows, by number: the best one, the latest in case of a tie.
+  late final Map<int, Groove> grooves = () {
+    final best = <int, Groove>{};
+    for (final t in takes) {
+      final former = best[t.take.passage]?.take.score.value ?? 0;
+      if (t.take.score.value >= former) best[t.take.passage] = t;
+    }
+    return Map<int, Groove>.unmodifiable({for (var p = 1; p <= passages; p++) p: ?best[p]});
+  }();
 
   int get engraved => grooves.length;
   bool get complete => passages > 0 && engraved == passages;
   Take? take(int passage) => grooves[passage]?.take;
+
+  /// The best take of a passage with exactly these hands.
+  Take? takeWith(int passage, PlayedHands hands) =>
+      takes.map((t) => t.take).where((t) => t.passage == passage && t.hands == hands).firstOrNull;
+
+  /// The hands a passage is engraved with. Both say it all.
+  List<PlayedHands> handsOf(int passage) => takeWith(passage, PlayedHands.both) != null
+      ? const [PlayedHands.both]
+      : [
+          for (final hands in const [PlayedHands.right, PlayedHands.left])
+            if (takeWith(passage, hands) != null) hands,
+        ];
 
   /// The force of every note played in the take of a passage, to hear it again.
   Map<NoteId, Force> forces(Piece piece, int passage) {
@@ -65,21 +87,24 @@ class Disc {
     return 1;
   }
 
-  /// Keeps [take] if it equals or beats the former one.
+  /// Keeps [take] if it equals or beats the former one with the same hands.
   Engraving engrave(Take take, DateTime date) {
     if (!take.score.engraves) throw ArgumentError.value(take.score, 'score');
-    final former = this.take(take.passage);
+    final shown = this.take(take.passage);
+    final best = shown != null && shown.score.value > take.score.value ? shown : null;
+    final former = takeWith(take.passage, take.hands);
     if (former != null && former.score.value > take.score.value) {
-      return Engraving(this, best: former);
+      return Engraving(this, best: best);
     }
-    return Engraving(Disc(passages, {...grooves, take.passage: Groove(take, date)}));
+    return Engraving(
+      Disc(passages, [...takes.where((t) => !identical(t.take, former)), Groove(take, date)]),
+      best: best,
+    );
   }
 
   /// The same disc after a correction or a new import.
-  Disc withPassages(int number, {Set<int> erased = const {}}) => Disc(number, {
-    for (final MapEntry(:key, :value) in grooves.entries)
-      if (!erased.contains(key)) key: value,
-  });
+  Disc withPassages(int number, {Set<int> erased = const {}}) =>
+      Disc(number, takes.where((t) => !erased.contains(t.take.passage)));
 }
 
 /// What a new take gives.
@@ -88,7 +113,7 @@ class Engraving {
   const Engraving(this.disc, {this.best});
   final Disc disc;
 
-  /// The former take, kept because it was better.
+  /// The take the passage still shows, because it is better.
   final Take? best;
 }
 

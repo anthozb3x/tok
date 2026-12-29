@@ -27,6 +27,7 @@ TokScreen _stopScreen({
   required PieceViewModel vm,
   required _Next other,
   required _Next main,
+  VoidCallback? skip,
   TokHeader header = _header,
   Map<ShortcutActivator, VoidCallback> shortcuts = const {},
 }) => TokScreen(
@@ -43,7 +44,8 @@ TokScreen _stopScreen({
   ),
   piano: piano,
   labels: [
-    KeyLabel(pianoKey: 47, text: tr('To the book'), action: vm.atBook),
+    KeyLabel(pianoKey: skip == null ? 47 : 40, text: tr('To the book'), action: vm.atBook),
+    if (skip != null) KeyLabel(pianoKey: 48, text: tr('Move on anyway'), action: skip),
     KeyLabel(pianoKey: 57, text: other.$1, action: other.$2),
     KeyLabel(pianoKey: 69, text: main.$1, main: true, action: main.$2),
   ],
@@ -126,12 +128,13 @@ TokScreen summary(
   AtSummary phase,
   PieceViewModel vm, {
   required VoidCallback verify,
+  VoidCallback? skip,
 }) => switch (phase) {
   AtSummary(mode: Mode.take, :final result) =>
     result.score.engraves && loaded.doubt != null
-        ? _held(loaded, phase, vm, loaded.doubt!, verify)
-        : _almost(loaded, phase, vm),
-  _ => _learned(loaded, phase, vm),
+        ? _held(loaded, phase, vm, loaded.doubt!, verify, skip)
+        : _almost(loaded, phase, vm, skip),
+  _ => _learned(loaded, phase, vm, skip),
 };
 
 /// The take is good, but the sheet may be wrong.
@@ -141,6 +144,7 @@ TokScreen _held(
   PieceViewModel vm,
   Doubt doubt,
   VoidCallback verify,
+  VoidCallback? skip,
 ) => _stopScreen(
   title: tr('Take passed, to check'),
   word: tr('Well played.'),
@@ -153,9 +157,10 @@ TokScreen _held(
   vm: vm,
   other: (tr('Start over'), vm.restart),
   main: (tr('Check measure {0}', [doubt.measure]), verify),
+  skip: skip,
 );
 
-TokScreen _almost(LoadedPiece loaded, AtSummary phase, PieceViewModel vm) {
+TokScreen _almost(LoadedPiece loaded, AtSummary phase, PieceViewModel vm, VoidCallback? skip) {
   final r = phase.result;
   final measure = r.stuckMeasure;
   final correct = trn(r.correct, '{0} correct note of {1}', '{0} correct notes of {1}', [
@@ -189,10 +194,11 @@ TokScreen _almost(LoadedPiece loaded, AtSummary phase, PieceViewModel vm) {
       measure == null ? tr('Work on the passage') : tr('Work on measure {0}', [measure]),
       () => vm.learn(measure: measure),
     ),
+    skip: skip,
   );
 }
 
-TokScreen _learned(LoadedPiece loaded, AtSummary phase, PieceViewModel vm) {
+TokScreen _learned(LoadedPiece loaded, AtSummary phase, PieceViewModel vm, VoidCallback? skip) {
   final r = phase.result;
   final mistakes = r.mistakes == 0
       ? tr('No wrong notes.')
@@ -207,6 +213,7 @@ TokScreen _learned(LoadedPiece loaded, AtSummary phase, PieceViewModel vm) {
     vm: vm,
     other: (tr('Start over'), vm.restart),
     main: (tr('Try a take'), vm.take),
+    skip: skip,
   );
 }
 

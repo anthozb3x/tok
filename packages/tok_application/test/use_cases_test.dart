@@ -90,10 +90,10 @@ void main() {
     ),
     drawings: const PieceDrawings(),
   );
-  Take take(int score) => Take(
-    passage: 1,
+  Take take(int score, {int passage = 1, PlayedHands hands = PlayedHands.right}) => Take(
+    passage: passage,
     score: Score(score),
-    hands: PlayedHands.right,
+    hands: hands,
     speed: Speed.initial,
     velocities: [Force.average],
   );
@@ -110,6 +110,9 @@ void main() {
       expect(engraving.best?.score.value, best);
     }
     expect(repository.last, ode.id);
+    // With another hand, a lower take is kept as well.
+    final left = engrave((await open(ode.id))!, take(80, hands: PlayedHands.left));
+    expect((repository.kept.length, left.best?.score.value), (3, 90));
   });
 
   test('CTL-09 undoing a correction erases the take of its passage, and only that one', () async {
@@ -149,7 +152,7 @@ void main() {
     );
     final corrected = piece(pitch: 64, length: 4);
     final date = DateTime(2026, 12, 29);
-    final disc = Disc(2, {1: Groove(take(90), date), 2: Groove(take(85), date)});
+    final disc = Disc(2, [Groove(take(90), date), Groove(take(85, passage: 2), date)]);
 
     final repository = FakeProgress()..kept.add(disc);
     final before = piece(pitch: 62, length: 3);

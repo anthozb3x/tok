@@ -37,7 +37,8 @@ class EngraveTake {
   /// The screen does not wait for the disk: the answer is immediate, the write follows.
   Engraving call(Desk desk, Take take) {
     final engraving = desk.disc.engrave(take, _calendar.today);
-    if (engraving.best == null) unawaited(_progress.keep(desk.open.id, engraving.disc));
+    if (!identical(engraving.disc, desk.disc))
+      unawaited(_progress.keep(desk.open.id, engraving.disc));
     return engraving;
   }
 }

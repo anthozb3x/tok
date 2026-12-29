@@ -4,6 +4,7 @@ import 'package:tok_design/tok_design.dart';
 import 'package:tok_domain/tok_domain.dart' hide Groove;
 
 import '../texts.dart';
+import 'guide_view_model.dart';
 import 'piece_state.dart';
 import 'piece_view_model.dart';
 import 'passage_sheet.dart';
@@ -13,6 +14,7 @@ import 'passage_sheet.dart';
 TokScreen book(
   LoadedPiece loaded,
   PieceViewModel vm, {
+  required VoidCallback guide,
   required VoidCallback verify,
   int offKeyboard = 0,
 }) => TokScreen(
@@ -51,6 +53,7 @@ TokScreen book(
     KeyLabel(pianoKey: 60, text: tr('Learn'), main: true, action: vm.learn),
     KeyLabel(pianoKey: 67, text: tr('Take'), main: true, action: vm.take),
     KeyLabel(pianoKey: 74, text: tr(loaded.hands.text), action: vm.changeHands),
+    KeyLabel(pianoKey: 81, text: tr('Guide me'), action: guide),
   ],
   shortcuts: {
     const SingleActivator(LogicalKeyboardKey.arrowLeft): vm.previousPage,
@@ -58,26 +61,38 @@ TokScreen book(
   },
 );
 
-/// A take has just been engraved: the same book, on an ink background.
-TokScreen engraved(LoadedPiece loaded, EngravedTake phase, PieceViewModel vm) {
+/// A take has just been engraved: the same book, on an ink background. Guided, [next] starts
+/// on its own.
+TokScreen engraved(
+  LoadedPiece loaded,
+  EngravedTake phase,
+  PieceViewModel vm,
+  GuideViewModel guide, {
+  PassageStep? next,
+}) {
   final best = phase.best;
+  final news = [
+    if (best != null)
+      tr('{0} this time. Your best take stays: {1}.', [
+        percent(phase.take.score.value),
+        percent(best.score.value),
+      ]),
+    if (next != null)
+      tr('Next: passage {0}, {1}.', [next.passage, tr(next.hands.text).toLowerCase()]),
+  ];
   return TokScreen(
     title: tr('Passage {0} engraved', [loaded.number]),
     header: pieceHeader(loaded, vm),
     inverse: true,
-    content: _Content(
-      loaded: loaded,
-      trace: true,
-      message: best == null
-          ? null
-          : tr('{0} this time. Your best take stays: {1}.', [
-              percent(phase.take.score.value),
-              percent(best.score.value),
-            ]),
-    ),
+    content: _Content(loaded: loaded, trace: true, message: news.isEmpty ? null : news.join(' ')),
     piano: const WalkingPiano(pose: PianoPose.jump),
     keyboard: const PlayerKeyboard(wave: true),
-    labels: [KeyLabel(pianoKey: 60, text: tr('Next passage'), main: true, action: vm.nextPassage)],
+    labels: next == null
+        ? [KeyLabel(pianoKey: 60, text: tr('Next passage'), main: true, action: vm.nextPassage)]
+        : [
+            KeyLabel(pianoKey: 50, text: tr('Stay here'), action: guide.stay),
+            KeyLabel(pianoKey: 62, text: tr('Carry on'), main: true, action: guide.carryOn),
+          ],
   );
 }
 
@@ -129,6 +144,7 @@ class _PassagePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final passage = loaded.passage;
     final take = loaded.desk.disc.take(loaded.number);
+    final done = loaded.desk.disc.handsOf(loaded.number);
     final measures = passage.first == passage.last
         ? tr('Measure {0}', [passage.first])
         : tr('Measures {0} to {1}', [passage.first, passage.last]);
@@ -140,6 +156,14 @@ class _PassagePage extends StatelessWidget {
           children: [
             TokText(tr('Passage {0}', [loaded.number]), role: TextRole.title, size: 50),
             TokText('$measures\n${tr((take?.hands ?? loaded.hands).text)}', role: TextRole.note),
+            if (done.isNotEmpty)
+              SizedBox(
+                width: 172,
+                child: TokText(
+                  tr('Done: {0}', [enumerate(done.map((h) => tr(h.text).toLowerCase()))]),
+                  role: TextRole.note,
+                ),
+              ),
             const Spacer(),
             // The disc takes the other half of the page.
             SizedBox(
