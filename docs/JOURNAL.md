@@ -59,3 +59,4 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **22 Guide-moi, spec écrite.** Main droite, main gauche, puis les deux, passage après passage, sans cliquer. Aucun code.
 - **22 Guide-moi, codé** avec un seuil à 80 %. Le disque garde une prise par main, et les fichiers de progression passent en version 3 : une version plus ancienne de Tok ne les relira pas.
 - **Prochaine action** : lot 2 de la spec 21, Apprendre et Prise d'une traite. Il permet aussi de finir la 22 (GUI-12).
+- **Version 1.1.0**, demandée par le propriétaire : l’écoute d’une traite et « Guide-moi », à essayer avec un vrai clavier.
