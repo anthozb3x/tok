@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:flutter_soloud/flutter_soloud.dart';
-import 'package:logging/logging.dart';
 
 /// Ce que Tok demande à une bibliothèque audio.
 abstract interface class MoteurAudio {
@@ -22,7 +21,6 @@ class MoteurSoloud implements MoteurAudio {
 
   @override
   Future<void> ouvrir({required int voix}) async {
-    Logger('flutter_soloud').level = Level.SEVERE;
     // Un petit tampon : 256 échantillons font 6 ms de retard.
     await _soloud.init(bufferSize: 256);
     _soloud.setMaxActiveVoiceCount(voix);

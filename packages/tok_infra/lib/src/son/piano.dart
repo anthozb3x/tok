@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:tok_domaine/tok_domaine.dart';
 
@@ -21,30 +22,33 @@ class Piano implements SortieSon {
 
   @override
   Future<EtatSon> preparer() async {
-    try {
-      await _moteur.ouvrir(voix: voixMax);
-      _ouvert = true;
-    } on Exception {
-      return EtatSon.sansSortie;
-      // Une bibliothèque native absente lève une erreur, pas une exception.
-      // ignore: avoid_catching_errors
-    } on Error {
+    if (!await _reussit('ouvrir la sortie', () => _moteur.ouvrir(voix: voixMax))) {
       return EtatSon.sansSortie;
     }
-    try {
-      for (final nom in Banque.fichiers) {
-        final octets = await _assets.load('$dossier/$nom.ogg');
-        await _moteur.charger(nom, Uint8List.sublistView(octets));
-      }
-      // Un asset absent lève une FlutterError.
-      // ignore: avoid_catching_errors
-    } on Error {
-      return EtatSon.sansBanque;
-    } on Exception {
-      return EtatSon.sansBanque;
-    }
+    _ouvert = true;
+    if (!await _reussit('charger la banque', _charger)) return EtatSon.sansBanque;
     _pret = true;
     return EtatSon.pret;
+  }
+
+  Future<void> _charger() async {
+    for (final nom in Banque.fichiers) {
+      final octets = await _assets.load('$dossier/$nom.ogg');
+      await _moteur.charger(nom, Uint8List.sublistView(octets));
+    }
+  }
+
+  /// Une bibliothèque native ou un asset absent lève une erreur, pas une exception :
+  /// les deux sont attrapées, mais la cause reste dans le journal de l'app.
+  Future<bool> _reussit(String quoi, Future<void> Function() geste) async {
+    try {
+      await geste();
+      return true;
+      // ignore: avoid_catches_without_on_clauses
+    } catch (e) {
+      debugPrint('Son, $quoi : $e');
+      return false;
+    }
   }
 
   @override

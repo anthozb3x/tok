@@ -11,3 +11,4 @@ Le plus récent en bas. Une entrée par session : ce qui est fait, ce qui a surp
 - **04 Peinture, fait.** Même dessin que CairoSVG, à l’œil. Un ruban de 20 notes se peint en 2,6 ms ici, image comprise.
 - **06 Moteur de jeu, fait** avant la 05, qui n’en dépend pas : c’est du Dart pur, sans matériel.
 - **05 Matériel et son, fait** côté code. Banque Salamander : 120 sons, 12,9 Mo. Le vrai moteur audio a chargé la banque et joué 32 notes ici, sur une sortie audio fictive. Aucun vrai clavier ni haut-parleur n’a servi.
+  Surprise : ce test sur le vrai moteur a trouvé un réglage du journal qui levait une erreur, avalée en « sans carte son ». L’app aurait été muette. Les pannes du son laissent maintenant leur cause dans le journal.
