@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Le chemin</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Chemin" chemin flamme="12"></tok-entete>
+    <main style="--haut: 98px; gap: 22px">
+      <div class="entete-ecran" style="gap: 2px">
+        <h1 style="--taille: 92px">Andante</h1>
+        <p class="petit fort">9 acquis. Encore 6 pour passer Moderato.</p>
+      </div>
+      <div class="carte etroite" style="width: 1080px">
+        <tok-piste nom="Théorie" niveau="2" etape="La clé de sol" detail="Étape 2 sur 3"></tok-piste>
+        <tok-piste nom="Rythme" niveau="1" etape="La pulsation" detail="Étape 3 sur 3"></tok-piste>
+        <tok-piste nom="Oreille" niveau="1" etape="Plus haut ou plus bas" detail="Étape 2 sur 3"></tok-piste>
+        <tok-piste nom="Technique" niveau="1" etape="Cinq doigts, main droite" detail="Étape 2 sur 3"></tok-piste>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 206px"></tok-piano>
+    <tok-etiquette touche="5" vers="39-theorie" principale>Théorie</tok-etiquette>
+    <tok-etiquette touche="10" vers="40-rythme" principale>Rythme</tok-etiquette>
+    <tok-etiquette touche="15" vers="41-oreille" principale>Oreille</tok-etiquette>
+    <tok-etiquette touche="20" vers="42-technique" principale>Technique</tok-etiquette>
+    <tok-etiquette touche="26" vers="44-missions">Missions du jour</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

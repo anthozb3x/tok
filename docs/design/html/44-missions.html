@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Les missions du jour</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Chemin" chemin flamme="12"></tok-entete>
+    <main style="--haut: 98px">
+      <div class="entete-ecran">
+        <h1 style="--taille: 92px">Aujourd’hui</h1>
+        <p>Une seule mission suffit pour garder ta flamme.</p>
+      </div>
+      <div class="rangee" style="align-items: stretch; gap: 20px">
+        <section class="carte" style="display: grid; align-content: space-between; width: 400px">
+          <div class="rangee">
+            <tok-flamme style="--taille: 84px"></tok-flamme>
+            <div>
+              <p class="chiffre" style="--taille: 64px">12 jours</p>
+              <p class="petit doux">Ta plus longue : 21 jours</p>
+            </div>
+          </div>
+          <div class="rangee" style="justify-content: space-between; gap: 0">
+              <div class="entete-ecran" style="gap: 6px; justify-items: center"><tok-flamme style="--taille: 26px"></tok-flamme><p class="petit doux">ven.</p></div>
+              <div class="entete-ecran" style="gap: 6px; justify-items: center"><tok-flamme style="--taille: 26px"></tok-flamme><p class="petit doux">sam.</p></div>
+              <div class="entete-ecran" style="gap: 6px; justify-items: center"><tok-flamme vide style="--taille: 26px"></tok-flamme><p class="petit doux">dim.</p></div>
+              <div class="entete-ecran" style="gap: 6px; justify-items: center"><tok-flamme style="--taille: 26px"></tok-flamme><p class="petit doux">lun.</p></div>
+              <div class="entete-ecran" style="gap: 6px; justify-items: center"><tok-flamme style="--taille: 26px"></tok-flamme><p class="petit doux">mar.</p></div>
+              <div class="entete-ecran" style="gap: 6px; justify-items: center"><tok-flamme style="--taille: 26px"></tok-flamme><p class="petit doux">mer.</p></div>
+              <div class="entete-ecran" style="gap: 6px; justify-items: center"><tok-flamme style="--taille: 26px"></tok-flamme><p class="petit doux">jeu.</p></div>
+          </div>
+        </section>
+        <section class="carte etroite" style="width: 660px">
+          <tok-reglage titre="La clé de sol" aide="Théorie, étape 2, trois minutes"><p class="fort">Fait</p></tok-reglage>
+          <tok-reglage titre="Raviver le Prélude en do majeur" aide="Passage 1, joué il y a 9 jours"
+            ><a class="bouton clair" href="33-a-raviver.html" style="background: var(--papier)">Jouer</a></tok-reglage
+          >
+          <tok-reglage titre="La pluie" aide="Une averse avec l’Ode à la joie"
+            ><a class="bouton clair" href="36-pluie.html" style="background: var(--papier)">Jouer</a></tok-reglage
+          >
+        </section>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 236px"></tok-piano>
+    <tok-etiquette touche="6" vers="38-chemin">Au chemin</tok-etiquette>
+    <tok-etiquette touche="13" vers="33-a-raviver" principale>Raviver</tok-etiquette>
+    <tok-etiquette touche="19" vers="36-pluie" principale>La pluie</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

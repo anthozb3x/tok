@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>La pluie</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Morceau" chemin flamme="12"></tok-entete>
+    <main style="--haut: 98px">
+      <div class="entete-ecran" style="gap: 2px">
+        <h1 style="--taille: 64px">8 sur 20</h1>
+        <p class="fort">Deuxième averse. Lis la note, puis joue-la.</p>
+      </div>
+    </main>
+    <div class="coin"><a class="bouton plein" href="27-jeux.html">Aux jeux</a><a class="bouton clair" href="07-pause.html">Pause</a></div>
+    <div class="couloir" style="top: 210px; bottom: var(--clavier)">
+      <tok-eclat x="624" y="470" force="0.6" graine="1" reste></tok-eclat>
+      <tok-eclat x="816" y="450" force="0.8" graine="2" reste></tok-eclat>
+      <tok-eclat x="432" y="480" force="0.5" graine="3" reste></tok-eclat>
+      <tok-eclat x="528" y="470" force="0.9" graine="6"></tok-eclat>
+      <tok-note touche="8" bas="40" portee="4">sol</tok-note>
+      <tok-note touche="4" bas="190" portee="0">do</tok-note>
+      <tok-note touche="6" bas="350" portee="2">mi</tok-note>
+    </div>
+    <tok-piano pose="marche" style="--taille: 270px"></tok-piano>
+    <tok-clavier de="10" touches="15" noms="tous"></tok-clavier>
+  </body>
+</html>

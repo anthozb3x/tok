@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>L’averse est passée</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Morceau" chemin flamme="12"></tok-entete>
+    <main style="--haut: 104px">
+      <div class="entete-ecran">
+        <h1 style="--taille: 120px">Éclaircie.</h1>
+        <p>18 notes trouvées sur 20. La prochaine averse n’écrit plus leur nom.</p>
+      </div>
+      <div class="carte etroite" style="width: 760px">
+        <tok-reglage titre="À revoir" aide="Elles tomberont plus souvent."><p class="chiffre">do, ré</p></tok-reglage>
+        <tok-reglage titre="Ton record sur ce morceau" aide="Deuxième averse"><p class="chiffre">90 %</p></tok-reglage>
+      </div>
+    </main>
+    <tok-piano pose="attend" style="--taille: 270px"></tok-piano>
+    <tok-etiquette touche="6" vers="27-jeux">Aux jeux</tok-etiquette>
+    <tok-etiquette touche="12" vers="36-pluie">Refaire l’averse</tok-etiquette>
+    <tok-etiquette touche="19" vers="36-pluie" principale>Troisième averse</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

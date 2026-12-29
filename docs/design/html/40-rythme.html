@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Une étape de rythme</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body>
+    <tok-entete onglet="Chemin" chemin flamme="12"></tok-entete>
+    <div class="coin"><a class="bouton plein" href="38-chemin.html">Au chemin</a><a class="bouton clair" href="07-pause.html">Pause</a></div>
+    <main style="--haut: 112px">
+      <div class="entete-ecran">
+        <h1>Marche avec moi.</h1>
+        <p>Tape une touche, n’importe laquelle, à chaque pas.</p>
+      </div>
+      <div class="carte partition"><tok-partition mesures="2" notes="4 4 4 4 4 4 4 4" jouees="3" courante="3"></tok-partition></div>
+      <p class="fort">Question 3 sur 8</p>
+    </main>
+    <tok-piano pose="marche" style="--taille: 320px; --tempo: 60"></tok-piano>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>

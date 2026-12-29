@@ -1,6 +1,6 @@
 // Les composants des maquettes. Chacun correspond à un widget de `tok_design` (voir ../README.md).
 const NOTES = ["do", "ré", "mi", "fa", "sol", "la", "si"];
-const PAGES = { Morceau: "04-le-livre", Répertoire: "13-repertoire", Progrès: "22-progres", Réglages: "23-reglages-clavier" };
+const PAGES = { Morceau: "04-le-livre", Répertoire: "13-repertoire", Progrès: "22-progres", Chemin: "38-chemin", Réglages: "23-reglages-clavier" };
 const CLAVIER = { connecte: "Clavier connecté", trouve: "Clavier trouvé", aucun: "Aucun clavier" };
 
 /** Déclare un composant : `dessine` reçoit l'élément et une fonction qui lit ses attributs. */
@@ -27,20 +27,29 @@ composant("tok-logo", (el) => {
   el.firstChild.style.cssText = "display: block; width: 100px";
 });
 
-/** onglet, clavier (connecte, trouve, aucun), tempo, sans-nav */
+/** Une flamme pleine, ou en contour avec « vide » */
+const flamme = (vide) =>
+  `<svg class="flamme" viewBox="0 0 48 60" aria-hidden="true"><path d="M25 4C29 17 43 23 43 38A19 19 0 0 1 5 38C5 29 11 25 13 17C18 20 20 23 20 27C25 21 27 13 25 4Z" fill="${
+    vide ? "none" : "currentColor"
+  }" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`;
+
+/** onglet, clavier (connecte, trouve, aucun), tempo, sans-nav, chemin (montre l'onglet Chemin), flamme (jours) */
 composant("tok-entete", (el, lire) => {
   const onglet = lire("onglet");
   const clavier = lire("clavier", "connecte");
   const nav = !el.hasAttribute("sans-nav");
-  const onglets = ["Morceau", "Répertoire", "Progrès"].map((t) => bouton(t, PAGES[t], t === onglet ? "plein" : ""));
+  const noms = ["Morceau", "Répertoire", ...(el.hasAttribute("chemin") ? ["Chemin"] : []), "Progrès"];
+  const onglets = noms.map((t) => bouton(t, PAGES[t], t === onglet ? "plein" : ""));
   const reglages = `<a class="bouton rond ${onglet === "Réglages" ? "plein" : ""}" href="${PAGES.Réglages}.html" aria-label="Réglages">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
       <path d="M3 7H11M19 7H21M3 17H5M13 17H21"/><circle cx="15" cy="7" r="3.4"/><circle cx="9" cy="17" r="3.4"/>
     </svg></a>`;
   const tempo = lire("tempo") && `<button class="bouton">Tempo ${lire("tempo")} %<span class="molette"></span></button>`;
+  const jours = lire("flamme");
+  const feu = jours && `<a class="bouton" href="44-missions.html" aria-label="Flamme : ${jours} jours">${flamme()}${jours}</a>`;
   el.innerHTML = `<tok-logo></tok-logo>
     <nav aria-label="Navigation">${nav ? onglets.join("") : ""}</nav>
-    <div class="outils">${tempo}${nav ? reglages : ""}
+    <div class="outils">${feu}${tempo}${nav ? reglages : ""}
       <a class="bouton clair" href="02-brancher-le-clavier.html"><span class="voyant ${clavier === "aucun" ? "" : "allume"}"></span>${CLAVIER[clavier]}</a>
     </div>`;
 });
@@ -70,11 +79,22 @@ composant("tok-etiquette", (el, lire) => {
   el.innerHTML = bouton(el.textContent, lire("vers"), el.hasAttribute("principale") ? "plein" : "");
 });
 
-/** Une note qui descend : touche (rang dans le clavier affiché), touches, bas (px), a-jouer */
+/** Une note qui descend : touche (rang dans le clavier affiché), touches, bas (px), a-jouer, portee (degré depuis do, dessiné) */
 composant("tok-note", (el, lire) => {
   el.style.setProperty("--touche", lire("touche"));
   el.style.setProperty("--touches", lire("touches", "15"));
   el.style.setProperty("--bas", `${lire("bas", "0")}px`);
+  if (!lire("portee")) return;
+  const y = 52 - ((Number(lire("portee")) - 2) * 9) / 2;
+  const lignes = [16, 25, 34, 43, 52].map((l) => `M4 ${l}H112`).join("");
+  el.insertAdjacentHTML(
+    "afterbegin",
+    svg(
+      "0 0 116 74",
+      `<path d="${lignes}" stroke="var(--portee)" stroke-width="1.4"/><path d="${FORMES.cle}" transform="translate(6 5) scale(0.61)" fill="var(--encre)"/>
+       <path d="M83 ${y}V${y - 30}${y > 58 ? `M66 61H88` : ""}" stroke="var(--encre)" stroke-width="2.4"/><ellipse cx="77" cy="${y}" rx="6.6" ry="4.8" transform="rotate(-22 77 ${y})"/>`,
+    ),
+  );
 });
 
 /** pose : attend, marche, court, saut, dodo, rate */
@@ -190,6 +210,36 @@ composant("tok-semaine", (el, lire) => {
         <p class="petit fort">${nom}</p><p class="petit doux">${minutes} min</p></div>`;
     })
     .join("");
+});
+
+/** Les taches d'encre d'une note juste : x et y (px), force (0 à 1), graine, reste (taches pâles) */
+composant("tok-eclat", (el, lire) => {
+  let graine = Number(lire("graine", "1")) * 7919;
+  const hasard = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
+  const force = Number(lire("force", "0.6"));
+  const reste = el.hasAttribute("reste");
+  const taches = Array.from({ length: Math.round(12 + 16 * force) }, () => {
+    const angle = Math.PI * (1 + hasard());
+    const loin = (30 + 190 * hasard()) * force;
+    const [x, y] = [Math.cos(angle) * loin * 1.2 + (hasard() - 0.5) * 60, Math.sin(angle) * loin];
+    const r = 2.5 + 8 * hasard() * force;
+    return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(r * 1.6).toFixed(1)}" ry="${r.toFixed(1)}" transform="rotate(${((angle * 180) / Math.PI).toFixed()} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+  });
+  el.style.cssText = `left: ${lire("x")}px; top: ${lire("y")}px; color: var(${reste ? "--reste" : "--trait"})`;
+  el.innerHTML = svg("0 0 1 1", `<g fill="currentColor">${taches.join("")}</g>`);
+});
+
+/** Une piste du chemin : nom, niveau (en cours, de 1 à 5), etape */
+composant("tok-piste", (el, lire) => {
+  const niveau = Number(lire("niveau"));
+  const pas = [1, 2, 3, 4, 5].map((n) => `<span class="${n < niveau ? "acquis" : n === niveau ? "en-cours" : ""}">${n}</span>`);
+  el.innerHTML = `<h2>${lire("nom")}</h2><div class="pas">${pas.join("")}</div>
+    <div><p class="fort">${lire("etape")}</p><p class="petit doux">${lire("detail")}</p></div>`;
+});
+
+/** Une grande flamme. vide : le jour ne compte pas encore */
+composant("tok-flamme", (el) => {
+  el.innerHTML = flamme(el.hasAttribute("vide"));
 });
 
 /** titre, aide. Le contrôle est l'enfant. */

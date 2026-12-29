@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Un nouveau rang</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Onest:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="tok.css" />
+    <script src="formes.js" defer></script>
+    <script src="composants.js" defer></script>
+  </head>
+  <body class="inverse">
+    <tok-entete onglet="Chemin" chemin flamme="12"></tok-entete>
+    <div style="position: absolute; inset: 0">
+      <tok-eclat x="300" y="560" force="1" graine="1" reste></tok-eclat>
+      <tok-eclat x="520" y="420" force="0.9" graine="2" reste></tok-eclat>
+      <tok-eclat x="960" y="460" force="1" graine="3" reste></tok-eclat>
+      <tok-eclat x="1180" y="380" force="0.9" graine="4" reste></tok-eclat>
+      <tok-eclat x="720" y="640" force="1" graine="5" reste></tok-eclat>
+      <tok-eclat x="160" y="330" force="0.8" graine="6" reste></tok-eclat>
+      <tok-eclat x="1330" y="600" force="0.9" graine="7" reste></tok-eclat>
+    </div>
+    <main style="--haut: 200px">
+      <div class="entete-ecran">
+        <h1 style="--taille: 190px">Moderato.</h1>
+        <p>« Modéré », en italien. Tu as 15 acquis, et tu avances d’un bon pas.</p>
+      </div>
+      <p class="petit fort">Encore 10 pour passer Allegro.</p>
+    </main>
+    <tok-piano pose="saut"></tok-piano>
+    <tok-etiquette touche="14" vers="38-chemin" principale>Continuer</tok-etiquette>
+    <tok-clavier></tok-clavier>
+  </body>
+</html>
